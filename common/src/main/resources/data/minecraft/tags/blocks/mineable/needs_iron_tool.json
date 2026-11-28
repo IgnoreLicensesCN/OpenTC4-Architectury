@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumcraft:deepslate_amber_ore",
+    "thaumcraft:deepslate_cinnabar_ore",
+    "thaumcraft:amber_ore",
+    "thaumcraft:cinnabar_ore"
+  ]
+}
