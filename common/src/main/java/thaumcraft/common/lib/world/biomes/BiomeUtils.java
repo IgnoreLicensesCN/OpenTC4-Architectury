@@ -7,8 +7,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Block;
-import thaumcraft.common.blocks.worldgenerated.taint.AbstractTaintBlock;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.utils.Utils;
 
@@ -23,7 +21,7 @@ public class BiomeUtils {
        if (Config.taintSpreadRate > 0) {
           var pos = basePos.offset(rand.nextInt(3) - 1,0,rand.nextInt(3) - 1);
           if (!world.getBiome(pos).is(ThaumcraftBiomeTags.TAINTED)&& rand.nextInt(Config.taintSpreadRate * 5) == 0 && getTaintedBlocksNear(world, basePos) >= 2) {
-              var biomeToSet = ThaumcraftBiomeLookups.biomeHolderForLevel(world,ThaumcraftBiomeIDs.TAINT_KEY);
+              var biomeToSet = ThaumcraftBiomeLookups.biomeHolderForLevel(world, ThaumcraftBiomes.TAINT_KEY);
              for (int yOffset = TAINT_SPREAD_DOWN_DISTANCE; yOffset < TAINT_SPREAD_UP_DISTANCE; yOffset++) {
                 var afffectPos = pos.above(yOffset);
                 Utils.setBiomeAt(world, pos.above(yOffset), biomeToSet);
@@ -53,7 +51,7 @@ public class BiomeUtils {
     }
 
     public static void setPosTaintAndSetTaintSource(ServerLevel serverLevel, BlockPos pickPos) {
-        var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel,ThaumcraftBiomeIDs.TAINT_KEY);
+        var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.TAINT_KEY);
         setPosTaint(serverLevel, pickPos,holderTaint);
         var fibreLocation = pickPos.below();
         if (!serverLevel.getBlockState(fibreLocation).isAir()){

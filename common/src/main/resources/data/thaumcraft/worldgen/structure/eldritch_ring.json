@@ -1,0 +1,9 @@
+{
+  "start_height": {
+    "absolute": 50
+  },
+  "type": "thaumcraft:eldritch_ring",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "biomes": "#minecraft:is_overworld"
+}

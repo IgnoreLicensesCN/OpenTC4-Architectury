@@ -56,7 +56,7 @@ public class BiomeHandler {
       if (info == null) {
          return null;
       }
-      return info.getTag();
+      return info.getAspect();
    }
 
 

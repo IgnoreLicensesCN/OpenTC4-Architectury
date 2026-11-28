@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.placement.*;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.world.feature.BigMagicTreeFeature;
-import thaumcraft.common.lib.world.registries.ThaumcraftWorldGenConfiguredFeatures;
+import thaumcraft.common.lib.world.registries.ThaumcraftWorldGen;
 
 import java.util.List;
 
@@ -128,11 +128,11 @@ public class BiomeGenMagicalForest /*extends BiomeGenBase*/ {
 
    private static @NotNull PlacedFeature getPlaceRandomTreeFeature() {
       Holder<ConfiguredFeature<?, ?>> silverTreeHolder = Holder.direct(
-              ThaumcraftWorldGenConfiguredFeatures.Configureds.SILVERWOOD_GENERATED_CONFIGURED());
+              ThaumcraftWorldGen.Configureds.SILVERWOOD_GENERATED_CONFIGURED());
       PlacedFeature silverTreePlaced = new PlacedFeature(
               silverTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
       Holder<ConfiguredFeature<?, ?>> greatTreeHolder = Holder.direct(
-              ThaumcraftWorldGenConfiguredFeatures.Configureds.GREATWOOD_GENERATED_CONFIGURED());
+              ThaumcraftWorldGen.Configureds.GREATWOOD_GENERATED_CONFIGURED());
       PlacedFeature greatTreePlaced = new PlacedFeature(
               greatTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
 

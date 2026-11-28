@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biomes;
@@ -31,17 +30,16 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
-import thaumcraft.common.lib.world.biomes.BiomeHandler;
 import thaumcraft.common.lib.world.feature.GreatwoodTreeFeature;
 import thaumcraft.common.lib.world.feature.SilverwoodTreeFeature;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
+import static com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes.getBiomeTypes;
 import static net.minecraft.tags.BiomeTags.IS_OVERWORLD;
+import static thaumcraft.common.lib.world.biomes.BiomeHandler.biomeInfo;
 
-public class ThaumcraftWorldGenConfiguredFeatures {
+public class ThaumcraftWorldGen {
     public static class Features {
         public static Feature<TreeConfiguration> SILVERWOOD_PLAYER_PLANTED_FEATURE() {
             return FeaturesRegistry.SUPPLIER_SILVERWOOD_PLAYER_PLANTED_FEATURE.get();
@@ -281,6 +279,8 @@ public class ThaumcraftWorldGenConfiguredFeatures {
                     Aspects.EARTH,"earth",
                     Aspects.WATER,"water"
             );
+            //TODO:Add biome gen
+
             BiomeModifications.addProperties(
                     context -> {
                         var key = context.getKey();
@@ -290,23 +290,30 @@ public class ThaumcraftWorldGenConfiguredFeatures {
                     },
                     (context, properties) -> {
                         var resLoc = context.getKey().orElse(new ResourceLocation("idk","what"));
-                        var random = RandomSource.create(resLoc.toString().hashCode());
-                        Aspect tag = BiomeHandler.getRandomBiomeTag(ResourceKey.create(Registries.BIOME,resLoc), random);
-                        var s = m.get(tag);
-                        if (s != null) {
-                            properties.getGenerationProperties()
-                                    .addFeature(
-                                            GenerationStep.Decoration.UNDERGROUND_ORES,
-                                            ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_small")))
-                                    )
-                                    .addFeature(
-                                            GenerationStep.Decoration.UNDERGROUND_ORES,
-                                            ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_middle")))
-                                    )
-                                    .addFeature(
-                                            GenerationStep.Decoration.UNDERGROUND_ORES,
-                                            ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_upper")))
-                                    );
+                        Set<Aspect> met = new HashSet<>();
+                        for (var t:getBiomeTypes(ResourceKey.create(Registries.BIOME,resLoc))){
+                            var info = biomeInfo.get(t);
+                            if (t != null) {
+                                var aspect = info.getAspect();
+                                if (aspect != null && met.add(aspect)){
+                                    var s = m.get(aspect);
+                                    if (s != null) {
+                                        properties.getGenerationProperties()
+                                                .addFeature(
+                                                        GenerationStep.Decoration.UNDERGROUND_ORES,
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_small")))
+                                                )
+                                                .addFeature(
+                                                        GenerationStep.Decoration.UNDERGROUND_ORES,
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_middle")))
+                                                )
+                                                .addFeature(
+                                                        GenerationStep.Decoration.UNDERGROUND_ORES,
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_upper")))
+                                                );
+                                    }
+                                }
+                            }
                         }
                     }
             );

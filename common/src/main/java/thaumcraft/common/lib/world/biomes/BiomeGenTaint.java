@@ -20,26 +20,26 @@ import thaumcraft.common.lib.world.WorldGenBigMagicTree;
 import java.util.Random;
 
 public class BiomeGenTaint extends BiomeGenBase {
-   public static WorldGenBlockBlob blobs = null;
-   protected WorldGenBigMagicTree bigTree = new WorldGenBigMagicTree(false);
-
-   public static final  @RGBColor int TAINT_COLOR = 0x6d4189;
-   public BiomeGenTaint(int par1) {
-      super(par1);
-      this.theBiomeDecorator.treesPerChunk = 2;
-      this.theBiomeDecorator.flowersPerChunk = -999;
-      this.theBiomeDecorator.grassPerChunk = 2;
-      this.theBiomeDecorator.reedsPerChunk = -999;
-      this.setBiomeName("Tainted Land");
-      this.setColor(TAINT_COLOR);
-      this.spawnableCreatureList.clear();
-      this.spawnableMonsterList.clear();
-      this.spawnableWaterCreatureList.clear();
-      if (Config.spawnTaintacle) {
-         this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(EntityTaintacle.class, 1, 1, 1));
-      }
-
-   }
+//   public static WorldGenBlockBlob blobs = null;
+//   protected WorldGenBigMagicTree bigTree = new WorldGenBigMagicTree(false);
+//
+//   public static final  @RGBColor int TAINT_COLOR = 0x6d4189;
+//   public BiomeGenTaint(int par1) {
+//      super(par1);
+//      this.theBiomeDecorator.treesPerChunk = 2;
+//      this.theBiomeDecorator.flowersPerChunk = -999;
+//      this.theBiomeDecorator.grassPerChunk = 2;
+//      this.theBiomeDecorator.reedsPerChunk = -999;
+//      this.setBiomeName("Tainted Land");
+//      this.setColor(TAINT_COLOR);
+//      this.spawnableCreatureList.clear();
+//      this.spawnableMonsterList.clear();
+//      this.spawnableWaterCreatureList.clear();
+//      if (Config.spawnTaintacle) {
+//         this.spawnableMonsterList.add(new BiomeGenBase.SpawnListEntry(EntityTaintacle.class, 1, 1, 1));
+//      }
+//
+//   }
 
    public void decorate(Level world, Random random, int x, int z) {
       super.decorate(world, random, x, z);
@@ -89,25 +89,25 @@ public class BiomeGenTaint extends BiomeGenBase {
 
    }
 
-   @SideOnly(Side.CLIENT)
-   public int getBiomeGrassColor(int x, int y, int z) {
-      return 7160201;
-   }
-
-   @SideOnly(Side.CLIENT)
-   public int getBiomeFoliageColor(int x, int y, int z) {
-      return 8154503;
-   }
-
-   public int getSkyColorByTemp(float par1) {
-      return 8144127;
-   }
-
-   public int getWaterColorMultiplier() {
-      return 13373832;
-   }
-
-   public BiomeGenBase createMutation() {
-      return null;
-   }
+//   @SideOnly(Side.CLIENT)
+//   public int getBiomeGrassColor(int x, int y, int z) {
+//      return 7160201;
+//   }
+//
+//   @SideOnly(Side.CLIENT)
+//   public int getBiomeFoliageColor(int x, int y, int z) {
+//      return 8154503;
+//   }
+//
+//   public int getSkyColorByTemp(float par1) {
+//      return 8144127;
+//   }
+//
+//   public int getWaterColorMultiplier() {
+//      return 13373832;
+//   }
+//
+//   public BiomeGenBase createMutation() {
+//      return null;
+//   }
 }

@@ -28,7 +28,7 @@ import thaumcraft.common.config.Config;
 import thaumcraft.common.entities.monster.zombies.GiantBrainyZombieEntity;
 import thaumcraft.common.lib.resourcelocations.NodeTypeResourceLocation;
 import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeTags;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
@@ -131,8 +131,8 @@ public class NodeType {
                         serverLevel.random.nextInt(23)-11
                 );
                 var biome = serverLevel.getBiome(randomPickPos);
-                if (!biome.is(ThaumcraftBiomeIDs.EERIE_ID)) {
-                    var holderEerie = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel,ThaumcraftBiomeIDs.EERIE_KEY);
+                if (!biome.is(ThaumcraftBiomes.EERIE_ID)) {
+                    var holderEerie = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.EERIE_KEY);
                     Utils.setBiomeAt(serverLevel, randomPickPos, holderEerie);
                 }
 
@@ -193,7 +193,7 @@ public class NodeType {
                 );
                 var biome = serverLevel.getBiome(randomPickPos);
                 if (!biome.is(ThaumcraftBiomeTags.TAINTED)) {
-                    var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel,ThaumcraftBiomeIDs.TAINT_KEY);
+                    var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.TAINT_KEY);
                     setPosTaint(serverLevel,randomPickPos,holderTaint);
                 }
 
@@ -391,10 +391,10 @@ public class NodeType {
 //                int biobl = ThaumcraftWorldGenerator.getBiomeBlacklist(bg.biomeID);//TODO:Impl black list
                 if (
 //                        biobl != 0 && biobl != 2 && 
-                        !biome.is(ThaumcraftBiomeIDs.MAGICAL_FOREST_KEY)
+                        !biome.is(ThaumcraftBiomes.MAGICAL_FOREST_KEY)
                 ) {
                     if (biome.is(ThaumcraftBiomeTags.TAINTED)) {
-                        var holderMagicalForest = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel,ThaumcraftBiomeIDs.MAGICAL_FOREST_KEY);
+                        var holderMagicalForest = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.MAGICAL_FOREST_KEY);
                         for (int i=-PURE_NODE_Y_RANGE;i<=PURE_NODE_Y_RANGE;i+=1){
                             Utils.setBiomeAt(serverLevel, randomPickPos.above(i), holderMagicalForest);
                         }

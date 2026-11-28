@@ -6,7 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.lib.world.dim.cell.CellState;
 
@@ -30,7 +30,7 @@ public class FibrePassage extends CellFeature {
                         if (random.nextInt(3) != 0) {
 
                             if (world instanceof ServerLevel serverLevel){
-                                Utils.setBiomeAt(serverLevel, pos, ThaumcraftBiomeLookups.biomeHolderForLevel(world, ThaumcraftBiomeIDs.TAINT_KEY));
+                                Utils.setBiomeAt(serverLevel, pos, ThaumcraftBiomeLookups.biomeHolderForLevel(world, ThaumcraftBiomes.TAINT_KEY));
                             }
                             world.setBlock(pos, (random.nextInt(4) == 0 ? TAINTED_GRASS():FIBROUS_TAINT()).defaultBlockState(), 3);
                         }

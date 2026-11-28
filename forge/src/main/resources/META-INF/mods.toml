@@ -35,6 +35,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.opentc4]]
+modId="terrablender"
+mandatory=true
+versionRange="[3.0.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.opentc4]]
 modId = "accessories"
 type = "required"
 versionRange = "[1.0.0,)"

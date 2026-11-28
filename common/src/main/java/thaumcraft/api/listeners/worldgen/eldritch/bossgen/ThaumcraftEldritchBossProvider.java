@@ -20,7 +20,7 @@ import thaumcraft.common.entities.monster.boss.*;
 import thaumcraft.common.entities.monster.tainted.TaintacleEntity;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.EntityUtils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.lib.world.dim.cell.features.CellFeature;
 
@@ -293,7 +293,7 @@ public class ThaumcraftEldritchBossProvider {
             int y = 50;
             int z = cz * 16 + 16;
             if (!(level instanceof ServerLevel serverLevel)){return;}
-            var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomeIDs.TAINT_KEY);
+            var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.TAINT_KEY);
             for(int a = -12; a <= 12; ++a) {
                 for(int b = -12; b <= 12; ++b) {
                     var pickPos = new BlockPos(x+b,y,z+a);

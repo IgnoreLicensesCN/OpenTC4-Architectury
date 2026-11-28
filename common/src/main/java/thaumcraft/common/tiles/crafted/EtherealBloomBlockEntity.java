@@ -14,9 +14,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeTags;
 import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.ThaumcraftSounds;
-import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 

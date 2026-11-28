@@ -1,0 +1,9 @@
+{
+  "start_height": {
+    "absolute": 50
+  },
+  "type": "thaumcraft:maze",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "biomes": "thaumcraft:eldritch"
+}

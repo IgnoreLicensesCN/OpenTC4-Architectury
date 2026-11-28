@@ -513,68 +513,68 @@ public class ThaumcraftWorldGenerator implements IWorldGenerator {
         }
     }
 
-    private void generateOres(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
-        BiomeGenBase bgb = world.getBiomeGenForCoords(chunkX * 16 + 8, chunkZ * 16 + 8);
-        if (getBiomeBlacklist(bgb.biomeID) != 0 && getBiomeBlacklist(bgb.biomeID) != 2) {
-            if (Config.genCinnibar && (newGen || Config.regenCinnibar)) {
-                for (int i = 0; i < 18; ++i) {
-                    int randPosX = chunkX * 16 + random.nextInt(16);
-                    int randPosY = random.nextInt(world.getHeight() / 5);
-                    int randPosZ = chunkZ * 16 + random.nextInt(16);
-                    Block block = world.getBlock(randPosX, randPosY, randPosZ);
-                    if (block != null && block.isReplaceableOreGen(world, randPosX, randPosY, randPosZ, Blocks.stone)) {
-                        world.setBlock(randPosX, randPosY, randPosZ, ConfigBlocks.blockCustomOre, 0, 0);
-                    }
-                }
-            }
-
-            if (Config.genAmber && (newGen || Config.regenAmber)) {
-                for (int i = 0; i < 20; ++i) {
-                    int randPosX = chunkX * 16 + random.nextInt(16);
-                    int randPosZ = chunkZ * 16 + random.nextInt(16);
-                    int randPosY = world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - random.nextInt(25);
-                    Block block = world.getBlock(randPosX, randPosY, randPosZ);
-                    if (block != null && block.isReplaceableOreGen(world, randPosX, randPosY, randPosZ, Blocks.stone)) {
-                        world.setBlock(randPosX, randPosY, randPosZ, ConfigBlocks.blockCustomOre, 7, 2);
-                    }
-                }
-            }
-
-            if (Config.genInfusedStone && (newGen || Config.regenInfusedStone)) {
-                for (int i = 0; i < 8; ++i) {
-                    int randPosX = chunkX * 16 + random.nextInt(16);
-                    int randPosZ = chunkZ * 16 + random.nextInt(16);
-                    int randPosY = random.nextInt(Math.max(5, world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - 5));
-                    int md = random.nextInt(6) + 1;
-                    if (random.nextInt(3) == 0) {
-                        Aspect tag = BiomeHandler.getRandomBiomeTag(world.getBiomeGenForCoords(randPosX, randPosZ).biomeID, random);
-                        if (tag == null) {
-                            md = 1 + random.nextInt(6);
-                        } else if (tag == Aspects.AIR) {
-                            md = 1;
-                        } else if (tag == Aspects.FIRE) {
-                            md = 2;
-                        } else if (tag == Aspects.WATER) {
-                            md = 3;
-                        } else if (tag == Aspects.EARTH) {
-                            md = 4;
-                        } else if (tag == Aspects.ORDER) {
-                            md = 5;
-                        } else if (tag == Aspects.ENTROPY) {
-                            md = 6;
-                        }
-                    }
-
-                    try {
-                        (new WorldGenMinable(ConfigBlocks.blockCustomOre, md, 6, Blocks.stone)).generate(world, random, randPosX, randPosY, randPosZ);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-
-        }
-    }
+//    private void generateOres(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
+//        BiomeGenBase bgb = world.getBiomeGenForCoords(chunkX * 16 + 8, chunkZ * 16 + 8);
+//        if (getBiomeBlacklist(bgb.biomeID) != 0 && getBiomeBlacklist(bgb.biomeID) != 2) {
+//            if (Config.genCinnibar && (newGen || Config.regenCinnibar)) {
+//                for (int i = 0; i < 18; ++i) {
+//                    int randPosX = chunkX * 16 + random.nextInt(16);
+//                    int randPosY = random.nextInt(world.getHeight() / 5);
+//                    int randPosZ = chunkZ * 16 + random.nextInt(16);
+//                    Block block = world.getBlock(randPosX, randPosY, randPosZ);
+//                    if (block != null && block.isReplaceableOreGen(world, randPosX, randPosY, randPosZ, Blocks.stone)) {
+//                        world.setBlock(randPosX, randPosY, randPosZ, ConfigBlocks.blockCustomOre, 0, 0);
+//                    }
+//                }
+//            }
+//
+//            if (Config.genAmber && (newGen || Config.regenAmber)) {
+//                for (int i = 0; i < 20; ++i) {
+//                    int randPosX = chunkX * 16 + random.nextInt(16);
+//                    int randPosZ = chunkZ * 16 + random.nextInt(16);
+//                    int randPosY = world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - random.nextInt(25);
+//                    Block block = world.getBlock(randPosX, randPosY, randPosZ);
+//                    if (block != null && block.isReplaceableOreGen(world, randPosX, randPosY, randPosZ, Blocks.stone)) {
+//                        world.setBlock(randPosX, randPosY, randPosZ, ConfigBlocks.blockCustomOre, 7, 2);
+//                    }
+//                }
+//            }
+//
+//            if (Config.genInfusedStone && (newGen || Config.regenInfusedStone)) {
+//                for (int i = 0; i < 8; ++i) {
+//                    int randPosX = chunkX * 16 + random.nextInt(16);
+//                    int randPosZ = chunkZ * 16 + random.nextInt(16);
+//                    int randPosY = random.nextInt(Math.max(5, world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - 5));
+//                    int md = random.nextInt(6) + 1;
+//                    if (random.nextInt(3) == 0) {
+//                        Aspect tag = BiomeHandler.getRandomBiomeTag(world.getBiomeGenForCoords(randPosX, randPosZ).biomeID, random);
+//                        if (tag == null) {
+//                            md = 1 + random.nextInt(6);
+//                        } else if (tag == Aspects.AIR) {
+//                            md = 1;
+//                        } else if (tag == Aspects.FIRE) {
+//                            md = 2;
+//                        } else if (tag == Aspects.WATER) {
+//                            md = 3;
+//                        } else if (tag == Aspects.EARTH) {
+//                            md = 4;
+//                        } else if (tag == Aspects.ORDER) {
+//                            md = 5;
+//                        } else if (tag == Aspects.ENTROPY) {
+//                            md = 6;
+//                        }
+//                    }
+//
+//                    try {
+//                        (new WorldGenMinable(ConfigBlocks.blockCustomOre, md, 6, Blocks.stone)).generate(world, random, randPosX, randPosY, randPosZ);
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+//                }
+//            }
+//
+//        }
+//    }
 
     private void generateNether(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
         boolean auraGen = false;

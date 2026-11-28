@@ -33,7 +33,6 @@ import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.lib.effects.ThaumcraftEffects;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.world.biomes.BiomeUtils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeTags;
 
 //TODO:impl getOverlayBlockTexture

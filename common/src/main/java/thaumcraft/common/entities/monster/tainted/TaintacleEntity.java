@@ -31,7 +31,7 @@ import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.entities.abstracts.IMobAttackDamageTypeReplaceable;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeTags;
 
@@ -122,7 +122,7 @@ public class TaintacleEntity extends Monster implements IMobAttackDamageTypeRepl
                 ) {
                     Utils.setBiomeAt(
                             serverLevel, spawnAtPos, ThaumcraftBiomeLookups.biomeHolderForLevel(
-                                    level, ThaumcraftBiomeIDs.TAINT_KEY
+                                    level, ThaumcraftBiomes.TAINT_KEY
                             )
                     );
                     level.setBlockAndUpdate(

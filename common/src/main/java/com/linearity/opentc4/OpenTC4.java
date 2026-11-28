@@ -39,8 +39,8 @@ import thaumcraft.common.lib.events.CommandThaumcraft;
 import thaumcraft.common.lib.events.EventHandlerEntity;
 import thaumcraft.common.lib.utils.EntityUtils;
 import thaumcraft.common.lib.world.registries.ThaumcraftStructures;
-import thaumcraft.common.lib.world.registries.ThaumcraftWorldGenConfiguredFeatures;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
+import thaumcraft.common.lib.world.registries.ThaumcraftWorldGen;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
@@ -105,10 +105,10 @@ public final class OpenTC4 {
         BiomeWithTypes.init();
         EventHandlerEntity.init();
         EntityUtils.init();
-        ThaumcraftBiomeIDs.init();
+        ThaumcraftBiomes.init();
         ThaumcraftBiomeTags.init();
         ThaumcraftEnchantments.init();
-        ThaumcraftWorldGenConfiguredFeatures.init();
+        ThaumcraftWorldGen.init();
         ThaumcraftStructures.init();
         ThaumcraftWorlds.init();
         ThaumcraftGUI.init();

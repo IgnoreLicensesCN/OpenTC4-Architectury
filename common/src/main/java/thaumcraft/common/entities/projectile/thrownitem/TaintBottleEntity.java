@@ -14,12 +14,9 @@ import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.lib.effects.ThaumcraftEffects;
 import thaumcraft.common.lib.world.biomes.BiomeUtils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeIDs;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.LIVING_TEST;
 import static thaumcraft.common.entities.ThaumcraftEntities.EntityTags.TAINTED;
-import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.FIBROUS_TAINT;
 import static thaumcraft.common.items.ThaumcraftItemInstances.TAINT_BOTTLE;
 
 public class TaintBottleEntity extends ThrowableItemProjectile {

@@ -15,12 +15,12 @@ public class BiomeInfo {
         this.auraLevel = auraLevel;
     }
 
-    public Aspect getTag() {
-        return tag;
+    public Aspect getAspect() {
+        return aspect;
     }
 
-    public void setTag(Aspect tag) {
-        this.tag = tag;
+    public void setAspect(Aspect aspect) {
+        this.aspect = aspect;
     }
 
     public boolean isGreatwood() {
@@ -39,15 +39,15 @@ public class BiomeInfo {
         this.greatwoodchance = greatwoodchance;
     }
 
-    public BiomeInfo(int auraLevel, Aspect tag, boolean greatwood, float greatwoodchance) {
+    public BiomeInfo(int auraLevel, Aspect aspect, boolean greatwood, float greatwoodchance) {
         this.auraLevel = auraLevel;
-        this.tag = tag;
+        this.aspect = aspect;
         this.greatwood = greatwood;
         this.greatwoodchance = greatwoodchance;
     }
 
     private int auraLevel;
-    private Aspect tag;
+    private Aspect aspect;
     private boolean greatwood;
     private float greatwoodchance;
 }

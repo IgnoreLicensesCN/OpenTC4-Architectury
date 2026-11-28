@@ -14,10 +14,15 @@ repositories {
         }
     }
 
+
     maven {
         url 'https://api.modrinth.com/maven'
     }
     maven { url = "https://maven.blamejared.com" }
+    maven {
+        name = "Glitchfiend"
+        url = "https://maven.minecraftforge.net/"
+    }
 }
 
 dependencies {
@@ -28,4 +33,5 @@ dependencies {
 
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
     modImplementation("io.wispforest:accessories-common:${project.accessories_version}")
+    modCompileOnly "com.github.glitchfiend:TerraBlender-common:1.20.1-3.0.1.10"
 }

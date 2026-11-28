@@ -1,0 +1,15 @@
+{
+  "type": "thaumcraft:outer",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "thaumcraft:eldritch",
+      "layers": [],
+      "features": false,
+      "lakes": false,
+      "structure_overrides": [
+        "thaumcraft:maze"
+      ]
+    }
+  }
+}

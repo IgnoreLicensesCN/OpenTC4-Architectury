@@ -66,6 +66,7 @@ import java.util.function.Consumer;
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 //TODO:Figure out if i made misunderstanding to fabric fluid api
+//TODO:remove specialmodelloader and make our own(stealing forge?maybe
 public class PlatformUniqueUtilsFabric extends PlatformUniqueUtils {
     public MinecraftServer server;
 
