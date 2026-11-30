@@ -159,16 +159,16 @@ subprojects {
 
         // relocate trove 避免冲突
 //        relocate 'gnu.trove', 'opentc4.libs.gnu.trove'//yeah i used AI for this part without checking sorry
-        relocate 'it.unimi.dsi.fastutil', 'opentc4.libs.it.unimi.dsi.fastutil'
-        relocate 'org.jsoup', 'opentc4.libs.org.jsoup'//for research page parsing
-        relocate 'org.apache.commons.rng', 'opentc4.libs.org.apache.commons.rng'
+//        relocate 'it.unimi.dsi.fastutil', 'opentc4.libs.it.unimi.dsi.fastutil'
+//        relocate 'org.jsoup', 'opentc4.libs.org.jsoup'//for research page parsing
+//        relocate 'org.apache.commons.rng', 'opentc4.libs.org.apache.commons.rng'
     }
 
     // 确保 remapJar 使用 shadowJar 的输出
-    tasks.named('remapJar') {
-        dependsOn tasks.named('shadowJar')
-        archiveFile.set(tasks.named('shadowJar').get().archiveFile)
-    }
+//    tasks.named('remapJar') {
+//        dependsOn tasks.named('shadowJar')
+//        archiveFile.set(tasks.named('shadowJar').get().archiveFile)
+//    }
 
     // Configure Maven publishing.
     publishing {
@@ -292,10 +292,11 @@ subprojects {
         }
     }
 //    sourceSets.main.java.srcDir file("$rootDir/generated/sources/preprocessor/src/main/java")
-    tasks.named('compileJava') {
-        dependsOn "preprocessResourceLocations_${project.name}"
-        dependsOn "preprocessGolemConfigurationProviderBasicTypeImpls_${project.name}"
-    }
+
+//    tasks.named('compileJava') {
+//        dependsOn "preprocessResourceLocations"
+//        dependsOn "preprocessGolemConfigurationProviderBasicTypeImpls"
+//    }
 //    tasks.named('preprocessResourceLocations'){
 //        dependsOn "preprocessGolemConfigurationProviderBasicTypeImpls_${project.name}"
 //    }

@@ -128,20 +128,24 @@ public abstract class PlayerMixin
     }
 
     //hope wont crash
-    @WrapOperation(
-            method = "attack(Lnet/minecraft/world/entity/Entity;)V",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/player/Player;getItemInHand(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;"
-            )
-    )
-    private ItemStack opentc4$bypassSweepCheck(Player player, InteractionHand hand, Operation<ItemStack> original) {
-        ItemStack itemStack = original.call(player, hand);
-        if (itemStack.getItem() instanceof ISwordLikeItem swordLikeItem) {
-            return swordLikeItem.getSwordStackToCheatCheck(itemStack);
-        }
-        return itemStack;
-    }
+//    @WrapOperation(
+//            method = "attack(Lnet/minecraft/world/entity/Entity;)V",
+//            at = @At(
+//                    value = "INVOKE",
+//                    target = "Lnet/minecraft/world/entity/player/Player;" +
+//                            "getItemInHand(" +
+//                            "Lnet/minecraft/world/InteractionHand;" +
+//                            ")" +
+//                            "Lnet/minecraft/world/item/ItemStack;"
+//            )
+//    )
+//    private ItemStack opentc4$bypassSweepCheck(Player player, InteractionHand hand, Operation<ItemStack> original) {
+//        ItemStack itemStack = original.call(player, hand);
+//        if (itemStack.getItem() instanceof ISwordLikeItem swordLikeItem) {
+//            return swordLikeItem.getSwordStackToCheatCheck(itemStack);
+//        }
+//        return itemStack;
+//    }
 
     @Inject(
             method = "tick",

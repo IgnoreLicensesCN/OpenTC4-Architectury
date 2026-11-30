@@ -20,9 +20,9 @@ public class ThaumcraftResearches {
     public static final ResearchMasteryResearch RESEARCH_MASTERY = new ResearchMasteryResearch();
     public static final CrimsonResearch CRIMSON = new CrimsonResearch();
 
-    public static final ResearchItem NODE_PRESERVE;
-    public static final ResearchItem NODE_TAKE_IT_ALL;
-    public static final ResearchItem MASTER_NODE_TRAPPING;
+    public static final ResearchItem NODE_PRESERVE ;
+    public static final ResearchItem NODE_TAKE_IT_ALL ;
+    public static final ResearchItem MASTER_NODE_TRAPPING ;
 
     public static final BathSaltsResearch BATH_SALTS = new BathSaltsResearch();
 

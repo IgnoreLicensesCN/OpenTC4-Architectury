@@ -5,6 +5,8 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import net.minecraft.util.RandomSource;
@@ -158,18 +160,32 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
     private float opentc4$getDamageAfterMagicAbsorb(float originalOut,DamageSource damageSource,float originalIn) {
         return ThaumcraftEntityEvents.DamageEvents.getDamageAfterMagicAbsorb((LivingEntity)(Object)this, originalOut, damageSource, originalIn);
     }
-
+    @Inject(method = "actuallyHurt", at = @At("HEAD"))
+    private void opentc4$captureDamageBeforeModify(
+            DamageSource damageSource,
+            float rawDamage,
+            CallbackInfo ci,
+            @Share("rawDamage") LocalFloatRef rawDamageRef
+    ) {
+        rawDamageRef.set(rawDamage);
+    }
     @Inject(
             method = "actuallyHurt",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setHealth(F)V",shift = At.Shift.AFTER)
     )
     private void opentc4$onBeingDamaged(
             DamageSource damageSource,
-            float damageCausedNoArmorReduce,
+            float damageCaused,
             CallbackInfo ci,
-            @Local(ordinal = 0, argsOnly = true)float damageCausedReduced
+            @Share("rawDamage") LocalFloatRef rawDamageRef,
+            @Local(ordinal = 0, argsOnly = true)float damageCausedReduced //not sure if same as damageCaused
     ) {
-        ThaumcraftEntityEvents.DamageEvents.onBeingDamaged((LivingEntity)(Object)this,damageSource,damageCausedNoArmorReduce,damageCausedReduced);
+        ThaumcraftEntityEvents.DamageEvents.onBeingDamaged(
+                (LivingEntity)(Object)this,
+                damageSource,
+                rawDamageRef.get(),
+                damageCausedReduced
+        );
     }
     @Shadow
     public abstract RandomSource getRandom();
