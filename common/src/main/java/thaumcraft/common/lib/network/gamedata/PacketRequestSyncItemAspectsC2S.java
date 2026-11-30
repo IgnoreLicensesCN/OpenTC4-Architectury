@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.network.gamedata;
 
 import com.google.common.collect.MapMaker;
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -11,7 +12,6 @@ import net.minecraft.world.item.Item;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter;
-import thaumcraft.common.Thaumcraft;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,7 +20,7 @@ import java.util.Map;
 
 public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
     public static MessageType messageType;
-    public static String ID = Thaumcraft.MOD_ID + ":require_sync_item_aspects";
+    public static String ID = OpenTC4.MOD_ID + ":require_sync_item_aspects";
     @Override
     public MessageType getType() {
         return messageType;

@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.utils;
 
 import com.linearity.annotations.forvalue.RadianValue;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixin.accessors.LivingEntityAccessor;
 import com.linearity.opentc4.utils.vanilla1710.BiomeType;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
@@ -31,7 +32,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import tc4tweak.ConfigurationHandler;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.config.ConfigEntities;
 import thaumcraft.common.entities.SpecialItemEntity;
@@ -41,8 +41,6 @@ import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModified
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifierAttachRuleOwner;
 import thaumcraft.common.entities.championmod.abstracts.entity.IRandomChampionModifierPickRuleOwner;
 import thaumcraft.common.entities.monster.boss.ThaumcraftBossEntity;
-import thaumcraft.common.lib.world.dim.cell.CellState;
-import thaumcraft.common.lib.world.dim.CellLoc;
 
 
 import java.util.*;
@@ -205,30 +203,30 @@ public class EntityUtils {
     // (since it should ask me for instance,i can pass anything if there's no recursive dependency needed.)
     //TODO:If this way failed again,we start modify/replace that map.
     public static class Registry {
-        public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.ATTRIBUTE);
+        public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(OpenTC4.MOD_ID, Registries.ATTRIBUTE);
         public static final RegistrySupplier<Attribute> SUPPLIER_CHAMPION_MOD = ATTRIBUTES.register(
                 "champion_modifier_applied_state",
                 () -> new RangedAttribute("tc.mobmod", ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, 100.0F).setSyncable(true)
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_STEP_HEIGHT_ADDITION_NOT_SNEAKING = ATTRIBUTES.register(
-                "attributes." + Thaumcraft.MOD_ID + ".step_height_addition_not_sneaking",
-                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + ".step_height_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
+                "attributes." + OpenTC4.MOD_ID + ".step_height_addition_not_sneaking",
+                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".step_height_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_FLYING_SPEED_CONTROL_OVERRIDE = ATTRIBUTES.register(
-                "attributes." + Thaumcraft.MOD_ID + ".flying_speed_control_override",
-                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + ".flying_speed_control_override", 0, 0, 100.0F).setSyncable(true)
+                "attributes." + OpenTC4.MOD_ID + ".flying_speed_control_override",
+                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".flying_speed_control_override", 0, 0, 100.0F).setSyncable(true)
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_HARNESS_FLYING_SPEED_ADD_PERCENT = ATTRIBUTES.register(
-                "attributes." + Thaumcraft.MOD_ID + ".harness_flying_speed_add_percent",
-                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + ".harness_flying_speed_add_percent", 0, -100, 100.0F).setSyncable(true)
+                "attributes." + OpenTC4.MOD_ID + ".harness_flying_speed_add_percent",
+                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_flying_speed_add_percent", 0, -100, 100.0F).setSyncable(true)
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_HARNESS_FUEL_DURATION_ADD_PERCENT = ATTRIBUTES.register(
-                "attributes." + Thaumcraft.MOD_ID + ".harness_fuel_duration_add_percent",
-                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + ".harness_fuel_duration_add_percent", 0, -100, 100.0F).setSyncable(true)
+                "attributes." + OpenTC4.MOD_ID + ".harness_fuel_duration_add_percent",
+                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_fuel_duration_add_percent", 0, -100, 100.0F).setSyncable(true)
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING = ATTRIBUTES.register(
-                "attributes." + Thaumcraft.MOD_ID + ".jump_y_velocity_addition_not_sneaking",
-                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + ".jump_y_velocity_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
+                "attributes." + OpenTC4.MOD_ID + ".jump_y_velocity_addition_not_sneaking",
+                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".jump_y_velocity_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
         );
 //        public static final RegistrySupplier<Attribute> SUPPLIER_FORWARD_IMPULSE_NOT_IN_WATER = ATTRIBUTES.register(
 //                "attributes." + Thaumcraft.MOD_ID + "." + "forward_impulse_not_in_water",

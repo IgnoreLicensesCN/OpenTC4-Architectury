@@ -6,11 +6,10 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import tc4tweak.ConfigurationHandler;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.config.Config;
 
 public class PacketConfigS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":config";
+    public static final String ID = OpenTC4.MOD_ID + ":config";
     public static MessageType messageType;
 
     private boolean allowCheatSheet;

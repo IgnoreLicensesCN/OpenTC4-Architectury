@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.toserveraction;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -8,12 +9,11 @@ import net.minecraft.server.level.ServerPlayer;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchNoteCreatableResearch;
 import thaumcraft.api.researchtable.IResearchTableAspectEditToolItem;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 public class PacketPlayerCreateResearchNoteC2S extends BaseC2SMessage {
     public static MessageType messageType;
-    public static final String ID = Thaumcraft.MOD_ID + ":create_research_note";
+    public static final String ID = OpenTC4.MOD_ID + ":create_research_note";
     private ResearchItemResourceLocation researchToCreateNote;
     private int inventorySlotWithInkWell;
     @Override

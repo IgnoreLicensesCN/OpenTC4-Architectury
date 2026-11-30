@@ -1,19 +1,19 @@
 package thaumcraft.common.lib.network.toserveraction.scan;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.common.Thaumcraft;
 
 import static thaumcraft.api.scan.ScanManager.onScanItemStack;
 
 //TODO:[maybe wont finished]limited scan for itemstack so we wont get someone scanned all the items once join in server(by cheating packets)
 //oh it's for extension?or for TODO:[maybe wont finished]inventory scan
 public class PacketScannedItemStackC2S extends BaseC2SMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":scanned_stack_2s";
+    public static final String ID = OpenTC4.MOD_ID + ":scanned_stack_2s";
     public static MessageType messageType;
 
     @Override

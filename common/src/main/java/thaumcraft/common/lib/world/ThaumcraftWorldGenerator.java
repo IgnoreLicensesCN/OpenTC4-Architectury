@@ -1,53 +1,5 @@
 package thaumcraft.common.lib.world;
 
-import com.google.common.collect.ClassToInstanceMap;
-import cpw.mods.fml.common.IWorldGenerator;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.material.Material;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import net.minecraft.world.ChunkPosition;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.chunk.IChunkProvider;
-import net.minecraft.world.gen.feature.WorldGenBlockBlob;
-import net.minecraft.world.gen.feature.WorldGenMinable;
-import net.minecraft.world.gen.feature.WorldGenerator;
-import net.minecraft.world.gen.structure.MapGenScatteredFeature;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.common.BiomeDictionary.Type;
-import net.minecraftforge.common.BiomeManager;
-import net.minecraftforge.common.BiomeManager.BiomeType;
-import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
-import thaumcraft.api.aspects.Aspects;
-import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
-import thaumcraft.api.listeners.worldgen.node.NodeGenerationManager;
-import thaumcraft.api.nodes.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
-import thaumcraft.common.Thaumcraft;
-import thaumcraft.common.config.Config;
-import thaumcraft.common.config.ConfigBlocks;
-import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.BiomeGenTaint;
-import thaumcraft.common.lib.world.biomes.BiomeHandler;
-
-import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Random;
-
 @Deprecated(forRemoval = true)
 public class ThaumcraftWorldGenerator /*implements IWorldGenerator*/ {
 //    public static BiomeGenBase biomeTaint;
@@ -413,7 +365,7 @@ public class ThaumcraftWorldGenerator /*implements IWorldGenerator*/ {
 //        world.markBlockForUpdate(x, y, z);
 //    }
 
-    private void generateSurface(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
+//    private void generateSurface(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
 //        boolean auraGen = false;
 //        int blacklist = getDimBlacklist(world.dimension());
 //        if (blacklist == -1 && Config.genTrees && !world.getWorldInfo().getTerrainType().getWorldTypeName().startsWith("flat")
@@ -436,17 +388,17 @@ public class ThaumcraftWorldGenerator /*implements IWorldGenerator*/ {
 //            auraGen = this.generateWildNodes(world, random, chunkX, chunkZ, auraGen, newGen);
 //        }
 
-        if (blacklist == -1
-                && Config.genStructure
-                && world.dimension() == 0
-                && !world.getWorldInfo().getTerrainType().getWorldTypeName().startsWith("flat")
-                && (newGen || Config.regenStructure)
-        ) {
-            int randPosX = chunkX * 16 + random.nextInt(16);
-            int randPosZ = chunkZ * 16 + random.nextInt(16);
-            int randPosY = world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - 9;
-            if (randPosY < world.getActualHeight()) {
-                world.getChunkFromBlockCoords(MathHelper.floor_double(randPosX), MathHelper.floor_double(randPosZ));
+//        if (blacklist == -1
+//                && Config.genStructure
+//                && world.dimension() == 0
+//                && !world.getWorldInfo().getTerrainType().getWorldTypeName().startsWith("flat")
+//                && (newGen || Config.regenStructure)
+//        ) {
+//            int randPosX = chunkX * 16 + random.nextInt(16);
+//            int randPosZ = chunkZ * 16 + random.nextInt(16);
+//            int randPosY = world.getHeight(Heightmap.Types.WORLD_SURFACE,randPosX, randPosZ) - 9;
+//            if (randPosY < world.getActualHeight()) {
+//                world.getChunkFromBlockCoords(MathHelper.floor_double(randPosX), MathHelper.floor_double(randPosZ));
 //                if (random.nextInt(150) == 0) {
 //                    if (WorldGenMound.generateStatic(world, random, randPosX, randPosY, randPosZ)) {
 //                        auraGen = true;
@@ -461,37 +413,37 @@ public class ThaumcraftWorldGenerator /*implements IWorldGenerator*/ {
 //                        );
 //                    }
 //                } else
-                    if (random.nextInt(66) == 0) {
-                    WorldGenEldritchRing stonering = new WorldGenEldritchRing();
-                    randPosY += 8;
-                    int w = 11 + random.nextInt(6) * 2;
-                    int h = 11 + random.nextInt(6) * 2;
-                    stonering.chunkX = chunkX;
-                    stonering.chunkZ = chunkZ;
-                    stonering.width = w;
-                    stonering.height = h;
-                    if (stonering.generate(world, random, randPosX, randPosY, randPosZ)) {
-                        auraGen = true;
-                        createRandomNodeAt(world, randPosX, randPosY + 2, randPosZ, random, false, true, false);
+//                    if (random.nextInt(66) == 0) {
+//                    WorldGenEldritchRing stonering = new WorldGenEldritchRing();
+//                    randPosY += 8;
+//                    int w = 11 + random.nextInt(6) * 2;
+//                    int h = 11 + random.nextInt(6) * 2;
+//                    stonering.chunkX = chunkX;
+//                    stonering.chunkZ = chunkZ;
+//                    stonering.width = w;
+//                    stonering.height = h;
+//                    if (stonering.generate(world, random, randPosX, randPosY, randPosZ)) {
+//                        auraGen = true;
+//                        createRandomNodeAt(world, randPosX, randPosY + 2, randPosZ, random, false, true, false);
 //                        Thread t = new Thread(new MazeThread(chunkX, chunkZ, w, h, random.nextLong()));
 //                        t.start();
-                    }
-                }
-                    else
-                        if (random.nextInt(40) == 0) {
-                    randPosY += 9;
-                    WorldGenerator hilltopStones = new WorldGenHilltopStones();
-                    if (hilltopStones.generate(world, random, randPosX, randPosY, randPosZ)) {
-                        auraGen = true;
-                        createRandomNodeAt(world, randPosX, randPosY + 5, randPosZ, random, false, true, false);
-                    }
-                }
-            }
+//                    }
+//                }
+//                    else
+//                        if (random.nextInt(40) == 0) {
+//                    randPosY += 9;
+//                    WorldGenerator hilltopStones = new WorldGenHilltopStones();
+//                    if (hilltopStones.generate(world, random, randPosX, randPosY, randPosZ)) {
+//                        auraGen = true;
+//                        createRandomNodeAt(world, randPosX, randPosY + 5, randPosZ, random, false, true, false);
+//                    }
+//                }
+//            }
 
-            this.generateTotem(world, random, chunkX, chunkZ, auraGen, newGen);
-        }
+//            this.generateTotem(world, random, chunkX, chunkZ, auraGen, newGen);
+//        }
 
-    }
+//    }
 
 //    private void generateVegetation(Level world, Random random, int chunkX, int chunkZ, boolean newGen) {
 //        BiomeGenBase bgb = world.getBiomeGenForCoords(chunkX * 16 + 8, chunkZ * 16 + 8);
@@ -630,11 +582,11 @@ public class ThaumcraftWorldGenerator /*implements IWorldGenerator*/ {
 //        }
 //    }
 
-    static {
-        c = Aspects.ALL_ASPECTS.values();
-        basicAspects = new ArrayList<>();
-        complexAspects = new ArrayList<>();
-        dimensionBlacklist = new HashMap<>();
-        biomeBlacklist = new HashMap<>();
-    }
+//    static {
+//        c = Aspects.ALL_ASPECTS.values();
+//        basicAspects = new ArrayList<>();
+//        complexAspects = new ArrayList<>();
+//        dimensionBlacklist = new HashMap<>();
+//        biomeBlacklist = new HashMap<>();
+//    }
 }

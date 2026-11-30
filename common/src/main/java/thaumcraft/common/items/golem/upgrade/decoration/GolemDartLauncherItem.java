@@ -1,5 +1,6 @@
 package thaumcraft.common.items.golem.upgrade.decoration;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.ItemCooldownOwnerEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -7,7 +8,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Unmodifiable;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.goals.golem.GolemRangedAttackGoal;
 import thaumcraft.common.entities.golems.BaseGolemEntity;
@@ -35,7 +35,7 @@ public class GolemDartLauncherItem extends Item
         IGolemAIProviderItem,
         ItemCooldownOwnerEntity.IItemCooldownProviderItem
 {
-    public static final GoalResourceLocation DART_ATTACK = GoalResourceLocation.of(Thaumcraft.MOD_ID,"dart_attack");
+    public static final GoalResourceLocation DART_ATTACK = GoalResourceLocation.of(OpenTC4.MOD_ID,"dart_attack");
     public static final Function<BaseGolemEntity, Goal> DART_ATTACK_GOAL = GolemRangedAttackGoal::new;
 
     public GolemDartLauncherItem() {

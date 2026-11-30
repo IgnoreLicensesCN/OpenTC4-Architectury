@@ -1,12 +1,12 @@
 package thaumcraft.common.lib.world.registries;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.world.structure.EldritchRingStructure;
 import thaumcraft.common.lib.world.structure.MazeStructure;
 import thaumcraft.common.lib.world.structure.MoundStructure;
@@ -41,7 +41,7 @@ public class ThaumcraftStructures {
 
     }
     public static class RegistryStructurePlacementTypes {
-        public static final DeferredRegister<StructurePlacementType<?>> STRUCTURE_PLACEMENT_TYPES = DeferredRegister.create(Thaumcraft.MOD_ID,Registries.STRUCTURE_PLACEMENT);
+        public static final DeferredRegister<StructurePlacementType<?>> STRUCTURE_PLACEMENT_TYPES = DeferredRegister.create(OpenTC4.MOD_ID,Registries.STRUCTURE_PLACEMENT);
         public static RegistrySupplier<StructurePlacementType<PeriodicStructurePlacement>> SUPPLIER_PERIODIC =
                 STRUCTURE_PLACEMENT_TYPES.register(
                 "periodic_placement",
@@ -51,8 +51,8 @@ public class ThaumcraftStructures {
     }
 
     public static class RegistryStructure{
-        public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Thaumcraft.MOD_ID,Registries.STRUCTURE_TYPE);
-        public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Thaumcraft.MOD_ID,Registries.STRUCTURE_PIECE);
+        public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(OpenTC4.MOD_ID,Registries.STRUCTURE_TYPE);
+        public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(OpenTC4.MOD_ID,Registries.STRUCTURE_PIECE);
         public static final RegistrySupplier<StructureType<MoundStructure>> SUPPLIER_MOUND =
                 STRUCTURE_TYPES.register(
                 "mound",

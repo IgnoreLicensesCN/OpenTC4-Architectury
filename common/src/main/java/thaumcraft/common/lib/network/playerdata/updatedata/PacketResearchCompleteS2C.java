@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.api.research.client.ResearchCategory;
 import thaumcraft.api.research.ResearchItem;
@@ -10,14 +11,13 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.client.gui.GuiResearchBrowser;
 import thaumcraft.client.lib.ClientTickEventsFML;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class PacketResearchCompleteS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":research_complete";
+    public static final String ID = OpenTC4.MOD_ID + ":research_complete";
 
     public static MessageType messageType;
 

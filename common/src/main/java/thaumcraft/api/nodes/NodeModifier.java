@@ -1,8 +1,8 @@
 package thaumcraft.api.nodes;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.NodeModifierResourceLocation;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
 
@@ -15,7 +15,7 @@ public class NodeModifier {
     private static final List<NodeModifier> VALUES = new ArrayList<>();
 
     // 预定义常量
-    public static final NodeModifier BRIGHT = new NodeModifier(NodeModifierResourceLocation.of(Thaumcraft.MOD_ID,"bright"),400,1.5f){
+    public static final NodeModifier BRIGHT = new NodeModifier(NodeModifierResourceLocation.of(OpenTC4.MOD_ID,"bright"),400,1.5f){
         @Override
         public int getAttackAnotherNodePeriod(INodeBlockEntity thisNode) {
             return 1;
@@ -36,7 +36,7 @@ public class NodeModifier {
             return super.onSetupEnergizedNodeAspectAmount(node, aspect, (int)(centiVisAmount*1.2));
         }
     };
-    public static final NodeModifier PALE   = new NodeModifier(NodeModifierResourceLocation.of(Thaumcraft.MOD_ID,"pale"),900,1.f){
+    public static final NodeModifier PALE   = new NodeModifier(NodeModifierResourceLocation.of(OpenTC4.MOD_ID,"pale"),900,1.f){
         @Override
         public void onAttackAnotherNode(INodeBlockEntity thisNode, INodeBlockEntity beingAttacked, Aspect stoleAspect) {
             var level = thisNode.getLevel();
@@ -80,7 +80,7 @@ public class NodeModifier {
             return super.onSetupEnergizedNodeAspectAmount(node, aspect, (int)(centiVisAmount*0.8));
         }
     };
-    public static final NodeModifier FADING = new NodeModifier(NodeModifierResourceLocation.of(Thaumcraft.MOD_ID,"fading"),0,1.f){
+    public static final NodeModifier FADING = new NodeModifier(NodeModifierResourceLocation.of(OpenTC4.MOD_ID,"fading"),0,1.f){
         @Override
         public boolean allowToAttackAnotherNode(INodeBlockEntity thisNode) {
             return false;
@@ -91,7 +91,7 @@ public class NodeModifier {
             return super.onSetupEnergizedNodeAspectAmount(node, aspect, (int)(centiVisAmount*0.5));
         }
     };
-    public static final NodeModifier EMPTY = new NodeModifier(NodeModifierResourceLocation.of(Thaumcraft.MOD_ID,"empty"),600,1.f){
+    public static final NodeModifier EMPTY = new NodeModifier(NodeModifierResourceLocation.of(OpenTC4.MOD_ID,"empty"),600,1.f){
         @Override
         public void onPeriodicReduceSize(INodeBlockEntity thisNode) {
             var level = thisNode.getLevel();

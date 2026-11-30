@@ -15,8 +15,7 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.visnet.VisNetNodeBlockEntity;
-import thaumcraft.common.lib.NodeInfo;
-import thaumcraft.common.lib.resourcelocations.VisNetNodeTypeResourceLocation;
+import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import static com.linearity.opentc4.Consts.EnergizedAuraNodeBlockEntityTagAccessors.*;

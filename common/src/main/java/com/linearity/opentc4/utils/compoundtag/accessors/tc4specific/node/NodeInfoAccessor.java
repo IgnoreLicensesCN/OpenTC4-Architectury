@@ -1,11 +1,10 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.node;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.StringTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.ResourceLocationTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.ModifiableAspectListAccessor;
 import net.minecraft.nbt.CompoundTag;
-import thaumcraft.common.lib.NodeInfo;
+import thaumcraft.api.nodes.NodeInfo;
 
 public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
     private final ResourceLocationTagAccessor nodeIdAccessor;

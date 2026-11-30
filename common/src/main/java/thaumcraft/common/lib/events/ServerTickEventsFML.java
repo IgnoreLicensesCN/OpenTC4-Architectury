@@ -23,7 +23,6 @@ import thaumcraft.common.lib.network.PacketHandler;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.InventoryUtils;
-import thaumcraft.common.lib.world.ChunkLoc;
 import thaumcraft.common.tiles.junkbox.TileSensor;
 
 import java.util.ArrayList;

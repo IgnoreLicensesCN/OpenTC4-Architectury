@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.fx;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.entities.monster.boss.CultistPortalEntity;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
@@ -9,11 +10,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.common.ClientFXUtils;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketFXBlockArcS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = Thaumcraft.MOD_ID + ":fx_block_arc";
+   public static final String ID = OpenTC4.MOD_ID + ":fx_block_arc";
    public static MessageType messageType;
 
    private final int x;

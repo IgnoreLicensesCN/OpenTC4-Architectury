@@ -10,9 +10,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.world.entity.Entity;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
-import thaumcraft.common.entities.EntityFallingTaint;
 
 @SideOnly(Side.CLIENT)
 public class RenderFallingTaint extends Render {

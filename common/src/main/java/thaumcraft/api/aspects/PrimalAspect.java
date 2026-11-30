@@ -1,14 +1,13 @@
 package thaumcraft.api.aspects;
 
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.aspect.IAspectReducibleToPrimal;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 
 import java.util.Objects;
@@ -17,7 +16,7 @@ import static thaumcraft.api.aspects.Aspects.PRIMAL_ASPECTS;
 
 public class PrimalAspect extends Aspect implements IAspectReducibleToPrimal {
     public static final PrimalAspect EMPTY = new PrimalAspect(
-            AspectResourceLocation.of(Thaumcraft.MOD_ID,"empty_primal"),
+            AspectResourceLocation.of(OpenTC4.MOD_ID,"empty_primal"),
             0x000000,
             1,
             true

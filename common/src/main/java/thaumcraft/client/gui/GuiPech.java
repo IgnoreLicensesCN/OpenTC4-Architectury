@@ -4,11 +4,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFX;
-import thaumcraft.common.entities.ContainerPech;
-import thaumcraft.common.entities.monster.EntityPech;
 
 @SideOnly(Side.CLIENT)
 public class GuiPech extends GuiContainer {

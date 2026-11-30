@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.world.registries;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.level.biome.BiomeModifications;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.world.feature.*;
 
 import java.util.*;
@@ -27,7 +27,7 @@ public class ThaumcraftWorldGen {
     public static class FeaturesRegistry {
 
         public static final DeferredRegister<Feature<?>> WORLD_GEN_FEATURES = DeferredRegister.create(
-                Thaumcraft.MOD_ID, Registries.FEATURE
+                OpenTC4.MOD_ID, Registries.FEATURE
         );
         public static final RegistrySupplier<SilverwoodTreeFeature> SUPPLIER_SILVERWOOD_TREE_FEATURE
                 = WORLD_GEN_FEATURES.register("silverwood_tree_feature", SilverwoodTreeFeature::new);
@@ -42,16 +42,16 @@ public class ThaumcraftWorldGen {
 
     }
     public static final ResourceKey<PlacedFeature> PATCH_SHIMMER_LEAF_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
-            new ResourceLocation(Thaumcraft.MOD_ID,"patch_shimmer_leaf")
+            new ResourceLocation(OpenTC4.MOD_ID,"patch_shimmer_leaf")
     );
     public static final ResourceKey<PlacedFeature> PATCH_OBSIDIAN_TOTEM = ResourceKey.create(Registries.PLACED_FEATURE,
-            new ResourceLocation(Thaumcraft.MOD_ID,"patch_obsidian_totem")
+            new ResourceLocation(OpenTC4.MOD_ID,"patch_obsidian_totem")
     );
     public static final ResourceKey<PlacedFeature> PATCH_WILD_NODE = ResourceKey.create(Registries.PLACED_FEATURE,
-            new ResourceLocation(Thaumcraft.MOD_ID,"patch_wild_node")
+            new ResourceLocation(OpenTC4.MOD_ID,"patch_wild_node")
     );
     public static final ResourceKey<PlacedFeature> PATCH_CINDER_PEARL = ResourceKey.create(Registries.PLACED_FEATURE,
-            new ResourceLocation(Thaumcraft.MOD_ID, "patch_cinder_pearl")
+            new ResourceLocation(OpenTC4.MOD_ID, "patch_cinder_pearl")
     );
     public static class BiomeModifiers {
         public static void init() {
@@ -65,10 +65,10 @@ public class ThaumcraftWorldGen {
         private static final List<ResourceKey<PlacedFeature>> OVERWORLD_ORE_PLACED_FEATURES = new ArrayList<>();
 
         static {
-            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "ore_amber"))));
-            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "ore_amber_lower"))));
-            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "ore_cinnabar"))));
-            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "ore_cinnabar_lower"))));
+            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "ore_amber"))));
+            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "ore_amber_lower"))));
+            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "ore_cinnabar"))));
+            OVERWORLD_ORE_PLACED_FEATURES.add(ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "ore_cinnabar_lower"))));
         }
 
 
@@ -171,15 +171,15 @@ public class ThaumcraftWorldGen {
                                         properties.getGenerationProperties()
                                                 .addFeature(
                                                         GenerationStep.Decoration.UNDERGROUND_ORES,
-                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_small")))
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "infused_stone_" + s + "_small")))
                                                 )
                                                 .addFeature(
                                                         GenerationStep.Decoration.UNDERGROUND_ORES,
-                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_middle")))
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "infused_stone_" + s + "_middle")))
                                                 )
                                                 .addFeature(
                                                         GenerationStep.Decoration.UNDERGROUND_ORES,
-                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "infused_stone_" + s + "_upper")))
+                                                        ResourceKey.create(Registries.PLACED_FEATURE, Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "infused_stone_" + s + "_upper")))
                                                 );
                                     }
                                 }

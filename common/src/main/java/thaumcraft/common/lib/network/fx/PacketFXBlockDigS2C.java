@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.fx;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -15,10 +16,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import thaumcraft.client.fx.migrated.particles.FXBoreParticles;
 import thaumcraft.common.ClientFXUtils;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketFXBlockDigS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":block_dig";
+    public static final String ID = OpenTC4.MOD_ID + ":block_dig";
     public static MessageType messageType;
 
     private final int x;

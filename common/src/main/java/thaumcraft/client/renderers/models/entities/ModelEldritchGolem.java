@@ -5,7 +5,6 @@ import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import thaumcraft.common.entities.monster.boss.EntityEldritchGolem;
 
 public class ModelEldritchGolem extends ModelBase {
    ModelRenderer Frontcloth1;

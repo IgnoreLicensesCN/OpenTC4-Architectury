@@ -1,10 +1,10 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
@@ -12,7 +12,7 @@ import thaumcraft.api.research.ResearchAndScannedInfo;
 import java.util.Collection;
 
 public class PacketSyncClueCompletedS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":sync_clue";
+    public static final String ID = OpenTC4.MOD_ID + ":sync_clue";
     public static MessageType messageType;
 
     public Collection<ClueResourceLocation> data;

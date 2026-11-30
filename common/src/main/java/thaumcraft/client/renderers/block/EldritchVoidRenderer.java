@@ -1,5 +1,6 @@
 package thaumcraft.client.renderers.block;
 
+import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,7 +13,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.tiles.eldritch.EldritchVoidBlockEntity;
 
 import static net.minecraft.client.renderer.RenderStateShard.RENDERTYPE_END_GATEWAY_SHADER;
@@ -65,9 +65,9 @@ public class EldritchVoidRenderer implements BlockEntityRenderer<EldritchVoidBlo
         return 0.375F;
     }
 
-    public static final ResourceLocation END_SKY_LOCATION = new ResourceLocation(Thaumcraft.MOD_ID,"textures/misc/tunnel.png");
-    public static final ResourceLocation END_PORTAL_LOCATION = new ResourceLocation(Thaumcraft.MOD_ID,"textures/misc/particlefield.png");
-    public static final ResourceLocation END_PORTAL_LOCATION_2 = new ResourceLocation(Thaumcraft.MOD_ID,"textures/misc/particlefield32.png");
+    public static final ResourceLocation END_SKY_LOCATION = new ResourceLocation(OpenTC4.MOD_ID,"textures/misc/tunnel.png");
+    public static final ResourceLocation END_PORTAL_LOCATION = new ResourceLocation(OpenTC4.MOD_ID,"textures/misc/particlefield.png");
+    public static final ResourceLocation END_PORTAL_LOCATION_2 = new ResourceLocation(OpenTC4.MOD_ID,"textures/misc/particlefield32.png");
     private static final RenderType END_GATEWAY = RenderType.create(
             "eldritch_void",
             DefaultVertexFormat.POSITION,

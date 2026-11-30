@@ -1,16 +1,16 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 
 public class PacketUpdateScannedS2C extends BaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":update_scanned";
+    public static final String ID = OpenTC4.MOD_ID + ":update_scanned";
     public static MessageType messageType;
 
     private final ScannedTypeResourceLocation scannedType;

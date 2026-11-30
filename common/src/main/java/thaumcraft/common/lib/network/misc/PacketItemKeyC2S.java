@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.misc;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -9,13 +10,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.entities.golems.ItemGolemBell;
 import thaumcraft.common.items.wands.WandManager;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 
 public class PacketItemKeyC2S extends BaseC2SMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":item_key";
+    public static final String ID = OpenTC4.MOD_ID + ":item_key";
 
     public static MessageType messageType;
     private final byte key;

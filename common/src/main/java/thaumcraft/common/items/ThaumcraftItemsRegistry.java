@@ -1,5 +1,6 @@
 package thaumcraft.common.items;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +13,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.liquid.ThaumcraftFluids;
 import thaumcraft.common.items.baubles.belt.HoverGirdleItem;
@@ -68,7 +68,7 @@ import static thaumcraft.common.items.ThaumcraftItemInstances.MANA_BEAN;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.CINNABAR_ORES;
 
 public class ThaumcraftItemsRegistry {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.ITEM);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(OpenTC4.MOD_ID, Registries.ITEM);
 
     public static final RegistrySupplier<AlumentumItem> SUPPLIER_ALUMENTUM = ITEMS.register(
             "alumentum", AlumentumItem::new);
@@ -1517,7 +1517,7 @@ public class ThaumcraftItemsRegistry {
                 );
 
                 recipesToAdd.add(new SmeltingRecipe(
-                        new ResourceLocation(Thaumcraft.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting"),
+                        new ResourceLocation(OpenTC4.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting"),
                         "thaumcraft_ore_clusters",
                         CookingBookCategory.BLOCKS,
                         Ingredient.of(itemsForTags.toArray(emptyItemArr)),
@@ -1525,7 +1525,7 @@ public class ThaumcraftItemsRegistry {
                         1.4F,200
                         ));
                 recipesToAdd.add(new BlastingRecipe(
-                        new ResourceLocation(Thaumcraft.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting_blast"),
+                        new ResourceLocation(OpenTC4.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting_blast"),
                         "thaumcraft_ore_clusters_blast",
                         CookingBookCategory.BLOCKS,
                         Ingredient.of(itemsForTags.toArray(emptyItemArr)),

@@ -19,7 +19,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.entities.goals.DelayControllableMeleeAttackGoal;
 import thaumcraft.common.entities.golems.ThaumcraftFishingHook;
 import thaumcraft.common.entities.golems.TravelingTrunkEntity;
@@ -270,7 +269,7 @@ public class ThaumcraftEntities {
 
     public static class Registry {
         public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(
-                Thaumcraft.MOD_ID,
+                OpenTC4.MOD_ID,
                 Registries.ENTITY_TYPE
         );
         public static final RegistrySupplier<EntityType<AlumentumEntity>> SUPPLIER_ALUMENTUM = ENTITIES.register("alumentum",
@@ -768,15 +767,15 @@ public class ThaumcraftEntities {
 
     public static class EntityTags {
         public static final TagKey<EntityType<?>> UNDEAD = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation("minecraft","undead"));
-        public static final TagKey<EntityType<?>> FERTILITY_LAMP_AFFECTIVE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"fertility_lamp_affective"));
-        public static final TagKey<EntityType<?>> FERTILITY_LAMP_NOT_AFFECTIVE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"fertility_lamp_not_affective"));
-        public static final TagKey<EntityType<?>> TAINTED = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"tainted_entity"));
-        public static final TagKey<EntityType<?>> ELDRITCH = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"eldritch_entity"));
-        public static final TagKey<EntityType<?>> CULTIST = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"cultist_entity"));
-        public static final TagKey<EntityType<?>> NOT_TAINT_CONVERTABLE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"not_taint_convertable"));
-        public static final TagKey<EntityType<?>> CAN_SPAWN_SMALL_TAINTACLE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"can_spawn_small_taintacle"));
-        public static final TagKey<EntityType<?>> PECH = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"pech"));
-        public static final TagKey<EntityType<?>> BUTCHER_GOLEM_WONT_KILL = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(Thaumcraft.MOD_ID,"butcher_golem_wont_kill"));
+        public static final TagKey<EntityType<?>> FERTILITY_LAMP_AFFECTIVE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"fertility_lamp_affective"));
+        public static final TagKey<EntityType<?>> FERTILITY_LAMP_NOT_AFFECTIVE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"fertility_lamp_not_affective"));
+        public static final TagKey<EntityType<?>> TAINTED = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"tainted_entity"));
+        public static final TagKey<EntityType<?>> ELDRITCH = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"eldritch_entity"));
+        public static final TagKey<EntityType<?>> CULTIST = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"cultist_entity"));
+        public static final TagKey<EntityType<?>> NOT_TAINT_CONVERTABLE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"not_taint_convertable"));
+        public static final TagKey<EntityType<?>> CAN_SPAWN_SMALL_TAINTACLE = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"can_spawn_small_taintacle"));
+        public static final TagKey<EntityType<?>> PECH = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"pech"));
+        public static final TagKey<EntityType<?>> BUTCHER_GOLEM_WONT_KILL = TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation(OpenTC4.MOD_ID,"butcher_golem_wont_kill"));
     }
 
     public static void init(){

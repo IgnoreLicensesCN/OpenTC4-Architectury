@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.misc;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -8,12 +9,11 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.client.lib.RenderEventHandler;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.lib.effects.DeathGazeEffect;
 
 public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":misc_event";
+    public static final String ID = OpenTC4.MOD_ID + ":misc_event";
     public static MessageType messageType;
     private short type;
     public static final short WARP_EVENT = 0;

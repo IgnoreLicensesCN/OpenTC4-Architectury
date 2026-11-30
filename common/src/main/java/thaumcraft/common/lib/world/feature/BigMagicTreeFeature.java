@@ -15,12 +15,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import thaumcraft.common.lib.world.feature.configuration.BigMagicTreeConfiguration;
 
-public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
-    private static final BlockState logFaceY = Blocks.OAK_LOG.defaultBlockState().setValue(
-            RotatedPillarBlock.AXIS, Direction.Axis.Y);
-    private static final BlockState logFaceX = Blocks.OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-    private static final BlockState logFaceZ = Blocks.OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+import static net.minecraft.core.Direction.*;
+import static net.minecraft.tags.BlockTags.LEAVES;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.MANA_BEAN;
 
+public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
 
     public static class PlaceContext{
         int[] basePos = new int[]{0, 0, 0};
@@ -44,7 +43,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
 //    double branchDensity = 1.0F;
     private static  final double branchSlope = 0.381;
 
-    void generateLeafNodeList(PlaceContext placeContext, WorldGenLevel level, RandomSource random) {
+    protected void generateLeafNodeList(PlaceContext placeContext, WorldGenLevel level, RandomSource random) {
         placeContext.height = (int)((double)placeContext.heightLimit * heightAttenuation);
         if (placeContext.height >= placeContext.heightLimit) {
             placeContext.height = placeContext.heightLimit - 1;
@@ -106,7 +105,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
         System.arraycopy(aint, 0, placeContext.leafNodes, 0, k);
     }
 
-    void genTreeLayer(WorldGenLevel level,int par1, int par2, int par3, float par4, byte par5, Block par6) {
+    protected void genTreeLayer(WorldGenLevel level,int par1, int par2, int par3, float par4, byte par5, Block par6) {
         int i1 = (int)((double)par4 + 0.618);
         byte b1 = otherCoordPairs[par5];
         byte b2 = otherCoordPairs[par5 + 3];
@@ -129,7 +128,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
                     try {
                         var pos = new BlockPos(aint1[0], aint1[1], aint1[2]);
                         BlockState l1 = level.getBlockState(pos);
-                        if (l1.isAir() || l1.is(BlockTags.LEAVES)) {
+                        if (l1.isAir() || l1.is(LEAVES)) {
                             level.setBlock(pos,par6.defaultBlockState(),3);
                         }
                         ++k1;
@@ -165,7 +164,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
         return par1 >= 0 && par1 < placeContext.leafDistanceLimit ? (par1 != 0 && par1 != placeContext.leafDistanceLimit - 1 ? 3.0F : 2.0F) : -1.0F;
     }
 
-    void generateLeafNode(PlaceContext placeContext,WorldGenLevel level,int par1, int par2, int par3) {
+    protected void generateLeafNode(PlaceContext placeContext,WorldGenLevel level,int par1, int par2, int par3) {
         int l = par2;
 
         for(int i1 = par2 + placeContext.leafDistanceLimit; l < i1; ++l) {
@@ -174,8 +173,11 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
         }
 
     }
-
-    void placeBlockLine(WorldGenLevel level,int[] par1ArrayOfInteger, int[] par2ArrayOfInteger, Block par3) {
+    protected void placeBlockLine(WorldGenLevel level,int[] par1ArrayOfInteger, int[] par2ArrayOfInteger, Block par3,RandomSource random) {
+        var logFaceX = par3.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        var logFaceY = par3.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        var logFaceZ = par3.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
+        
         int[] aint2 = new int[]{0, 0, 0};
         byte b0 = 0;
 
@@ -186,6 +188,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
                 b1 = b0;
             }
         }
+        var mutable = new BlockPos.MutableBlockPos();
 
         if (aint2[b1] != 0) {
             byte b2 = otherCoordPairs[b1];
@@ -218,13 +221,20 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
                     }
                 }
 
-                level.setBlock(new BlockPos(aint3[0], aint3[1], aint3[2]), b5, 3);
+                level.setBlock(mutable.set(aint3[0], aint3[1], aint3[2]), b5, 3);
+                if (random.nextInt(20) == 0){
+                    var targetState = level.getBlockState(mutable.set(aint3[0], aint3[1], aint3[2]).move(DOWN));
+                    if (targetState.canBeReplaced() || targetState.is(LEAVES)){
+                        level.setBlock(mutable,MANA_BEAN().defaultBlockState(),3);
+                        break;
+                    }
+                }
             }
         }
 
     }
 
-    void generateLeaves(PlaceContext placeContext,WorldGenLevel level) {
+    protected void generateLeaves(PlaceContext placeContext,WorldGenLevel level) {
         int i = 0;
 
         try {
@@ -243,29 +253,29 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
         return (double)par1 >= (double)placeContext.heightLimit * 0.2;
     }
 
-    void generateTrunk(PlaceContext placeContext,WorldGenLevel level) {
+    protected void generateTrunk(PlaceContext placeContext,WorldGenLevel level,RandomSource random) {
         int i = placeContext.basePos[0];
         int j = placeContext.basePos[1];
         int k = placeContext.basePos[1] + placeContext.height;
         int l = placeContext.basePos[2];
         int[] aint = new int[]{i, j, l};
         int[] aint1 = new int[]{i, k, l};
-        this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG);
+        this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG,random);
         if (placeContext.trunkSize == 2) {
             int var10002 = aint[0]++;
             var10002 = aint1[0]++;
-            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG);
+            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG,random);
             var10002 = aint[2]++;
             var10002 = aint1[2]++;
-            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG);
+            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG,random);
             aint[0] -= 1;
             aint1[0] -= 1;
-            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG);
+            this.placeBlockLine(level,aint, aint1, Blocks.OAK_LOG,random);
         }
 
     }
 
-    void generateLeafNodeBases(PlaceContext placeContext,WorldGenLevel level) {
+    protected void generateLeafNodeBases(PlaceContext placeContext,WorldGenLevel level,RandomSource random) {
         int i = 0;
         int j = placeContext.leafNodes.length;
 
@@ -275,7 +285,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
             aint[1] = aint1[3];
             int k = aint[1] - placeContext.basePos[1];
             if (this.leafNodeNeedsBase(placeContext,k)) {
-                this.placeBlockLine(level,aint, aint2, Blocks.OAK_LOG);
+                this.placeBlockLine(level,aint, aint2, Blocks.OAK_LOG,random);
             }
         }
 
@@ -317,7 +327,7 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
                     aint3[b2] = MathHelper.floor_double((double)par1ArrayOfInteger[b2] + (double)i * d0);
                     aint3[b3] = MathHelper.floor_double((double)par1ArrayOfInteger[b3] + (double)i * d1);
                     BlockState k = level.getBlockState(new BlockPos(aint3[0], aint3[1], aint3[2]));
-                    if (!k.isAir() && !k.is(BlockTags.LEAVES)) {
+                    if (!k.isAir() && !k.is(LEAVES)) {
                         break;
                     }
                 }
@@ -376,8 +386,8 @@ public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
         } else {
             this.generateLeafNodeList(placeContext,worldGenLevel,random);
             this.generateLeaves(placeContext,worldGenLevel);
-            this.generateTrunk(placeContext,worldGenLevel);
-            this.generateLeafNodeBases(placeContext,worldGenLevel);
+            this.generateTrunk(placeContext,worldGenLevel,random);
+            this.generateLeafNodeBases(placeContext,worldGenLevel,random);
             return true;
         }
     }

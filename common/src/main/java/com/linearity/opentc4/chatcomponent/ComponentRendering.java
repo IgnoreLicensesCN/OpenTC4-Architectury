@@ -1,5 +1,6 @@
 package com.linearity.opentc4.chatcomponent;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -11,9 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -63,7 +62,7 @@ public class ComponentRendering {
         }
         
         private final Map<AspectResourceLocation,ResourceLocation> aspectResLocToTexture = new ConcurrentHashMap<>();
-        private static final ResourceLocation UNDISCOVERED_TEXTURE = new ResourceLocation(Thaumcraft.MOD_ID,"textures/gui/aspects/_unknown.png");
+        private static final ResourceLocation UNDISCOVERED_TEXTURE = new ResourceLocation(OpenTC4.MOD_ID,"textures/gui/aspects/_unknown.png");
         @Override
         public int renderPartForElement(
                 String elementContent,

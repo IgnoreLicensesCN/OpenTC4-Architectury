@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.chat.Component;
 import thaumcraft.common.ThaumcraftSounds;
@@ -9,10 +10,9 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.client.lib.PlayerNotifications;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketChangeWarpS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":warp_message";
+    public static final String ID = OpenTC4.MOD_ID + ":warp_message";
 
     public final int data;
     public final byte type;

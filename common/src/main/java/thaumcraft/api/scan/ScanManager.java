@@ -15,7 +15,7 @@ import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 import thaumcraft.api.scan.block.BlockPosScanManager;
 import thaumcraft.api.scan.entity.EntityScanManager;
 import thaumcraft.api.scan.itemstack.ItemStackScanManager;
-import thaumcraft.common.lib.NodeInfo;
+import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.common.lib.network.misc.PacketPlayerNotificationS2C;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketAspectDiscoveryS2C;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;

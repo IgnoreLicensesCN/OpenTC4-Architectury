@@ -13,7 +13,6 @@ import net.minecraft.world.Difficulty;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.renderers.models.entities.ModelEldritchGuardian;
 import thaumcraft.common.config.Config;
-import thaumcraft.common.entities.monster.boss.EntityEldritchWarden;
 
 @SideOnly(Side.CLIENT)
 public class RenderEldritchGuardian extends RenderLiving {

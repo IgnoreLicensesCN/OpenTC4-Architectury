@@ -9,7 +9,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import thaumcraft.common.tiles.IThaumcraftBEWithMenu;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.menu.menu.*;
 import thaumcraft.common.tiles.crafted.*;
 import thaumcraft.common.tiles.crafted.essentiabe.AlchemicalFurnaceBlockEntity;
@@ -56,7 +55,7 @@ public class ThaumcraftGUI {
     }
 
     public static class Registry{
-        public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.MENU);
+        public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(OpenTC4.MOD_ID, Registries.MENU);
 
         public static final RegistrySupplier<MenuType<ArcaneWorkbenchMenu>> SUPPLIER_ARCANE_WORKBENCH = MENUS.register(
                 "arcane_workbench",

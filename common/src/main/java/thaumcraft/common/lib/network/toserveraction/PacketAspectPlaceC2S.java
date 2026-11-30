@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.toserveraction;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
@@ -12,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.common.lib.utils.HexCoord;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.tiles.abstracts.IResearchAspectPlaceableBlockEntity;
 
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
@@ -20,7 +20,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 //ResearchTableBlockEntity only packet
 public class PacketAspectPlaceC2S extends BaseC2SMessage {
-   public static final String ID = Thaumcraft.MOD_ID + ":aspect_place";
+   public static final String ID = OpenTC4.MOD_ID + ":aspect_place";
    public static MessageType messageType;
 
    private final BlockPos placeAspectToPos;

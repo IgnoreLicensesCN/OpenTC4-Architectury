@@ -23,7 +23,6 @@ import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IEnchantmentRepairVisProviderItem;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.entities.golems.EntityGolemBase;
-import thaumcraft.common.entities.monster.boss.EntityThaumcraftBoss;
 import thaumcraft.common.items.junkbox.ItemBathSalts;
 import thaumcraft.common.items.junkbox.ItemCrystalEssence;
 import thaumcraft.common.items.wands.WandManager;

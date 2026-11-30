@@ -8,7 +8,6 @@ import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import net.minecraft.util.Vec3;
-import thaumcraft.common.entities.monster.EntityWatcher;
 
 @SideOnly(Side.CLIENT)
 public class ModelWatcher extends ModelBase {

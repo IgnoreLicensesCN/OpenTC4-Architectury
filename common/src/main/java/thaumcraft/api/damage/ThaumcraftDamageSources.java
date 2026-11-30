@@ -1,5 +1,6 @@
 package thaumcraft.api.damage;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,7 +11,6 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.world.HolderCache;
 
 public class ThaumcraftDamageSources
@@ -18,28 +18,28 @@ public class ThaumcraftDamageSources
     private static final HolderCache<DamageType> holderCache = HolderCache.of(Registries.DAMAGE_TYPE);
 
     public static final ResourceKey<DamageType> TAINT =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "taint"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "taint"));
 
     public static final ResourceKey<DamageType> TENTACLE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "tentacle"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "tentacle"));
 
     public static final ResourceKey<DamageType> SWARM =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "swarm"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "swarm"));
 
     public static final ResourceKey<DamageType> DISSOLVE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID ,"dissolve"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID ,"dissolve"));
     public static final ResourceKey<DamageType> AIR_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"air_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"air_arrow_damage"));
     public static final ResourceKey<DamageType> FIRE_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"fire_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"fire_arrow_damage"));
     public static final ResourceKey<DamageType> WATER_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"water_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"water_arrow_damage"));
     public static final ResourceKey<DamageType> EARTH_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"earth_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"earth_arrow_damage"));
     public static final ResourceKey<DamageType> ENTROPY_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"entropy_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"entropy_arrow_damage"));
     public static final ResourceKey<DamageType> ORDER_ARROW_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID,"order_arrow_damage"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID,"order_arrow_damage"));
 
     public static Holder<DamageType> getHolder(Level level, ResourceKey<DamageType> key) {
         return holderCache.getHolder(level, key);
@@ -55,11 +55,11 @@ public class ThaumcraftDamageSources
     
     public static final class Tags {
         public static final TagKey<DamageType> BYPASS_RUNIC_SHIELD = 
-                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "bypass_runic_shield"));
+                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "bypass_runic_shield"));
         public static final TagKey<DamageType> DROPS_CRYSTAL_ESSENCE =
-                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "drops_crystal_essence"));
+                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "drops_crystal_essence"));
         public static final TagKey<DamageType> NO_ASPECT_ORB_DROP =
-                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(Thaumcraft.MOD_ID , "no_aspect_orb_drop"));
+                TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(OpenTC4.MOD_ID , "no_aspect_orb_drop"));
     }
 
 //    public static DamageSource tentacle(Level level, Entity attacker) {

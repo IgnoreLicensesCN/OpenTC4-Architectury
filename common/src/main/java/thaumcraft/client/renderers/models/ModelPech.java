@@ -4,7 +4,6 @@ import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.world.entity.Entity;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import thaumcraft.common.entities.monster.EntityPech;
 
 public class ModelPech extends ModelBase {
    ModelRenderer Body;

@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Vec3;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.renderers.models.entities.ModelWatcher;
-import thaumcraft.common.entities.monster.EntityWatcher;
 
 @SideOnly(Side.CLIENT)
 public class RenderWatcher extends RenderLiving {

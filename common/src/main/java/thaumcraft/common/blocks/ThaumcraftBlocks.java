@@ -2,6 +2,7 @@ package thaumcraft.common.blocks;
 
 import com.google.common.collect.ImmutableSet;
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.abstracts.AbstractCrystalBlock;
 import thaumcraft.common.blocks.crafted.*;
 import thaumcraft.common.blocks.crafted.arcanebore.*;
@@ -788,7 +788,7 @@ public class ThaumcraftBlocks {
     }
 
     public static class Registry {
-        public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.BLOCK);
+        public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(OpenTC4.MOD_ID, Registries.BLOCK);
         public static final RegistrySupplier<FluxGooBlock> SUPPLIER_FLUX_GOO = BLOCKS.register(
                 "flux_goo", FluxGooBlock::new);
         public static final RegistrySupplier<FluxGasBlock> SUPPLIER_FLUX_GAS = BLOCKS.register(
@@ -1610,7 +1610,7 @@ public class ThaumcraftBlocks {
     }
 
     public static class PoiTypeRegistry {
-        public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.POINT_OF_INTEREST_TYPE);
+        public static final DeferredRegister<PoiType> POI_TYPES = DeferredRegister.create(OpenTC4.MOD_ID, Registries.POINT_OF_INTEREST_TYPE);
         public static final RegistrySupplier<PoiType> POI_ELDRITCH_PORTAL = POI_TYPES.register(
                 "poi_eldritch_portal",
                 () -> new PoiType(ImmutableSet.copyOf(ThaumcraftBlockInstances.ELDRITCH_PORTAL().getStateDefinition().getPossibleStates()),0,1)
@@ -1635,90 +1635,90 @@ public class ThaumcraftBlocks {
 
     public static class Tags {
         public static final TagKey<Block> ANCIENT_LOCK_ERASES = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "ancient_lock_erases")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "ancient_lock_erases")
         );
         public static final TagKey<Block> JAR_BLOCK = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "jar_block")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "jar_block")
         );
         public static final TagKey<Block> CRUCIBLE_HEATER = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "crucible_heater")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "crucible_heater")
         );
         public static final TagKey<Block> REDSTONE_CONTROLLABLE_CRUCIBLE_HEATER = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "redstone_controllable_crucible_heater")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "redstone_controllable_crucible_heater")
         );
         public static final TagKey<Block> GROWTH_LAMP_NOT_AFFECTIVE = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "growth_lamp_not_affective")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "growth_lamp_not_affective")
         );
         public static final TagKey<Block> GROWTH_LAMP_AFFECTIVE = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "growth_lamp_affective")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "growth_lamp_affective")
         );
         public static final TagKey<Block> GROWTH_LAMP_AFFECTIVE_RANDOM_TICK = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "growth_lamp_affective_random_tick")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "growth_lamp_affective_random_tick")
         );
         public static final TagKey<Block> GROWTH_LAMP_AFFECTIVE_TICK = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "growth_lamp_affective_tick")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "growth_lamp_affective_tick")
         );
         public static final TagKey<Block> GLIMMER_OF_LIGHT_WONT_OVERRIDE = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "glimmer_of_light_wont_override")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "glimmer_of_light_wont_override")
         );
         public static final TagKey<Block> MANA_BEAN_SURVIVES = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "mana_bean_survives")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "mana_bean_survives")
         );
         public static final TagKey<Block> REFLECTS_PLAYER = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "reflects_player")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "reflects_player")
         );
         public static final TagKey<Block> PRIMAL_CRUSHER_MINEABLE =
                 TagKey.create(
                         Registries.BLOCK,
-                        new ResourceLocation(Thaumcraft.MOD_ID, "primal_crusher_mineable")
+                        new ResourceLocation(OpenTC4.MOD_ID, "primal_crusher_mineable")
                 );
 
 
         public static final TagKey<Block> ELEMENTAL_HOE_NOT_AFFECTIVE = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "elemental_hoe_not_affective")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "elemental_hoe_not_affective")
         );
         public static final TagKey<Block> ELEMENTAL_HOE_AFFECTIVE = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "elemental_hoe_affective")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "elemental_hoe_affective")
         );
         public static final TagKey<Block> ELEMENTAL_HOE_AFFECTIVE_RANDOM_TICK = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "elemental_hoe_affective_random_tick")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "elemental_hoe_affective_random_tick")
         );
         public static final TagKey<Block> ELEMENTAL_HOE_AFFECTIVE_TICK = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(Thaumcraft.MOD_ID, "elemental_hoe_affective_tick")
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "elemental_hoe_affective_tick")
         );
         public static final TagKey<Block> TAINTED_MATERIAL_BLOCK = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "tainted_material")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "tainted_material")
         );
 
         public static final TagKey<Block> CAN_BE_CONVERTED_TO_TAINTED_SOIL = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "can_be_converted_to_tainted_soil")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "can_be_converted_to_tainted_soil")
         );
         public static final TagKey<Block> CAN_BE_CONVERTED_TO_FIBROUS_TAINT = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "can_be_converted_to_fibrous_taint")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "can_be_converted_to_fibrous_taint")
         );
         public static final TagKey<Block> TAINTACLE_CAN_SPAWN = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "taintacle_can_spawn")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "taintacle_can_spawn")
         );
         public static final TagKey<Block> SMALL_TAINTACLE_CAN_SPAWN = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "small_taintacle_can_spawn")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "small_taintacle_can_spawn")
         );
         public static final TagKey<Block> TAINT_FALLABLE = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "taint_fallable")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "taint_fallable")
         );
         public static final TagKey<Block> REED_LIKE_DIRECTLY_BREAK_HARVESTABLE = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "reed_like_directly_break_harvestable")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "reed_like_directly_break_harvestable")
         );
         public static final TagKey<Block> DIRECTLY_BREAK_HARVESTABLE = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "directly_break_harvestable")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "directly_break_harvestable")
         );
         public static final TagKey<Block> NOT_BREAK_HARVESTABLE = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "not_break_harvestable")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "not_break_harvestable")
         );
         public static final TagKey<Block> ELDRITCH_BLOCK = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "eldritch_block")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "eldritch_block")
         );//for maze generation
         public static final TagKey<Block> OBSIDIAN_TOTEM_CAN_GENERATE_ON = TagKey.create(
-                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "obsidian_totem_can_generate_on")
+                Registries.BLOCK,new ResourceLocation(OpenTC4.MOD_ID, "obsidian_totem_can_generate_on")
         );
     }
 

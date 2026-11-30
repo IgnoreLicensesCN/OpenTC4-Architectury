@@ -1,6 +1,7 @@
 package thaumcraft.common.tiles.abstracts;
 
 import com.linearity.annotations.UtilityLikeAbstraction;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
@@ -24,7 +25,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.NodeIDResourceLocation;
 import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.api.aspects.Aspect;
@@ -35,7 +35,7 @@ import thaumcraft.api.nodes.*;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
-import thaumcraft.common.lib.NodeInfo;
+import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.common.lib.network.fx.PacketFXBlockZapS2C;
 import thaumcraft.common.lib.resourcelocations.NodeLockResourceLocation;
 import thaumcraft.common.lib.utils.EntityUtils;
@@ -112,7 +112,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     public ResourceLocation generateId() {
         var pos = this.getBlockPos();
         var level = this.level;
-        var levelResLoc = level == null ? new ResourceLocation(Thaumcraft.MOD_ID,"unknown") : level.dimension().location();
+        var levelResLoc = level == null ? new ResourceLocation(OpenTC4.MOD_ID,"unknown") : level.dimension().location();
         this.id = NodeIDResourceLocation.of(
                 levelResLoc.getNamespace() + "_" + levelResLoc.getPath(),
                 String.valueOf(pos.getX()).replace('-','_')

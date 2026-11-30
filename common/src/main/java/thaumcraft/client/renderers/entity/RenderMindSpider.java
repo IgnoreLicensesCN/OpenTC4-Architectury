@@ -12,7 +12,6 @@ import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFX;
-import thaumcraft.common.entities.monster.EntityMindSpider;
 
 @SideOnly(Side.CLIENT)
 public class RenderMindSpider extends RenderLiving {

@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import thaumcraft.api.aspects.aspectlists.baseimpl.ArrayAspectList;
@@ -8,14 +9,13 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":sync_aspects";
+    public static final String ID = OpenTC4.MOD_ID + ":sync_aspects";
     public static MessageType messageType;
 
     public AspectList<Aspect> data;

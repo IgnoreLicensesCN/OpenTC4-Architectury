@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.client.lib.PlayerNotifications;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -18,7 +18,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 @RequiredArgsConstructor
 public class PacketUpdateAspectS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":aspect_pool";
+    public static final String ID = OpenTC4.MOD_ID + ":aspect_pool";
     public static MessageType messageType;
 
     private final Aspect key;

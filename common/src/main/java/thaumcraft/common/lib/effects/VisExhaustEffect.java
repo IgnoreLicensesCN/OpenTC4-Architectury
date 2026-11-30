@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.effects;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -7,10 +8,9 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.effects.IPreventMilkRemoveEffect;
 import thaumcraft.api.effects.VisCostAddEffectWithCategory;
-import thaumcraft.common.Thaumcraft;
 
 public class VisExhaustEffect extends MobEffect implements VisCostAddEffectWithCategory, IPreventMilkRemoveEffect {
-    public static final String VIS_ADD_CATEGORY = Thaumcraft.MOD_ID + ":vis_exhaust";
+    public static final String VIS_ADD_CATEGORY = OpenTC4.MOD_ID + ":vis_exhaust";
     protected VisExhaustEffect() {
         super(MobEffectCategory.HARMFUL, 0x664477);
     }

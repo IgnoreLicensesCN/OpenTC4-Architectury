@@ -7,8 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import org.lwjgl.opengl.GL11;
-import thaumcraft.common.entities.monster.EntityEldritchGuardian;
-import thaumcraft.common.entities.monster.boss.EntityEldritchWarden;
 
 public class ModelEldritchGuardian extends ModelBase {
    ModelRenderer BeltR;

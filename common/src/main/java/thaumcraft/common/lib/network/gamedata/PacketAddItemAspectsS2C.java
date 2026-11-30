@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.gamedata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -8,7 +9,6 @@ import net.minecraft.world.item.Item;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter;
-import thaumcraft.common.Thaumcraft;
 
 import java.util.Map;
 
@@ -17,7 +17,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.*;
 
 public class PacketAddItemAspectsS2C extends BaseS2CMessage {
     public static MessageType messageType;
-    public static String ID = Thaumcraft.MOD_ID + ":add_item_aspects_result";
+    public static String ID = OpenTC4.MOD_ID + ":add_item_aspects_result";
 
     @Override
     public MessageType getType() {

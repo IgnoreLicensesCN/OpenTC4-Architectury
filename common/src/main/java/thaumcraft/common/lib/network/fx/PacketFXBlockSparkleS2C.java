@@ -1,17 +1,17 @@
 package thaumcraft.common.lib.network.fx;
 
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.common.ClientFXUtils;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketFXBlockSparkleS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = Thaumcraft.MOD_ID + ":block_sparkle";
+   public static final String ID = OpenTC4.MOD_ID + ":block_sparkle";
    public static MessageType messageType;
 
    private final int x;

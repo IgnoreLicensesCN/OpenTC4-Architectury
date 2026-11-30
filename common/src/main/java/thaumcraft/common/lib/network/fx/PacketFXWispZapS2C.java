@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.fx;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -8,11 +9,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.common.ClientFXUtils;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketFXWispZapS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = Thaumcraft.MOD_ID + ":fx_wisp_zap";
+   public static final String ID = OpenTC4.MOD_ID + ":fx_wisp_zap";
    public static MessageType messageType;
 
    private final int sourceId;

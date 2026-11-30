@@ -1,16 +1,16 @@
 package thaumcraft.common.lib.network.toserveraction.scan;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import thaumcraft.common.Thaumcraft;
 
 import static thaumcraft.api.scan.ScanManager.onScanEntity;
 
 public class PacketScannedEntityC2S extends BaseC2SMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":scanned_entity_2s";
+    public static final String ID = OpenTC4.MOD_ID + ":scanned_entity_2s";
     public static MessageType messageType;
 
     @Override

@@ -9,7 +9,6 @@ import net.minecraft.entity.boss.BossStatus;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.renderers.models.entities.ModelTaintacle;
-import thaumcraft.common.entities.monster.boss.EntityTaintacleGiant;
 
 @SideOnly(Side.CLIENT)
 public class RenderTaintacle extends RenderLiving {

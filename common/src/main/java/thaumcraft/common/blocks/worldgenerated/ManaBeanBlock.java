@@ -40,8 +40,6 @@ import thaumcraft.common.tiles.generated.ManaBeanBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-
 public class ManaBeanBlock extends SuppressedWarningBlock
         implements
         EntityBlock,

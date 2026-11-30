@@ -9,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import thaumcraft.common.entities.EntitySpecialItem;
 
 import java.util.Random;
 

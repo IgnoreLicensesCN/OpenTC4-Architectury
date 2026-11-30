@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import thaumcraft.common.container.ContainerGhostSlots;
 import thaumcraft.common.container.SlotGhost;
 import thaumcraft.common.container.SlotGhostFluid;
-import thaumcraft.common.entities.InventoryMob;
 
 public class ContainerGolem extends ContainerGhostSlots {
    public InventoryMob mobInv;

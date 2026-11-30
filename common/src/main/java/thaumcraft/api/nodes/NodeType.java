@@ -1,6 +1,7 @@
 package thaumcraft.api.nodes;
 
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,6 @@ import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisLi
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.common.entities.AspectOrbEntity;
 import thaumcraft.common.ClientFXUtils;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.worldgenerated.taint.AbstractTaintFibreBlock;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.entities.monster.zombies.GiantBrainyZombieEntity;
@@ -43,7 +43,7 @@ public class NodeType {
     private static final Map<NodeTypeResourceLocation, NodeType> BY_NAME = new LinkedHashMap<>();
     private static final List<NodeType> VALUES = new ArrayList<>();
 
-    public static final NodeType NORMAL = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"normal"),1.f){
+    public static final NodeType NORMAL = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"normal"),1.f){
 
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
@@ -51,7 +51,7 @@ public class NodeType {
         }
 
     };
-    public static final NodeType UNSTABLE = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"unstable"),1.f){
+    public static final NodeType UNSTABLE = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"unstable"),1.f){
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
             var level = thisNode.getLevel();
@@ -105,7 +105,7 @@ public class NodeType {
             return UnmodifiableAspectList.of(Aspects.ENTROPY, 4);
         }
     };
-    public static final NodeType DARK = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"dark"),1.f){
+    public static final NodeType DARK = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"dark"),1.f){
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
             var result = super.nodeTypeTick(thisNode);
@@ -178,7 +178,7 @@ public class NodeType {
             return UnmodifiableAspectList.of(Aspects.DEATH, 2,Aspects.DARKNESS,2);
         }
     };
-    public static final NodeType TAINTED = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"tainted"),1.f){
+    public static final NodeType TAINTED = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"tainted"),1.f){
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
             var level = thisNode.getLevel();
@@ -217,7 +217,7 @@ public class NodeType {
             return UnmodifiableAspectList.of(Aspects.TAINT, 4);
         }
     };
-    public static final NodeType HUNGRY = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"hungry"),1.5f){
+    public static final NodeType HUNGRY = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"hungry"),1.5f){
         @Override
         public int getAttackAnotherNodePeriod(INodeBlockEntity thisNode) {
             return 1;
@@ -375,7 +375,7 @@ public class NodeType {
             return UnmodifiableAspectList.of(Aspects.HUNGER, 4);
         }
     };
-    public static final NodeType PURE = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"pure"),1.f){
+    public static final NodeType PURE = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"pure"),1.f){
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
 
@@ -413,7 +413,7 @@ public class NodeType {
             return UnmodifiableAspectList.of(Aspects.HEAL,2,Aspects.ORDER,2);
         }
     };
-    public static final NodeType EMPTY = new NodeType(NodeTypeResourceLocation.of(Thaumcraft.MOD_ID,"empty"),1.f){
+    public static final NodeType EMPTY = new NodeType(NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"empty"),1.f){
         @Override
         public boolean nodeTypeTick(INodeBlockEntity thisNode) {
             return super.nodeTypeTick(thisNode);

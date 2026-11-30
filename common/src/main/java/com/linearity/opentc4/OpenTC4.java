@@ -60,7 +60,7 @@ public final class OpenTC4 {
         public static boolean CANT_FILL_BACK_FLUID_WARN = true;
     }
 
-    public static final String MOD_ID = "opentc4";
+    public static final String MOD_ID = "thaumcraft";
     public static final String MOD_NAME = "OpenTC4";
     public static PlatformUniqueUtils platformUtils;
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);

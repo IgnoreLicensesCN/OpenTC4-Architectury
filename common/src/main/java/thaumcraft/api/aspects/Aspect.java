@@ -1,13 +1,13 @@
 package thaumcraft.api.aspects;
 
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.chatcomponent.AspectChatComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -72,7 +72,7 @@ public abstract class Aspect {
 		}
 	};
 	public static final Aspect UNKNOWN = new Aspect(
-			AspectResourceLocation.of(Thaumcraft.MOD_ID,"_unknown"),
+			AspectResourceLocation.of(OpenTC4.MOD_ID,"_unknown"),
 			0x000000,
 			1,
 			true) {

@@ -12,7 +12,6 @@ import thaumcraft.api.aspects.aspect.IScanDiscoverableAspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -30,7 +29,7 @@ public class CompoundAspect extends Aspect implements
 {
     public static final Map<CompoundAspectComponent,CompoundAspect> COMPOUND_ASPECT_RECIPES = new ConcurrentHashMap<>();
     public static final CompoundAspect EMPTY = new CompoundAspect(
-            AspectResourceLocation.of(Thaumcraft.MOD_ID,"empty_compound"),
+            AspectResourceLocation.of(OpenTC4.MOD_ID,"empty_compound"),
             0x000000,
             1,
             true

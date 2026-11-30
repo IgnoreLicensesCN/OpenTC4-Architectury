@@ -29,7 +29,6 @@ import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineIt
 import thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes;
 import thaumcraft.common.config.ConfigBlocks;
 import thaumcraft.common.config.ConfigItems;
-import thaumcraft.common.entities.EntitySpecialItem;
 import thaumcraft.common.items.wands.foci.ItemFocusTrade;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 import thaumcraft.common.lib.network.PacketHandler;

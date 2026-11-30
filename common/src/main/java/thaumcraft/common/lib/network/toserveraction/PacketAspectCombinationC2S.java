@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.toserveraction;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
@@ -12,9 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.CompoundAspect;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketAspectDiscoveryS2C;
-import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.tiles.abstracts.IResearchAspectProviderBlockEntity;
 
@@ -23,7 +22,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.readAspect;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketAspectCombinationC2S extends BaseC2SMessage {
-   public static final String ID = Thaumcraft.MOD_ID + ":aspect_combination";
+   public static final String ID = OpenTC4.MOD_ID + ":aspect_combination";
    public static MessageType messageType;
 
    private final BlockPos tablePos;

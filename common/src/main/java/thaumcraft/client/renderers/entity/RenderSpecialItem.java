@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
-import thaumcraft.common.entities.EntitySpecialItem;
 
 import java.util.Random;
 

@@ -1,47 +1,6 @@
 package thaumcraft.common;
 
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
-import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartedEvent;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-import cpw.mods.fml.common.network.IGuiHandler;
-import cpw.mods.fml.relauncher.Side;
-import net.minecraft.world.level.block.BlockDispenser;
-import net.minecraft.dispenser.BehaviorProjectileDispense;
-import net.minecraft.dispenser.IBlockSource;
-import net.minecraft.dispenser.IPosition;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.IProjectile;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.IIcon;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import tc4tweak.ConfigurationHandler;
-import tc4tweak.modules.FlushableCache;
-import tc4tweak.network.MessageSendConfiguration;
-import tc4tweak.network.MessageSendConfigurationV2;
-import tc4tweak.network.NetworkedConfiguration;
-import tc4tweak.network.TileHoleSyncPacket;
-import thaumcraft.api.research.client.ResearchCategory;
-import thaumcraft.common.config.ConfigItems;
-import thaumcraft.common.container.*;
-import thaumcraft.common.entities.ContainerPech;
-import thaumcraft.common.entities.golems.ContainerGolem;
-import thaumcraft.common.entities.golems.ContainerTravelingTrunk;
-import thaumcraft.common.entities.golems.EntityGolemBase;
-import thaumcraft.common.entities.golems.EntityTravelingTrunk;
-import thaumcraft.common.entities.monster.EntityPech;
-import thaumcraft.common.entities.projectile.EntityPrimalArrow;
-import thaumcraft.common.tiles.junkbox.*;
-
-public class CommonProxy implements IGuiHandler {
+public class CommonProxy /*implements IGuiHandler*/ {
 //   public PlayerKnowledge playerKnowledge;
 //   public ResearchManager researchManager;
 //   public WandManager wandManager = new WandManager();
@@ -80,46 +39,46 @@ public class CommonProxy implements IGuiHandler {
 //   public void registerHandlers() {
 //   }
 
-   public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
-      return null;
-   }
-
-   public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
-      switch (ID) {
-         case 0:
-            return new ContainerGolem(player.inventory, ((EntityGolemBase) world.getEntityByID(x)).inventory);
-         case 1:
-            return new ContainerPech(player.inventory, world, (EntityPech) world.getEntityByID(x));
-         case 2:
-            return new ContainerTravelingTrunk(player.inventory, world, (EntityTravelingTrunk) world.getEntityByID(x));
-         case 3:
-            return new ContainerThaumatorium(player.inventory, (TileThaumatorium)world.getTileEntity(x, y, z));
-         case 5:
-            return new ContainerFocusPouch(player.inventory, world, x, y, z);
-         case 8:
-            return new ContainerDeconstructionTable(player.inventory, (TileDeconstructionTable)world.getTileEntity(x, y, z));
-         case 9:
-            return new ContainerAlchemyFurnace(player.inventory, (TileAlchemyFurnace)world.getTileEntity(x, y, z));
-         case 10:
-            return new ContainerResearchTable(player.inventory, (TileResearchTable)world.getTileEntity(x, y, z));
-         case 13:
-            return new ContainerArcaneWorkbench(player.inventory, (TileArcaneWorkbench)world.getTileEntity(x, y, z));
-         case 15:
-            return new ContainerArcaneBore(player.inventory, (TileArcaneBore)world.getTileEntity(x, y, z));
-         case 16:
-            return new ContainerHandMirror(player.inventory, world, x, y, z);
-         case 17:
-            return new ContainerHoverHarness(player.inventory, world, x, y, z);
-         case 18:
-            return new ContainerMagicBox(player.inventory, (TileMagicBox)world.getTileEntity(x, y, z));
-         case 19:
-            return new ContainerSpa(player.inventory, (TileSpa)world.getTileEntity(x, y, z));
-         case 20:
-            return new ContainerFocalManipulator(player.inventory, (TileFocalManipulator)world.getTileEntity(x, y, z));
-         default:
-            return null;
-      }
-   }
+//   public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
+//      return null;
+//   }
+//
+//   public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
+//      switch (ID) {
+//         case 0:
+//            return new ContainerGolem(player.inventory, ((EntityGolemBase) world.getEntityByID(x)).inventory);
+//         case 1:
+//            return new ContainerPech(player.inventory, world, (EntityPech) world.getEntityByID(x));
+//         case 2:
+//            return new ContainerTravelingTrunk(player.inventory, world, (EntityTravelingTrunk) world.getEntityByID(x));
+//         case 3:
+//            return new ContainerThaumatorium(player.inventory, (TileThaumatorium)world.getTileEntity(x, y, z));
+//         case 5:
+//            return new ContainerFocusPouch(player.inventory, world, x, y, z);
+//         case 8:
+//            return new ContainerDeconstructionTable(player.inventory, (TileDeconstructionTable)world.getTileEntity(x, y, z));
+//         case 9:
+//            return new ContainerAlchemyFurnace(player.inventory, (TileAlchemyFurnace)world.getTileEntity(x, y, z));
+//         case 10:
+//            return new ContainerResearchTable(player.inventory, (TileResearchTable)world.getTileEntity(x, y, z));
+//         case 13:
+//            return new ContainerArcaneWorkbench(player.inventory, (TileArcaneWorkbench)world.getTileEntity(x, y, z));
+//         case 15:
+//            return new ContainerArcaneBore(player.inventory, (TileArcaneBore)world.getTileEntity(x, y, z));
+//         case 16:
+//            return new ContainerHandMirror(player.inventory, world, x, y, z);
+//         case 17:
+//            return new ContainerHoverHarness(player.inventory, world, x, y, z);
+//         case 18:
+//            return new ContainerMagicBox(player.inventory, (TileMagicBox)world.getTileEntity(x, y, z));
+//         case 19:
+//            return new ContainerSpa(player.inventory, (TileSpa)world.getTileEntity(x, y, z));
+//         case 20:
+//            return new ContainerFocalManipulator(player.inventory, (TileFocalManipulator)world.getTileEntity(x, y, z));
+//         default:
+//            return null;
+//      }
+//   }
 
 //   public World getClientWorld() {
 //      return null;
@@ -298,27 +257,27 @@ public class CommonProxy implements IGuiHandler {
 //   }
 
 
-   public CommonProxy() {
-      FMLCommonHandler.instance().bus().register(this);
-   }
-
-   public void preInit(FMLPreInitializationEvent e) {
-      ConfigurationHandler.INSTANCE.init(e.getSuggestedConfigurationFile());
-
-//        if (Loader.isModLoaded("MineTweaker3")) {
-//            MTCompat.preInit();
-//        }
-
-      Thaumcraft.instance.CHANNEL.registerMessage(MessageSendConfiguration.class, MessageSendConfiguration.class, 0, Side.CLIENT);
-      Thaumcraft.instance.CHANNEL.registerMessage(MessageSendConfigurationV2.class, MessageSendConfigurationV2.class, 1, Side.CLIENT);
-      Thaumcraft.instance.CHANNEL.registerMessage(TileHoleSyncPacket.class, TileHoleSyncPacket.class, 2, Side.CLIENT);
-      int debugadd = Integer.getInteger("glease.debug.addtc4tabs.pre", 0);
-      addDummyCategories(debugadd, "DUMMYPRE");
-   }
-
-   public void serverStarted(FMLServerStartedEvent e) {
-      FlushableCache.enableAll(true);
-   }
+//   public CommonProxy() {
+//      FMLCommonHandler.instance().bus().register(this);
+//   }
+//
+//   public void preInit(FMLPreInitializationEvent e) {
+//      ConfigurationHandler.INSTANCE.init(e.getSuggestedConfigurationFile());
+//
+////        if (Loader.isModLoaded("MineTweaker3")) {
+////            MTCompat.preInit();
+////        }
+//
+//      Thaumcraft.instance.CHANNEL.registerMessage(MessageSendConfiguration.class, MessageSendConfiguration.class, 0, Side.CLIENT);
+//      Thaumcraft.instance.CHANNEL.registerMessage(MessageSendConfigurationV2.class, MessageSendConfigurationV2.class, 1, Side.CLIENT);
+//      Thaumcraft.instance.CHANNEL.registerMessage(TileHoleSyncPacket.class, TileHoleSyncPacket.class, 2, Side.CLIENT);
+//      int debugadd = Integer.getInteger("glease.debug.addtc4tabs.pre", 0);
+//      addDummyCategories(debugadd, "DUMMYPRE");
+//   }
+//
+//   public void serverStarted(FMLServerStartedEvent e) {
+//      FlushableCache.enableAll(true);
+//   }
 
 //   public void init(FMLInitializationEvent e) {
 //      BlockDispenser.dispenseBehaviorRegistry.putObject(ConfigItems.itemPrimalArrow, new BehaviorProjectileDispense() {
@@ -350,25 +309,25 @@ public class CommonProxy implements IGuiHandler {
 //      });
 //   }
 
-   public void postInit(FMLPostInitializationEvent e) {
-      int debugadd = Integer.getInteger("glease.debug.addtc4tabs.post", 0);
-      for (int i = 0; i < debugadd; i++) {
-         addDummyCategories(debugadd, "DUMMYPOST");
-      }
-   }
-
-   private void addDummyCategories(int amount, String categoryPrefix) {
-      for (int i = 0; i < amount; i++) {
-         ResearchCategory.registerCategory(categoryPrefix + i, new ResourceLocation("thaumcraft", "textures/items/thaumonomiconcheat.png"), new ResourceLocation("thaumcraft", "textures/gui/gui_researchback.png"));
-      }
-   }
-
-   @SubscribeEvent
-   public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent e) {
-      if (e.player instanceof EntityPlayerMP && !((EntityPlayerMP) e.player).playerNetServerHandler.netManager.isLocalChannel()) {
-         // no point sending config over to a local client
-         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfiguration(), (EntityPlayerMP) e.player);
-         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfigurationV2(), (EntityPlayerMP) e.player);
-      }
-   }
+//   public void postInit(FMLPostInitializationEvent e) {
+//      int debugadd = Integer.getInteger("glease.debug.addtc4tabs.post", 0);
+//      for (int i = 0; i < debugadd; i++) {
+//         addDummyCategories(debugadd, "DUMMYPOST");
+//      }
+//   }
+//
+//   private void addDummyCategories(int amount, String categoryPrefix) {
+//      for (int i = 0; i < amount; i++) {
+//         ResearchCategory.registerCategory(categoryPrefix + i, new ResourceLocation("thaumcraft", "textures/items/thaumonomiconcheat.png"), new ResourceLocation("thaumcraft", "textures/gui/gui_researchback.png"));
+//      }
+//   }
+//
+//   @SubscribeEvent
+//   public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent e) {
+//      if (e.player instanceof EntityPlayerMP && !((EntityPlayerMP) e.player).playerNetServerHandler.netManager.isLocalChannel()) {
+//         // no point sending config over to a local client
+//         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfiguration(), (EntityPlayerMP) e.player);
+//         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfigurationV2(), (EntityPlayerMP) e.player);
+//      }
+//   }
 }

@@ -1,8 +1,8 @@
 package thaumcraft.common.lib.network;
 
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.simple.SimpleNetworkManager;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.network.fx.*;
 import thaumcraft.common.lib.network.gamedata.PacketAddItemAspectsS2C;
 import thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S;
@@ -21,7 +21,7 @@ import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedI
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedVisNodeS2C;
 
 public class PacketHandler {
-    public static final SimpleNetworkManager INSTANCE = SimpleNetworkManager.create(Thaumcraft.MOD_ID + "main_net_manager");
+    public static final SimpleNetworkManager INSTANCE = SimpleNetworkManager.create(OpenTC4.MOD_ID + "main_net_manager");
 
 
     public static void init() {

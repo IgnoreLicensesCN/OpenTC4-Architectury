@@ -1,11 +1,11 @@
 package thaumcraft.api.wands.focus.upgrade.impl.excavationfocus;
 
+import com.linearity.opentc4.OpenTC4;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.FocusUpgradeTypeResourceLocation;
 
 public class TreasureFocusUpgrade extends FocusUpgradeType {
@@ -14,7 +14,7 @@ public class TreasureFocusUpgrade extends FocusUpgradeType {
         super(id, aspects);
     }
     protected TreasureFocusUpgrade() {
-        this(FocusUpgradeTypeResourceLocation.of(Thaumcraft.MOD_ID, "treasure"),
+        this(FocusUpgradeTypeResourceLocation.of(OpenTC4.MOD_ID, "treasure"),
                 UnmodifiableAspectList.of(Aspects.GREED, 1)
         );
     }

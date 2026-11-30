@@ -1,17 +1,17 @@
 package thaumcraft.common.lib.network.playerdata.syncdata.scan;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.scan.ThaumcraftScannedTypes;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 
 import java.util.List;
 import java.util.Set;
 
 public class PacketSyncScannedEntitiesS2C extends AbstractPacketSyncScannedS2C {
-    public static final String ID = Thaumcraft.MOD_ID + ":sync_scanned_entities";
+    public static final String ID = OpenTC4.MOD_ID + ":sync_scanned_entities";
     public static MessageType messageType;
 
     public List<String> data;

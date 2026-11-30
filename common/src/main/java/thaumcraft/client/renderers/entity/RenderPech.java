@@ -19,7 +19,6 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.renderers.models.entities.ModelPech;
 import thaumcraft.common.config.ConfigItems;
-import thaumcraft.common.entities.monster.EntityPech;
 
 @SideOnly(Side.CLIENT)
 public class RenderPech extends RenderLiving {

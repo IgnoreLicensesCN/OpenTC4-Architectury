@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Vec3;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFX;
-import thaumcraft.common.entities.monster.boss.EntityCultistPortal;
 
 @SideOnly(Side.CLIENT)
 public class RenderCultistPortal extends Render {

@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.crafting;
 
 import com.google.common.collect.MapMaker;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.world.entity.player.Player;
@@ -15,7 +16,6 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.items.abstracts.wandabstraction.component.ICraftingCostAspectOwnerComponentItem;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 import thaumcraft.api.research.ThaumcraftResearches;
@@ -38,7 +38,7 @@ public class ArcaneWandRecipe extends AbstractArcaneRecipe {
     };
 
     private ArcaneWandRecipe() {
-        super(AbstractArcaneRecipeResourceLocation.of(Thaumcraft.MOD_ID, "arcane_wand"));
+        super(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_wand"));
     }
 
     @Override

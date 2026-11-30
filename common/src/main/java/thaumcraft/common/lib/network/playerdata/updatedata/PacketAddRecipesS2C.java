@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixin.client.accessors.ClientPacketListenerAccessor;
 import com.linearity.opentc4.mixinattachments.RecipeManagerAccessor;
 import dev.architectury.networking.NetworkManager;
@@ -9,12 +10,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket;
 import net.minecraft.world.item.crafting.Recipe;
-import thaumcraft.common.Thaumcraft;
 
 import java.util.Collection;
 
 public class PacketAddRecipesS2C extends BaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":add_recipes";
+    public static final String ID = OpenTC4.MOD_ID + ":add_recipes";
     public static MessageType messageType;
     private final Collection<Recipe<?>> recipes;
     public PacketAddRecipesS2C(Collection<Recipe<?>> recipes){

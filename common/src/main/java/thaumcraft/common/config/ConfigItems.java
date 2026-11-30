@@ -10,11 +10,8 @@ import net.minecraftforge.oredict.OreDictionary;
 import thaumcraft.api.wands.StaffRod;
 import thaumcraft.api.wands.WandCap;
 import thaumcraft.api.wands.WandRod;
-import thaumcraft.common.entities.ItemSpawnerEgg;
 import thaumcraft.common.entities.golems.*;
 import thaumcraft.common.items.junkbox.*;
-import thaumcraft.common.items.misc.*;
-import thaumcraft.common.items.wands.foci.*;
 
 public class ConfigItems {
    public static WandCap IRON_WAND_CAP;

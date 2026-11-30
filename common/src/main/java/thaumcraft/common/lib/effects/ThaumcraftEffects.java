@@ -1,10 +1,10 @@
 package thaumcraft.common.lib.effects;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
-import thaumcraft.common.Thaumcraft;
 
 public class ThaumcraftEffects {
 
@@ -48,7 +48,7 @@ public class ThaumcraftEffects {
     }
 
     public static class Registry{
-        public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.MOB_EFFECT);
+        public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(OpenTC4.MOD_ID, Registries.MOB_EFFECT);
 
         //found unused icon(named soul_shatter.png now) and translation key called "potion.soulshatter"(renamed into "effect.thaumcraft.soul_shatter")
         //azanor may forget something.

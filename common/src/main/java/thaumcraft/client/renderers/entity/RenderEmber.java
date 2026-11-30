@@ -6,9 +6,7 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
-import net.minecraft.client.Minecraft;
 import thaumcraft.client.lib.UtilsFX;
-import thaumcraft.common.entities.projectile.EntityEmber;
 
 import java.util.Random;
 

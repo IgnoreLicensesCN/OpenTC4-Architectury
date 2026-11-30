@@ -2,6 +2,7 @@ package thaumcraft.common.blocks;
 
 import com.google.common.collect.MapMaker;
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixin.client.render.ModelPredicateProviderRegistryAccessor;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
@@ -12,12 +13,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GrassColor;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.warp.WarpInfo;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.abstracts.AbstractCrystalBlock;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.items.abstracts.IGoggles;
 import thaumcraft.common.lib.utils.EntityUtils;
-import thaumcraft.common.lib.world.biomes.BiomeGenTaint;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -285,7 +284,7 @@ public class ThaumcraftBlockAndItemColors {
         //TODO:[maybe wont finished]rotate the compass stone like compass(wtf)
         ModelPredicateProviderRegistryAccessor.register(
                 COMPASS_STONE(),
-                new ResourceLocation(Thaumcraft.MOD_ID, "near_node"), (itemStack, clientLevel, livingEntity, i) -> {
+                new ResourceLocation(OpenTC4.MOD_ID, "near_node"), (itemStack, clientLevel, livingEntity, i) -> {
                     if (livingEntity == null) {
                         return 0.0F;
                     }
@@ -333,7 +332,7 @@ public class ThaumcraftBlockAndItemColors {
                 });
         ModelPredicateProviderRegistryAccessor.register(
                 SANITY_CHECKER(),
-                new ResourceLocation(Thaumcraft.MOD_ID, "warp_index"),
+                new ResourceLocation(OpenTC4.MOD_ID, "warp_index"),
                 (itemStack, clientLevel, livingEntity, i) -> calculateWarpProgressKindStateForLiving(livingEntity)
         );
     }

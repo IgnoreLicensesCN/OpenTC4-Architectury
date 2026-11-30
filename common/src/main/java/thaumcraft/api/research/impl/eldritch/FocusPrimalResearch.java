@@ -1,5 +1,6 @@
 package thaumcraft.api.research.impl.eldritch;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -9,7 +10,6 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedResearchWithParentsAndWarp;
 import thaumcraft.api.research.interfaces.*;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
@@ -21,7 +21,7 @@ public class FocusPrimalResearch
         IThemedAspectOwner,
         IResearchNoteCopyable,
         IStringBasedSingleResearchClueOwner {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(Thaumcraft.MOD_ID,"primal_focus");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"primal_focus");
     public FocusPrimalResearch() {
         super(ID,
                 2,

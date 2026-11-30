@@ -1,18 +1,18 @@
 package thaumcraft.common.blocks.crafted.noderelated;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import thaumcraft.api.nodes.INodeLockBlock;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.abstracts.AbstractNodeLockBlock;
 import thaumcraft.common.lib.resourcelocations.NodeLockResourceLocation;
 import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
 //TODO:Render(use client-local map to keep state)
 public class NodeStabilizerBlock extends AbstractNodeLockBlock {
-    public static final NodeLockResourceLocation NODE_LOCK_ID = NodeLockResourceLocation.of(Thaumcraft.MOD_ID,"node_stabilizer");
+    public static final NodeLockResourceLocation NODE_LOCK_ID = NodeLockResourceLocation.of(OpenTC4.MOD_ID,"node_stabilizer");
     public NodeStabilizerBlock(Properties properties) {
         super(properties);
     }

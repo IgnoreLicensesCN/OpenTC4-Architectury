@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.world.biomes;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -9,7 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
-import thaumcraft.common.Thaumcraft;
 
 import java.util.Objects;
 
@@ -27,10 +27,10 @@ public class ThaumcraftBiomes{
 //            Registry.BIOMES.register();
 //        }
     }
-    public static final ResourceLocation EERIE_ID = Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "eerie"));//done
-    public static final ResourceLocation ELDRITCH_ID = Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "eldritch"));
-    public static final ResourceLocation TAINT_ID = Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "taint"));//TODO:Big tree and taint fibres feature
-    public static final ResourceLocation MAGICAL_FOREST_ID = Objects.requireNonNull(ResourceLocation.tryBuild(Thaumcraft.MOD_ID, "magical_forest"));
+    public static final ResourceLocation EERIE_ID = Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "eerie"));//done
+    public static final ResourceLocation ELDRITCH_ID = Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "eldritch"));
+    public static final ResourceLocation TAINT_ID = Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "taint"));//TODO:Big tree and taint fibres feature
+    public static final ResourceLocation MAGICAL_FOREST_ID = Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "magical_forest"));
 
     public static final ResourceKey<Biome> EERIE_KEY = ResourceKey.create(Registries.BIOME, EERIE_ID);
     public static final ResourceKey<Biome> ELDRITCH_KEY = ResourceKey.create(Registries.BIOME, ELDRITCH_ID);
@@ -38,8 +38,8 @@ public class ThaumcraftBiomes{
     public static final ResourceKey<Biome> MAGICAL_FOREST_KEY = ResourceKey.create(Registries.BIOME, MAGICAL_FOREST_ID);
 
     public static void init() {
-        Regions.register(new TerraBlendBiomeRegion(new ResourceLocation(Thaumcraft.MOD_ID, "taint"),OVERWORLD, 2));
-        SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, Thaumcraft.MOD_ID, TaintedSurfaceRuleData.makeRules());
+        Regions.register(new TerraBlendBiomeRegion(new ResourceLocation(OpenTC4.MOD_ID, "taint"),OVERWORLD, 2));
+        SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, OpenTC4.MOD_ID, TaintedSurfaceRuleData.makeRules());
     }
     public static class TaintedSurfaceRuleData
     {

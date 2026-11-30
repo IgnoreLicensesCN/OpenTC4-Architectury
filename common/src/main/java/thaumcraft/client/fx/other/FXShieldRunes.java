@@ -7,12 +7,10 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
 import net.minecraftforge.client.model.AdvancedModelLoader;
 import net.minecraftforge.client.model.IModelCustom;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFX;
-import thaumcraft.common.entities.monster.EntityCultist;
 
 @Deprecated(forRemoval = true,since = "see particles.migrated")
 public class FXShieldRunes extends EntityFX {

@@ -14,7 +14,7 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.IAspectDisplayItem;
 import thaumcraft.api.nodes.INodeInfoProviderItem;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
-import thaumcraft.common.lib.NodeInfo;
+import thaumcraft.api.nodes.NodeInfo;
 
 import java.util.Map;
 

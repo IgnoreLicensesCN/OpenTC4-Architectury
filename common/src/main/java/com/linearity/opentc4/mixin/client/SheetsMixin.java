@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceLocation;
@@ -10,7 +11,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.tiles.crafted.HungryChestBlockEntity;
 
 import static net.minecraft.client.renderer.Sheets.CHEST_SHEET;
@@ -19,7 +19,7 @@ import static net.minecraft.client.renderer.Sheets.CHEST_SHEET;
 public class SheetsMixin {
     @Unique
     private static final Material HUNGRY_CHEST_MATERIAL = new Material(
-            CHEST_SHEET, new ResourceLocation(Thaumcraft.MOD_ID,"entity/chest/hungry_chest")
+            CHEST_SHEET, new ResourceLocation(OpenTC4.MOD_ID,"entity/chest/hungry_chest")
     );
 
     @Inject(

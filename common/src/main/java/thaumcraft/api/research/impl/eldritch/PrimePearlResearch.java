@@ -1,16 +1,16 @@
 package thaumcraft.api.research.impl.eldritch;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.scan.ThaumcraftScannedTypes;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import static thaumcraft.common.items.ThaumcraftItemInstances.PRIME_PEARL;
 
 public class PrimePearlResearch extends ResearchItem {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(Thaumcraft.MOD_ID, "prime_pearl");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "prime_pearl");
     public PrimePearlResearch() {
         super(ID);
     }

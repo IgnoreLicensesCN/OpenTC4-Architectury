@@ -9,7 +9,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
-import thaumcraft.common.entities.monster.EntityGiantBrainyZombie;
 
 @SideOnly(Side.CLIENT)
 public class RenderBrainyZombie extends RenderZombie {

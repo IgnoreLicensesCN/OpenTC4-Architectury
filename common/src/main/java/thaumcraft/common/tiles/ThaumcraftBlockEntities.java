@@ -1,10 +1,10 @@
 package thaumcraft.common.tiles;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.tiles.abstracts.owned.KeyableOwnedBlockEntity;
 import thaumcraft.common.tiles.abstracts.owned.OwnedBlockEntity;
@@ -278,7 +278,7 @@ public class ThaumcraftBlockEntities {
     }
 
     public static class Registry{
-        public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Thaumcraft.MOD_ID,
+        public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(OpenTC4.MOD_ID,
                 Registries.BLOCK_ENTITY_TYPE
         );
 

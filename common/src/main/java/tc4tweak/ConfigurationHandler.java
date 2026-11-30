@@ -1,6 +1,7 @@
 package tc4tweak;
 
 import com.google.common.collect.ImmutableList;
+import com.linearity.opentc4.OpenTC4;
 import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -17,7 +18,6 @@ import tc4tweak.config.StringOrderingEntry;
 import tc4tweak.modules.FlushableCache;
 import tc4tweak.modules.researchBrowser.BrowserPaging;
 import thaumcraft.api.ThaumcraftApiHelper;
-import thaumcraft.common.Thaumcraft;
 
 import java.io.File;
 import java.util.*;
@@ -91,7 +91,7 @@ public enum ConfigurationHandler {
 
     @SubscribeEvent
     public void onConfigChange(ConfigChangedEvent.OnConfigChangedEvent e) {
-        if (e.modID.equals(Thaumcraft.MOD_ID)) {
+        if (e.modID.equals(OpenTC4.MOD_ID)) {
             loadConfig(true);
             FlushableCache.enableAll(false);
             CommonUtils.sortResearchCategories(true);

@@ -1,5 +1,6 @@
 package thaumcraft.api.research.impl.alchemy;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
@@ -10,14 +11,13 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedResearch;
 import thaumcraft.api.research.interfaces.IStringBasedSingleResearchClueOwner;
 import thaumcraft.api.research.interfaces.IThemedAspectOwner;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 public class BathSaltsResearch
         extends ResearchNoteUnlockedResearch
         implements IStringBasedSingleResearchClueOwner, IThemedAspectOwner {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(Thaumcraft.MOD_ID, "bath_salts");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "bath_salts");
     public BathSaltsResearch() {
         super(ID,2);
     }

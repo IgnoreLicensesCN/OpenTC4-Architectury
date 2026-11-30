@@ -1,12 +1,12 @@
 package thaumcraft.api.wands.focus.upgrade.impl.excavationfocus;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.lib.resourcelocations.FocusUpgradeTypeResourceLocation;
 
@@ -16,7 +16,7 @@ public class SilkTouchFocusUpgrade extends FocusUpgradeType {
         super(id, aspects);
     }
     protected SilkTouchFocusUpgrade() {
-        this(FocusUpgradeTypeResourceLocation.of(Thaumcraft.MOD_ID, "silktouch"),
+        this(FocusUpgradeTypeResourceLocation.of(OpenTC4.MOD_ID, "silktouch"),
                 UnmodifiableAspectList.of(Aspects.GREED, 1)
         );
     }

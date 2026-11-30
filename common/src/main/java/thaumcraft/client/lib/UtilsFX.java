@@ -2,6 +2,7 @@ package thaumcraft.client.lib;
 
 
 import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.systems.RenderSystem;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import net.minecraft.client.Minecraft;
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.player.Player;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.client.fx.migrated.particles.FXScorch;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.config.Config;
 
 import javax.imageio.ImageIO;
@@ -873,7 +873,7 @@ public class UtilsFX {
    }
 
    public static ResourceLocation getParticleTexture() {
-      return new ResourceLocation(Thaumcraft.MOD_ID, "particle/particles.png");
+      return new ResourceLocation(OpenTC4.MOD_ID, "particle/particles.png");
 //      try {
 //         if (fieldParticleTexture == null)
 //            fieldParticleTexture = ReflectionHelper.findField(

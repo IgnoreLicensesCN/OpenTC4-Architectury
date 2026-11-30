@@ -15,8 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFX;
 import thaumcraft.common.config.Config;
-import thaumcraft.common.entities.monster.EntityCultistCleric;
-import thaumcraft.common.entities.monster.boss.EntityCultistLeader;
 
 import java.awt.*;
 import java.util.Random;

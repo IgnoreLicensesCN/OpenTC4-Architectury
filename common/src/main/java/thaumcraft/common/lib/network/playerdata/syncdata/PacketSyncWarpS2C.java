@@ -1,15 +1,15 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-import thaumcraft.common.Thaumcraft;
 
 public class PacketSyncWarpS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":sync_warp";
+    public static final String ID = OpenTC4.MOD_ID + ":sync_warp";
     public static MessageType messageType;
 
     public final WarpInfo data;

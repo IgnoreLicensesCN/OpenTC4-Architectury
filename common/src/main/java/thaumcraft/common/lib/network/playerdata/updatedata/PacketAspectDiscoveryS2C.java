@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
+import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -8,7 +9,6 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.client.lib.PlayerNotifications;
 import thaumcraft.client.gui.GuiResearchBrowser;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.ASPECTS;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = Thaumcraft.MOD_ID + ":aspect_discovery";
+    public static final String ID = OpenTC4.MOD_ID + ":aspect_discovery";
     public static MessageType messageType;
 
     private final Aspect aspect;

@@ -1,5 +1,6 @@
 package thaumcraft.api.research.impl.basics;
 
+import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -10,16 +11,14 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedResearchWithParents;
 import thaumcraft.api.research.interfaces.IResearchNoteCopyable;
 import thaumcraft.api.research.interfaces.IThemedAspectOwner;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
-import thaumcraft.api.research.ThaumcraftResearches;
 
 import java.util.List;
 
 public class ResearchExpertiseResearch
         extends ResearchNoteUnlockedResearchWithParents
         implements IThemedAspectOwner , IResearchNoteCopyable {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(Thaumcraft.MOD_ID, "research_expertise");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "research_expertise");
     public ResearchExpertiseResearch(){
         super(
                 ID,

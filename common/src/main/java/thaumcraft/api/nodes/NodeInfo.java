@@ -1,12 +1,10 @@
-package thaumcraft.common.lib;
+package thaumcraft.api.nodes;
 
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
-import thaumcraft.api.nodes.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
 
 public class NodeInfo {
     public static final ResourceLocation EMPTY_ID = new ResourceLocation("a_b","c_d");
