@@ -1,0 +1,8 @@
+{
+  "type": "thaumcraft:silverwood_tree_feature",
+  "config": {
+    "world_generated": true,
+    "min_height": 8,
+    "random_height": 5
+  }
+}

@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.world.feature;
 
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -12,9 +13,9 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import thaumcraft.common.lib.world.feature.configuration.BigMagicTreeConfiguration;
 
-public class BigMagicTreeFeature extends Feature<TreeConfiguration> {
+public class BigMagicTreeFeature extends Feature<BigMagicTreeConfiguration> {
     private static final BlockState logFaceY = Blocks.OAK_LOG.defaultBlockState().setValue(
             RotatedPillarBlock.AXIS, Direction.Axis.Y);
     private static final BlockState logFaceX = Blocks.OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
@@ -33,7 +34,10 @@ public class BigMagicTreeFeature extends Feature<TreeConfiguration> {
         int[][] leafNodes;
     }
     public BigMagicTreeFeature() {
-        super(TreeConfiguration.CODEC);
+        this(BigMagicTreeConfiguration.CODEC);
+    }
+    public BigMagicTreeFeature(Codec<BigMagicTreeConfiguration> codec) {
+        super(codec);
     }
     static final byte[] otherCoordPairs = new byte[]{2, 0, 0, 1, 2, 1};
     private static final double heightAttenuation = 0.6618;
@@ -355,7 +359,7 @@ public class BigMagicTreeFeature extends Feature<TreeConfiguration> {
         placeContext.leafDensity = par5 * 0.8;
     }
     @Override
-    public boolean place(FeaturePlaceContext<TreeConfiguration> featurePlaceContext) {
+    public boolean place(FeaturePlaceContext<BigMagicTreeConfiguration> featurePlaceContext) {
         var worldGenLevel = featurePlaceContext.level();
         var random = featurePlaceContext.random();
         var basePos = featurePlaceContext.origin();

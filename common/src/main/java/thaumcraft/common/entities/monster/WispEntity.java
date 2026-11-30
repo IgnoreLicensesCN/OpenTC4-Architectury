@@ -180,7 +180,10 @@ public class WispEntity extends FlyingMob
                     }
 
                     mob = var5.next();
-                    if (this.mob != mob && mob.getTarget() == null && (!(this.mob instanceof TamableAnimal) || ((TamableAnimal) this.mob).getOwner() == ((TamableAnimal) mob).getOwner()) && !mob.isAlliedTo(this.mob.getLastHurtByMob())) {
+                    var lastHurtBy = this.mob.getLastHurtByMob();
+                    if (this.mob != mob && mob.getTarget() == null
+                            && (!(this.mob instanceof TamableAnimal) || ((TamableAnimal) this.mob).getOwner() == ((TamableAnimal) mob).getOwner())
+                            && (lastHurtBy == null || !mob.isAlliedTo(lastHurtBy))) {
                         if (this.toIgnoreAlert == null) {
                             break;
                         }

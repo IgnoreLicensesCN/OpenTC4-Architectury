@@ -1,5 +1,7 @@
 package thaumcraft.common.lib.world.structure;
 
+import com.google.common.collect.ClassToInstanceMap;
+import com.google.common.collect.MutableClassToInstanceMap;
 import com.linearity.opentc4.Consts;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.*;
@@ -23,13 +25,11 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.lib.world.registries.ThaumcraftStructures;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.api.listeners.worldgen.node.NodeGenerationManager.createRandomNodeAt;
@@ -290,7 +290,9 @@ public class EldritchRingStructure extends Structure {
                 }
             }
 
-            createRandomNodeAt(level, centerXZMinY.above(2), random, false, true, false);
+            ClassToInstanceMap<NodeGenContext> ctx = MutableClassToInstanceMap.create(new IdentityHashMap<>());
+            ctx.putInstance(NodeGenContext.DefaultNodeGenContext.class,NodeGenContext.DefaultNodeGenContext.EERIE_GEN);
+            createRandomNodeAt(level, centerXZMinY.above(2), random, ctx);
 //            Thread t = new Thread(new MazeThread(chunkPos.x, chunkPos.z, this.width, this.height, random.nextLong()));
 //            t.start();
         }

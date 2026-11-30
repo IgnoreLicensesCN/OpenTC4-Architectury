@@ -1,6 +1,7 @@
 package thaumcraft.common.blocks;
 
 import com.google.common.collect.MapMaker;
+import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.mixin.client.render.ModelPredicateProviderRegistryAccessor;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
@@ -26,6 +27,8 @@ import static thaumcraft.common.items.ThaumcraftItemInstances.SANITY_CHECKER;
 import static thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity.COORD_LOOKUP_KEY_FOR_NODE;
 
 public class ThaumcraftBlockAndItemColors {
+
+    public static final @RGBColor int TAINT_COLOR = 0x6d4189;
 
     public static void init() {
         BlockColors blockColors = Minecraft.getInstance()
@@ -271,7 +274,7 @@ public class ThaumcraftBlockAndItemColors {
         blockColors.register(
                 (blockState, blockAndTintGetter, blockPos, i) -> {
                     if (i == 1) {
-                        return BiomeGenTaint.TAINT_COLOR;
+                        return TAINT_COLOR;
                     }
                     return GrassColor.get(0.5D, 1.0D);
                 },
@@ -282,26 +285,26 @@ public class ThaumcraftBlockAndItemColors {
         //TODO:[maybe wont finished]rotate the compass stone like compass(wtf)
         ModelPredicateProviderRegistryAccessor.register(
                 COMPASS_STONE(),
-                new ResourceLocation(Thaumcraft.MOD_ID,"near_node"), (itemStack, clientLevel, livingEntity, i) -> {
+                new ResourceLocation(Thaumcraft.MOD_ID, "near_node"), (itemStack, clientLevel, livingEntity, i) -> {
                     if (livingEntity == null) {
                         return 0.0F;
                     }
                     AtomicBoolean foundNode = new AtomicBoolean(false);
 
                     var hasGoggles = false;
-                    for (var stack:livingEntity.getArmorSlots()){
+                    for (var stack : livingEntity.getArmorSlots()) {
                         if (stack.getItem() instanceof IGoggles goggles && goggles.showAsWearingGogglesOfRevealing(
-                                stack,livingEntity
+                                stack, livingEntity
                         )) {
                             hasGoggles = true;
                             break;
                         }
                     }
                     boolean finalHasGoggles = hasGoggles;
-                    if (clientLevel != null){
+                    if (clientLevel != null) {
                         for (var lookup : ((CoordLookupOwnerLevel) clientLevel).opentc4$getCoordLookupsForType(COORD_LOOKUP_KEY_FOR_NODE)) {
-                            var iter = lookup.forItemsNearPosWithRangeIterator(livingEntity.blockPosition(),256);
-                            while (iter.hasNext()){
+                            var iter = lookup.forItemsNearPosWithRangeIterator(livingEntity.blockPosition(), 256);
+                            while (iter.hasNext()) {
                                 var nodeBEs = iter.next();
                                 for (var nodeBE : nodeBEs) {
                                     if (nodeBE.getNodeType() == NodeType.DARK) {
@@ -335,39 +338,41 @@ public class ThaumcraftBlockAndItemColors {
         );
     }
 
-    private static final Map<LivingEntity,Integer> mappingCache = new MapMaker().weakKeys().makeMap();//TODO:[maybe wont finished]insert to livingEntity(client mixin,since this texture is client-side logic) as a field
+    private static final Map<LivingEntity, Integer> mappingCache = new MapMaker().weakKeys().makeMap();//TODO:[maybe wont finished]insert to livingEntity(client mixin,since this texture is client-side logic) as a field
+
     public static int calculateWarpProgressKindStateForLiving(LivingEntity livingEntity) {
         var info = WarpInfo.getFromLivingEntity(livingEntity);
         if (info == null) return 0;
-        if (mappingCache.containsKey(livingEntity) && livingEntity.tickCount%20 != 0){
+        if (mappingCache.containsKey(livingEntity) && livingEntity.tickCount % 20 != 0) {
             return mappingCache.get(livingEntity);
         }
         int[] infoNotScaled = new int[4];
         infoNotScaled[0] = info.getPermWarp();
         infoNotScaled[1] = info.getStickyWarp();
         infoNotScaled[2] = info.getTempWarp();
-        infoNotScaled[3] = Math.clamp(100-infoNotScaled[0]-infoNotScaled[1]-infoNotScaled[2],0,100);
-        int total = infoNotScaled[0]+infoNotScaled[1]+infoNotScaled[2]+infoNotScaled[3];
-        double[] allScaledDouble = {infoNotScaled[0]*8./total,infoNotScaled[1]*8./total,infoNotScaled[2]*8./total,infoNotScaled[3]*8./total};
+        infoNotScaled[3] = Math.clamp(100 - infoNotScaled[0] - infoNotScaled[1] - infoNotScaled[2], 0, 100);
+        int total = infoNotScaled[0] + infoNotScaled[1] + infoNotScaled[2] + infoNotScaled[3];
+        double[] allScaledDouble = {infoNotScaled[0] * 8. / total, infoNotScaled[1] * 8. / total, infoNotScaled[2] * 8. / total, infoNotScaled[3] * 8. / total};
 
         int[] totalScaled = new int[4];
         double maxReminder = -1;
         int maxReminderIndex = -1;
-        for(int i=0;i<4;i++){
-            totalScaled[i] = (int)allScaledDouble[i];
-            double remaining = allScaledDouble[i]-totalScaled[i];
-            if(remaining > maxReminder){
+        for (int i = 0; i < 4; i++) {
+            totalScaled[i] = (int) allScaledDouble[i];
+            double remaining = allScaledDouble[i] - totalScaled[i];
+            if (remaining > maxReminder) {
                 maxReminder = remaining;
                 maxReminderIndex = i;
             }
         }
-        if (maxReminderIndex != -1){
+        if (maxReminderIndex != -1) {
             totalScaled[maxReminderIndex] += 1;
         }
         int resultIndex = arrayTo165Index(totalScaled);
-        mappingCache.put(livingEntity,resultIndex);
+        mappingCache.put(livingEntity, resultIndex);
         return resultIndex;
     }
+
     private static int arrayTo165Index(int[] arr) {
         // 假设 arr 长度为 4 且总和为 8
         int a = arr[0];

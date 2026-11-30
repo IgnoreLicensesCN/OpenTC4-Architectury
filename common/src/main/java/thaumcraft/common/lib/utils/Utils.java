@@ -14,6 +14,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -34,7 +35,7 @@ public class Utils {
 //    public static HashMap<WorldCoordinates, Long> effectBuffer = new HashMap<>();
     public static Map<Level,Cache<BlockPos,Boolean>> effectBuffer = new MapMaker().weakKeys().makeMap();
 
-    public static int getFirstUncoveredY(Level world, int x, int z) {
+    public static int getFirstUncoveredY(BlockGetter world, int x, int z) {
         int y = Math.max(5, world.getMinBuildHeight());
 
         while (y + 1 < world.getMaxBuildHeight() &&

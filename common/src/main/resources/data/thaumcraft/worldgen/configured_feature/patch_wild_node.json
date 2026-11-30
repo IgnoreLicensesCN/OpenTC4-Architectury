@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "aura_gen": true
+  }
+}

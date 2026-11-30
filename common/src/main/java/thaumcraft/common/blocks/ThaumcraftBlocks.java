@@ -1717,6 +1717,9 @@ public class ThaumcraftBlocks {
         public static final TagKey<Block> ELDRITCH_BLOCK = TagKey.create(
                 Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "eldritch_block")
         );//for maze generation
+        public static final TagKey<Block> OBSIDIAN_TOTEM_CAN_GENERATE_ON = TagKey.create(
+                Registries.BLOCK,new ResourceLocation(Thaumcraft.MOD_ID, "obsidian_totem_can_generate_on")
+        );
     }
 
     //rotation:

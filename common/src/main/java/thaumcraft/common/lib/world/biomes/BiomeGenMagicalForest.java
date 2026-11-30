@@ -1,5 +1,6 @@
 package thaumcraft.common.lib.world.biomes;
 
+import com.linearity.colorannotation.annotation.RGBColor;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
@@ -29,140 +30,147 @@ import thaumcraft.common.lib.world.registries.ThaumcraftWorldGen;
 
 import java.util.List;
 
+@Deprecated(forRemoval = true)
 public class BiomeGenMagicalForest /*extends BiomeGenBase*/ {
 
-   public static final TreeConfiguration USELESS_TREE_CONFIGURATION = new TreeConfiguration.TreeConfigurationBuilder(
-           BlockStateProvider.simple(Blocks.BIRCH_LOG),
-           new StraightTrunkPlacer(5, 2, 0),
-           BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
-           new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-           new TwoLayersFeatureSize(1, 0, 1)//dont read it it's not useful
-   ).build();
-
-   public static class RandomTreeSelectorFeature extends Feature<TreeConfiguration> {
-
-      private final Holder<PlacedFeature> silverwoodFeature;
-      private final Holder<PlacedFeature> greatwoodFeature;
-      private final Holder<PlacedFeature> defaultBigTreeFeature;
-
-      public RandomTreeSelectorFeature(
-              Codec<TreeConfiguration> codec,
-              Holder<PlacedFeature> silverwoodFeature,
-              Holder<PlacedFeature> greatwoodFeature,
-              Holder<PlacedFeature> defaultBigTreeFeature) {
-         super(codec);
-         this.silverwoodFeature = silverwoodFeature;
-         this.greatwoodFeature = greatwoodFeature;
-         this.defaultBigTreeFeature = defaultBigTreeFeature;
-      }
-
-      @Override
-      public boolean place(FeaturePlaceContext<TreeConfiguration> context) {
-         var level = context.level();
-         RandomSource random = context.random();
-         boolean placed = false;
-
-         // 模拟旧逻辑概率
-         if (random.nextInt(14) == 0) {
-            placed = silverwoodFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
-         } else if (random.nextInt(10) == 0) {
-            placed = greatwoodFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
-         } else {
-            placed = defaultBigTreeFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
-         }
-
-         return placed;
-      }
-   }
-
-   public static int waterColor = 0x4C9ABF;
-   public static int foliageColor = Config.blueBiome ? 0x7851246 : 0x6750149;
-   public static int grassColor = Config.blueBiome ? 0x6728396 : 0x5635969;
-   public static int skyColor = 0x88CCFF;
-
-   public static Biome createMagicalForest() {
-      // 生物生成
-      MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
-      spawns.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 2, 1, 3));
-      spawns.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.HORSE, 2, 1, 3));
-      spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.WITCH, 3, 1, 1));
-      spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 3, 1, 1));
-      if (Config.spawnPech) {
-         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ThaumcraftEntities.PECH, 10, 1, 2));
-      }
-      if (Config.spawnWisp) {
-         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ThaumcraftEntities.WISP, 10, 1, 2));
-      }
-
-      // 地形生成
-      BiomeGenerationSettings.PlainBuilder generation = new BiomeGenerationSettings.PlainBuilder();
-      {
-         //TODO:Woods and flowers(silverwood finished)
-
-
-         //suddenly...trees
-         PlacedFeature randomPlacedTrees = getPlaceRandomTreeFeature();
-         generation.addFeature(
-                 GenerationStep.Decoration.VEGETAL_DECORATION.ordinal(),
-                 Holder.direct(randomPlacedTrees));
-
-
-         // 构建 Biome
-      }
-      return new Biome.BiomeBuilder()
-              .temperature(0.7F)
-              .downfall(0.6F)
-              .specialEffects(
-                      new BiomeSpecialEffects.Builder()
-                              .waterColor(waterColor)
-                              .foliageColorOverride(foliageColor)
-                              .grassColorOverride(grassColor)
-                              .skyColor(skyColor)
-                              .build()
-              )
-              .mobSpawnSettings(spawns.build())
-              .generationSettings(generation.build())
-
-              .build();
-   }
-
-   private static @NotNull PlacedFeature getPlaceRandomTreeFeature() {
-      Holder<ConfiguredFeature<?, ?>> silverTreeHolder = Holder.direct(
-              ThaumcraftWorldGen.Configureds.SILVERWOOD_GENERATED_CONFIGURED());
-      PlacedFeature silverTreePlaced = new PlacedFeature(
-              silverTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
-      Holder<ConfiguredFeature<?, ?>> greatTreeHolder = Holder.direct(
-              ThaumcraftWorldGen.Configureds.GREATWOOD_GENERATED_CONFIGURED());
-      PlacedFeature greatTreePlaced = new PlacedFeature(
-              greatTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
-
-      ConfiguredFeature<?,?> bigMagicTreeConfigured = new ConfiguredFeature<>(
-              new BigMagicTreeFeature(),
-              USELESS_TREE_CONFIGURATION
-      );
-      PlacedFeature bigMagicTreePlaced = new PlacedFeature(
-              Holder.direct(bigMagicTreeConfigured),
-              List.of(RarityFilter.onAverageOnceEvery(1))
-      );
-
-      var configuredRandomTree = new ConfiguredFeature<>(
-              new RandomTreeSelectorFeature(
-                      TreeConfiguration.CODEC,
-                      Holder.direct(silverTreePlaced),
-                      Holder.direct(greatTreePlaced),
-                      Holder.direct(bigMagicTreePlaced))
-              ,
-              USELESS_TREE_CONFIGURATION
-      );
-      Holder<ConfiguredFeature<?, ?>> randomTreeFeatureHolder = Holder.direct(configuredRandomTree);
-       return new PlacedFeature(
-               randomTreeFeatureHolder, List.of(
-               CountPlacement.of(2),
-               InSquarePlacement.spread(),
-               HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE)
-       )
-       );
-   }
+//    public static final TreeConfiguration USELESS_TREE_CONFIGURATION = new TreeConfiguration.TreeConfigurationBuilder(
+//            BlockStateProvider.simple(Blocks.BIRCH_LOG),
+//            new StraightTrunkPlacer(5, 2, 0),
+//            BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
+//            new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+//            new TwoLayersFeatureSize(1, 0, 1)//dont read it it's not useful
+//    ).build();
+//
+//    public static class RandomTreeSelectorFeature extends Feature<TreeConfiguration> {
+//
+//        private final Holder<PlacedFeature> silverwoodFeature;
+//        private final Holder<PlacedFeature> greatwoodFeature;
+//        private final Holder<PlacedFeature> defaultBigTreeFeature;
+//
+//        public RandomTreeSelectorFeature(
+//                Codec<TreeConfiguration> codec,
+//                Holder<PlacedFeature> silverwoodFeature,
+//                Holder<PlacedFeature> greatwoodFeature,
+//                Holder<PlacedFeature> defaultBigTreeFeature) {
+//            super(codec);
+//            this.silverwoodFeature = silverwoodFeature;
+//            this.greatwoodFeature = greatwoodFeature;
+//            this.defaultBigTreeFeature = defaultBigTreeFeature;
+//        }
+//
+//        @Override
+//        public boolean place(FeaturePlaceContext<TreeConfiguration> context) {
+//            var level = context.level();
+//            RandomSource random = context.random();
+//            boolean placed = false;
+//
+//            // 模拟旧逻辑概率
+//            if (random.nextInt(14) == 0) {
+//                placed = silverwoodFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
+//            } else if (random.nextInt(10) == 0) {
+//                placed = greatwoodFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
+//            } else {
+//                placed = defaultBigTreeFeature.value().place(level, context.chunkGenerator(), context.random(), context.origin());
+//            }
+//
+//            return placed;
+//        }
+//    }
+//
+//    public static @RGBColor int waterColor = 5020351;
+//    public static @RGBColor int foliageColor = Config.blueBiome ? 7851246 : 6750149;
+//    public static @RGBColor int grassColor = Config.blueBiome ? 6728396 : 5635969;
+//    public static @RGBColor int skyColor = 8965375;
+//
+//    public static Biome createMagicalForest() {
+//        // 生物生成
+//        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+//        spawns.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 2, 1, 3));
+//        spawns.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.HORSE, 2, 1, 3));
+//        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.WITCH, 3, 1, 1));
+//        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 3, 1, 1));
+//        if (Config.spawnPech) {
+//            spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ThaumcraftEntities.PECH, 10, 1, 2));
+//        }
+//        if (Config.spawnWisp) {
+//            spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ThaumcraftEntities.WISP, 10, 1, 2));
+//        }
+//
+//        // 地形生成
+//        BiomeGenerationSettings.PlainBuilder generation = new BiomeGenerationSettings.PlainBuilder();
+//        {
+//            //TODO:Woods and flowers(silverwood finished)
+//
+//
+//            //suddenly...trees
+//            PlacedFeature randomPlacedTrees = getPlaceRandomTreeFeature();
+//            generation.addFeature(
+//                    GenerationStep.Decoration.VEGETAL_DECORATION.ordinal(),
+//                    Holder.direct(randomPlacedTrees));
+//
+//
+//            // 构建 Biome
+//        }
+//        return new Biome.BiomeBuilder()
+//                .temperature(0.7F)
+//                .downfall(0.6F)
+//                .specialEffects(
+//                        new BiomeSpecialEffects.Builder()
+//                                .waterColor(waterColor)
+//                                .foliageColorOverride(foliageColor)
+//                                .grassColorOverride(grassColor)
+//                                .skyColor(skyColor)
+//                                .build()
+//                )
+//                .mobSpawnSettings(spawns.build())
+//                .generationSettings(generation.build())
+//
+//                .build();
+//    }
+//
+//    @Deprecated(forRemoval = true,since = "use biome datapack")
+//    private static @NotNull PlacedFeature getPlaceRandomTreeFeature() {
+//        Holder<ConfiguredFeature<?, ?>> silverTreeHolder = Holder.direct(
+//                ThaumcraftWorldGen.Configureds.SILVERWOOD_CONFIGURED());
+//        PlacedFeature silverTreePlaced = new PlacedFeature(
+//                silverTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
+//        Holder<ConfiguredFeature<?, ?>> greatTreeHolder = Holder.direct(
+//                ThaumcraftWorldGen.Configureds.GREATWOOD_CONFIGURED()
+//        );
+//        PlacedFeature greatTreePlaced = new PlacedFeature(
+//                greatTreeHolder, List.of(RarityFilter.onAverageOnceEvery(1)));
+//        Holder<ConfiguredFeature<?, ?>> bigOak = Holder.direct(
+//                ThaumcraftWorldGen.Configureds.BIG_OAK_CONFIGURED()
+//        );
+//        PlacedFeature bigMagicTreePlaced = new PlacedFeature(
+//                bigOak,
+//                List.of(RarityFilter.onAverageOnceEvery(1))
+//        );
+//
+//        ConfiguredFeature<?, ?> bigMagicTreeConfigured = new ConfiguredFeature<>(
+//                new BigMagicTreeFeature(),
+//                USELESS_TREE_CONFIGURATION
+//        );
+//
+//        var configuredRandomTree = new ConfiguredFeature<>(
+//                new RandomTreeSelectorFeature(
+//                        TreeConfiguration.CODEC,
+//                        Holder.direct(silverTreePlaced),
+//                        Holder.direct(greatTreePlaced),
+//                        Holder.direct(bigMagicTreePlaced)
+//                )
+//                ,
+//                USELESS_TREE_CONFIGURATION
+//        );
+//        Holder<ConfiguredFeature<?, ?>> randomTreeFeatureHolder = Holder.direct(configuredRandomTree);
+//        return new PlacedFeature(
+//                randomTreeFeatureHolder, List.of(
+//                CountPlacement.of(2),
+//                InSquarePlacement.spread(),
+//                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE)
+//        )
+//        );
+//    }
 //   protected WorldGenBigMagicTree bigTree = new WorldGenBigMagicTree(false);
 //   private static final WorldGenBlockBlob blobs;
 //

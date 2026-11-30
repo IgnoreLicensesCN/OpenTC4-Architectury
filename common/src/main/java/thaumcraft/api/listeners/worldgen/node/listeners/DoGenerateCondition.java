@@ -2,6 +2,7 @@ package thaumcraft.api.listeners.worldgen.node.listeners;
 
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 public abstract class DoGenerateCondition implements Comparable<DoGenerateCondition> {
     public final int priority;
@@ -22,5 +23,5 @@ public abstract class DoGenerateCondition implements Comparable<DoGenerateCondit
      * @param newGen
      * @return
      */
-    public abstract boolean check(Level world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen);
+    public abstract boolean check(LevelAccessor world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen);
 }

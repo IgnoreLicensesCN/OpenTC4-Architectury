@@ -1,7 +1,10 @@
 package thaumcraft.api.listeners.worldgen.node.listeners;
 
+import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.PickNodeCoordinateContext;
 
 
@@ -16,6 +19,6 @@ public abstract class PickNodeCoordinatesListener implements Comparable<PickNode
         this.priority = priority;
     }
 
-    public abstract PickNodeCoordinateContext[] pickNodeCoordinates(Level world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen);
+    public abstract PickNodeCoordinateContext[] pickNodeCoordinates(LevelAccessor world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen, ClassToInstanceMap<NodeGenContext> contexts);
 
 }

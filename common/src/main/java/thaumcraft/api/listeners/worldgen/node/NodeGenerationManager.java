@@ -1,9 +1,11 @@
 package thaumcraft.api.listeners.worldgen.node;
 
+import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import thaumcraft.api.aspects.*;
 import thaumcraft.api.aspects.aspectlists.AspectList;
@@ -53,28 +55,49 @@ public class NodeGenerationManager {
     /**
      * will be called when generating nodes
      */
-    public static boolean generateWildNodes(Level world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen) {
+    public static boolean generateWildNodes(WorldGenLevel world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen, ClassToInstanceMap<NodeGenContext> contexts) {
+
+        List<PickNodeCoordinateContext> expectingNodeLocations = new ArrayList<>();
+        if (!checkGenerationConditions(world, random, chunkX, chunkZ, auraGen, newGen, contexts, expectingNodeLocations)) {
+            return false;
+        }
+
+        for (PickNodeCoordinateContext node : expectingNodeLocations) {
+            createRandomNodeAt(world, node.pos, random, node.contexts);
+        }
+        return true;
+
+    }
+    public static boolean generateWildNodes(Level world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen, ClassToInstanceMap<NodeGenContext> contexts) {
+
+        List<PickNodeCoordinateContext> expectingNodeLocations = new ArrayList<>();
+        if (!checkGenerationConditions(world, random, chunkX, chunkZ, auraGen, newGen, contexts, expectingNodeLocations)) {
+            return false;
+        }
+        for (PickNodeCoordinateContext node : expectingNodeLocations) {
+            createRandomNodeAt(world, node.pos, random, node.contexts);
+        }
+        return true;
+
+    }
+
+    private static boolean checkGenerationConditions(LevelAccessor world, RandomSource random, int chunkX, int chunkZ, boolean auraGen, boolean newGen, ClassToInstanceMap<NodeGenContext> contexts, List<PickNodeCoordinateContext> expectingNodeLocations) {
         for (DoGenerateCondition condition : doGenerateConditionsManager.getListeners()) {
             if (!condition.check(world, random, chunkX, chunkZ, auraGen, newGen)) {
                 return false;
             }
         }
 
-        List<PickNodeCoordinateContext> expectingNodeLocations = new ArrayList<>();
         for (PickNodeCoordinatesListener listener : pickNodeCoordinatesListenerManager.getListeners()) {
-            expectingNodeLocations.addAll(Arrays.asList(listener.pickNodeCoordinates(world, random, chunkX, chunkZ, auraGen, newGen)));
+            expectingNodeLocations.addAll(Arrays.asList(listener.pickNodeCoordinates(world, random, chunkX, chunkZ, auraGen, newGen, contexts)));
         }
 
         if (expectingNodeLocations.isEmpty()) {
             return false;
-        } else {
-            for (PickNodeCoordinateContext node : expectingNodeLocations) {
-                createRandomNodeAt(world, node.pos, random, node.silverwood, node.eerie, node.small);
-            }
-            return true;
         }
-
+        return true;
     }
+
     public static void tryInitAspects(){
         if (basicAspects.isEmpty()) {
             for (Aspect as : Aspects.ALL_ASPECTS.values()) {
@@ -86,41 +109,41 @@ public class NodeGenerationManager {
             }
         }
     }
-    public static void createRandomNodeAt(Level world, BlockPos pos, RandomSource random, boolean silverwood, boolean eerie, boolean small) {
+    public static void createRandomNodeAt(Level world, BlockPos pos, RandomSource random, ClassToInstanceMap<NodeGenContext> contexts) {
         tryInitAspects();
         NodeType type = NodeType.NORMAL;
         for (NodeTypePicker picker : nodeTypePickerManager.getListeners()) {
-            type = picker.onPickingNodeType(world, pos, random, silverwood, eerie, small, type);
+            type = picker.onPickingNodeType(world, pos, random, contexts, type);
         }
 
         NodeModifier modifier = null;
         for (NodeModifierPicker picker : nodeModifierPickerManager.getListeners()) {
-            modifier = picker.onPickingNodeModifier(world, pos, random, silverwood, eerie, small, modifier);
+            modifier = picker.onPickingNodeModifier(world, pos, random, contexts, modifier);
         }
 
         AspectList<Aspect> nodeAspects = new LinkedHashAspectList<>();
         for (NodeAspectGenerator generator : nodeAspectGeneratorManager.getListeners()) {
-            nodeAspects = generator.getNodeAspects(world, pos, random, silverwood, eerie, small,nodeAspects, type,modifier);
+            nodeAspects = generator.getNodeAspects(world, pos, random, contexts,nodeAspects, type,modifier);
         }
 
         createNodeAt(world,new CreateNodeContext(type,modifier,pos,nodeAspects));
     }
 
-    public static void createRandomNodeAt(WorldGenLevel world, BlockPos pos, RandomSource random, boolean silverwood, boolean eerie, boolean small) {
+    public static void createRandomNodeAt(WorldGenLevel world, BlockPos pos, RandomSource random, ClassToInstanceMap<NodeGenContext> contexts) {
         tryInitAspects();
         NodeType type = NodeType.NORMAL;
         for (NodeTypePicker picker : nodeTypePickerManager.getListeners()) {
-            type = picker.onPickingNodeType(world, pos, random, silverwood, eerie, small, type);
+            type = picker.onPickingNodeType(world, pos, random, contexts, type);
         }
 
         NodeModifier modifier = null;
         for (NodeModifierPicker picker : nodeModifierPickerManager.getListeners()) {
-            modifier = picker.onPickingNodeModifier(world, pos, random, silverwood, eerie, small, modifier);
+            modifier = picker.onPickingNodeModifier(world, pos, random, contexts, modifier);
         }
 
         AspectList<Aspect>nodeAspects = new LinkedHashAspectList<>();
         for (NodeAspectGenerator generator : nodeAspectGeneratorManager.getListeners()) {
-            nodeAspects = generator.getNodeAspects(world, pos, random, silverwood, eerie, small,nodeAspects, type,modifier);
+            nodeAspects = generator.getNodeAspects(world, pos, random, contexts,nodeAspects, type,modifier);
         }
 
         createNodeAt(world,new CreateNodeContext(type,modifier,pos,nodeAspects));

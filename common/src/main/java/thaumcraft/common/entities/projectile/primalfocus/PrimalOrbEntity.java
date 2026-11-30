@@ -1,5 +1,7 @@
 package thaumcraft.common.entities.projectile.primalfocus;
 
+import com.google.common.collect.ClassToInstanceMap;
+import com.google.common.collect.MutableClassToInstanceMap;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -9,12 +11,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.NodeGenerationManager;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.lib.world.biomes.BiomeUtils;
 
 import java.util.Comparator;
+import java.util.IdentityHashMap;
 
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.LIVING_TEST;
 
@@ -152,9 +156,9 @@ public class PrimalOrbEntity extends ThrowableProjectile {
                 if (random.nextBoolean()) {
                     this.taintSplosion();
                 } else {
-                    NodeGenerationManager.createRandomNodeAt(
-                            level,blockPosition(),random,false,false,true
-                    );
+                    ClassToInstanceMap<NodeGenContext> ctx = MutableClassToInstanceMap.create(new IdentityHashMap<>());
+                    ctx.putInstance(NodeGenContext.DefaultNodeGenContext.class,NodeGenContext.DefaultNodeGenContext.SMALL);
+                    NodeGenerationManager.createRandomNodeAt(level,blockPosition(),random, ctx);
                 }
             }
 

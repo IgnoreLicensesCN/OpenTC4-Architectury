@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.world.feature;
 
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -19,17 +20,19 @@ import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.lib.utils.BlockUtils;
+import thaumcraft.common.lib.world.feature.configuration.GreatwoodTreeConfiguration;
 
 import java.util.Arrays;
 
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_SAPLING;
 
+//TODO:[maybe wont finished]clean up
 //okay i'm lack of algorithm so WTF is this azanor?--ignoreLicensesCN
-public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
+public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
     private static final BlockState logFaceY = ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
     private static final BlockState logFaceX = ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
     private static final BlockState logFaceZ = ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
@@ -42,7 +45,6 @@ public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
     private static final int trunkSize = 2;
     private static final int heightLimit = 11;
     private static final int leafDistanceLimit = 4;
-    private final boolean disableSpiders;
     static class PlaceContext {
 
         int heightLimit = 0;
@@ -52,9 +54,11 @@ public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
         final int[] basePos = new int[]{0, 0, 0};// 树基座坐标[x, y, z]
     }
 
-    public GreatwoodTreeFeature(boolean disableSpiders) {
-        super(TreeConfiguration.CODEC);
-        this.disableSpiders = disableSpiders;
+    public GreatwoodTreeFeature(Codec<GreatwoodTreeConfiguration> codec) {
+        super(codec);
+    }
+    public GreatwoodTreeFeature() {
+        this(GreatwoodTreeConfiguration.CODEC);
     }
     void generateLeafNodeList(PlaceContext placeContext,WorldGenLevel level, RandomSource randomSource) {
 
@@ -363,7 +367,7 @@ public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
 
         try {
             var pos = new BlockPos(placeContext.basePos[0] + x, placeContext.basePos[1], placeContext.basePos[2] + z);
-            boolean isSoil = Blocks.OAK_SAPLING.canSurvive(Blocks.OAK_SAPLING.defaultBlockState(), level, pos);
+            boolean isSoil = GREATWOOD_SAPLING().canSurvive(GREATWOOD_SAPLING().defaultBlockState(), level, pos);
             if (!isSoil) {
                 return false;
             } else {
@@ -394,7 +398,7 @@ public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
     //   - 撒蜘蛛网
     //   - 放战利品箱子
     @Override
-    public boolean place(FeaturePlaceContext<TreeConfiguration> featurePlaceContext) {
+    public boolean place(FeaturePlaceContext<GreatwoodTreeConfiguration> featurePlaceContext) {
         var worldGenLevel = featurePlaceContext.level();
         var trueLevel = worldGenLevel.getLevel();
         var random = featurePlaceContext.random();
@@ -403,11 +407,12 @@ public class GreatwoodTreeFeature extends Feature<TreeConfiguration> {
         var originY = pos.getY();
         var originZ = pos.getZ();
         var placeContext = new PlaceContext();
+        boolean generateSpawner = featurePlaceContext.config().canGenerateSpawner;
         placeContext.basePos[0] = pos.getX();
         placeContext.basePos[1] = pos.getY();
         placeContext.basePos[2] = pos.getZ();
 
-        boolean spiders = !disableSpiders && (random.nextInt(8) == 0);
+        boolean spiders = generateSpawner && (random.nextInt(8) == 0);
 
         if (placeContext.heightLimit == 0) {
             placeContext.heightLimit = placeContext.heightLimit + random.nextInt(placeContext.heightLimit);

@@ -1,18 +1,15 @@
 package thaumcraft.api.listeners.worldgen.node;
 
+import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.core.BlockPos;
 
 public class PickNodeCoordinateContext {
-    public PickNodeCoordinateContext(BlockPos pos, boolean silverwood, boolean eerie, boolean small) {
+    public PickNodeCoordinateContext(BlockPos pos,ClassToInstanceMap<NodeGenContext> contexts) {
         this.pos = pos;
-        this.silverwood = silverwood;
-        this.eerie = eerie;
-        this.small = small;
+        this.contexts = contexts;
     }
 
-    public BlockPos pos;
-    public boolean silverwood;
-    public boolean eerie;
-    public boolean small;
+    public final BlockPos pos;
+    public final ClassToInstanceMap<NodeGenContext> contexts;
 
 }

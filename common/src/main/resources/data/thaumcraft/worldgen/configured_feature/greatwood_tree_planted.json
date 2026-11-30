@@ -1,0 +1,6 @@
+{
+  "type": "thaumcraft:greatwood_tree_planted_feature",
+  "config": {
+    "can_generate_spawner": false
+  }
+}

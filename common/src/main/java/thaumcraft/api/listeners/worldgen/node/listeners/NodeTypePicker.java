@@ -1,10 +1,12 @@
 package thaumcraft.api.listeners.worldgen.node.listeners;
 
+import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
+import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.nodes.NodeType;
 
 import org.jetbrains.annotations.Nullable;
@@ -27,33 +29,27 @@ public abstract class NodeTypePicker implements Comparable<NodeTypePicker> {
             WorldGenLevel world,
             BlockPos pos,
             RandomSource random,
-            boolean silverwood,
-            boolean eerie,
-            boolean small,
+            ClassToInstanceMap<NodeGenContext> contexts,
             @Nullable NodeType previous
     ){
-        return onPickingNodeType((LevelAccessor)world, pos, random, silverwood, eerie, small, previous);
+        return onPickingNodeType((LevelAccessor)world, pos, random, contexts, previous);
     };
     //when not in world-gen period(like planting a silver tree)
     public NodeType onPickingNodeType(
             Level world,
             BlockPos pos,
             RandomSource random,
-            boolean silverwood,
-            boolean eerie,
-            boolean small,
+            ClassToInstanceMap<NodeGenContext> contexts,
             @Nullable NodeType previous
     ){
-        return onPickingNodeType((LevelAccessor)world, pos, random, silverwood, eerie, small, previous);
-    };
+        return onPickingNodeType((LevelAccessor)world, pos, random, contexts, previous);
+    }
     //for any situation
     public abstract NodeType onPickingNodeType(
             LevelAccessor world,
             BlockPos pos,
             RandomSource random,
-            boolean silverwood,
-            boolean eerie,
-            boolean small,
+            ClassToInstanceMap<NodeGenContext> contexts,
             @Nullable NodeType previous
     );
 }
