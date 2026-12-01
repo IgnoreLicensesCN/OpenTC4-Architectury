@@ -344,7 +344,7 @@ public class ResearchManager {
 //        if (completeResearchUnsaved(player, key)) {
 //            int warp;
 //            var research = ResearchItem.getResearch(key);
-//            if (research instanceof IResearchWarpOwner warpOwner){
+//            if (research instanceof IWarpOwnerResearch warpOwner){
 //                warp = warpOwner.getWarp();
 //                addKindsOfWarps(player, warp);
 //            }

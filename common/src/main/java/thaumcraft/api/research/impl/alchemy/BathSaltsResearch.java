@@ -10,13 +10,13 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedResearch;
 import thaumcraft.api.research.interfaces.IStringBasedSingleResearchClueOwner;
-import thaumcraft.api.research.interfaces.IThemedAspectOwner;
+import thaumcraft.api.research.interfaces.IThemedAspectOwnerResearch;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 public class BathSaltsResearch
         extends ResearchNoteUnlockedResearch
-        implements IStringBasedSingleResearchClueOwner, IThemedAspectOwner {
+        implements IStringBasedSingleResearchClueOwner, IThemedAspectOwnerResearch {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "bath_salts");
     public BathSaltsResearch() {
         super(ID,2);

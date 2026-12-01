@@ -18,7 +18,7 @@ import java.util.List;
 public class FocusPrimalResearch
         extends ResearchNoteUnlockedResearchWithParentsAndWarp
         implements
-        IThemedAspectOwner,
+        IThemedAspectOwnerResearch,
         IResearchNoteCopyable,
         IStringBasedSingleResearchClueOwner {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"primal_focus");

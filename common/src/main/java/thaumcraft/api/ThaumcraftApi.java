@@ -12,7 +12,7 @@ import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.research.*;
 import thaumcraft.api.research.client.ResearchCategory;
 import thaumcraft.api.research.client.ResearchPage;
-import thaumcraft.api.research.interfaces.IResearchWarpOwner;
+import thaumcraft.api.research.interfaces.IWarpOwnerResearch;
 import thaumcraft.api.research.scan.IScanEventHandler;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import thaumcraft.common.lootbag.ThaumcraftLootBags;
@@ -272,7 +272,7 @@ public class ThaumcraftApi {
     @Deprecated(forRemoval = true)
     public static int getResearchWarp(ResearchItemResourceLocation in) {
         var research = ResearchItem.getResearch(in);
-        if (!(research instanceof IResearchWarpOwner warpOwner)){
+        if (!(research instanceof IWarpOwnerResearch warpOwner)){
             return 0;
         }
         return warpOwner.getWarp();

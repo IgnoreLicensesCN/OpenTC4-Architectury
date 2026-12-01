@@ -1,5 +1,5 @@
 package thaumcraft.api.research.interfaces;
 
-public interface IResearchWarpOwner {
+public interface IWarpOwnerResearch {
     int getWarp();
 }

@@ -10,7 +10,7 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspect.IResearchConnectableToOtherAspect;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchNoteCreatableResearch;
-import thaumcraft.api.research.interfaces.IThemedAspectOwner;
+import thaumcraft.api.research.interfaces.IThemedAspectOwnerResearch;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import thaumcraft.common.lib.utils.HexCoord;
@@ -39,7 +39,7 @@ public class ResearchNoteData {
         var stack = ThaumcraftItemInstances.RESEARCH_NOTE().getDefaultInstance();
         var researchKey = researchItem.key;
         Aspect researchThemedAspect = Aspects.EMPTY;
-        if (researchItem instanceof IThemedAspectOwner themedAspectOwner){
+        if (researchItem instanceof IThemedAspectOwnerResearch themedAspectOwner){
             researchThemedAspect = themedAspectOwner.getResearchThemedAspect();
         }
 

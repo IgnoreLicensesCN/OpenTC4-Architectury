@@ -36,9 +36,8 @@ public class CrimsonRitesItem extends Item {
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
 
         if (!level.isClientSide) {
-            ThaumcraftResearches.CRIMSON.completeResearchFor(player);
-            return new InteractionResultHolder<>(InteractionResult.SUCCESS, new ItemStack(this));
+            ThaumcraftResearches.CRIMSON.completeResearchFor(player);;
         }
-        return new  InteractionResultHolder<>(InteractionResult.CONSUME, new ItemStack(this));
+        return InteractionResultHolder.sidedSuccess(player.getItemInHand(interactionHand), level.isClientSide());
     }
 }

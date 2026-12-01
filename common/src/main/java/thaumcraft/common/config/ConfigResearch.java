@@ -96,8 +96,11 @@ public class ConfigResearch {
                  Aspects.TOOL, 3).addAll(Aspects.AURA, 3), 5, 1, 1, new ItemStack(ConfigItems.itemWandCap, 1, 4))).setPages(new ResearchPage("tc.research_page.CAP_silver.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapSilverInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapSilver"))).setConcealed().setParents("CAP_gold", "INFUSION").registerResearchItem();
       }
 
-      (new ResearchItem("ROD_wood")).setAutoUnlock().registerResearchItem();
-      (new ResearchItem("ROD_greatwood", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.TREE, 6).addAll(
+      (new ResearchItem("ROD_wood"))
+              .setAutoUnlock().registerResearchItem();
+      (new ResearchItem("ROD_greatwood", "THAUMATURGY",
+              (new LinkedHashAspectList<>())
+                      .addAll(Aspects.TOOL, 3).addAll(Aspects.TREE, 6).addAll(
               Aspects.MAGIC, 3), -5, 2, 1, new ItemStack(ConfigItems.itemWandRod, 1, 0))).setPages(new ResearchPage("tc.research_page.ROD_greatwood.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodGreatwood"))).setParents("BASICTHAUMATURGY").registerResearchItem();
       (new ResearchItem("ROD_reed", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.AIR, 6).addAll(
               Aspects.PLANT, 3).addAll(
@@ -553,45 +556,153 @@ public class ConfigResearch {
    }
 
    private static void initBasicResearch() {
-      (new ResearchItem("ASPECTS", "BASICS", new LinkedHashAspectList<>(), 0, 0, 0, new ResourceLocation("thaumcraft", "textures/misc/r_aspects.png"))).setPages(new ResearchPage("tc.research_page.ASPECTS.1"), new ResearchPage("tc.research_page.ASPECTS.2"), new ResearchPage("tc.research_page.ASPECTS.3")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("PECH", "BASICS", new LinkedHashAspectList<>(), -4, -4, 0, new ResourceLocation("thaumcraft", "textures/misc/r_pech.png"))).setPages(new ResearchPage("tc.research_page.PECH.1"), new ResearchPage("tc.research_page.PECH.2")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("NODES", "BASICS", new LinkedHashAspectList<>(), -2, 0, 0, new ResourceLocation("thaumcraft", "textures/misc/r_nodes.png"))).setPages(new ResearchPage("tc.research_page.NODES.1"), new ResearchPage("tc.research_page.NODES.2"), new ResearchPage("tc.research_page.NODES.3")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("WARP", "BASICS", new LinkedHashAspectList<>(), 0, 2, 0, new ResourceLocation("thaumcraft", "textures/misc/r_warp.png"))).setPages(new ResearchPage("tc.research_page.WARP.1"), new ResearchPage("tc.research_page.WARP.2"), new ResearchPage("tc.research_page.WARP.3")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("RESEARCH", "BASICS", new LinkedHashAspectList<>(), 2, 0, 0, new ItemStack(ConfigItems.itemInkwell))).setPages(new ResearchPage("tc.research_page.RESEARCH.1"), new ResearchPage("tc.research_page.RESEARCH.2"), new ResearchPage((IRecipe)recipes.get("Thaumometer")), new ResearchPage("tc.research_page.RESEARCH.3"), new ResearchPage("tc.research_page.RESEARCH.4"), new ResearchPage((IRecipe)recipes.get("Scribe1")), new ResearchPage((IRecipe)recipes.get("Scribe2")), new ResearchPage((IRecipe)recipes.get("Scribe3")), new ResearchPage("tc.research_page.RESEARCH.5"), new ResearchPage("tc.research_page.RESEARCH.6"), new ResearchPage("tc.research_page.RESEARCH.7"), new ResearchPage("tc.research_page.RESEARCH.8"), new ResearchPage("tc.research_page.RESEARCH.9"), new ResearchPage("tc.research_page.RESEARCH.10"), new ResearchPage("tc.research_page.RESEARCH.11"), new ResearchPage("tc.research_page.RESEARCH.12")).setAutoUnlock().setStub().setRound().registerResearchItem();
-      (new ResearchItem("KNOWFRAG", "BASICS", new LinkedHashAspectList<>(), 3, -2, 0, new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT()))).setPages(new ResearchPage("tc.research_page.KNOWFRAG.1"), new ResearchPage((IRecipe)recipes.get("KnowFrag"))).setStub().setRound().setAutoUnlock().setParents("RESEARCH").registerResearchItem();
-      (new ResearchItem("THAUMONOMICON", "BASICS", new LinkedHashAspectList<>(), 1, -2, 0, new ItemStack(ConfigItems.itemThaumonomicon))).setPages(new ResearchPage("tc.research_page.THAUMONOMICON.1"), new ResearchPage((List)recipes.get("Thaumonomicon"))).setAutoUnlock().setStub().setRound().setParents("RESEARCH").registerResearchItem();
-      ArrayList<IRecipe> rc = new ArrayList<>();
+//      (new ResearchItem("ASPECTS", "BASICS",
+//              new LinkedHashAspectList<>(),
+//              0, 0, 0,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_aspects.png")))
+//              .setPages(new ResearchPage("tc.research_page.ASPECTS.1"),
+//                      new ResearchPage("tc.research_page.ASPECTS.2"),
+//                      new ResearchPage("tc.research_page.ASPECTS.3"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("PECH", "BASICS",
+//              new LinkedHashAspectList<>(), -4, -4, 0,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_pech.png")))
+//              .setPages(new ResearchPage("tc.research_page.PECH.1"),
+//                      new ResearchPage("tc.research_page.PECH.2"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("NODES", "BASICS",
+//              new LinkedHashAspectList<>(), -2, 0, 0,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_nodes.png")))
+//              .setPages(new ResearchPage("tc.research_page.NODES.1"),
+//                      new ResearchPage("tc.research_page.NODES.2"),
+//                      new ResearchPage("tc.research_page.NODES.3"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem(
+//              "WARP", "BASICS",
+//              new LinkedHashAspectList<>(), 0, 2, 0,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_warp.png")))
+//              .setPages(new ResearchPage("tc.research_page.WARP.1"),
+//                      new ResearchPage("tc.research_page.WARP.2"),
+//                      new ResearchPage("tc.research_page.WARP.3"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("RESEARCH", "BASICS",
+//              new LinkedHashAspectList<>(), 2, 0, 0,
+//              new ItemStack(ConfigItems.itemInkwell)))
+//              .setPages(new ResearchPage("tc.research_page.RESEARCH.1"),
+//                      new ResearchPage("tc.research_page.RESEARCH.2"),
+//                      new ResearchPage((IRecipe)recipes.get("Thaumometer")),
+//                      new ResearchPage("tc.research_page.RESEARCH.3"),
+//                      new ResearchPage("tc.research_page.RESEARCH.4"),
+//                      new ResearchPage((IRecipe)recipes.get("Scribe1")),
+//                      new ResearchPage((IRecipe)recipes.get("Scribe2")),
+//                      new ResearchPage((IRecipe)recipes.get("Scribe3")),
+//                      new ResearchPage("tc.research_page.RESEARCH.5"),
+//                      new ResearchPage("tc.research_page.RESEARCH.6"),
+//                      new ResearchPage("tc.research_page.RESEARCH.7"), new ResearchPage("tc.research_page.RESEARCH.8"), new ResearchPage("tc.research_page.RESEARCH.9"), new ResearchPage("tc.research_page.RESEARCH.10"), new ResearchPage("tc.research_page.RESEARCH.11"), new ResearchPage("tc.research_page.RESEARCH.12"))
+//              .setAutoUnlock().setStub().setRound().registerResearchItem();
+//      (new ResearchItem("KNOWFRAG", "BASICS", new LinkedHashAspectList<>(), 3, -2, 0, new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT()))).setPages(new ResearchPage("tc.research_page.KNOWFRAG.1"), new ResearchPage((IRecipe)recipes.get("KnowFrag"))).setStub().setRound().setAutoUnlock().setParents("RESEARCH").registerResearchItem();
+//      (new ResearchItem("THAUMONOMICON", "BASICS", new LinkedHashAspectList<>(), 1, -2, 0, new ItemStack(ConfigItems.itemThaumonomicon))).setPages(new ResearchPage("tc.research_page.THAUMONOMICON.1"), new ResearchPage((List)recipes.get("Thaumonomicon"))).setAutoUnlock().setStub().setRound().setParents("RESEARCH").registerResearchItem();
+//      ArrayList<IRecipe> rc = new ArrayList<>();
+//
+//      for(int a = 0; a <= 6; ++a) {
+//         rc.add((IRecipe)recipes.get("Clusters" + a));
+//      }
 
-      for(int a = 0; a <= 6; ++a) {
-         rc.add((IRecipe)recipes.get("Clusters" + a));
-      }
-
-      (new ResearchItem("ORE", "BASICS", new LinkedHashAspectList<>(), -2, -2, 0, new ItemStack(ConfigBlocks.blockCustomOre, 1, 32767))).setPages(new ResearchPage("tc.research_page.ORE.1"), new ResearchPage("tc.research_page.ORE.2"), new ResearchPage(rc.toArray(new IRecipe[0])), new ResearchPage("tc.research_page.ORE.3"), new ResearchPage("tc.research_page.ORE.4")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("PLANTS", "BASICS", new LinkedHashAspectList<>(), -2, -4, 0, new ItemStack(ConfigBlocks.blockCustomPlant, 1, 0))).setPages(new ResearchPage("tc.research_page.PLANTS.1"), new ResearchPage((IRecipe)recipes.get("PlankGreatwood")), new ResearchPage("tc.research_page.PLANTS.2"), new ResearchPage((IRecipe)recipes.get("PlankSilverwood")), new ResearchPage("tc.research_page.PLANTS.3"), new ResearchPage("tc.research_page.PLANTS.4"), new ResearchPage("tc.research_page.PLANTS.5"), new ResearchPage("tc.research_page.PLANTS.6")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("ENCHANT", "BASICS", new LinkedHashAspectList<>(), -4, -2, 0, new ResourceLocation("thaumcraft", "textures/misc/r_enchant.png"))).setPages(new ResearchPage("tc.research_page.ENCHANT.1"), new ResearchPage("tc.research_page.ENCHANT.2")).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("NODETAPPER1", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.MOTION, 3).addAll(Aspects.EXCHANGE, 3), -4, 1, 2, new ResourceLocation("thaumcraft", "textures/misc/r_nodetap1.png"))).setPages(new ResearchPage("tc.research_page.NODETAPPER1.1")).setParents("NODES").setRound().registerResearchItem();
-      (new ResearchItem("NODEPRESERVE", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.GREED, 3).addAll(
-              Aspects.SENSES, 3), -6, 2, 2, new ResourceLocation("thaumcraft", "textures/misc/r_nodepreserve.png"))).setPages(new ResearchPage("tc.research_page.NODEPRESERVE")).setParents("NODETAPPER1").setRound().registerResearchItem();
-      ItemStack jarIs = new ItemStack(ConfigItems.itemJarNode);
-      ((ItemJarNode)jarIs.getItem()).setAspects(jarIs, (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 40).addAll(Aspects.FIRE, 40).addAll(
-              Aspects.WATER, 40).addAll(Aspects.EARTH, 40));
-      ((ItemJarNode)jarIs.getItem()).setNodeAttributes(jarIs, NodeType.NORMAL, null, "");
-      (new ResearchItem("NODEJAR", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.GREED, 3).addAll(
-              Aspects.EXCHANGE, 3).addAll(Aspects.MOTION, 3), -7, 4, 3, jarIs)).setPages(new ResearchPage("tc.research_page.NODEJAR.1"), new ResearchPage((List)recipes.get("NodeJar")), new ResearchPage("tc.research_page.NODEJAR.2")).setParents("NODEPRESERVE").setConcealed().registerResearchItem();
-      (new ResearchItem("NODETAPPER2", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.MOTION, 3).addAll(Aspects.EXCHANGE, 3), -3, 3, 2, new ResourceLocation("thaumcraft", "textures/misc/r_nodetap2.png"))).setPages(new ResearchPage("tc.research_page.NODETAPPER2.1")).setParents("NODETAPPER1").setSpecial().setRound().registerResearchItem();
-      (new ResearchItem("RESEARCHER1", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 3).addAll(Aspects.SENSES, 3).addAll(
-              Aspects.ORDER, 3), 4, 1, 1, new ResourceLocation("thaumcraft", "textures/misc/r_researcher1.png"))).setPages(new ResearchPage("tc.research_page.RESEARCHER1.1")).setRound().setParents("RESEARCH").registerResearchItem();
-      (new ResearchItem("DECONSTRUCTOR", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 3).addAll(Aspects.CRAFT, 3).addAll(
-              Aspects.ENTROPY, 3), 6, 2, 1, new ItemStack(ConfigBlocks.blockTable, 1, 14))).setPages(new ResearchPage("tc.research_page.DECONSTRUCTOR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Deconstructor")), new ResearchPage("tc.research_page.DECONSTRUCTOR.2")).setRound().setParents("RESEARCHER1").registerResearchItem();
-      (new ResearchItem("RESEARCHER2", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 6).addAll(Aspects.ORDER, 3).addAll(
-              Aspects.SENSES, 3).addAll(Aspects.MAGIC, 3), 3, 3, 2, new ResourceLocation("thaumcraft", "textures/misc/r_researcher2.png"))).setPages(new ResearchPage("tc.research_page.RESEARCHER2.1")).setRound().setSpecial().setParents("RESEARCHER1").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("RESEARCHER2", 1);
-      (new ResearchItem("RESEARCHDUPE", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 6).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.SENSES, 3).addAll(Aspects.GREED, 3).addAll(Aspects.CRAFT, 3), 4, 5, 3, new ResourceLocation("thaumcraft", "textures/misc/r_resdupe.png"))).setPages(new ResearchPage("tc.research_page.RESEARCHDUPE.1")).setRound().setParents("RESEARCHER2").registerResearchItem();
-      (new ResearchItem("CRIMSON", "BASICS", new LinkedHashAspectList<>(), 0, 4, 0, new ItemStack(ThaumcraftItemInstances.CRIMSON_RITES()))).setPages(new ResearchPage("tc.research_page.CRIMSON.1")).setStub().setHidden().setRound().setSpecial().registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("CRIMSON", 3);
+//      (new ResearchItem("ORE", "BASICS", new LinkedHashAspectList<>(), -2, -2, 0, new ItemStack(ConfigBlocks.blockCustomOre, 1, 32767))).setPages(new ResearchPage("tc.research_page.ORE.1"), new ResearchPage("tc.research_page.ORE.2"), new ResearchPage(rc.toArray(new IRecipe[0])), new ResearchPage("tc.research_page.ORE.3"), new ResearchPage("tc.research_page.ORE.4"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("PLANTS", "BASICS", new LinkedHashAspectList<>(), -2, -4, 0, new ItemStack(ConfigBlocks.blockCustomPlant, 1, 0))).setPages(new ResearchPage("tc.research_page.PLANTS.1"), new ResearchPage((IRecipe)recipes.get("PlankGreatwood")), new ResearchPage("tc.research_page.PLANTS.2"), new ResearchPage((IRecipe)recipes.get("PlankSilverwood")), new ResearchPage("tc.research_page.PLANTS.3"), new ResearchPage("tc.research_page.PLANTS.4"), new ResearchPage("tc.research_page.PLANTS.5"), new ResearchPage("tc.research_page.PLANTS.6"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("ENCHANT", "BASICS",
+//              new LinkedHashAspectList<>(), -4, -2, 0, new ResourceLocation("thaumcraft", "textures/misc/r_enchant.png"))).setPages(new ResearchPage("tc.research_page.ENCHANT.1"), new ResearchPage("tc.research_page.ENCHANT.2"))
+//              .setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("NODETAPPER1", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.AURA, 3)
+//                      .addAll(Aspects.MAGIC, 3)
+//                      .addAll(Aspects.MOTION, 3)
+//                      .addAll(Aspects.EXCHANGE, 3),
+//              -4, 1, 2,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_nodetap1.png")))
+//              .setPages(new ResearchPage("tc.research_page.NODETAPPER1.1"))
+//              .setParents("NODES")
+//              .setRound().registerResearchItem();
+//      (new ResearchItem("NODEPRESERVE", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.AURA, 3)
+//                      .addAll(Aspects.GREED, 3)
+//                      .addAll(Aspects.SENSES, 3),
+//              -6, 2, 2,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_nodepreserve.png")))
+//              .setPages(new ResearchPage("tc.research_page.NODEPRESERVE"))
+//              .setParents("NODETAPPER1")
+//              .setRound().registerResearchItem();
+//      ItemStack jarIs = new ItemStack(ConfigItems.itemJarNode);
+//      ((ItemJarNode)jarIs.getItem())
+//              .setAspects(jarIs, (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 40).addAll(Aspects.FIRE, 40).addAll(
+//              Aspects.WATER, 40).addAll(Aspects.EARTH, 40));
+//      ((ItemJarNode)jarIs.getItem()).setNodeAttributes(jarIs, NodeType.NORMAL, null, "");
+//      (new ResearchItem(
+//              "NODEJAR", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.AURA, 6)
+//                      .addAll(Aspects.GREED, 3)
+//                      .addAll(Aspects.EXCHANGE, 3)
+//                      .addAll(Aspects.MOTION, 3),
+//              -7, 4, 3, jarIs))
+//              .setPages(new ResearchPage("tc.research_page.NODEJAR.1"),
+//                      new ResearchPage((List)recipes.get("NodeJar")),
+//                      new ResearchPage("tc.research_page.NODEJAR.2"))
+//              .setParents("NODEPRESERVE")
+//              .setConcealed().registerResearchItem();
+//      (new ResearchItem("NODETAPPER2",
+//              "BASICS", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.AURA, 6)
+//              .addAll(Aspects.MAGIC, 3)
+//              .addAll(Aspects.MOTION, 3)
+//              .addAll(Aspects.EXCHANGE, 3),
+//              -3, 3, 2,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_nodetap2.png")))
+//              .setPages(new ResearchPage("tc.research_page.NODETAPPER2.1"))
+//              .setParents("NODETAPPER1")
+//              .setSpecial().setRound().registerResearchItem();
+//      (new ResearchItem("RESEARCHER1", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.MIND, 3)
+//                      .addAll(Aspects.SENSES, 3)
+//                      .addAll(Aspects.ORDER, 3),
+//              4, 1, 1,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_researcher1.png")))
+//              .setPages(new ResearchPage("tc.research_page.RESEARCHER1.1"))
+//              .setRound()
+//              .setParents("RESEARCH")
+//              .registerResearchItem();
+//      (new ResearchItem("DECONSTRUCTOR", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.MIND, 3)
+//                      .addAll(Aspects.CRAFT, 3)
+//                      .addAll(Aspects.ENTROPY, 3), 6, 2, 1,
+//              new ItemStack(ConfigBlocks.blockTable, 1, 14)))
+//              .setPages(
+//                      new ResearchPage("tc.research_page.DECONSTRUCTOR.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("Deconstructor")),
+//                      new ResearchPage("tc.research_page.DECONSTRUCTOR.2"))
+//              .setRound().setParents("RESEARCHER1").registerResearchItem();
+//      (new ResearchItem("RESEARCHER2", "BASICS", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 6).addAll(Aspects.ORDER, 3).addAll(
+//              Aspects.SENSES, 3).addAll(Aspects.MAGIC, 3), 3, 3, 2, new ResourceLocation("thaumcraft", "textures/misc/r_researcher2.png"))).setPages(new ResearchPage("tc.research_page.RESEARCHER2.1")).setRound().setSpecial().setParents("RESEARCHER1").registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("RESEARCHER2", 1);
+//      (new ResearchItem("RESEARCHDUPE", "BASICS",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.MIND, 6)
+//                      .addAll(Aspects.EXCHANGE, 3)
+//                      .addAll(Aspects.SENSES, 3)
+//                      .addAll(Aspects.GREED, 3)
+//                      .addAll(Aspects.CRAFT, 3),
+//              4, 5, 3,
+//              new ResourceLocation("thaumcraft", "textures/misc/r_resdupe.png")))
+//              .setPages(new ResearchPage("tc.research_page.RESEARCHDUPE.1"))
+//              .setRound().setParents("RESEARCHER2").registerResearchItem();
+//      (new ResearchItem("CRIMSON", "BASICS", new LinkedHashAspectList<>(), 0, 4, 0, new ItemStack(ThaumcraftItemInstances.CRIMSON_RITES()))).setPages(new ResearchPage("tc.research_page.CRIMSON.1")).setStub().setHidden().setRound().setSpecial().registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("CRIMSON", 3);
    }
 
    private static void initEldritchResearch() {

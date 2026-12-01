@@ -10,21 +10,23 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedResearchWithParentsAndWarp;
 import thaumcraft.api.research.interfaces.IResearchNoteCopyable;
-import thaumcraft.api.research.interfaces.IThemedAspectOwner;
+import thaumcraft.api.research.interfaces.IThemedAspectOwnerResearch;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+import static thaumcraft.api.research.ThaumcraftResearches.RESEARCH_EXPERTISE;
+
 public class ResearchMasteryResearch
         extends ResearchNoteUnlockedResearchWithParentsAndWarp
-    implements IThemedAspectOwner, IResearchNoteCopyable
+    implements IThemedAspectOwnerResearch, IResearchNoteCopyable
 {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "research_mastery");
 
     public ResearchMasteryResearch() {
         super(ID,
                 2,
-                List.of(ResearchExpertiseResearch.ID),
+                List.of(RESEARCH_EXPERTISE.key),
                 1);
     }
     private final AspectList<Aspect> aspects =

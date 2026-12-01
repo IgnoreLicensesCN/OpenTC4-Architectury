@@ -3,10 +3,13 @@ package thaumcraft.api.research;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.research.interfaces.IWarpOwnerResearch;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static thaumcraft.api.listeners.warp.WarpEventManager.addResearchWarpTo;
 
 public abstract class ResearchItem
 {
@@ -166,6 +169,9 @@ public abstract class ResearchItem
         var info = ResearchAndScannedInfo.getFromLiving(living);
         if (info == null) return;
         info.addResearchID(this.key);
+        if (this instanceof IWarpOwnerResearch warpOwner){
+            addResearchWarpTo(living,warpOwner.getWarp());
+        }
     }
 
     //keep for interface
