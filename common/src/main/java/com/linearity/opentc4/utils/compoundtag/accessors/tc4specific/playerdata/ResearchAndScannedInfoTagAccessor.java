@@ -48,6 +48,7 @@ public class ResearchAndScannedInfoTagAccessor extends CompoundTagAccessor<Resea
         info.completedResearches.addAll(researchIDAccessor.readFromCompoundTag(innerTag));
         info.completedClues.addAll(clueIDAccessor.readFromCompoundTag(innerTag));
         if (researchAspectsAccessor.compoundTagHasKey(innerTag)) {
+            info.owningResearchAspect.clear();
             info.owningResearchAspect.addAll(researchAspectsAccessor.readFromCompoundTag(innerTag));
         }
         info.scannedThings.putAll(scannedThingsAccessor.readFromCompoundTag(innerTag));

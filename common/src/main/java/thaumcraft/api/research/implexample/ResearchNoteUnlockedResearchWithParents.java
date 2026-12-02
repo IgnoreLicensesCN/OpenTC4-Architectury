@@ -1,7 +1,7 @@
 package thaumcraft.api.research.implexample;
 
 import com.linearity.opentc4.OpenTC4;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Range;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchParentsOwner;
@@ -28,21 +28,32 @@ public abstract class ResearchNoteUnlockedResearchWithParents
     }
 
     @Override
-    public boolean canPlayerResearch(Player player) {
-        return researchedAllParents(player);
+    public boolean canLivingResearch(LivingEntity living) {
+        return researchedAllParents(living);
     }
 
-    protected boolean researchedAllParents(Player player) {
+    protected boolean researchedAllParents(LivingEntity living) {
         for (ResearchItemResourceLocation researchKey : getParents()) {
             var researchParent = ResearchItem.getResearch(researchKey);
             if (researchParent == null) {
                 OpenTC4.LOGGER.error("Research not found: {}",researchKey);
                 return false;
             }
-            if (!researchParent.isLivingEntityCompletedResearch(player)) {
+            if (!researchParent.isLivingEntityCompletedResearch(living)) {
                 return false;
             }
         }
         return true;
+    }
+
+    @Override
+    public void completeResearchFor(LivingEntity living) {
+        for (ResearchItemResourceLocation researchKey : getParents()) {
+            var parentResearch = ResearchItem.getResearch(researchKey);
+            if (parentResearch != null) {
+                parentResearch.completeResearchFor(living);
+            }
+        }
+        super.completeResearchFor(living);
     }
 }

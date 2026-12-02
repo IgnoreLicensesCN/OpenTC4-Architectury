@@ -97,7 +97,7 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
         var researchItem = ResearchItem.getResearch(data.key);
         if (researchItem == null){return false;}
         if (!(researchItem instanceof IResearchNoteCopyable copyable)){return false;}
-        if (!copyable.canPlayerCopyResearch(player)){return false;}
+        if (!copyable.canLivingCopyResearch(player)){return false;}
 
         boolean foundDyeBlack = false;
         boolean foundPaper = false;
@@ -236,7 +236,7 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
             if (research == null) return InteractionResultHolder.pass(stack);
             if (research.isLivingEntityCompletedResearch(player)){return InteractionResultHolder.pass(stack);}
             if (research instanceof IResearchableResearch researchable) {
-                if (researchable.canPlayerResearch(player)){
+                if (researchable.canLivingResearch(player)){
                     research.completeResearchFor(player);
                     if (player instanceof ServerPlayer serverPlayer) {
                         new PacketResearchCompleteS2C(researchID).sendTo(serverPlayer);

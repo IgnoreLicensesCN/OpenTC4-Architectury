@@ -17,7 +17,7 @@ public abstract class ResearchItem
     /**
 	 * A short string used as a key for this research. Must be unique
 	 */
-	public final ResearchItemResourceLocation key;
+	public final ResearchItemResourceLocation id;
 
 //    /**
 //     * This links to any research that needs to be completed before this research can be discovered or learnt.
@@ -88,9 +88,9 @@ public abstract class ResearchItem
 
 //	private ResearchPage[] pages = null;
 	
-	public ResearchItem(ResearchItemResourceLocation key)
+	public ResearchItem(ResearchItemResourceLocation id)
     {
-    	this.key = key;
+    	this.id = id;
         registerResearchItem();
     }
 
@@ -102,30 +102,31 @@ public abstract class ResearchItem
 
 
     private void registerResearchItem(){
-        if (researchItems.containsKey(this.key)){
+        if (RESEARCH_ITEMS.containsKey(this.id)){
             throw new IllegalStateException("ResearchItem already exists");
         }
-        researchItems.put(this.key, this);
+        RESEARCH_ITEMS.put(this.id, this);
     }
 
 
-    private static final Map<ResearchItemResourceLocation, ResearchItem> researchItems = new ConcurrentHashMap<>();
+    private static final Map<ResearchItemResourceLocation, ResearchItem> RESEARCH_ITEMS = new ConcurrentHashMap<>();
+    public static final Map<ResearchItemResourceLocation,ResearchItem> RESEARCH_ITEMS_VIEW = Collections.unmodifiableMap(RESEARCH_ITEMS);
     /**
      * @param key the research key
      * @return the ResearchItem object.
      */
     public static @Nullable ResearchItem getResearch(ResearchItemResourceLocation key) {
-        return researchItems.get(key);
+        return RESEARCH_ITEMS.get(key);
     }
 
     public Component getName()
     {
-    	return Component.translatable("tc.research_name."+key);
+    	return Component.translatable("tc.research_name."+ id);
     }
     
     public Component getText()
     {
-    	return Component.translatable("tc.research_text."+key);
+    	return Component.translatable("tc.research_text."+ id);
     }
 
 //    public ResearchItem addCategory(ResearchCategoryResourceLocation categoryKey){
@@ -143,7 +144,7 @@ public abstract class ResearchItem
     @Override
     public String toString() {
         return "ResearchItem{" +
-                "key=" + key +
+                "key=" + id +
 //                ", category=" + category +
 //                ", isSecondary=" + isSecondary +
 //                ", isStub=" + isStub +
@@ -162,21 +163,21 @@ public abstract class ResearchItem
     public boolean isLivingEntityCompletedResearch(LivingEntity living){
         var info = ResearchAndScannedInfo.getFromLiving(living);
         if (info == null) return false;
-        return info.hasResearchID(this.key);
+        return info.hasResearchID(this.id);
     }
 
     public void completeResearchFor(LivingEntity living){
         var info = ResearchAndScannedInfo.getFromLiving(living);
         if (info == null) return;
-        info.addResearchID(this.key);
+        info.addResearchID(this.id);
         if (this instanceof IWarpOwnerResearch warpOwner){
             addResearchWarpTo(living,warpOwner.getWarp());
         }
     }
 
     //keep for interface
-    public ResearchItemResourceLocation getKey() {
-        return key;
+    public ResearchItemResourceLocation getId() {
+        return id;
     }
 
 }

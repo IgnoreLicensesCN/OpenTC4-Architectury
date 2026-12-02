@@ -45,7 +45,7 @@ public class PacketPlayerCompleteResearchWithAspectC2S extends BaseC2SMessage {
             return;
         }
         if (!(research instanceof IAspectUnlockableResearch aspectUnlockable)){return;}
-        if (!aspectUnlockable.canPlayerCompleteResearchWithAspect(player)){return;}
+        if (!aspectUnlockable.canLivingCompleteResearchWithAspect(player)){return;}
         var aspectsCost = aspectUnlockable.getAspectCost();
         var info = ResearchAndScannedInfo.getFromLiving(player);
         if (aspectsCost.forEachWithBreak(
@@ -56,7 +56,7 @@ public class PacketPlayerCompleteResearchWithAspectC2S extends BaseC2SMessage {
         aspectsCost.forEach((aspectTypeRequired,aspectsAmountCost) -> {
             info.addResearchAspectAndTrySyncToPlayer(aspectTypeRequired, (-aspectsAmountCost),player);
         });
-        new PacketResearchCompleteS2C(research.key).sendTo(player);
+        new PacketResearchCompleteS2C(research.id).sendTo(player);
         research.completeResearchFor(player);
     }
 }

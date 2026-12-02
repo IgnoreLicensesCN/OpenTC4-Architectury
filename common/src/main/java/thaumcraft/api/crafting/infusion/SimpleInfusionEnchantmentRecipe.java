@@ -5,10 +5,12 @@ import com.linearity.opentc4.recipeclean.itemmatch.EnchantableMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.EnchantableResultMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.vanilla1710.Vanilla1710Utils;
+import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -35,9 +37,11 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
 
     public final AspectList<Aspect> basicCostAspects;
     public final @Unmodifiable List<RecipeItemMatcher> components;
+    @Getter
     public final Enchantment enchantment;
     public final int recipeXP;
     public final int instability;
+    @Getter
     public final ResearchItem research;
     public final EnchantableMatcher matcher;
     public final EnchantableResultMatcher resultMatcher;
@@ -61,11 +65,6 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         this.components = components;
         this.matcher = EnchantableMatcher.of(this.enchantment);
         this.resultMatcher = EnchantableResultMatcher.of(this.enchantment);
-    }
-
-    @Override
-    public ResearchItem getResearch() {
-        return research;
     }
 
     @Override
@@ -133,8 +132,8 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
      * Used to check if a recipe matches current crafting inventory
      *
      */
-    public boolean matches(List<ItemStack> input, ItemStack central, Level world, Player player, BlockPos probablyInfusionMatrixPos) {
-        if (!simpleMatch(input, central, player, research, components, matcher)) {
+    public boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos) {
+        if (!simpleMatch(input, central, entityExecutingRecipe, research, components, matcher)) {
             return false;
         }
 
@@ -157,16 +156,17 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
                 return false;
             }
         }
-        return checkPlayersNearbyExperience(player, probablyInfusionMatrixPos, calcXP(central));
+        return checkPlayersNearbyExperience(entityExecutingRecipe, probablyInfusionMatrixPos, calcXP(central));
     }
 
-    public boolean checkPlayersNearbyExperience(Player player, BlockPos probablyInfusionMatrixPos,int toCost) {
-        var level = player.level();
+    public boolean checkPlayersNearbyExperience(LivingEntity entityExecutedRecipe, BlockPos probablyInfusionMatrixPos,int toCost) {
+        var level = entityExecutedRecipe.level();
 
         List<Player> targets =
                 level.getEntities(
                         PLAYER_TEST,
-                        new AABB(player.blockPosition()).inflate(10.0F, 10.0F, 10.0F),
+                        new AABB(entityExecutedRecipe.blockPosition())
+                                .inflate(10.0F, 10.0F, 10.0F),
                         _ignored -> true
                 );
         int levelRemaining = toCost;
@@ -233,10 +233,6 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     }
 
 
-    public Enchantment getEnchantment() {
-        return enchantment;
-    }
-
     public AspectList<Aspect> getAspectsExample() {
         return basicCostAspects;
     }
@@ -274,7 +270,9 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     @Override
     public void onInfusionStart(Level atLevel, BlockPos matrixPos, @Nullable String playerNameActivatedInfusion,ItemStack centralStack) {
         super.onInfusionStart(atLevel, matrixPos, playerNameActivatedInfusion,centralStack);
-        Player player = platformUtils.getServer().getPlayerList().getPlayerByName(playerNameActivatedInfusion);
+        Player player = playerNameActivatedInfusion == null
+                ? null
+                :platformUtils.getServer().getPlayerList().getPlayerByName(playerNameActivatedInfusion);
         if (player == null){
             player = atLevel.getNearestPlayer(
                     matrixPos.getX() + 0.5,

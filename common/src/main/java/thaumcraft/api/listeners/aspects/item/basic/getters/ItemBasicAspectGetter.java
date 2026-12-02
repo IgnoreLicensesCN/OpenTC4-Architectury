@@ -4,6 +4,7 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
@@ -34,7 +35,7 @@ public class ItemBasicAspectGetter {
     public static final AtomicLong REQUESTED_ASPECT_LIST_AT = new AtomicLong(0);
     public static final long REQUEST_ASPECT_LIST_COOLDOWN = 30*1000;//milliseconds
     //expose to outer to get basic aspects
-    public static AspectList<Aspect> getBasicAspects(@NotNull Item i,boolean isClientSide){
+    public static @Unmodifiable AspectList<Aspect> getBasicAspects(@NotNull Item i, boolean isClientSide){
         return isClientSide ? getBasicAspectsClient(i) : getBasicAspectsServer(i);
     }
     //TODO:[maybe wont finished]Local file-based cache and sync with server

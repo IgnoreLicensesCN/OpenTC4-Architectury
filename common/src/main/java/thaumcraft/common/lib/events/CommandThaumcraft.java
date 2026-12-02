@@ -11,18 +11,17 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.api.research.client.ResearchCategory;
 import thaumcraft.api.research.ResearchItem;
-import thaumcraft.api.research.interfaces.IResearchParentsOwner;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketClueCompleteS2C;
-import thaumcraft.common.lib.network.playerdata.updatedata.PacketResearchCompleteS2C;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.Objects;
+
+import static thaumcraft.api.research.ResearchItem.RESEARCH_ITEMS_VIEW;
 
 public class CommandThaumcraft {
 
@@ -286,37 +285,33 @@ public class CommandThaumcraft {
 //
     private static void giveAllAspect(CommandSourceStack icommandsender, ServerPlayer player, int i) {
         var info = ResearchAndScannedInfo.getFromLiving(player);
-        if (info != null) {
-            for (Aspect aspect : Aspects.ALL_ASPECTS.values()) {
-                info.addResearchAspect(aspect, i);
-            }
-
-            player.displayClientMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + i + " of all the aspects."), false);
-            icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
-            info.syncResearchSendPacket(player);
+        for (Aspect aspect : Aspects.ALL_ASPECTS.values()) {
+            info.addResearchAspect(aspect, i);
         }
+
+        player.displayClientMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + i + " of all the aspects."), false);
+        icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
+        info.syncResearchSendPacket(player);
     }
 
     private static void giveAspect(CommandSourceStack icommandsender, ServerPlayer player, AspectResourceLocation aspectTag, int i) {
         var info = ResearchAndScannedInfo.getFromLiving(player);
-        if (info != null) {
-            Aspect aspect = Aspect.getAspect(aspectTag);
-            if (aspect == null) {
-                for (var a : Aspects.ALL_ASPECTS.values()) {
-                    if (aspectTag.equals(a.getAspectKey())) {
-                        aspect = a;
-                        break;
-                    }
+        Aspect aspect = Aspect.getAspect(aspectTag);
+        if (aspect == null) {
+            for (var a : Aspects.ALL_ASPECTS.values()) {
+                if (aspectTag.equals(a.getAspectKey())) {
+                    aspect = a;
+                    break;
                 }
             }
+        }
 
-            if (aspect != null) {
-                info.addResearchAspectAndTrySyncToPlayer(aspect, i,player);
-                player.displayClientMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + i + " " + aspect.getName()), false);
-                icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
-            } else {
-                icommandsender.sendSuccess(() -> Component.literal("§cAspect does not exist."), false);
-            }
+        if (aspect != null) {
+            info.addResearchAspectAndTrySyncToPlayer(aspect, i,player);
+            player.displayClientMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + i + " " + aspect.getName()), false);
+            icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
+        } else {
+            icommandsender.sendSuccess(() -> Component.literal("§cAspect does not exist."), false);
         }
 
 
@@ -360,63 +355,57 @@ public class CommandThaumcraft {
         }
     }
 
-    static void listResearch(CommandSourceStack icommandsender) {
-        for (ResearchCategory cat : ResearchCategory.researchCategories.values()) {
-            for (ResearchItem ri : cat.researches.values()) {
-                icommandsender.sendSuccess(() -> Component.literal("§5" + ri.key), false);
-            }
+    public static void listResearch(CommandSourceStack icommandsender) {
+        for (var ri:RESEARCH_ITEMS_VIEW.values()){
+            icommandsender.sendSuccess(() -> Component.literal("§5" + ri.id), false);
         }
     }
 
-    static void giveClue(CommandSourceStack icommandsender, ServerPlayer player, ClueResourceLocation clueForResearch) {
+    public static void giveClue(CommandSourceStack icommandsender, ServerPlayer player, ClueResourceLocation clueForResearch) {
         var info = ResearchAndScannedInfo.getFromLiving(player);
-        if (info == null) {
-            return;
-        }
         info.addClue(clueForResearch);
         new PacketClueCompleteS2C(clueForResearch).sendTo(player);
         player.sendSystemMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you clue " + clueForResearch));
         icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
     }
 
-    static void giveResearch(CommandSourceStack icommandsender, ServerPlayer player, ResearchItemResourceLocation research) {
-        if (ResearchItem.getResearch(research) != null) {
-            giveRecursiveResearch(player, research);
-            player.sendSystemMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + research + " research and its requisites."));
+    public static void giveResearch(CommandSourceStack icommandsender, ServerPlayer player, ResearchItemResourceLocation researchID) {
+        var research = ResearchItem.getResearch(researchID);
+        if (research != null) {
+            research.completeResearchFor(player);
+            player.sendSystemMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + researchID + " researchID and its requisites."));
             icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
         } else {
             icommandsender.sendSuccess(() -> Component.literal("§cResearch does not exist."), false);
         }
     }
 
-    static void giveRecursiveResearch(ServerPlayer player, ResearchItemResourceLocation researchResLoc) {
-        var research = ResearchItem.getResearch(researchResLoc);
-        if (research == null) {
-            return;
-        }
-        if (!research.isLivingEntityCompletedResearch(player)) {
-            if (research instanceof IResearchParentsOwner parentsOwner) {
-                parentsOwner.getParents().forEach(
-                        parentResLoc -> giveRecursiveResearch(player, parentResLoc)
-                );
-            }
-            new PacketResearchCompleteS2C(research.key).sendTo(player);
-            research.completeResearchFor(player);
+//    static void giveRecursiveResearch(ServerPlayer player, ResearchItemResourceLocation researchResLoc) {
+//        var research = ResearchItem.getResearch(researchResLoc);
+//        if (research == null) {
+//            return;
+//        }
+//        if (!research.isLivingEntityCompletedResearch(player)) {
+//            if (research instanceof IResearchParentsOwner parentsOwner) {
+//                parentsOwner.getParents().forEach(
+//                        parentResLoc -> giveRecursiveResearch(player, parentResLoc)
+//                );
+//            }
+//            new PacketResearchCompleteS2C(research.id).sendTo(player);
+//            research.completeResearchFor(player);
 //         if (ResearchItem.getResearch(researchResLoc).siblings != null) {
 //            for(var rsi : ResearchItem.getResearch(researchResLoc).siblings) {
 //               giveRecursiveResearch(player, rsi);
 //            }
 //         }
-        }
-
-    }
+//        }
+//    }
 
     static void giveAllResearch(CommandSourceStack icommandsender, ServerPlayer player) {
-        for (ResearchCategory cat : ResearchCategory.researchCategories.values()) {
-            for (ResearchItem ri : cat.researches.values()) {
-                if (!ri.isLivingEntityCompletedResearch(player)) {
-                    giveRecursiveResearch(player, ri.getKey());
-                }
+        for (var research:RESEARCH_ITEMS_VIEW.values()){
+
+            if (!research.isLivingEntityCompletedResearch(player)) {
+                research.completeResearchFor(player);
             }
         }
 
@@ -427,9 +416,6 @@ public class CommandThaumcraft {
 
     static void resetResearch(CommandSourceStack icommandsender, ServerPlayer player) {
         var researchInfo = ResearchAndScannedInfo.getFromLiving(player);
-        if (researchInfo == null) {
-            return;
-        }
         researchInfo.completedResearches.clear();
 
 //      for(ResearchCategory cat : ResearchCategory.researchCategories.values()) {

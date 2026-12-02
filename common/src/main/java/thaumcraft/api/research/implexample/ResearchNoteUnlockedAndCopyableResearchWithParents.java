@@ -1,6 +1,6 @@
 package thaumcraft.api.research.implexample;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Range;
 import thaumcraft.api.research.interfaces.IResearchNoteCopyable;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
@@ -15,7 +15,7 @@ public abstract class ResearchNoteUnlockedAndCopyableResearchWithParents
         super(key, complexity, parents);
     }
     @Override
-    public boolean canPlayerCopyResearch(Player player) {
-        return canPlayerResearch(player);
+    public boolean canLivingCopyResearch(LivingEntity living) {
+        return canLivingResearch(living);
     }
 }

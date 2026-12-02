@@ -55,7 +55,7 @@ public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {
                 0.2F,
                 0.5F + player.getRandom().nextFloat() * 0.2F
         );
-        GuiResearchBrowser.highlightedResearch.add(ASPECTS.key);
+        GuiResearchBrowser.highlightedResearch.add(ASPECTS.id);
         GuiResearchBrowser.highlightedCategory.add(BASICS.categoryKey);
     }
 

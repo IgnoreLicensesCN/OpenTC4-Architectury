@@ -4,7 +4,7 @@ import com.google.common.collect.MapMaker;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -41,14 +41,13 @@ public class ArcaneStaffRecipe extends AbstractArcaneRecipe {
         super(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_wand"));
     }
 
-    @Override
     public ResearchItem getResearch() {
         return ThaumcraftResearches.STAFF_CRAFTING;
     }
 
     @Override
-    public boolean matches(IArcaneWorkbenchContainer inv, Level world, Player player) {
-        if (!getResearch().isLivingEntityCompletedResearch(player)){
+    public boolean matches(IArcaneWorkbenchContainer inv, Level world, LivingEntity entityExecutingRecipe) {
+        if (!getResearch().isLivingEntityCompletedResearch(entityExecutingRecipe)){
             return false;
         }
         var stacks = inv.getInputItemStacks();

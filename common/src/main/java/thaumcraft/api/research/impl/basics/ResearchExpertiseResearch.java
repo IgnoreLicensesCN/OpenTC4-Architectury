@@ -12,7 +12,7 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
-public class ResearchExpertiseResearch
+public final class ResearchExpertiseResearch
         extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "research_expertise");
     public ResearchExpertiseResearch(){
@@ -22,25 +22,25 @@ public class ResearchExpertiseResearch
         );
     }
 
-    private final AspectList<Aspect> aspects = UnmodifiableAspectList.of(
+    private static final AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(
             Aspects.MIND, 3,
             Aspects.SENSES, 3,
             Aspects.ORDER, 3
     );
-    private final Aspect themedAspect = Aspects.MIND;
+    private static final Aspect THEMED_ASPECT = Aspects.MIND;
     @Override
     public @NotNull Aspect getResearchThemedAspect() {
-        return themedAspect;
+        return THEMED_ASPECT;
     }
 
     @Override
     public AspectList<Aspect> getResearchGivenAspects() {
-        return aspects;
+        return GIVEN_ASPECTS;
     }
 
     @Override
     public @UnmodifiableView AspectList<Aspect> getCopyResearchBaseAspects() {
-        return aspects;
+        return GIVEN_ASPECTS;
     }
 
 }

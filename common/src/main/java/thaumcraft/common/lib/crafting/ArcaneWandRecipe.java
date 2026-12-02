@@ -4,7 +4,7 @@ import com.google.common.collect.MapMaker;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -14,11 +14,9 @@ import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.HashCentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
-import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.items.abstracts.wandabstraction.component.ICraftingCostAspectOwnerComponentItem;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
-import thaumcraft.api.research.ThaumcraftResearches;
 import thaumcraft.common.tiles.abstracts.IArcaneWorkbenchContainer;
 
 import java.util.List;
@@ -42,15 +40,7 @@ public class ArcaneWandRecipe extends AbstractArcaneRecipe {
     }
 
     @Override
-    public ResearchItem getResearch() {
-        return ThaumcraftResearches.BASIC_THAUMATURGY;
-    }
-
-    @Override
-    public boolean matches(IArcaneWorkbenchContainer inv, Level world, Player player) {
-        if (!getResearch().isLivingEntityCompletedResearch(player)){
-            return false;
-        }
+    public boolean matches(IArcaneWorkbenchContainer inv, Level world, LivingEntity entityExecutingRecipe) {
         var stacks = inv.getInputItemStacks();
         var result = getResult(stacks);
         return result != null;

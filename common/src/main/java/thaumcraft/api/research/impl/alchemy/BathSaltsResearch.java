@@ -1,7 +1,7 @@
 package thaumcraft.api.research.impl.alchemy;
 
 import com.linearity.opentc4.OpenTC4;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
@@ -45,7 +45,7 @@ public class BathSaltsResearch
     }
 
     @Override
-    public boolean canPlayerResearch(Player player) {
-        return livingHasClue(player);
+    public boolean canLivingResearch(LivingEntity living) {
+        return livingHasClue(living);
     }
 }

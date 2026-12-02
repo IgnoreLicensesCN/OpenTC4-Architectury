@@ -30,5 +30,6 @@ public abstract class CompoundTagAccessor<T> {
 
     public abstract void writeToCompoundTag(CompoundTag tag, T value);
 
+    //true when tag(arg of this method) contains tagKey
     public abstract boolean compoundTagHasKey(CompoundTag tag);
 }

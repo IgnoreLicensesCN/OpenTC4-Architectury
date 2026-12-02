@@ -3,7 +3,8 @@ package thaumcraft.api.crafting.arcane;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.JEILikeOnly;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
-import net.minecraft.world.entity.player.Player;
+import lombok.Getter;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -38,6 +39,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     protected final Function<List<ItemStack>, ItemStack> resultGenerator;
     //    public final AspectList<Aspect>aspects;
     public final Function<List<ItemStack>, CentiVisList<Aspect>> aspectsGenerator;
+    @Getter
     public final ResearchItem research;
     public final int width;
     public final int height;
@@ -265,8 +267,8 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     }
 
     @Override
-    public boolean matches(IArcaneWorkbenchContainer inv, Level world, Player player) {
-        if (research.isLivingEntityCompletedResearch(player)) {
+    public boolean matches(IArcaneWorkbenchContainer inv, Level world, LivingEntity entityExecutingRecipe) {
+        if (research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
             return false;
         }
 
@@ -341,11 +343,6 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     @Override
     public CentiVisList<Aspect> getCentiVisCost(IArcaneWorkbenchContainer inv) {
         return aspectsGenerator.apply(inv.getInputItemStacks());
-    }
-
-    @Override
-    public ResearchItem getResearch() {
-        return research;
     }
 
     @JEILikeOnly

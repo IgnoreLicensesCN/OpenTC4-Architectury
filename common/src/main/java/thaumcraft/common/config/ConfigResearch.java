@@ -57,69 +57,200 @@ public class ConfigResearch {
    }
 
    private static void initThaumaturgyResearch() {
-      (new ResearchItem("BASICTHAUMATURGY", "THAUMATURGY", new LinkedHashAspectList<>(), 0, 0, 0, wand)).setPages(new ResearchPage("tc.research_page.BASICTHAUMATURGY.1"), new ResearchPage("tc.research_page.BASICTHAUMATURGY.2"), new ResearchPage((IRecipe)recipes.get("WandCapIron")), new ResearchPage((IRecipe)recipes.get("WandBasic"))).setAutoUnlock().setStub().setRound().registerResearchItem();
-      (new ResearchItem("FOCUSFIRE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 3).addAll(Aspects.MAGIC, 3), 2, -2, 1, new ItemStack(ConfigItems.itemFocusFire))).setPages(new ResearchPage("tc.research_page.FOCUSFIRE.1"), new ResearchPage("tc.research_page.FOCUSFIRE.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusFire"))).setParents("BASICTHAUMATURGY").registerResearchItem();
-      (new ResearchItem("FOCUSFROST", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 3).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.COLD, 6), 1, -5, 1, new ItemStack(ConfigItems.itemFocusFrost))).setPages(new ResearchPage("tc.research_page.FOCUSFROST.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusFrost"))).setConcealed().setSecondary().setParents("FOCUSFIRE").registerResearchItem();
-      (new ResearchItem("FOCUSHELLBAT", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.BEAST, 6).addAll(
-              Aspects.FIRE, 3).addAll(Aspects.MAGIC, 3), 3, -7, 2, new ItemStack(ConfigItems.itemFocusHellbat))).setPages(new ResearchPage("tc.research_page.FOCUSHELLBAT.1"), new ResearchPage((InfusionRecipe)recipes.get("FocusHellbat"))).setHidden().setEntityTriggers("Thaumcraft.Firebat").setAspectTriggers(
-              Aspects.FIRE).setParentsHidden("FOCUSFIRE", "INFUSION").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("FOCUSHELLBAT", 2);
+//      (new ResearchItem("BASICTHAUMATURGY", "THAUMATURGY",
+//              new LinkedHashAspectList<>(), 0, 0, 0, wand))
+//              .setPages(new ResearchPage("tc.research_page.BASICTHAUMATURGY.1"),
+//                      new ResearchPage("tc.research_page.BASICTHAUMATURGY.2"),
+//                      new ResearchPage((IRecipe)recipes.get("WandCapIron")),
+//                      new ResearchPage((IRecipe)recipes.get("WandBasic")))
+//              .setAutoUnlock().setStub().setRound().registerResearchItem();
+
+//      (new ResearchItem("FOCUSFIRE", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.FIRE, 3)
+//                      .addAll(Aspects.MAGIC, 3)
+//              , 2, -2, 1, new ItemStack(ConfigItems.itemFocusFire)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSFIRE.1"),
+//                      new ResearchPage("tc.research_page.FOCUSFIRE.2"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusFire")))
+//              .setParents("BASICTHAUMATURGY")
+//              .registerResearchItem();
+//      (new ResearchItem("FOCUSFROST", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.WATER, 3)
+//                      .addAll(Aspects.MAGIC, 3)
+//                      .addAll(Aspects.COLD, 6)
+//              , 1, -5, 1,
+//              new ItemStack(ConfigItems.itemFocusFrost)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSFROST.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusFrost")))
+//              .setConcealed().setSecondary().setParents("FOCUSFIRE")
+//              .registerResearchItem();
+//      (new ResearchItem("FOCUSHELLBAT", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.TRAVEL, 3)
+//                      .addAll(Aspects.BEAST, 6)
+//                      .addAll(Aspects.FIRE, 3)
+//                      .addAll(Aspects.MAGIC, 3),
+//              3, -7, 2, new ItemStack(ConfigItems.itemFocusHellbat)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSHELLBAT.1"),
+//                      new ResearchPage((InfusionRecipe)recipes.get("FocusHellbat")))
+//              .setHidden().setEntityTriggers("Thaumcraft.Firebat")
+//              .setAspectTriggers(Aspects.FIRE)
+//              .setParentsHidden("FOCUSFIRE", "INFUSION")
+//              .registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("FOCUSHELLBAT", 2);
       ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemFocusHellbat), 1);
-      (new ResearchItem("FOCUSEXCAVATION", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 3).addAll(Aspects.ENTROPY, 3).addAll(
-              Aspects.MAGIC, 3), 0, -3, 2, new ItemStack(ConfigItems.itemFocusExcavation))).setPages(new ResearchPage("tc.research_page.FOCUSEXCAVATION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusExcavation"))).setConcealed().setParents("FOCUSFIRE").registerResearchItem();
-      if (Config.wardedStone) {
-         (new ResearchItem("FOCUSWARDING", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 6).addAll(Aspects.ARMOR, 3).addAll(
-                 Aspects.ORDER, 3).addAll(Aspects.MIND, 3), -2, -4, 3, new ItemStack(ConfigItems.itemFocusWarding))).setPages(new ResearchPage("tc.research_page.FOCUSWARDING.1"), new ResearchPage((InfusionRecipe)recipes.get("FocusWarding"))).setConcealed().setParents("FOCUSEXCAVATION", "INFUSION").registerResearchItem();
-      }
+//      (new ResearchItem("FOCUSEXCAVATION", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.EARTH, 3)
+//              .addAll(Aspects.ENTROPY, 3)
+//              .addAll(Aspects.MAGIC, 3),
+//              0, -3, 2,
+//              new ItemStack(ConfigItems.itemFocusExcavation)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSEXCAVATION.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusExcavation")))
+//              .setConcealed().setParents("FOCUSFIRE").registerResearchItem();
 
-      (new ResearchItem("FOCUSSHOCK", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 3).addAll(Aspects.ENERGY, 6).addAll(
-              Aspects.MAGIC, 3), 3, -5, 1, new ItemStack(ConfigItems.itemFocusShock))).setPages(new ResearchPage("tc.research_page.FOCUSSHOCK.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusShock"))).setConcealed().setSecondary().setParents("FOCUSFIRE").registerResearchItem();
-      (new ResearchItem("FOCUSTRADE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 3).addAll(Aspects.EXCHANGE, 6).addAll(
-              Aspects.MAGIC, 3), 4, -3, 2, new ItemStack(ConfigItems.itemFocusTrade))).setPages(new ResearchPage("tc.research_page.FOCUSTRADE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusTrade"))).setConcealed().setParents("FOCUSFIRE").registerResearchItem();
-      (new ResearchItem("FOCUSPORTABLEHOLE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.ENTROPY, 3).addAll(
-              Aspects.ELDRITCH, 6).addAll(Aspects.AIR, 3), 7, -2, 2, new ItemStack(ConfigItems.itemFocusPortableHole))).setPages(new ResearchPage("tc.research_page.FOCUSPORTABLEHOLE.1"), new ResearchPage((InfusionRecipe)recipes.get("FocusPortableHole"))).setConcealed().setParents("FOCUSTRADE", "INFUSION").registerResearchItem();
-      (new ResearchItem("FOCUSPOUCH", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 6).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.TOOL, 3), 4, -1, 1, new ItemStack(ConfigItems.itemFocusPouch))).setPages(new ResearchPage("tc.research_page.FOCUSPOUCH.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusPouch"))).setParents("FOCUSFIRE").setSecondary().registerResearchItem();
-      (new ResearchItem("CAP_iron")).setAutoUnlock().registerResearchItem();
-      (new ResearchItem("CAP_gold", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.GREED, 3).addAll(
-              Aspects.TOOL, 3), 3, 2, 1, new ItemStack(ConfigItems.itemWandCap, 1, 1))).setPages(new ResearchPage("tc.research_page.CAP_gold.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapGold"))).setParents("BASICTHAUMATURGY").registerResearchItem();
-      (new ResearchItem("CAP_thaumium", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 6).addAll(Aspects.MAGIC, 6).addAll(
-              Aspects.TOOL, 3).addAll(Aspects.AURA, 3), 5, 4, 2, new ItemStack(ConfigItems.itemWandCap, 1, 2))).setPages(new ResearchPage("tc.research_page.CAP_thaumium.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapThaumiumInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapThaumium"))).setParents("CAP_gold", "THAUMIUM", "INFUSION").registerResearchItem();
-      if (Config.foundCopperIngot) {
-         (new ResearchItem("CAP_copper", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-                 Aspects.TOOL, 3), 2, 0, 1, new ItemStack(ConfigItems.itemWandCap, 1, 3))).setPages(new ResearchPage("tc.research_page.CAP_copper.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapCopper"))).setParents("BASICTHAUMATURGY").registerResearchItem();
-      }
+//      if (Config.wardedStone) {
+//         (new ResearchItem("FOCUSWARDING", "THAUMATURGY", (new LinkedHashAspectList<>())
+//                 .addAll(Aspects.EARTH, 6)
+//                 .addAll(Aspects.ARMOR, 3).addAll(Aspects.ORDER, 3)
+//                 .addAll(Aspects.MIND, 3),
+//                 -2, -4, 3,
+//                 new ItemStack(ConfigItems.itemFocusWarding)))
+//                 .setPages(new ResearchPage("tc.research_page.FOCUSWARDING.1"),
+//                         new ResearchPage((InfusionRecipe)recipes.get("FocusWarding")))
+//                 .setConcealed().setParents("FOCUSEXCAVATION", "INFUSION").registerResearchItem();
+//      }
 
-      if (Config.foundSilverIngot) {
-         (new ResearchItem("CAP_silver", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.GREED, 3).addAll(
-                 Aspects.TOOL, 3).addAll(Aspects.AURA, 3), 5, 1, 1, new ItemStack(ConfigItems.itemWandCap, 1, 4))).setPages(new ResearchPage("tc.research_page.CAP_silver.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapSilverInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapSilver"))).setConcealed().setParents("CAP_gold", "INFUSION").registerResearchItem();
-      }
+//      (new ResearchItem("FOCUSSHOCK", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 3).addAll(Aspects.ENERGY, 6).addAll(
+//              Aspects.MAGIC, 3), 3, -5, 1, new ItemStack(ConfigItems.itemFocusShock))).setPages(
+//                      new ResearchPage("tc.research_page.FOCUSSHOCK.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusShock")))
+//              .setConcealed().setSecondary().setParents("FOCUSFIRE").registerResearchItem();
+//      (new ResearchItem("FOCUSTRADE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 3).addAll(Aspects.EXCHANGE, 6).addAll(
+//              Aspects.MAGIC, 3), 4, -3, 2, new ItemStack(ConfigItems.itemFocusTrade))).setPages(new ResearchPage("tc.research_page.FOCUSTRADE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusTrade"))).setConcealed().setParents("FOCUSFIRE").registerResearchItem();
 
-      (new ResearchItem("ROD_wood"))
-              .setAutoUnlock().registerResearchItem();
-      (new ResearchItem("ROD_greatwood", "THAUMATURGY",
-              (new LinkedHashAspectList<>())
-                      .addAll(Aspects.TOOL, 3).addAll(Aspects.TREE, 6).addAll(
-              Aspects.MAGIC, 3), -5, 2, 1, new ItemStack(ConfigItems.itemWandRod, 1, 0))).setPages(new ResearchPage("tc.research_page.ROD_greatwood.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodGreatwood"))).setParents("BASICTHAUMATURGY").registerResearchItem();
-      (new ResearchItem("ROD_reed", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.AIR, 6).addAll(
-              Aspects.PLANT, 3).addAll(
-              Aspects.MAGIC, 3), -5, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 5))).setPages(new ResearchPage("tc.research_page.ROD_reed.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodReed"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      (new ResearchItem("ROD_blaze", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.FIRE, 6).addAll(
-              Aspects.ENERGY, 3).addAll(Aspects.MAGIC, 3), -7, 0, 2, new ItemStack(ConfigItems.itemWandRod, 1, 6))).setPages(new ResearchPage("tc.research_page.ROD_blaze.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodBlaze"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      (new ResearchItem("ROD_obsidian", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EARTH, 6).addAll(
-              Aspects.FIRE, 3).addAll(Aspects.MAGIC, 3), -8, 2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 1))).setPages(new ResearchPage("tc.research_page.ROD_obsidian.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodObsidian"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      (new ResearchItem("ROD_ice", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.COLD, 6).addAll(
-              Aspects.WATER, 3).addAll(Aspects.MAGIC, 3), -7, 4, 2, new ItemStack(ConfigItems.itemWandRod, 1, 3))).setPages(new ResearchPage("tc.research_page.ROD_ice.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodIce"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      (new ResearchItem("ROD_quartz", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ORDER, 6).addAll(
-              Aspects.CRYSTAL, 3).addAll(Aspects.MAGIC, 3), -5, 5, 2, new ItemStack(ConfigItems.itemWandRod, 1, 4))).setPages(new ResearchPage("tc.research_page.ROD_quartz.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodQuartz"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      (new ResearchItem("ROD_bone", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ENTROPY, 6).addAll(
-              Aspects.UNDEAD, 3).addAll(
-              Aspects.MAGIC, 3), -3, 0, 2, new ItemStack(ConfigItems.itemWandRod, 1, 7))).setPages(new ResearchPage("tc.research_page.ROD_bone.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodBone"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("ROD_bone", 1);
-      (new ResearchItem("ROD_silverwood", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.TREE, 6).addAll(
-              Aspects.MAGIC, 9), -2, 5, 3, new ItemStack(ConfigItems.itemWandRod, 1, 2))).setPages(new ResearchPage("tc.research_page.ROD_silverwood.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodSilverwood"))).setParents("ROD_greatwood", "INFUSION").registerResearchItem();
-      ArrayList<AbstractArcaneRecipe> scer = new ArrayList<>();
+//      (new ResearchItem("FOCUSPORTABLEHOLE", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.TRAVEL, 3)
+//              .addAll(Aspects.ENTROPY, 3)
+//              .addAll(Aspects.ELDRITCH, 6)
+//              .addAll(Aspects.AIR, 3), 7, -2, 2,
+//              new ItemStack(ConfigItems.itemFocusPortableHole)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSPORTABLEHOLE.1"),
+//                      new ResearchPage((InfusionRecipe)recipes.get("FocusPortableHole")))
+//              .setConcealed().setParents("FOCUSTRADE", "INFUSION").registerResearchItem();
+//      (new ResearchItem("FOCUSPOUCH", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.VOID, 6)
+//              .addAll(Aspects.MAGIC, 3)
+//              .addAll(Aspects.TOOL, 3),
+//              4, -1, 1,
+//              new ItemStack(ConfigItems.itemFocusPouch)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSPOUCH.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusPouch")))
+//              .setParents("FOCUSFIRE").setSecondary().registerResearchItem();
+//      (new ResearchItem("CAP_iron")).setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("CAP_gold", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.METAL, 3)
+//                      .addAll(Aspects.GREED, 3)
+//                      .addAll(Aspects.TOOL, 3),
+//              3, 2, 1,
+//              new ItemStack(ConfigItems.itemWandCap, 1, 1)))
+//              .setPages(new ResearchPage("tc.research_page.CAP_gold.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapGold")))
+//              .setParents("BASICTHAUMATURGY").registerResearchItem();
+//      (new ResearchItem("CAP_thaumium", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.METAL, 6)
+//                      .addAll(Aspects.MAGIC, 6)
+//                      .addAll(Aspects.TOOL, 3)
+//                      .addAll(Aspects.AURA, 3),
+//              5, 4, 2,
+//              new ItemStack(ConfigItems.itemWandCap, 1, 2)))
+//              .setPages(
+//                      new ResearchPage("tc.research_page.CAP_thaumium.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapThaumiumInert")),
+//                      new ResearchPage((InfusionRecipe)recipes.get("WandCapThaumium")))
+//              .setParents("CAP_gold", "THAUMIUM", "INFUSION")
+//              .registerResearchItem();
+
+//      if (Config.foundCopperIngot) {
+//         (new ResearchItem("CAP_copper", "THAUMATURGY", (new LinkedHashAspectList<>())
+//                 .addAll(Aspects.METAL, 3)
+//                 .addAll(Aspects.EXCHANGE, 3)
+//                 .addAll(Aspects.TOOL, 3), 2, 0, 1,
+//                 new ItemStack(ConfigItems.itemWandCap, 1, 3)))
+//                 .setPages(new ResearchPage("tc.research_page.CAP_copper.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapCopper"))
+//         ).setParents("BASICTHAUMATURGY").registerResearchItem();
+//      }
+
+//      if (Config.foundSilverIngot) {
+//         (new ResearchItem("CAP_silver", "THAUMATURGY",
+//                 (new LinkedHashAspectList<>())
+//                         .addAll(Aspects.METAL, 3)
+//                         .addAll(Aspects.GREED, 3)
+//                         .addAll(Aspects.TOOL, 3)
+//                         .addAll(Aspects.AURA, 3),
+//                 5, 1, 1, new ItemStack(ConfigItems.itemWandCap, 1, 4)))
+//                 .setPages(new ResearchPage("tc.research_page.CAP_silver.1"),
+//                         new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapSilverInert")),
+//                         new ResearchPage((InfusionRecipe)recipes.get("WandCapSilver")))
+//                 .setConcealed().setParents("CAP_gold", "INFUSION").registerResearchItem();
+//      }
+
+//      (new ResearchItem("ROD_wood"))
+//              .setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("ROD_greatwood", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.TOOL, 3)
+//                      .addAll(Aspects.TREE, 6)
+//                      .addAll(Aspects.MAGIC, 3),
+//              -5, 2, 1,
+//              new ItemStack(ConfigItems.itemWandRod, 1, 0)))
+//              .setPages(new ResearchPage("tc.research_page.ROD_greatwood.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodGreatwood")))
+//              .setParents("BASICTHAUMATURGY").registerResearchItem();
+//      (new ResearchItem("ROD_reed", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.TOOL, 3)
+//                      .addAll(Aspects.AIR, 6)
+//                      .addAll(Aspects.PLANT, 3)
+//                      .addAll(Aspects.MAGIC, 3),
+//              -5, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 5)))
+//              .setPages(new ResearchPage("tc.research_page.ROD_reed.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodReed")))
+//              .setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION")
+//              .registerResearchItem();
+//      (new ResearchItem("ROD_blaze", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.TOOL, 3)
+//              .addAll(Aspects.FIRE, 6).addAll(Aspects.ENERGY, 3)
+//              .addAll(Aspects.MAGIC, 3), -7, 0, 2, new ItemStack(ConfigItems.itemWandRod, 1, 6))).setPages(new ResearchPage("tc.research_page.ROD_blaze.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodBlaze")))
+//              .setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+//      (new ResearchItem("ROD_obsidian", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.TOOL, 3)
+//              .addAll(Aspects.EARTH, 6)
+//              .addAll(Aspects.FIRE, 3)
+//              .addAll(Aspects.MAGIC, 3), -8, 2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 1))).setPages(new ResearchPage("tc.research_page.ROD_obsidian.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodObsidian"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+//      (new ResearchItem("ROD_ice", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3)
+//              .addAll(Aspects.COLD, 6)
+//              .addAll(Aspects.WATER, 3)
+//              .addAll(Aspects.MAGIC, 3), -7, 4, 2, new ItemStack(ConfigItems.itemWandRod, 1, 3))).setPages(new ResearchPage("tc.research_page.ROD_ice.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodIce"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+//      (new ResearchItem("ROD_quartz", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3)
+//              .addAll(Aspects.ORDER, 6).addAll(
+//              Aspects.CRYSTAL, 3).addAll(Aspects.MAGIC, 3), -5, 5, 2, new ItemStack(ConfigItems.itemWandRod, 1, 4))).setPages(new ResearchPage("tc.research_page.ROD_quartz.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodQuartz"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+//      (new ResearchItem("ROD_bone", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3)
+//              .addAll(Aspects.ENTROPY, 6).addAll(
+//              Aspects.UNDEAD, 3).addAll(
+//              Aspects.MAGIC, 3), -3, 0, 2, new ItemStack(ConfigItems.itemWandRod, 1, 7))).setPages(new ResearchPage("tc.research_page.ROD_bone.1"), new ResearchPage((InfusionRecipe)recipes.get("WandRodBone"))).setSecondary().setConcealed().setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("ROD_bone", 1);
+//      (new ResearchItem("ROD_silverwood", "THAUMATURGY", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.TOOL, 6)
+//              .addAll(Aspects.TREE, 6)
+//              .addAll(Aspects.MAGIC, 9),
+//              -2, 5, 3, new ItemStack(ConfigItems.itemWandRod, 1, 2)))
+//              .setPages(new ResearchPage("tc.research_page.ROD_silverwood.1"),
+//                      new ResearchPage((InfusionRecipe)recipes.get("WandRodSilverwood")))
+//              .setParents("ROD_greatwood", "INFUSION").registerResearchItem();
+      /*ArrayList<AbstractArcaneRecipe> scer = new ArrayList<>();
       AspectList<Aspect>al1 = new LinkedHashAspectList<>();
       AspectList<Aspect>al2 = new LinkedHashAspectList<>();
       AspectList<Aspect>al3 = new LinkedHashAspectList<>();
@@ -158,7 +289,7 @@ public class ConfigResearch {
       ((WandCastingItem)sceptre3.getItem()).setRod(sceptre3, ConfigItems.SILVERWOOD_WAND_ROD);
       sceptre3.setTagInfo("sceptre", new NBTTagByte((byte)1));
       ShapedArcaneRecipe r3 = new ShapedArcaneRecipe("SCEPTRE", sceptre3, al3, " TF", " RT", "T  ", 'T', ConfigItems.THAUMIUM_WAND_CAP.getItem(), 'R', ConfigItems.SILVERWOOD_WAND_ROD.getItem(), 'F', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1));
-      scer.add(r3);
+      scer.add(r3);*/
       (new ResearchItem("SCEPTRE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.CRAFT, 6).addAll(
               Aspects.TREE, 6).addAll(
               Aspects.MAGIC, 9), 0, 4, 3, sceptre3)).setPages(new ResearchPage("tc.research_page.SCEPTRE.1"), new ResearchPage(scer.toArray(new AbstractArcaneRecipe[0]))).setConcealed().setParents("ROD_silverwood").registerResearchItem();
@@ -197,9 +328,16 @@ public class ConfigResearch {
       (new ResearchItem("VISCHARGERELAY", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3).addAll(
               Aspects.MECHANISM, 3).addAll(
               Aspects.ENERGY, 6), -7, -6, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 2))).setPages(new ResearchPage("tc.research_page.VISCHARGERELAY.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeChargeRelay"))).setParents("VISPOWER", "WANDPED").setParentsHidden("ROD_greatwood").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("FOCALMANIPULATION", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 8).addAll(Aspects.TOOL, 8).addAll(
-              Aspects.CRAFT, 5).addAll(
-              Aspects.CRYSTAL, 5).addAll(Aspects.ENERGY, 5), -3, -8, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 13))).setPages(new ResearchPage("tc.research_page.FOCALMANIPULATION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocalManipulator")), new ResearchPage("tc.research_page.FOCALMANIPULATION.2")).setParentsHidden("INFUSION", "FOCUSFIRE").setParents("VISPOWER").registerResearchItem();
+      (new ResearchItem("FOCALMANIPULATION", "THAUMATURGY",
+              (new LinkedHashAspectList<>())
+                      .addAll(Aspects.MAGIC, 8)
+                      .addAll(Aspects.TOOL, 8)
+                      .addAll(Aspects.CRAFT, 5)
+                      .addAll(Aspects.CRYSTAL, 5)
+                      .addAll(Aspects.ENERGY, 5),
+              -3, -8, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 13)))
+              .setPages(new ResearchPage("tc.research_page.FOCALMANIPULATION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocalManipulator")), new ResearchPage("tc.research_page.FOCALMANIPULATION.2"))
+              .setParentsHidden("INFUSION", "FOCUSFIRE").setParents("VISPOWER").registerResearchItem();
       (new ResearchItem("VAMPBAT", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 5).addAll(Aspects.LIFE, 5).addAll(
               Aspects.MAGIC, 5), 4, -8, 1, new ResourceLocation("thaumcraft", "textures/foci/vampirebats.png"))).setPages(new ResearchPage("focus.upgrade.vampirebats.text")).setSecondary().setParents("FOCUSHELLBAT").setParentsHidden("FOCALMANIPULATION").registerResearchItem();
    }

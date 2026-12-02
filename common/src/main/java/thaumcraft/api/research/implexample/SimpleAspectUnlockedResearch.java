@@ -1,12 +1,11 @@
 package thaumcraft.api.research.implexample;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IAspectUnlockableResearch;
-import thaumcraft.common.lib.resourcelocations.ResearchCategoryResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 public class SimpleAspectUnlockedResearch extends ResearchItem implements IAspectUnlockableResearch {
@@ -14,7 +13,6 @@ public class SimpleAspectUnlockedResearch extends ResearchItem implements IAspec
 
     public SimpleAspectUnlockedResearch(
             ResearchItemResourceLocation key,
-            ResearchCategoryResourceLocation category,
             AspectList<Aspect> aspectsCost
     ) {
         super(key);
@@ -22,7 +20,7 @@ public class SimpleAspectUnlockedResearch extends ResearchItem implements IAspec
     }
 
     @Override
-    public boolean canPlayerCompleteResearchWithAspect(Player player) {
+    public boolean canLivingCompleteResearchWithAspect(LivingEntity living) {
         return true;
     }
 
@@ -32,7 +30,7 @@ public class SimpleAspectUnlockedResearch extends ResearchItem implements IAspec
     }
 
     @Override
-    public boolean canPlayerResearch(Player player) {
+    public boolean canLivingResearch(LivingEntity living) {
         return true;
     }
 }

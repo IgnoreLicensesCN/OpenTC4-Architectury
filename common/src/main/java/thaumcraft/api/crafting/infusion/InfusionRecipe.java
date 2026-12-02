@@ -8,7 +8,7 @@ import com.linearity.opentc4.recipeclean.recipewrapper.CanMatchViaOutputSample;
 import com.linearity.opentc4.recipeclean.recipewrapper.IAspectCalculableRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -156,22 +156,23 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 	}
 
 	/**
-     * Used to check if a recipe matches current crafting inventory
-     * @param player crafting it
-     */
-	public abstract boolean matches(List<ItemStack> input, ItemStack central, Level world, Player player,BlockPos probablyInfusionMatrixPos);
+	 * Used to check if a recipe matches current crafting inventory
+	 *
+	 * @param entityExecutingRecipe crafting it
+	 */
+	public abstract boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos);
 
 	@UtilityLikeAbstraction(reason = "lazy writing")
 	public static boolean simpleMatch(
 			List<ItemStack> input,
 			ItemStack central,
-			Player player,
+			LivingEntity entityExecutingRecipe,
 			ResearchItem research,
 			@Unmodifiable List<RecipeItemMatcher> componentMatchers,
 			RecipeItemMatcher centralMatcher
 	) {
 		//infusionEnchantment check XP here
-		if (research.isLivingEntityCompletedResearch(player)) {
+		if (research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
 			return false;
 		}
 
@@ -224,7 +225,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 
 
 	public void onInfusionStart(Level atLevel, BlockPos matrixPos, @Nullable String playerNameActivatedInfusion, ItemStack centralStack) {
-		//infusion enchanting cost XP here
+		//infusion enchanting cost XP here(check when calling #match)
 		atLevel.playSound(null,matrixPos, ThaumcraftSounds.CRAFT_START, SoundSource.BLOCKS, 0.5F, 1.0F);
 	}
 	public void onInfusionEnd(Level atLevel, BlockPos matrixPos,@Nullable String playerNameActivatedInfusion, ItemStack centralStack) {

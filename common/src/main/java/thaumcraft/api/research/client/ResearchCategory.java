@@ -82,11 +82,11 @@ public class ResearchCategory {
     }
 
     public void addResearch(ResearchItem item){
-        this.researches.put(item.key,item);
+        this.researches.put(item.id,item);
     }
 
     public void addResearchShownInfo(ResearchItem item, ShownInfoInResearchCategory shownInfo) {
-        this.researchesShownInfo.put(item.key,shownInfo);
+        this.researchesShownInfo.put(item.id,shownInfo);
         this.minDisplayColumn = Math.min(shownInfo.column(), this.minDisplayColumn);
         this.minDisplayRow = Math.min(shownInfo.row(), this.minDisplayRow);
         this.maxDisplayColumn = Math.max(shownInfo.column(), this.maxDisplayColumn);
@@ -97,7 +97,7 @@ public class ResearchCategory {
                 var researchShowInfoAdded = researchAndShowInfoEntry.getValue();
                 if (researchShowInfoAdded.row() == shownInfo.row()
                         && researchShowInfoAdded.column() == shownInfo.column()){
-                    OpenTC4.LOGGER.error("Research showInfo collision:{} and {}",researchAndShowInfoEntry.getKey(),item.key);
+                    OpenTC4.LOGGER.error("Research showInfo collision:{} and {}",researchAndShowInfoEntry.getKey(),item.id);
                 }
             }
         }

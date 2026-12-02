@@ -73,7 +73,7 @@ public class InkWellItem extends Item implements IResearchTableAspectEditToolIte
         if (!(researchItem instanceof IResearchNoteCreatableResearch noteCreatable)) {
             return SUSPICIOUS_CALL;
         }
-        if (!noteCreatable.canPlayerCreateResearchNote(player)){
+        if (!noteCreatable.canLivingCreateResearchNote(player)){
             return NO_PREREQUISITES;
         }
         if (researchItem.isLivingEntityCompletedResearch(player)){

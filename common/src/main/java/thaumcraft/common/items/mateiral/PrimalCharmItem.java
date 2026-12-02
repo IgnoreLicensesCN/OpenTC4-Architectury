@@ -66,7 +66,7 @@ public class PrimalCharmItem extends Item {
                     && !FOCUS_PRIMAL.isLivingEntityCompletedResearch(player)
                     && !FOCUS_PRIMAL.livingHasClue(player)
             ) {
-                var clueLoc = FOCUS_PRIMAL.key.convertToClueResLoc();
+                var clueLoc = FOCUS_PRIMAL.id.convertToClueResLoc();
                 player.sendSystemMessage(
                         Component.translatable("tc.primalcharm.trigger")
                                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC),

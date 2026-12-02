@@ -154,18 +154,18 @@ public class ThaumcraftApi {
                     if (page.recipe instanceof CrucibleRecipe[] crs) {
                         for (CrucibleRecipe cr : crs) {
                             if (cr.matchViaOutput(stack)) {
-                                keyCache.put(key, new ResearchKeyAndPage(ri.key, a));
+                                keyCache.put(key, new ResearchKeyAndPage(ri.id, a));
                                 if (ri.isLivingEntityCompletedResearch(player))
-                                    return new ResearchKeyAndPage(ri.key, a);
+                                    return new ResearchKeyAndPage(ri.id, a);
                             }
                         }
                     } else if (page.recipeOutput != null
                             && page.recipeOutput.getDamageValue() == stack.getDamageValue()
                             && Objects.equals(page.recipeOutput.getItem(), stack.getItem())
                     ) {
-                        keyCache.put(key, new ResearchKeyAndPage(ri.key, a));
+                        keyCache.put(key, new ResearchKeyAndPage(ri.id, a));
                         if (ri.isLivingEntityCompletedResearch(player))
-                            return new ResearchKeyAndPage(ri.key, a);
+                            return new ResearchKeyAndPage(ri.id, a);
                         else
                             return null;
                     }

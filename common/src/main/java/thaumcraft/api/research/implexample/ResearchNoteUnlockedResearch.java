@@ -1,6 +1,6 @@
 package thaumcraft.api.research.implexample;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Range;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchNoteCreatableResearch;
@@ -19,8 +19,8 @@ public abstract class ResearchNoteUnlockedResearch extends ResearchItem implemen
     }
 
     @Override
-    public boolean canPlayerCreateResearchNote(Player player) {
-        return canPlayerResearch(player);
+    public boolean canLivingCreateResearchNote(LivingEntity living) {
+        return canLivingResearch(living);
     }
 
     @Override

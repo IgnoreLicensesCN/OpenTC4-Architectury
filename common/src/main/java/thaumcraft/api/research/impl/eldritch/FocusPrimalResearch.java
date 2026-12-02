@@ -1,7 +1,7 @@
 package thaumcraft.api.research.impl.eldritch;
 
 import com.linearity.opentc4.OpenTC4;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
@@ -37,8 +37,8 @@ public class FocusPrimalResearch
     }
 
     @Override
-    public boolean canPlayerResearch(Player player) {
-        return super.canPlayerResearch(player) || livingHasClue(player);
+    public boolean canLivingResearch(LivingEntity living) {
+        return super.canLivingResearch(living) || livingHasClue(living);
     }
 
     private static final AspectList<Aspect> givenAspects = UnmodifiableAspectList.of(
@@ -61,7 +61,7 @@ public class FocusPrimalResearch
     }
 
     @Override
-    public boolean canPlayerCopyResearch(Player player) {
+    public boolean canLivingCopyResearch(LivingEntity living) {
         return true;
     }
 

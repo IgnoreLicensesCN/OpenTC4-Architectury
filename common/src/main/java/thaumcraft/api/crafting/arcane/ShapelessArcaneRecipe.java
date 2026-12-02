@@ -3,7 +3,8 @@ package thaumcraft.api.crafting.arcane;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.JEILikeOnly;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
-import net.minecraft.world.entity.player.Player;
+import lombok.Getter;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +36,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
     private final ItemStack[] inputSampleArr;
     
     public final CentiVisList<Aspect> aspects;
+    @Getter
     public final ResearchItem research;
     private final RecipeItemMatcher outMatcher;
 
@@ -154,9 +156,9 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
     }
 
     @Override
-    public boolean matches(IArcaneWorkbenchContainer var1, Level world, Player player)
+    public boolean matches(IArcaneWorkbenchContainer var1, Level world, LivingEntity entityExecutingRecipe)
     {
-    	if (!research.isLivingEntityCompletedResearch(player)) {
+    	if (!research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
     		return false;
     	}
 
@@ -232,11 +234,6 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
     @Override		
 	public CentiVisList<Aspect> getCentiVisCost(IArcaneWorkbenchContainer inv) {
 		return aspects;
-	}
-	
-	@Override
-	public ResearchItem getResearch() {
-		return research;
 	}
 
     @JEILikeOnly

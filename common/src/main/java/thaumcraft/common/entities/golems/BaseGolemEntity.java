@@ -8,11 +8,11 @@ import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import com.linearity.opentc4.mixinattachments.FishingHookOwner;
 import com.linearity.opentc4.mixinattachments.FishingHookWeakRefSupplierOwner;
 import com.linearity.opentc4.mixinattachments.ILuckOwnerEntity;
-import com.linearity.opentc4.mixinattachments.overrides.entity.mob.InteractionOverrideMob;
 import com.linearity.opentc4.mixinattachments.client.cliententity.BaseGolemEntityClientAccessor;
-import com.linearity.opentc4.utils.collectionlike.parameterizedtypechaos.ClassToItemStackPairMap;
+import com.linearity.opentc4.mixinattachments.overrides.entity.mob.InteractionOverrideMob;
 import com.linearity.opentc4.utils.collectionlike.AutoSortThreadSafeList;
 import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
+import com.linearity.opentc4.utils.collectionlike.parameterizedtypechaos.ClassToItemStackPairMap;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.CompoundTagAccessorImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,14 +55,20 @@ import thaumcraft.common.blocks.crafted.GolemFetterBlock;
 import thaumcraft.common.entities.golems.configuration.GolemConfigurationKey;
 import thaumcraft.common.entities.golems.properties.GolemBasicAbilityProperties;
 import thaumcraft.common.items.golem.GolemBellItem;
-import thaumcraft.common.items.golem.upgrade.abstracts.*;
-import thaumcraft.common.items.golem.upgrade.abstracts.behavior.*;
-import thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.*;
+import thaumcraft.common.items.golem.upgrade.abstracts.IGolemAbilityModifierItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.IGolemBasicUpgradeItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.IGolemCoreItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.IGolemAdditionalDataProviderItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemAIProviderItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemHomeRangeModifierItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.attack.rangedattack.IGolemRangedAttackPerformerItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.attack.rangedattack.IGolemShootAccuracyModifierItem;
+import thaumcraft.common.items.golem.upgrade.abstracts.behavior.attack.rangedattack.IGolemShootCooldownModifierItem;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.configruable.IGolemConfigurationProviderFillerItem;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.filters.IGolemColorfulMarkerProviderItem;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.filters.IGolemItemStackMatcherModifierItem;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.listeners.*;
-import thaumcraft.common.items.golem.upgrade.abstracts.behavior.attack.rangedattack.*;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.special.IReplantCropUpgradeItem;
 import thaumcraft.common.lib.network.toserveraction.PacketSetGolemConfigC2S;
 import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLocation;
@@ -84,16 +90,19 @@ public abstract class BaseGolemEntity
         ILuckOwnerEntity,
         FishingHookOwner {
     public static final UUID SPEED_MODOFIER_UUID = UUID.fromString("6b9a6842-f707-498a-8a58-f0c2fa3d88f4");
+
     public AttributeModifier getSpeedModifierAttribute() {
         return new AttributeModifier(SPEED_MODOFIER_UUID,
                 "golem speed modifier", abilitiesData.speedMultiplier, AttributeModifier.Operation.MULTIPLY_TOTAL
         );
     }
+
     public AttributeModifier getFreezingSpeedModifierAttribute() {
         return new AttributeModifier(SPEED_MODOFIER_UUID,
                 "golem speed modifier", 0, AttributeModifier.Operation.MULTIPLY_TOTAL
         );
     }
+
     public void resetSpeedModifier() {
         var attrInstance = getAttribute(Attributes.MOVEMENT_SPEED);
         if (attrInstance != null) {
@@ -101,6 +110,7 @@ public abstract class BaseGolemEntity
             attrInstance.addPermanentModifier(getSpeedModifierAttribute());
         }
     }
+
     public void freezeSpeedModifier() {
         var attrInstance = getAttribute(Attributes.MOVEMENT_SPEED);
         if (attrInstance != null) {
@@ -116,7 +126,7 @@ public abstract class BaseGolemEntity
 
     @Override
     public boolean hasRestriction() {
-        if (NULL_POS_TO_WRITE.equals(this.getRestrictCenter())){
+        if (NULL_POS_TO_WRITE.equals(this.getRestrictCenter())) {
             return false;
         }
         return super.hasRestriction();
@@ -125,8 +135,8 @@ public abstract class BaseGolemEntity
     @Override
     public void setItemInHand(InteractionHand interactionHand, ItemStack itemStack) {
         super.setItemInHand(interactionHand, itemStack);
-        for (var pair:golemUpgradesCacheView.get(IGolemUpdateItemInHandListenerItem.class)) {
-            pair.getUpgradeType().onUpdateItemInHand(this,pair.getUpgradeStack(),interactionHand);
+        for (var pair : golemUpgradesCacheView.get(IGolemUpdateItemInHandListenerItem.class)) {
+            pair.getUpgradeType().onUpdateItemInHand(this, pair.getUpgradeStack(), interactionHand);
         }
     }
 
@@ -140,7 +150,7 @@ public abstract class BaseGolemEntity
 
     public BaseGolemEntity(EntityType<? extends BaseGolemEntity> entityType, Level level) {
         super(entityType, level);
-        var navi = new GroundPathNavigation(this,level);
+        var navi = new GroundPathNavigation(this, level);
         this.navigation = navi;
         navi.setCanFloat(true);
         navi.setCanOpenDoors(true);
@@ -160,19 +170,19 @@ public abstract class BaseGolemEntity
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemRangedAttackPerformerItem.class, 400));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemAbilityModifierItem.class, 500));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemAdditionalDataProviderItem.class, 600));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemReceivedDamageModifierItem.class,700));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemReceivedDamageModifierItem.class, 700));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemDamagedListenerItem.class, 800));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemCollapseToItemStackListenerItem.class, 900));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemPlayerInteractionListenerItem.class, 1000));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemBeingOpenedGUIListenerItem.class,1100));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemBeingOpenedGUIListenerItem.class, 1100));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemHomeRangeModifierItem.class, 1200));
         defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemColorfulMarkerProviderItem.class, 1300));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemShootAccuracyModifierItem.class,1400));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemShootCooldownModifierItem.class,1500));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemUpdateItemInHandListenerItem.class,1600));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemItemStackMatcherModifierItem.class,1700));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemConfigurationProviderFillerItem.class,1800));
-        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IReplantCropUpgradeItem.class,1900));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemShootAccuracyModifierItem.class, 1400));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemShootCooldownModifierItem.class, 1500));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemUpdateItemInHandListenerItem.class, 1600));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemItemStackMatcherModifierItem.class, 1700));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IGolemConfigurationProviderFillerItem.class, 1800));
+        defaultGolemUpgradeItemTypes.add(new ObjectIntPair<>(IReplantCropUpgradeItem.class, 1900));
     }
 
     public List<ObjectIntPair<Class<? extends BaseGolemEntity.IGolemUpgradeItem>>> getAvailableGolemModifierTypes() {
@@ -186,6 +196,7 @@ public abstract class BaseGolemEntity
 
     private boolean isOnFetter = false;
     public boolean isPaused = false;
+
     @Override
     public void tick() {
         super.tick();
@@ -216,20 +227,20 @@ public abstract class BaseGolemEntity
     protected void checkAIAvailable(BlockState blockStateBelow) {
         boolean isAIAvailableBefore = this.isAIAvailable();
         if (blockStateBelow.getBlock() instanceof GolemFetterBlock fetter) {
-            this.isOnFetter = fetter.shouldSetGolemOnFetter(blockStateBelow,this);
+            this.isOnFetter = fetter.shouldSetGolemOnFetter(blockStateBelow, this);
         } else {
             this.isOnFetter = false;
         }
-        if (isAIAvailableBefore != isAIAvailable()){
+        if (isAIAvailableBefore != isAIAvailable()) {
             if (this.isOnFetter) {
                 this.wrappedGoalSelector.removeAllGoals(_ignored -> true);
                 this.targetSelector.removeAllGoals(_ignored -> true);
-            }else {
+            } else {
                 refreshGoals();
                 resetSpeedModifier();
             }
         }
-        if (!this.isAIAvailable()){
+        if (!this.isAIAvailable()) {
             this.navigation.stop();
         }
         if (this.isOnFetter) {
@@ -237,7 +248,7 @@ public abstract class BaseGolemEntity
         }
     }
 
-    public int getHomeRange(){
+    public int getHomeRange() {
         return (int) abilitiesData.homeRange;
     }
 
@@ -250,56 +261,52 @@ public abstract class BaseGolemEntity
                         && homePos.distSqr(blockPosition()) > getRestrictRadius() * getRestrictRadius()
         )
         ) {
-            level.registryAccess()
-                    .registry(Registries.DIMENSION)
-                    .ifPresentOrElse(
-                            levelAccess -> levelAccess.getOptional(
-                                    this.homeLevelResourceLocation
-                            ).ifPresentOrElse(
-                                    homeLevel -> {
-                                        if (homeLevel instanceof ServerLevel serverLevel) {
-                                            int x = homePos.getX();
-                                            int y = homePos.getY();
-                                            int z = homePos.getZ();
-                                            var mutablePos = new BlockPos.MutableBlockPos();
-                                            for (int yOffset = 1; yOffset >= -1; --yOffset) {
-                                                for (int xOffset = -1; xOffset <= 1; ++xOffset) {
-                                                    for (int zOffset = -1; zOffset <= 1; ++zOffset) {
-                                                        mutablePos.set(
-                                                                x + xOffset,
-                                                                y - 1 + yOffset,
-                                                                z + zOffset
-                                                        );
-                                                        //                                            World var10000 = this.level();
-                                                        if (homeLevel.getBlockState(mutablePos).isFaceSturdy(
-                                                                homeLevel,
-                                                                mutablePos,
-                                                                Direction.UP)
+            var levelAccess = level.registryAccess()
+                    .registry(Registries.DIMENSION).orElse(null);
+            if (levelAccess != null) {
+                var homeLevel = levelAccess.get(
+                        this.homeLevelResourceLocation
+                );
+                if (homeLevel instanceof ServerLevel serverLevel) {
+                    int x = homePos.getX();
+                    int y = homePos.getY();
+                    int z = homePos.getZ();
+                    var mutablePos = new BlockPos.MutableBlockPos();
+                    for (int yOffset = 1; yOffset >= -1; --yOffset) {
+                        for (int xOffset = -1; xOffset <= 1; ++xOffset) {
+                            for (int zOffset = -1; zOffset <= 1; ++zOffset) {
+                                mutablePos.set(
+                                        x + xOffset,
+                                        y - 1 + yOffset,
+                                        z + zOffset
+                                );
+                                //                                            World var10000 = this.level();
+                                if (homeLevel.getBlockState(mutablePos).isFaceSturdy(
+                                        homeLevel,
+                                        mutablePos,
+                                        Direction.UP)
 //                                                                && !this.level().isBlockNormalCubeDefault(x + xOffset, y + yOffset, z + zOffset, false)
-                                                        ) { 
-                                                            var teleportPos = mutablePos.getCenter();
-                                                            this.teleportTo(
-                                                                    serverLevel,
-                                                                    teleportPos.x,
-                                                                    teleportPos.y,
-                                                                    teleportPos.z,
-                                                                    Set.of(),
-                                                                    this.getXRot(),
-                                                                    this.getYRot()
-                                                            );
+                                ) {
+                                    var teleportPos = mutablePos.getCenter();
+                                    this.teleportTo(
+                                            serverLevel,
+                                            teleportPos.x,
+                                            teleportPos.y,
+                                            teleportPos.z,
+                                            Set.of(),
+                                            this.getXRot(),
+                                            this.getYRot()
+                                    );
 //                                                                this.setLocationAndAngles((float) (x + xOffset) + 0.5F, (double) y + (double) yOffset, (float) (z + zOffset) + 0.5F, this.rotationYaw, this.rotationPitch);
 //                                                                this.getNavigator().clearPathEntity();
-                                                            this.navigation.stop();
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    , () -> {}
-                            ),
-                            () -> {});
+                                    this.navigation.stop();
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
         }
     }
@@ -309,7 +316,8 @@ public abstract class BaseGolemEntity
     public @NotNull Direction homeDirection = Direction.UP;
 
     public BlockPos.MutableBlockPos attachedBlockPos = new BlockPos.MutableBlockPos();
-    public BlockPos getHomeAttachedBlockPos(){
+
+    public BlockPos getHomeAttachedBlockPos() {
         return attachedBlockPos.set(getRestrictCenter());
     }
 
@@ -322,6 +330,7 @@ public abstract class BaseGolemEntity
     public long getFluidCarryPower() {
         return getCarryPower() * 1000L;//no api yet but you may do some overriding?
     }
+
     public int getEssentiaCarryPower() {
         return getCarryPower();//no api yet but you may do some overriding?
     }
@@ -334,7 +343,7 @@ public abstract class BaseGolemEntity
     public ResourceLocation homeLevelResourceLocation = level().dimension().location();
 
     public static final EntityDataAccessor<byte[]> DATA_ID_INVENTORY_COLORS = SynchedEntityData.defineId(BaseGolemEntity.class, EntityDataSerializerAdditions.BYTE_ARRAY);
-    public static final EntityDataAccessor<Byte> DATA_ID_ATTACK_CONTROL_FLAGS = SynchedEntityData.defineId(BaseGolemEntity.class,BYTE);
+    public static final EntityDataAccessor<Byte> DATA_ID_ATTACK_CONTROL_FLAGS = SynchedEntityData.defineId(BaseGolemEntity.class, BYTE);
 //    public static final byte FLAG_CAN_ATTACK_HOSTILES = 1;
 //    public static final byte FLAG_CAN_ATTACK_ANIMALS = 1<<1;
 //    public static final byte FLAG_CAN_ATTACK_PLAYERS = 1<<2;
@@ -351,18 +360,20 @@ public abstract class BaseGolemEntity
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        this.entityData.define(DATA_ID_INVENTORY_COLORS,new byte[0]);
+        this.entityData.define(DATA_ID_INVENTORY_COLORS, new byte[0]);
         this.entityData.define(DATA_ID_ATTACK_CONTROL_FLAGS, (byte) 0);
     }
 
     public byte[] getInventoryColors() {
         return this.entityData.get(DATA_ID_INVENTORY_COLORS);
     }
+
     public void setInventoryColors(byte[] colors) {
         this.entityData.set(DATA_ID_INVENTORY_COLORS, colors);
     }
 
     public static final CompoundTagAccessorImpl CONFIGURATION_ACCESSOR = new CompoundTagAccessorImpl("golem_configurations");
+
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         this.abilitiesData.inventorySize = INVENTORY_SIZE.readIntFromCompoundTag(tag);
@@ -376,30 +387,30 @@ public abstract class BaseGolemEntity
         }
         super.readAdditionalSaveData(tag);
         markers.clear();
-        MARKERS.readFromCompoundTagInto(tag,markers);
+        MARKERS.readFromCompoundTagInto(tag, markers);
         homeDirection = HOME_FACE.readFromCompoundTag(tag);
-        for (var additionalDataProviderPair:golemUpgradesCacheView.get(IGolemAdditionalDataProviderItem.class)) {
-            additionalDataProviderPair.getUpgradeType().readAdditional(this,additionalDataProviderPair.getUpgradeStack(),tag);
+        for (var additionalDataProviderPair : golemUpgradesCacheView.get(IGolemAdditionalDataProviderItem.class)) {
+            additionalDataProviderPair.getUpgradeType().readAdditional(this, additionalDataProviderPair.getUpgradeStack(), tag);
         }
         readConfigFromTag(tag);
     }
 
     public void readConfigFromTag(CompoundTag tag) {
         var configInnerTag = CONFIGURATION_ACCESSOR.readFromCompoundTag(tag);
-        for (var configFillerPair:golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
-            configFillerPair.getUpgradeType().readAdditionalConfig(this,configFillerPair.getUpgradeStack(),configInnerTag);
+        for (var configFillerPair : golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
+            configFillerPair.getUpgradeType().readAdditionalConfig(this, configFillerPair.getUpgradeStack(), configInnerTag);
         }
     }
 
     public @NotNull CompoundTag getConfigWrapperTag() {
         var configWrapperTag = new CompoundTag();
-        for (var configFillerPair:golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
-            configFillerPair.getUpgradeType().writeAdditionalConfig(this,configFillerPair.getUpgradeStack(),configWrapperTag);
+        for (var configFillerPair : golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
+            configFillerPair.getUpgradeType().writeAdditionalConfig(this, configFillerPair.getUpgradeStack(), configWrapperTag);
         }
         return configWrapperTag;
     }
 
-    public int getDefaultRestrictionSize(){
+    public int getDefaultRestrictionSize() {
         return 48;
     }
 
@@ -412,27 +423,27 @@ public abstract class BaseGolemEntity
         HOME_LEVEL.writeToCompoundTag(tag, this.homeLevelResourceLocation);
         MARKERS.writeToCompoundTag(tag, markers);
         HOME_FACE.writeToCompoundTag(tag, homeDirection);
-        for (var additionalDataProviderPair:golemUpgradesCacheView.get(IGolemAdditionalDataProviderItem.class)) {
-            additionalDataProviderPair.getUpgradeType().writeAdditional(this,additionalDataProviderPair.getUpgradeStack(),tag);
+        for (var additionalDataProviderPair : golemUpgradesCacheView.get(IGolemAdditionalDataProviderItem.class)) {
+            additionalDataProviderPair.getUpgradeType().writeAdditional(this, additionalDataProviderPair.getUpgradeStack(), tag);
         }
         var configWrapperTag = getConfigWrapperTag();
-        CONFIGURATION_ACCESSOR.writeToCompoundTag(tag,configWrapperTag);
+        CONFIGURATION_ACCESSOR.writeToCompoundTag(tag, configWrapperTag);
     }
 
     @Override
     public ItemStack collapseToItemStackWithoutSneaking() {
-        for (var collapseListenerPair:golemUpgradesCacheView.get(IGolemCollapseToItemStackListenerItem.class)) {
-            collapseListenerPair.getUpgradeType().onCollapseToItemStackWithoutSneaking(this,collapseListenerPair.getUpgradeStack());
+        for (var collapseListenerPair : golemUpgradesCacheView.get(IGolemCollapseToItemStackListenerItem.class)) {
+            collapseListenerPair.getUpgradeType().onCollapseToItemStackWithoutSneaking(this, collapseListenerPair.getUpgradeStack());
         }
         dropInventory();
         return super.collapseToItemStackWithoutSneaking();
     }
 
     public void dropInventory() {
-        Containers.dropContents(level(),blockPosition(),inventory);
+        Containers.dropContents(level(), blockPosition(), inventory);
         inventory.clear();
-        for (var stack:getAllSlots()){
-            if (!stack.isEmpty()){
+        for (var stack : getAllSlots()) {
+            if (!stack.isEmpty()) {
                 spawnAtLocation(ExtendedItemStack.splitAll(stack));
             }
         }
@@ -440,8 +451,8 @@ public abstract class BaseGolemEntity
 
     @Override
     public ItemStack collapseToItemStackWithSneaking() {
-        for (var collapseListenerPair:golemUpgradesCacheView.get(IGolemCollapseToItemStackListenerItem.class)) {
-            collapseListenerPair.getUpgradeType().onCollapseToItemStackWithSneaking(this,collapseListenerPair.getUpgradeStack());
+        for (var collapseListenerPair : golemUpgradesCacheView.get(IGolemCollapseToItemStackListenerItem.class)) {
+            collapseListenerPair.getUpgradeType().onCollapseToItemStackWithSneaking(this, collapseListenerPair.getUpgradeStack());
         }
         var result = super.collapseToItemStackWithSneaking();
         var stackTag = result.getOrCreateTag();
@@ -491,7 +502,7 @@ public abstract class BaseGolemEntity
     public void updateUpgradeStacks(List<ItemStack> stacks) {
         super.updateUpgradeStacks(stacks);
         configurationProviders.clear();
-        for (var fillerPair:golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
+        for (var fillerPair : golemUpgradesCacheView.get(IGolemConfigurationProviderFillerItem.class)) {
             fillerPair.getUpgradeType().fillGolemConfigurationProviders(this, fillerPair.getUpgradeStack(), configurationProviders);
         }
         for (var stack : stacks) {
@@ -499,13 +510,13 @@ public abstract class BaseGolemEntity
             for (var clzPair : getAvailableGolemModifierTypes()) {
                 var clz = clzPair.first();
                 if (clz.isInstance(item) && item instanceof IGolemUpgradeItem modifierItem) {
-                    golemUpgradesCache.checkAndPut(clz, item, stack, modifierItem.getUpgradePriority(this,stack,clz));
+                    golemUpgradesCache.checkAndPut(clz, item, stack, modifierItem.getUpgradePriority(this, stack, clz));
                 }
             }
         }
         refreshAbilities();
         decorationTypes.clear();
-        for (var decorationPair:golemUpgradesCacheView.get(IGolemDecorationItem.class)){
+        for (var decorationPair : golemUpgradesCacheView.get(IGolemDecorationItem.class)) {
             decorationTypes.addAll(decorationPair.getUpgradeType().getOccupiedTypes(this, decorationPair.getUpgradeStack()));
         }
     }
@@ -517,7 +528,7 @@ public abstract class BaseGolemEntity
         if (item instanceof IGolemUpgradeInstalledListenerItem listener) {
             listener.onUpgradeInstalled(this, usingUpgradeStack);
         }
-        this.playSound(ThaumcraftSounds.CAMERA_CLACK,1.0F, 1.0F);
+        this.playSound(ThaumcraftSounds.CAMERA_CLACK, 1.0F, 1.0F);
     }
 
     public static AttributeSupplier.Builder createGolemAttributes() {
@@ -607,7 +618,7 @@ public abstract class BaseGolemEntity
         if (!(item instanceof IGolemDecorationItem decoration)) {
             return false;
         }
-        for (var decoType: decoration.getOccupiedTypes(this, stack)) {
+        for (var decoType : decoration.getOccupiedTypes(this, stack)) {
             if (decorationTypes.contains(decoType)) {
                 return true;
             }
@@ -632,21 +643,21 @@ public abstract class BaseGolemEntity
 
     @Override
     public boolean hurt(DamageSource damageSource, float f) {
-        if (damageSource.is(DamageTypes.CACTUS)){
+        if (damageSource.is(DamageTypes.CACTUS)) {
             f = Float.NaN;
         }
         var defaultDamage = f;
-        for (var damageModifierPair:golemUpgradesCacheView.get(IGolemReceivedDamageModifierItem.class)) {
-            f = damageModifierPair.getUpgradeType().modifyReceivedDamage(this,damageModifierPair.getUpgradeStack(),damageSource,f,defaultDamage);
+        for (var damageModifierPair : golemUpgradesCacheView.get(IGolemReceivedDamageModifierItem.class)) {
+            f = damageModifierPair.getUpgradeType().modifyReceivedDamage(this, damageModifierPair.getUpgradeStack(), damageSource, f, defaultDamage);
         }
         if (Float.isNaN(f)) {
             return false;
         }
 
         boolean result = super.hurt(damageSource, f);
-        if (result){
-            for (var damageListenerPair:golemUpgradesCacheView.get(IGolemDamagedListenerItem.class)) {
-                damageListenerPair.getUpgradeType().onDamaged(this,damageListenerPair.getUpgradeStack(),damageSource,f);
+        if (result) {
+            for (var damageListenerPair : golemUpgradesCacheView.get(IGolemDamagedListenerItem.class)) {
+                damageListenerPair.getUpgradeType().onDamaged(this, damageListenerPair.getUpgradeStack(), damageSource, f);
             }
         }
         return result;
@@ -657,9 +668,10 @@ public abstract class BaseGolemEntity
         public int leftArm = 0;
         public int rightArm = 0;
         public int healing = 0;
-        public float bootup  = -1.0F;
-        public static void clientTick(BaseGolemEntity golem){
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+        public float bootup = -1.0F;
+
+        public static void clientTick(BaseGolemEntity golem) {
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             if (ctx.action > 0) {
                 --ctx.action;
             }
@@ -686,28 +698,30 @@ public abstract class BaseGolemEntity
         }
 
         public static void startActionTimer(BaseGolemEntity golem) {
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             golem.setNoActionTime(6);
 //            ctx.action = 6;
 
         }
 
         public static void startLeftArmTimer(BaseGolemEntity golem) {
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             ctx.leftArm = 5;
 
         }
 
         public static void startRightArmTimer(BaseGolemEntity golem) {
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             ctx.rightArm = 5;
         }
+
         public static void heal(BaseGolemEntity golem) {
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             ctx.healing = 5;
         }
+
         public static void bootup(BaseGolemEntity golem) {
-            var ctx = ((BaseGolemEntityClientAccessor)golem).opentc4$getClientTickContext();
+            var ctx = ((BaseGolemEntityClientAccessor) golem).opentc4$getClientTickContext();
             ctx.bootup = 33;
         }
     }
@@ -738,14 +752,14 @@ public abstract class BaseGolemEntity
             return InteractionResult.PASS;
         }
         var usingStack = player.getItemInHand(interactionHand);
-        if (tryFeedStack(player, interactionHand, usingStack)){
+        if (tryFeedStack(player, interactionHand, usingStack)) {
             return InteractionResult.SUCCESS;
         }
-        if (usingStack.getItem() instanceof GolemBellItem golemBell){
-            golemBell.onInteractGolem(player,interactionHand,usingStack,this);
-        }else {
-            for (var interactionListenerPair:golemUpgradesCacheView.get(IGolemPlayerInteractionListenerItem.class)) {
-                interactionListenerPair.getUpgradeType().listenerOnPlayerInteract(this,interactionListenerPair.getUpgradeStack(),player,interactionHand);
+        if (usingStack.getItem() instanceof GolemBellItem golemBell) {
+            golemBell.onInteractGolem(player, interactionHand, usingStack, this);
+        } else {
+            for (var interactionListenerPair : golemUpgradesCacheView.get(IGolemPlayerInteractionListenerItem.class)) {
+                interactionListenerPair.getUpgradeType().listenerOnPlayerInteract(this, interactionListenerPair.getUpgradeStack(), player, interactionHand);
             }
         }
         return InteractionResult.SUCCESS;
@@ -755,13 +769,13 @@ public abstract class BaseGolemEntity
     public boolean doHurtTarget(Entity entity) {
         var result = super.doHurtTarget(entity);
         {
-            int addFireTicks = (int)abilitiesData.attackFireTicks;
+            int addFireTicks = (int) abilitiesData.attackFireTicks;
             if (addFireTicks > 0 && !entity.fireImmune()) {
                 entity.setRemainingFireTicks(addFireTicks + entity.getRemainingFireTicks());
             }
         }
-        for (var listenerPair:golemUpgradesCacheView.get(IGolemDoHurtTargetListenerItem.class)) {
-            listenerPair.getUpgradeType().onDoHurtTarget(this,listenerPair.getUpgradeStack(),entity);
+        for (var listenerPair : golemUpgradesCacheView.get(IGolemDoHurtTargetListenerItem.class)) {
+            listenerPair.getUpgradeType().onDoHurtTarget(this, listenerPair.getUpgradeStack(), entity);
         }
         return result;
     }
@@ -771,10 +785,10 @@ public abstract class BaseGolemEntity
             Player player,
             InteractionHand interactionHand,
             ItemStack usingStack) {
-        var result = super.tryFeedStack(player,interactionHand,usingStack);
-        if (result){
-            for (var upgradePair:golemUpgradesCacheView.get(IGolemOnFeedListener.class)) {
-                upgradePair.getUpgradeType().onGolemFed(this,upgradePair.getUpgradeStack(), usingStack, player, interactionHand);
+        var result = super.tryFeedStack(player, interactionHand, usingStack);
+        if (result) {
+            for (var upgradePair : golemUpgradesCacheView.get(IGolemOnFeedListener.class)) {
+                upgradePair.getUpgradeType().onGolemFed(this, upgradePair.getUpgradeStack(), usingStack, player, interactionHand);
             }
         }
         return result;
@@ -783,19 +797,19 @@ public abstract class BaseGolemEntity
     @Override
     public @NotNull ItemStack eat(Level level, ItemStack itemStack) {
         var foodProps = itemStack.getItem().getFoodProperties();
-        if (foodProps == null){
+        if (foodProps == null) {
             return super.eat(level, itemStack);
         }
         int itemCountPre = itemStack.getCount();
         int healAmountPerConsumption = foodProps.getNutrition();
         var result = super.eat(level, itemStack);
         int itemCountConsumed = itemCountPre - result.getCount();
-        if (itemCountConsumed > 0){
+        if (itemCountConsumed > 0) {
             this.heal(healAmountPerConsumption * itemCountConsumed);
-            if (this.getHealth() == this.getMaxHealth()){
-                this.playSound(SoundEvents.PLAYER_BURP,0.5F, this.random.nextFloat()*0.5F + 0.5F);
-            }else {
-                this.playSound(SoundEvents.GENERIC_EAT,0.5F, this.random.nextFloat()*0.5F + 0.5F);
+            if (this.getHealth() == this.getMaxHealth()) {
+                this.playSound(SoundEvents.PLAYER_BURP, 0.5F, this.random.nextFloat() * 0.5F + 0.5F);
+            } else {
+                this.playSound(SoundEvents.GENERIC_EAT, 0.5F, this.random.nextFloat() * 0.5F + 0.5F);
             }
         }
         return result;
@@ -830,14 +844,16 @@ public abstract class BaseGolemEntity
 
     public interface GolemItemStackMatcher {
         boolean test(BaseGolemEntity golem, ItemStack a, ItemStack b);
-        GolemItemStackMatcher isSameItemSameTags =  ((golem, a, b) -> ItemStack.isSameItemSameTags(a,b));
+
+        GolemItemStackMatcher isSameItemSameTags = ((golem, a, b) -> ItemStack.isSameItemSameTags(a, b));
         GolemItemStackMatcher upgradedMatcher = BaseGolemEntity::matchItemStackWhenUpgraded;
     }
-    public static boolean matchItemStackWhenUpgraded(BaseGolemEntity golem,ItemStack stackA,ItemStack stackB) {
+
+    public static boolean matchItemStackWhenUpgraded(BaseGolemEntity golem, ItemStack stackA, ItemStack stackB) {
         var matcherUpgrades = golem.golemUpgradesCacheView.get(IGolemItemStackMatcherModifierItem.class);
-        for (var matcherUpgradePair:matcherUpgrades) {
+        for (var matcherUpgradePair : matcherUpgrades) {
             if (matcherUpgradePair.getUpgradeType()
-                    .modifyItemStackMatching(golem,matcherUpgradePair.getUpgradeStack())
+                    .modifyItemStackMatching(golem, matcherUpgradePair.getUpgradeStack())
                     .test(golem,
                             stackA,
                             stackB
@@ -847,9 +863,9 @@ public abstract class BaseGolemEntity
             }
         }
         return false;
-    };
+    }
 
-    protected final BiPredicate<ItemStack,ItemStack> itemStackMatcherOfThis = (a, b) -> getGolemItemStackMatcher().test(this,a,b);
+    protected final BiPredicate<ItemStack, ItemStack> itemStackMatcherOfThis = (a, b) -> getGolemItemStackMatcher().test(this, a, b);
 
     public GolemItemStackMatcher getGolemItemStackMatcher() {
         var matcherUpgrades = this.golemUpgradesCacheView.get(IGolemItemStackMatcherModifierItem.class);
@@ -858,17 +874,18 @@ public abstract class BaseGolemEntity
         }
         return GolemItemStackMatcher.upgradedMatcher;
     }
-    public BiPredicate<ItemStack,ItemStack> getItemStackMatcher(){
+
+    public BiPredicate<ItemStack, ItemStack> getItemStackMatcher() {
         return itemStackMatcherOfThis;
     }
 
-    public boolean hasSomethingInInventoryOrHand(){
-        for (var stack:inventory){
-            if (!stack.isEmpty()){
+    public boolean hasSomethingInInventoryOrHand() {
+        for (var stack : inventory) {
+            if (!stack.isEmpty()) {
                 return true;
             }
         }
-        if (!getMainHandItem().isEmpty()){
+        if (!getMainHandItem().isEmpty()) {
             return true;
         }
         return !getOffhandItem().isEmpty();
@@ -878,24 +895,24 @@ public abstract class BaseGolemEntity
     public final Set<GolemConfigurationKey<?>> configurationProvidersView = Collections.unmodifiableSet(configurationProviders);
 
     @RecommendedLogicalSide(RecommendedLogicalSide.LogicalSide.CLIENT)
-    public void syncConfigToServer(){
-        if (!this.level().isClientSide){
+    public void syncConfigToServer() {
+        if (!this.level().isClientSide) {
             return;
         }
         var tag = new CompoundTag();
-        CONFIGURATION_ACCESSOR.writeToCompoundTag(tag,getConfigWrapperTag());
-        new PacketSetGolemConfigC2S(this.getId(),tag).sendToServer();
+        CONFIGURATION_ACCESSOR.writeToCompoundTag(tag, getConfigWrapperTag());
+        new PacketSetGolemConfigC2S(this.getId(), tag).sendToServer();
     }
 
-    public void throwItemStack(ItemStack stack, Vec3 toPos){
+    public void throwItemStack(ItemStack stack, Vec3 toPos) {
         var golemPos = this.position();
         var movementX = toPos.x - golemPos.x;
         var movementY = toPos.y - golemPos.y;
         var movementZ = toPos.z - golemPos.z;
-        var distScaled = Math.sqrt(movementX * movementX + movementY * movementY + movementZ * movementZ)/3.;
-        var itemEntity = spawnAtLocation(ExtendedItemStack.splitAll(stack),getEyeHeight());
-        if (itemEntity != null){
-            if (distScaled < 10E-4){
+        var distScaled = Math.sqrt(movementX * movementX + movementY * movementY + movementZ * movementZ) / 3.;
+        var itemEntity = spawnAtLocation(ExtendedItemStack.splitAll(stack), getEyeHeight());
+        if (itemEntity != null) {
+            if (distScaled < 10E-4) {
                 itemEntity.setDeltaMovement(Vec3.ZERO);
             } else {
                 itemEntity.setDeltaMovement(movementX / distScaled, movementY / distScaled, movementZ / distScaled);
@@ -904,7 +921,7 @@ public abstract class BaseGolemEntity
         }
     }
 
-    public int getStrength(){
+    public int getStrength() {
         return (int) abilitiesData.strength;
     }
 
@@ -912,7 +929,7 @@ public abstract class BaseGolemEntity
     public void onSyncedDataUpdated(EntityDataAccessor<?> entityDataAccessor) {
         super.onSyncedDataUpdated(entityDataAccessor);
         if (entityDataAccessor == DATA_ID_UPGRADES) {
-            if (this.level().isClientSide){
+            if (this.level().isClientSide) {
                 updateUpgradeStacks(getUpgradeStacks());
             }
         }
@@ -921,28 +938,30 @@ public abstract class BaseGolemEntity
     @Override
     public void swing(InteractionHand interactionHand) {
         super.swing(interactionHand);
-        if (interactionHand == InteractionHand.MAIN_HAND){
-            this.level().broadcastEntityEvent(this,START_ACTION_TIMER);
+        if (interactionHand == InteractionHand.MAIN_HAND) {
+            this.level().broadcastEntityEvent(this, START_ACTION_TIMER);
         }
     }
 
     public float getLuck() {
-        return (float)this.getAttributeValue(Attributes.LUCK);
+        return (float) this.getAttributeValue(Attributes.LUCK);
     }
 
 
-    public void opentc4$onUpdateFishingHookOwning(FishingHook fishingHook){
-        var supplier = ((FishingHookWeakRefSupplierOwner)fishingHook).opentc4$getFishingHookWeakRefSupplier();
+    public void opentc4$onUpdateFishingHookOwning(FishingHook fishingHook) {
+        var supplier = ((FishingHookWeakRefSupplierOwner) fishingHook).opentc4$getFishingHookWeakRefSupplier();
         fishingHooks.add(supplier);
-    };
-    protected Set<Supplier<@Nullable FishingHook>> fishingHooks = new IdentityHashMap<Supplier<@Nullable FishingHook>,Boolean>().keySet();
+    }
+
+    protected Set<Supplier<@Nullable FishingHook>> fishingHooks = new IdentityHashMap<Supplier<@Nullable FishingHook>, Boolean>().keySet();
+
     @Modifiable
     public @NotNull Set<Supplier<@Nullable FishingHook>> opentc4$getFishingHooks() {
         fishingHooks.removeIf(s -> s.get() == null);
         return fishingHooks;
     }
 
-    public void opentc4$maybeClearFishingHooksOnRemoved(){
+    public void opentc4$maybeClearFishingHooksOnRemoved() {
         fishingHooks.clear();
     }
 }

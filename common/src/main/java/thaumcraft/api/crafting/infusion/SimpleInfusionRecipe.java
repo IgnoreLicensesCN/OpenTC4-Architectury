@@ -2,8 +2,9 @@ package thaumcraft.api.crafting.infusion;
 
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.StrictItemStackMatcher;
+import lombok.Getter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -28,6 +29,7 @@ public class SimpleInfusionRecipe extends InfusionRecipe{
     protected final RecipeItemMatcher centralInput;
     protected final ItemStack output;
     protected final AspectList<Aspect> aspectsRequiring;
+    @Getter
     public final ResearchItem research;
     protected final RecipeItemMatcher recipeOutputMatcher;
 
@@ -74,14 +76,9 @@ public class SimpleInfusionRecipe extends InfusionRecipe{
         return output.copy();
     }
     @Override
-    public boolean matches(List<ItemStack> input, ItemStack central, Level world, Player player, BlockPos probablyInfusionMatrixPos) {
+    public boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos) {
         //infusionEnchantment check XP here
-        return simpleMatch(input, central, player, research, components, centralInput);
-    }
-
-    @Override
-    public ResearchItem getResearch() {
-        return research;
+        return simpleMatch(input, central, entityExecutingRecipe, research, components, centralInput);
     }
 
     @Override

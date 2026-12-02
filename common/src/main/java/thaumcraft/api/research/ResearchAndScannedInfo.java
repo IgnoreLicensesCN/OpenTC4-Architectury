@@ -1,17 +1,18 @@
 package thaumcraft.api.research;
 
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.*;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
+import thaumcraft.api.scan.ThaumcraftScannedTypes;
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncAllScannedS2C;
 import thaumcraft.common.lib.network.playerdata.syncdata.PacketSyncResearchAspectsS2C;
 import thaumcraft.common.lib.network.playerdata.syncdata.PacketSyncResearchCompletedS2C;
@@ -21,11 +22,10 @@ import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+
+import static thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter.getBasicAspects;
 
 //i have to say this one is misunderstanding.
 //It just like "Oh i need some string to record something"
@@ -54,9 +54,24 @@ public class ResearchAndScannedInfo {
                 Aspects.ENTROPY,10
         ));
     }
-    @ApiStatus.Internal
-    public final Map<ScannedTypeResourceLocation, Set<ResourceLocation>> scannedThings = new ConcurrentHashMap<>();
+    @ApiStatus.Internal/*only for serialization and de~*/
+    public final Map<ScannedTypeResourceLocation, Set<ResourceLocation>> scannedThings = new ConcurrentHashMap<>(){
+        @Override
+        public void putAll(Map<? extends ScannedTypeResourceLocation, ? extends Set<ResourceLocation>> m) {
+            super.putAll(m);
+            scannedThingsView.clear();
+        }
 
+        @Override
+        public Set<ResourceLocation> put(@NotNull ScannedTypeResourceLocation key, @NotNull Set<ResourceLocation> value) {
+            scannedThingsView.remove(key);
+            return super.put(key, value);
+        }
+    };
+    protected final Map<ScannedTypeResourceLocation, Set<ResourceLocation>> scannedThingsView = new ConcurrentHashMap<>();
+    protected static <T> Set<T> getNewEmptyInnerSet(){
+        return ConcurrentHashMap.newKeySet();
+    }
     public boolean hasResearchID(ResearchItemResourceLocation researchID){
         return completedResearches.contains(researchID);
     }
@@ -90,7 +105,7 @@ public class ResearchAndScannedInfo {
         owningResearchAspect.set(aspect,amount);
     }
     public void addScannedForType(ScannedTypeResourceLocation scannedType,ResourceLocation thingsScanned){
-        scannedThings.computeIfAbsent(scannedType,k -> ConcurrentHashMap.newKeySet()).add(thingsScanned);
+        scannedThings.computeIfAbsent(scannedType,k -> getNewEmptyInnerSet()).add(thingsScanned);
     }
     public void addScannedForTypeAndTrySyncToPlayer(LivingEntity living, ScannedTypeResourceLocation scannedType, ResourceLocation thingsScanned){
         addScannedForType(scannedType,thingsScanned);
@@ -104,6 +119,15 @@ public class ResearchAndScannedInfo {
             return false;
         }
         return scannedSet.contains(thingsToKnowIfScanned);
+    }
+    public @UnmodifiableView Set<ResourceLocation> getScannedForTypeView(ScannedTypeResourceLocation scannedType){
+        var scannedSet = scannedThings.computeIfAbsent(scannedType,_ignored -> getNewEmptyInnerSet());
+        var result = scannedThingsView.get(scannedType);
+        if (result == null){
+            result = Collections.unmodifiableSet(scannedSet);
+            scannedThings.put(scannedType,result);
+        }
+        return result;
     }
 
 
@@ -160,6 +184,58 @@ public class ResearchAndScannedInfo {
     public void syncScannedClientSide(ScannedTypeResourceLocation type,Set<ResourceLocation> things){
         this.scannedThings.remove(type);
         this.scannedThings.put(type,things);
+    }
+
+    //TODO:also do it for something else like entity?
+    public boolean scannedHasAspect(Aspect aspect, boolean isClientSide, RegistryAccess registry){
+        return scannedHasAspectForItem(aspect,isClientSide,registry);
+    }
+    public boolean scannedHasAspect(Set<Aspect> aspects, boolean isClientSide, RegistryAccess registry){
+        return scannedHasAspectForItem(aspects,isClientSide,registry);
+    }
+
+    //result cache
+    protected Set<Aspect> checkScannedAspect = getNewEmptyInnerSet();
+    public boolean scannedHasAspectForItem(Aspect aspect,boolean isClientSide,RegistryAccess registry){
+        if (aspect.isEmpty()){return true;}
+        if (checkScannedAspect.contains(aspect)) {
+            return true;
+        }
+        var reg = registry.registryOrThrow(Registries.ITEM);
+        for (var itemResLoc:getScannedForTypeView(ThaumcraftScannedTypes.ITEM)){
+            var item = reg.get(itemResLoc);
+            if (item != null){
+                var basicAspects = getBasicAspects(item,isClientSide).keySet();
+                checkScannedAspect.addAll(basicAspects);
+                if (basicAspects.contains(aspect)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    public boolean scannedHasAspectForItem(
+            Collection<Aspect> aspects,
+            boolean isClientSide,
+            RegistryAccess registry
+    ){
+        if (checkScannedAspect.containsAll(aspects)) {
+            return true;
+        }
+        aspects = new HashSet<>(aspects);
+        var reg = registry.registryOrThrow(Registries.ITEM);
+        for (var itemResLoc:getScannedForTypeView(ThaumcraftScannedTypes.ITEM)){
+            var item = reg.get(itemResLoc);
+            if (item != null){
+                var basicAspects = getBasicAspects(item,isClientSide).keySet();
+                checkScannedAspect.addAll(basicAspects);
+                aspects.removeAll(basicAspects);
+                if (aspects.isEmpty()){
+                    return true;
+                }
+            }
+        }
+        return aspects.isEmpty();
     }
 
 }

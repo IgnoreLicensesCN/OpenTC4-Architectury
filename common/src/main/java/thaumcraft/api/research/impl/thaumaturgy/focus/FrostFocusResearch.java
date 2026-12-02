@@ -1,0 +1,27 @@
+package thaumcraft.api.research.impl.thaumaturgy.focus;
+
+import com.linearity.opentc4.OpenTC4;
+import org.jetbrains.annotations.Unmodifiable;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
+import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
+import thaumcraft.api.research.implexample.AspectUnlockableResearchWithParents;
+import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
+
+import java.util.List;
+
+import static thaumcraft.api.research.ThaumcraftResearches.FIRE_FOCUS;
+
+public final class FrostFocusResearch extends AspectUnlockableResearchWithParents {
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "frost_focus_research");
+
+    private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(
+            Aspects.WATER, 3,
+            Aspects.MAGIC, 3,
+            Aspects.COLD, 6
+    );
+    public FrostFocusResearch() {
+        super(ID, GIVEN_ASPECTS, List.of(FIRE_FOCUS.id));
+    }
+}

@@ -46,10 +46,10 @@ public class PacketPlayerCreateResearchNoteC2S extends BaseC2SMessage {
         var player = context.getPlayer();
         if (player instanceof ServerPlayer serverPlayer
                 && research instanceof IResearchNoteCreatableResearch researchNoteCreatable) {
-            if (!researchNoteCreatable.canPlayerCreateResearchNote(player)){
+            if (!researchNoteCreatable.canLivingCreateResearchNote(player)){
                 return;
             }
-            if (researchNoteCreatable.canPlayerResearch(player)){
+            if (researchNoteCreatable.canLivingResearch(player)){
                 var inv = player.getInventory();
                 if (inv.getContainerSize() <= inventorySlotWithInkWell){
                     return;

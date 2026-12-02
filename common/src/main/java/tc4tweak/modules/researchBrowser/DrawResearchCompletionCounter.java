@@ -32,7 +32,7 @@ public class DrawResearchCompletionCounter {
         if (res.parents != null) {
             for (var pt : res.parents) {
                 ResearchItem parent = ResearchItem.getResearch(pt);
-                if (parent != null && !completedResearch.get(playerName).contains(parent.key)) {
+                if (parent != null && !completedResearch.get(playerName).contains(parent.id)) {
                     return false;
                 }
             }
@@ -41,7 +41,7 @@ public class DrawResearchCompletionCounter {
         if (res.parentsHidden != null) {
             for (var pt : res.parentsHidden) {
                 ResearchItem parent = ResearchItem.getResearch(pt);
-                if (parent != null && !completedResearch.get(playerName).contains(parent.key)) {
+                if (parent != null && !completedResearch.get(playerName).contains(parent.id)) {
                     return false;
                 }
             }
@@ -79,7 +79,7 @@ public class DrawResearchCompletionCounter {
                         ||
                         !(e.getValue().isLost()
                                 || e.getValue().isHidden()
-                                && !completedClues.contains(e.getValue().key)
+                                && !completedClues.contains(e.getValue().id)
                                 || e.getValue().wouldShowAfterParentDiscovered()
                                 && !canUnlockResearch(e.getValue()))
         ).count();

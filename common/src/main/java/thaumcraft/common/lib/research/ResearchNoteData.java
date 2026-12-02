@@ -37,7 +37,7 @@ public class ResearchNoteData {
             throw new IllegalArgumentException("research cannot create ResearchNote:"+researchItem);
         }
         var stack = ThaumcraftItemInstances.RESEARCH_NOTE().getDefaultInstance();
-        var researchKey = researchItem.key;
+        var researchKey = researchItem.id;
         Aspect researchThemedAspect = Aspects.EMPTY;
         if (researchItem instanceof IThemedAspectOwnerResearch themedAspectOwner){
             researchThemedAspect = themedAspectOwner.getResearchThemedAspect();

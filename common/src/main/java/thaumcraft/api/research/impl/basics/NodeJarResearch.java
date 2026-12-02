@@ -14,32 +14,31 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import java.util.List;
 
 import static thaumcraft.api.research.ThaumcraftResearches.NODE_PRESERVE;
-import static thaumcraft.api.research.ThaumcraftResearches.NODE_TAKE_IT_ALL;
 
-public class NodeJarResearch
+public final class NodeJarResearch
         extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"node_jar");
     public NodeJarResearch() {
-        super(ID,3, List.of(NODE_PRESERVE.key));
+        super(ID,3, List.of(NODE_PRESERVE.id));
     }
 
-    public static final @Unmodifiable AspectList<Aspect> givenAspects = UnmodifiableAspectList.of(
+    public static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(
             Aspects.AURA, 6,
             Aspects.GREED, 3,
             Aspects.MOTION, 3
     );
-    private final Aspect themedAspect = Aspects.AURA;
+    private static final Aspect THEMED_ASPECT = Aspects.AURA;
     @Override
     public @NotNull Aspect getResearchThemedAspect() {
-        return themedAspect;
+        return THEMED_ASPECT;
     }
     @Override
     public AspectList<Aspect> getResearchGivenAspects() {
-        return givenAspects;
+        return GIVEN_ASPECTS;
     }
 
     @Override
     public @UnmodifiableView AspectList<Aspect> getCopyResearchBaseAspects() {
-        return givenAspects;
+        return GIVEN_ASPECTS;
     }
 }

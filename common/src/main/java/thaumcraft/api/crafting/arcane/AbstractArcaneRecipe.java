@@ -4,7 +4,7 @@ import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.JEILikeOnly;
 import com.linearity.opentc4.recipeclean.recipewrapper.CanMatchViaOutputSample;
 import com.linearity.opentc4.recipeclean.recipewrapper.IAspectCalculableRecipe;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -14,7 +14,6 @@ import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.crafting.AbstractResourceLocationIdentifiedRecipe;
-import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 import thaumcraft.common.tiles.abstracts.IArcaneWorkbenchContainer;
 
@@ -32,7 +31,7 @@ import static com.linearity.opentc4.OpenTC4.throwDuplicate;
  * --IgnoreLicensesCN
  */
 public abstract class AbstractArcaneRecipe 
-        extends AbstractResourceLocationIdentifiedRecipe<AbstractArcaneRecipe, AbstractArcaneRecipeResourceLocation> 
+        extends AbstractResourceLocationIdentifiedRecipe<AbstractArcaneRecipe, AbstractArcaneRecipeResourceLocation>
         implements CanMatchViaOutputSample,
         IAspectCalculableRecipe
 {
@@ -110,14 +109,14 @@ public abstract class AbstractArcaneRecipe
     /**
      * Used to check if a recipe matches current crafting inventory(and research condition meets and more)
      */
-    public abstract boolean matches(IArcaneWorkbenchContainer var1, Level world, Player player);
+    public abstract boolean matches(IArcaneWorkbenchContainer var1, Level world, LivingEntity entityExecutingRecipe);
 
     /**
      * Returns an Item that is the result of this recipe
      */
     public abstract ItemStack getCraftingResult(IArcaneWorkbenchContainer var1);
 
-    public void afterCrafting(IArcaneWorkbenchContainer var1, Level world, Player player){};
+    public void afterCrafting(IArcaneWorkbenchContainer var1, Level world, LivingEntity entityExecutedRecipe){};
 
     /**
      * Returns the size of the recipe area
@@ -133,6 +132,7 @@ public abstract class AbstractArcaneRecipe
         return null;
     }
     public abstract CentiVisList<Aspect> getCentiVisCost(IArcaneWorkbenchContainer var1);
-    public abstract ResearchItem getResearch();
+
+//    public abstract ResearchItem getResearch();
 
 }
