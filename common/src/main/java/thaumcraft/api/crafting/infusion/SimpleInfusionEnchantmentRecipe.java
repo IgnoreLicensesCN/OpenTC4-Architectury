@@ -4,7 +4,6 @@ import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.recipeclean.itemmatch.EnchantableMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.EnchantableResultMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
-import com.linearity.opentc4.utils.vanilla1710.Vanilla1710Utils;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +22,7 @@ import thaumcraft.api.aspects.*;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectView;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.lib.network.fx.PacketFXInfusionSourceS2C;
 import thaumcraft.common.lib.resourcelocations.InfusionRecipeResourceLocation;
@@ -31,6 +31,7 @@ import java.util.*;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.PLAYER_TEST;
+import static thaumcraft.api.research.ThaumcraftResearches.INFUSION_ENCHANTMENT;
 
 
 public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
@@ -136,8 +137,11 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         if (!simpleMatch(input, central, entityExecutingRecipe, research, components, matcher)) {
             return false;
         }
+        if (!INFUSION_ENCHANTMENT.isLivingEntityCompletedResearch(entityExecutingRecipe)){
+            return false;
+        }
 
-        if (!enchantment.canEnchant(central) || !Vanilla1710Utils.isItemTool(central)) {
+        if (!enchantment.canEnchant(central)) {
             return false;
         }
 

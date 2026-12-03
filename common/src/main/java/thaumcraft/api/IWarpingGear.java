@@ -32,8 +32,12 @@ public interface IWarpingGear {
 		int warp = getWarp(itemStack,null);
 		if (warp != 0
 		) {
-			list.add(Component.translatable("item.warping").withStyle(ChatFormatting.DARK_PURPLE)
-					.append(Component.literal(" " + warp).withStyle(ChatFormatting.DARK_PURPLE)));
+			list.add(Component.translatable("item.warping")
+					.withStyle(ChatFormatting.DARK_PURPLE)
+					.append(Component.literal(" " + warp)
+							.withStyle(ChatFormatting.DARK_PURPLE)
+					)
+			);
 		}
 	}
 }

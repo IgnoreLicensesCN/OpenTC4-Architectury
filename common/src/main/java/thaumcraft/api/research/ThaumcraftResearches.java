@@ -2,19 +2,20 @@ package thaumcraft.api.research;
 
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.research.impl.alchemy.BathSaltsResearch;
+import thaumcraft.api.research.impl.artifice.BoneBowResearch;
 import thaumcraft.api.research.impl.basics.*;
 import thaumcraft.api.research.impl.basics.introduction.*;
 import thaumcraft.api.research.impl.eldritch.EldritchMajorResearch;
 import thaumcraft.api.research.impl.eldritch.EldritchMinorResearch;
 import thaumcraft.api.research.impl.eldritch.FocusPrimalResearch;
 import thaumcraft.api.research.impl.eldritch.PrimePearlResearch;
+import thaumcraft.api.research.impl.thaumaturgy.*;
 import thaumcraft.api.research.impl.thaumaturgy.focus.*;
 import thaumcraft.api.research.impl.thaumaturgy.introduction.ThaumaturgyIntroducingResearch;
-import thaumcraft.api.research.impl.thaumaturgy.wandcap.CopperWandCapResearch;
-import thaumcraft.api.research.impl.thaumaturgy.wandcap.GoldWandCapResearch;
-import thaumcraft.api.research.impl.thaumaturgy.wandcap.SilverWandCapResearch;
-import thaumcraft.api.research.impl.thaumaturgy.wandcap.ThaumiumWandCapResearch;
+import thaumcraft.api.research.impl.thaumaturgy.staffrod.*;
+import thaumcraft.api.research.impl.thaumaturgy.wandcap.*;
 import thaumcraft.api.research.impl.thaumaturgy.wandrod.*;
+import thaumcraft.api.research.impl.artifice.*;
 
 
 public class ThaumcraftResearches {
@@ -62,8 +63,73 @@ public class ThaumcraftResearches {
     public static @NotNull IceWandRodResearch ICE_WAND_ROD = new IceWandRodResearch();
     public static @NotNull QuartzWandRodResearch QUARTZ_WAND_ROD = new QuartzWandRodResearch();
     public static @NotNull BoneWandRodResearch BONE_WAND_ROD = new BoneWandRodResearch();
-    public static @NotNull SilverwoodWandRodResearch SILVER_WAND_ROD = new SilverwoodWandRodResearch();
+    public static @NotNull SilverwoodWandRodResearch SILVERWOOD_WAND_ROD = new SilverwoodWandRodResearch();
+
+    public static @NotNull GreatwoodStaffRodResearch GREATWOOD_STAFF_ROD = new GreatwoodStaffRodResearch();
+    public static @NotNull ReedStaffRodResearch REED_STAFF_ROD = new ReedStaffRodResearch();
+    public static @NotNull BlazeStaffRodResearch BLAZE_STAFF_ROD = new BlazeStaffRodResearch();
+    public static @NotNull ObsidianStaffRodResearch OBSIDIAN_STAFF_ROD = new ObsidianStaffRodResearch();
+    public static @NotNull IceStaffRodResearch ICE_STAFF_ROD = new IceStaffRodResearch();
+    public static @NotNull QuartzStaffRodResearch QUARTZ_STAFF_ROD = new QuartzStaffRodResearch();
+    public static @NotNull BoneStaffRodResearch BONE_STAFF_ROD = new BoneStaffRodResearch();
+    public static @NotNull SilverwoodStaffRodResearch SILVERWOOD_STAFF_ROD = new SilverwoodStaffRodResearch();
+
+    public static @NotNull SceptreCraftingResearch SCEPTRE_CRAFTING = new SceptreCraftingResearch();
+    public static @NotNull WandRechargePedestalResearch WAND_RECHARGE_PEDESTAL = new WandRechargePedestalResearch();
+    public static @NotNull VisAmuletResearch VIS_AMULET = new VisAmuletResearch();
+    public static @NotNull CompoundRechargeFocusResearch COMPOUND_RECHARGE_FOCUS = new CompoundRechargeFocusResearch();
+    public static @NotNull NodeStabilizerResearch NODE_STABILIZER = new NodeStabilizerResearch();
+    public static @NotNull AdvancedNodeStabilizerResearch ADVANCED_NODE_STABILIZER = new AdvancedNodeStabilizerResearch();
+    public static @NotNull VisPowerResearch VIS_POWER = new VisPowerResearch();
+    public static @NotNull VisChargeRelayResearch VIS_CHARGE_RELAY = new VisChargeRelayResearch();
+    public static @NotNull FocalManipulationResearch FOCAL_MANIPULATION = new FocalManipulationResearch();
+    public static @NotNull VampireBatResearch VAMPIRE_BATS = new VampireBatResearch();
     //=========end thaumaturgy
+
+    public static @NotNull BoneBowResearch BONE_BOW = new BoneBowResearch();
+    public static @NotNull PavingStoneOfTravelResearch PAVING_STONE_OF_TRAVEL = new PavingStoneOfTravelResearch();
+    public static @NotNull PavingStoneOfWradingResearch PAVING_STONE_OF_WARDING = new PavingStoneOfWradingResearch();
+    public static @NotNull GogglesResearch GOGGLES = new GogglesResearch();
+    public static @NotNull ArcaneEarResearch ARCANE_EAR = new ArcaneEarResearch();
+    public static @NotNull SinisterLodestoneResearch SINISTER_LODESTONE = new SinisterLodestoneResearch();
+    public static @NotNull ArcaneLevitatorResearch ARCANE_LEVITATOR = new ArcaneLevitatorResearch();
+    public static @NotNull InfernalFurnaceResearch INFERNAL_FURNACE = new InfernalFurnaceResearch();
+    public static @NotNull ArcaneBellowsResearch ARCANE_BELLOWS = new ArcaneBellowsResearch();
+    public static @NotNull EnchantedFabricResearch ENCHANTED_FABRIC = new EnchantedFabricResearch();
+    public static @NotNull InfusionResearch INFUSION = new InfusionResearch();
+    public static @NotNull FluxScrubberResearch FLUX_SCRUBBER = new FluxScrubberResearch();
+    public static @NotNull RunicArmorResearch RUNIC_ARMOR = new RunicArmorResearch();
+    public static @NotNull ChargedRunicShieldResearch CHARGED_RUNIC_SHIELD = new ChargedRunicShieldResearch();
+    public static @NotNull HealingRunicShieldResearch HEALING_RUNIC_SHIELD = new HealingRunicShieldResearch();
+    public static @NotNull KineticRunicShieldResearch KINETIC_RUNIC_SHIELD = new KineticRunicShieldResearch();
+    public static @NotNull EmergencyRunicShieldResearch EMERGENCY_RUNIC_SHIELD = new EmergencyRunicShieldResearch();
+//    public static @NotNull BANNERSResearch BANNERS = new BANNERSResearch();
+    public static @NotNull AugmentationRunicShieldResearch AUGMENTATION_RUNIC_SHIELD = new AugmentationRunicShieldResearch();
+    public static @NotNull TravellerBootsResearch TRAVELLER_BOOTS = new TravellerBootsResearch();
+    public static @NotNull HoverHarnessResearch HOVER_HARNESS = new HoverHarnessResearch();
+    public static @NotNull HoverGirdleResearch HOVER_GIRDLE = new HoverGirdleResearch();
+    public static @NotNull MirrorResearch MIRROR = new MirrorResearch();
+    public static @NotNull HandMirrorResearch HAND_MIRROR = new HandMirrorResearch();
+    public static @NotNull EssentiaMirrorResearch ESSENTIA_MIRROR = new EssentiaMirrorResearch();
+    public static @NotNull ArcaneBoreResearch ARCANE_BORE = new ArcaneBoreResearch();
+    public static @NotNull ArcaneLampResearch ARCANE_LAMP = new ArcaneLampResearch();
+    public static @NotNull GrowthLampResearch GROWTH_LAMP = new GrowthLampResearch();
+    public static @NotNull FertilityLampResearch FERTILITY_LAMP = new FertilityLampResearch();
+    public static @NotNull PrimalArrowResearch PRIMAL_ARROW = new PrimalArrowResearch();
+    public static @NotNull ElementalAxeResearch ELEMENTAL_AXE = new ElementalAxeResearch();
+    public static @NotNull ElementalPickaxeResearch ELEMENTAL_PICKAXE = new ElementalPickaxeResearch();
+    public static @NotNull ElementalSwordResearch ELEMENTAL_SWORD = new ElementalSwordResearch();
+    public static @NotNull ElementalShovelResearch ELEMENTAL_SHOVEL = new ElementalShovelResearch();
+    public static @NotNull ElementalHoeResearch ELEMENTAL_HOE = new ElementalHoeResearch();
+    public static @NotNull WardedArcanaResearch WARDED_ARCANA = new WardedArcanaResearch();
+    public static @NotNull BrainJarResearch BRAIN_JAR = new BrainJarResearch();
+    public static @NotNull InfusionEnchantmentResearch INFUSION_ENCHANTMENT = new InfusionEnchantmentResearch();
+    public static @NotNull ThaumiumFortressArmorResearch THAUMIUM_FORTRESS_ARMOR = new ThaumiumFortressArmorResearch();
+    public static @NotNull HelmetOfRevealingResearch HELMET_OF_REVEALING = new HelmetOfRevealingResearch();
+    public static @NotNull GrinningDevilFaceplateResearch GRINNING_DEVIL_FACEPLATE = new GrinningDevilFaceplateResearch();
+    public static @NotNull AngryGhostFaceplateResearch ANGRY_GHOST_FACEPLATE = new AngryGhostFaceplateResearch();
+    public static @NotNull SippingFiendFaceplateResearch SIPPING_FIEND_FACEPLATE = new SippingFiendFaceplateResearch();
+    //=========end artifice
 
     public static @NotNull BathSaltsResearch BATH_SALTS = new BathSaltsResearch();
 
@@ -74,13 +140,7 @@ public class ThaumcraftResearches {
     public static @NotNull EldritchMajorResearch ELDRITCH_MAJOR = new EldritchMajorResearch();
     public static @NotNull PrimePearlResearch PRIME_PEARL = new PrimePearlResearch();
 
-    public static @NotNull ResearchItem FOCAL_MANIPULATION = ;
-    public static @NotNull ResearchItem SCEPTRE_CRAFTING = ;
-    public static @NotNull ResearchItem STAFF_CRAFTING = ;
-    public static @NotNull ResearchItem VAMPIRE_BATS = ;
-
     public static @NotNull ResearchItem THAUMIUM = ;
-    public static @NotNull ResearchItem INFUSION = ;
 
     public static void init() {
     }

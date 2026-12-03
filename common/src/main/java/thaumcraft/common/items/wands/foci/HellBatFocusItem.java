@@ -2,15 +2,20 @@ package thaumcraft.common.items.wands.foci;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -27,7 +32,7 @@ import java.util.List;
 import static thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes.CONSUMPTION_FOCUS;
 import static thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes.*;
 
-public class HellBatFocusItem extends BasicFocusItem {
+public class HellBatFocusItem extends BasicFocusItem implements IWarpingGear {
     public HellBatFocusItem(Properties props) {
         super(props);
     }
@@ -197,4 +202,14 @@ public class HellBatFocusItem extends BasicFocusItem {
         return 20;
     }
 
+    @Override
+    public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
+        return 1;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack focusStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+        super.appendHoverText(focusStack, level, list, tooltipFlag);
+        addWarpTooltip(focusStack, level, list, tooltipFlag);
+    }
 }

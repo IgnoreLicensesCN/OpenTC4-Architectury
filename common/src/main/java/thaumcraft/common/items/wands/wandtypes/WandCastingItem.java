@@ -9,6 +9,7 @@ import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.obj2intcalc.CalcCacheableCentiVisList;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jetbrains.annotations.UnmodifiableView;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.ArrayCentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.component.*;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.*;
@@ -57,7 +58,8 @@ public class WandCastingItem extends Item
         IWandComponentNameOwnerItem,//get name "iron cap&wood rod wand"
         IAttackBlockListenerItem,//maybe some focus would use in some cases
         IInventoryTickableComponentItem,//ticking in inventory.add warp randomly or more?
-        IWandBonusAspectOwner//easier to change(override) than what in listeners
+        IWandBonusAspectOwner,//easier to change(override) than what in listeners
+        IWarpingGear
 {
 
     public WandCastingItem(
@@ -71,6 +73,17 @@ public class WandCastingItem extends Item
                         .rarity(Rarity.UNCOMMON)
         );
         platformUtils.registerOnLeftClickBlockListenerForItem(this, this);
+    }
+
+    @Override
+    public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
+        int totalWarp = 0;
+        for (var componentStack:getWandComponents(itemstack)) {
+            if (componentStack.getItem() instanceof IWarpingGear warpingGearComponent) {
+                totalWarp += warpingGearComponent.getWarp(componentStack,entityEquipped);
+            }
+        }
+        return totalWarp;
     }
 
     @NotNull("null -> empty")
@@ -249,6 +262,7 @@ public class WandCastingItem extends Item
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         appendWandHoverText(this, stack, level, list, tooltipFlag, null);
+        addWarpTooltip(stack, level, list, tooltipFlag);
     }
 
 

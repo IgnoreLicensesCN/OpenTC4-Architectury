@@ -100,7 +100,7 @@ public class ConfigResearch {
 //              .setParentsHidden("FOCUSFIRE", "INFUSION")
 //              .registerResearchItem();
 //      ThaumcraftApi.addWarpToResearch("FOCUSHELLBAT", 2);
-      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemFocusHellbat), 1);
+//      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemFocusHellbat), 1);
 //      (new ResearchItem("FOCUSEXCAVATION", "THAUMATURGY", (new LinkedHashAspectList<>())
 //              .addAll(Aspects.EARTH, 3)
 //              .addAll(Aspects.ENTROPY, 3)
@@ -290,214 +290,230 @@ public class ConfigResearch {
       sceptre3.setTagInfo("sceptre", new NBTTagByte((byte)1));
       ShapedArcaneRecipe r3 = new ShapedArcaneRecipe("SCEPTRE", sceptre3, al3, " TF", " RT", "T  ", 'T', ConfigItems.THAUMIUM_WAND_CAP.getItem(), 'R', ConfigItems.SILVERWOOD_WAND_ROD.getItem(), 'F', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1));
       scer.add(r3);*/
-      (new ResearchItem("SCEPTRE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.CRAFT, 6).addAll(
-              Aspects.TREE, 6).addAll(
-              Aspects.MAGIC, 9), 0, 4, 3, sceptre3)).setPages(new ResearchPage("tc.research_page.SCEPTRE.1"), new ResearchPage(scer.toArray(new AbstractArcaneRecipe[0]))).setConcealed().setParents("ROD_silverwood").registerResearchItem();
-      (new ResearchItem("ROD_greatwood_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.TREE, 6).addAll(
-              Aspects.MAGIC, 3), -1, 7, 1, new ItemStack(ConfigItems.itemWandRod, 1, 50))).setPages(new ResearchPage("tc.research_page.ROD_greatwood_staff.1"), new ResearchPage("tc.research_page.ROD_greatwood_staff.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodGreatwoodStaff"))).setParents("ROD_silverwood").registerResearchItem();
-      (new ResearchItem("ROD_reed_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.AIR, 6).addAll(
-              Aspects.PLANT, 3).addAll(
-              Aspects.MAGIC, 3), -5, -2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 55))).setPages(new ResearchPage("tc.research_page.ROD_reed_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodReedStaff"))).setSecondary().setConcealed().setParents("ROD_reed").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("ROD_blaze_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.FIRE, 6).addAll(
-              Aspects.ENERGY, 3).addAll(Aspects.MAGIC, 3), -8, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 56))).setPages(new ResearchPage("tc.research_page.ROD_blaze_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodBlazeStaff"))).setSecondary().setConcealed().setParents("ROD_blaze").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("ROD_obsidian_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EARTH, 6).addAll(
-              Aspects.FIRE, 3).addAll(Aspects.MAGIC, 3), -9, 2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 51))).setPages(new ResearchPage("tc.research_page.ROD_obsidian_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodObsidianStaff"))).setSecondary().setConcealed().setParents("ROD_obsidian").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("ROD_ice_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.COLD, 6).addAll(
-              Aspects.WATER, 3).addAll(Aspects.MAGIC, 3), -8, 5, 2, new ItemStack(ConfigItems.itemWandRod, 1, 53))).setPages(new ResearchPage("tc.research_page.ROD_ice_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodIceStaff"))).setSecondary().setConcealed().setParents("ROD_ice").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("ROD_quartz_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ORDER, 6).addAll(
-              Aspects.CRYSTAL, 3).addAll(Aspects.MAGIC, 3), -4, 6, 2, new ItemStack(ConfigItems.itemWandRod, 1, 54))).setPages(new ResearchPage("tc.research_page.ROD_quartz_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodQuartzStaff"))).setSecondary().setConcealed().setParents("ROD_quartz").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("ROD_bone_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ENTROPY, 6).addAll(
-              Aspects.UNDEAD, 3).addAll(
-              Aspects.MAGIC, 3), -2, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 57))).setPages(new ResearchPage("tc.research_page.ROD_bone_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodBoneStaff"))).setSecondary().setConcealed().setParents("ROD_bone").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("ROD_bone_staff", 1);
-      (new ResearchItem("ROD_silverwood_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(
-              Aspects.TREE, 6).addAll(
-              Aspects.MAGIC, 9), -1, 5, 3, new ItemStack(ConfigItems.itemWandRod, 1, 52))).setPages(new ResearchPage("tc.research_page.ROD_silverwood_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodSilverwoodStaff"))).setSecondary().setConcealed().setParents("ROD_silverwood").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
-      (new ResearchItem("WANDPED", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.EXCHANGE, 3).addAll(Aspects.ENERGY, 3), -9, -6, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.WANDPED.1"), new ResearchPage((InfusionRecipe)recipes.get("WandPed"))).setConcealed().setParents("INFUSION", "NODEPRESERVE", "NODESTABILIZER").registerResearchItem();
-      (new ResearchItem("VISAMULET", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.MAGIC, 6).addAll(
-              Aspects.ENERGY, 3).addAll(Aspects.VOID, 3), -9, -8, 2, new ItemStack(ConfigItems.itemAmuletVis, 1, 1))).setPages(new ResearchPage("tc.research_page.VISAMULET.1"), new ResearchPage((InfusionRecipe)recipes.get("VisAmulet")), new ResearchPage("tc.research_page.VISAMULET.2")).setConcealed().setParents("WANDPED").registerResearchItem();
-      (new ResearchItem("WANDPEDFOC", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.MAGIC, 6).addAll(
-              Aspects.EXCHANGE, 6).addAll(Aspects.ENERGY, 3).addAll(Aspects.TOOL, 3), -10, -7, 3, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 8))).setPages(new ResearchPage("tc.research_page.WANDPEDFOC.1"), new ResearchPage((InfusionRecipe)recipes.get("WandPedFocus"))).setSecondary().setConcealed().setParents("WANDPED").registerResearchItem();
-      (new ResearchItem("NODESTABILIZER", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 4).addAll(Aspects.ORDER, 4).addAll(
-              Aspects.ENERGY, 4), -7, -4, 1, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9))).setPages(new ResearchPage("tc.research_page.NODESTABILIZER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeStabilizerBlock")), new ResearchPage("tc.research_page.NODESTABILIZER.2")).setParents("NODEPRESERVE").registerResearchItem();
-      (new ResearchItem("NODESTABILIZERADV", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 9).addAll(Aspects.MAGIC, 6).addAll(
-              Aspects.ORDER, 6).addAll(Aspects.ENERGY, 6), -8, -3, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9))).setPages(new ResearchPage("tc.research_page.NODESTABILIZERADV.1"), new ResearchPage((InfusionRecipe)recipes.get("NodeStabilizerAdv"))).setSecondary().setConcealed().setParents("NODESTABILIZER").registerResearchItem();
-      (new ResearchItem("VISPOWER", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.MECHANISM, 3).addAll(
-              Aspects.ENERGY, 6), -5, -6, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 11))).setPages(new ResearchPage("tc.research_page.VISPOWER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeTransducer")), new ResearchPage("tc.research_page.VISPOWER.2"), new ResearchPage("tc.research_page.VISPOWER.3"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeRelay")), new ResearchPage("tc.research_page.VISPOWER.4"), new ResearchPage("tc.research_page.VISPOWER.5")).setParents("NODESTABILIZER").setSpecial().registerResearchItem();
-      (new ResearchItem("VISCHARGERELAY", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3).addAll(
-              Aspects.MECHANISM, 3).addAll(
-              Aspects.ENERGY, 6), -7, -6, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 2))).setPages(new ResearchPage("tc.research_page.VISCHARGERELAY.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeChargeRelay"))).setParents("VISPOWER", "WANDPED").setParentsHidden("ROD_greatwood").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("FOCALMANIPULATION", "THAUMATURGY",
-              (new LinkedHashAspectList<>())
-                      .addAll(Aspects.MAGIC, 8)
-                      .addAll(Aspects.TOOL, 8)
-                      .addAll(Aspects.CRAFT, 5)
-                      .addAll(Aspects.CRYSTAL, 5)
-                      .addAll(Aspects.ENERGY, 5),
-              -3, -8, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 13)))
-              .setPages(new ResearchPage("tc.research_page.FOCALMANIPULATION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocalManipulator")), new ResearchPage("tc.research_page.FOCALMANIPULATION.2"))
-              .setParentsHidden("INFUSION", "FOCUSFIRE").setParents("VISPOWER").registerResearchItem();
-      (new ResearchItem("VAMPBAT", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 5).addAll(Aspects.LIFE, 5).addAll(
-              Aspects.MAGIC, 5), 4, -8, 1, new ResourceLocation("thaumcraft", "textures/foci/vampirebats.png"))).setPages(new ResearchPage("focus.upgrade.vampirebats.text")).setSecondary().setParents("FOCUSHELLBAT").setParentsHidden("FOCALMANIPULATION").registerResearchItem();
+//      (new ResearchItem("SCEPTRE", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.CRAFT, 6).addAll(
+//              Aspects.TREE, 6).addAll(
+//              Aspects.MAGIC, 9), 0, 4, 3, sceptre3)).setPages(new ResearchPage("tc.research_page.SCEPTRE.1"), new ResearchPage(scer.toArray(new AbstractArcaneRecipe[0]))).setConcealed().setParents("ROD_silverwood").registerResearchItem();
+//      (new ResearchItem("ROD_greatwood_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.TREE, 6).addAll(
+//              Aspects.MAGIC, 3), -1, 7, 1, new ItemStack(ConfigItems.itemWandRod, 1, 50))).setPages(new ResearchPage("tc.research_page.ROD_greatwood_staff.1"), new ResearchPage("tc.research_page.ROD_greatwood_staff.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodGreatwoodStaff"))).setParents("ROD_silverwood").registerResearchItem();
+//      (new ResearchItem("ROD_reed_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.AIR, 6).addAll(
+//              Aspects.PLANT, 3).addAll(
+//              Aspects.MAGIC, 3), -5, -2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 55))).setPages(new ResearchPage("tc.research_page.ROD_reed_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodReedStaff"))).setSecondary().setConcealed().setParents("ROD_reed").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("ROD_blaze_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.FIRE, 6).addAll(
+//              Aspects.ENERGY, 3).addAll(Aspects.MAGIC, 3), -8, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 56))).setPages(new ResearchPage("tc.research_page.ROD_blaze_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodBlazeStaff"))).setSecondary().setConcealed().setParents("ROD_blaze").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("ROD_obsidian_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EARTH, 6).addAll(
+//              Aspects.FIRE, 3).addAll(Aspects.MAGIC, 3), -9, 2, 2, new ItemStack(ConfigItems.itemWandRod, 1, 51))).setPages(new ResearchPage("tc.research_page.ROD_obsidian_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodObsidianStaff"))).setSecondary().setConcealed().setParents("ROD_obsidian").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("ROD_ice_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.COLD, 6).addAll(
+//              Aspects.WATER, 3).addAll(Aspects.MAGIC, 3), -8, 5, 2, new ItemStack(ConfigItems.itemWandRod, 1, 53))).setPages(new ResearchPage("tc.research_page.ROD_ice_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodIceStaff"))).setSecondary().setConcealed().setParents("ROD_ice").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("ROD_quartz_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ORDER, 6).addAll(
+//              Aspects.CRYSTAL, 3).addAll(Aspects.MAGIC, 3), -4, 6, 2, new ItemStack(ConfigItems.itemWandRod, 1, 54))).setPages(new ResearchPage("tc.research_page.ROD_quartz_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodQuartzStaff"))).setSecondary().setConcealed().setParents("ROD_quartz").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("ROD_bone_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.ENTROPY, 6).addAll(
+//              Aspects.UNDEAD, 3).addAll(
+//              Aspects.MAGIC, 3), -2, -1, 2, new ItemStack(ConfigItems.itemWandRod, 1, 57))).setPages(new ResearchPage("tc.research_page.ROD_bone_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodBoneStaff"))).setSecondary().setConcealed().setParents("ROD_bone").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("ROD_bone_staff", 1);
+//      (new ResearchItem("ROD_silverwood_staff", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(
+//              Aspects.TREE, 6).addAll(
+//              Aspects.MAGIC, 9), -1, 5, 3, new ItemStack(ConfigItems.itemWandRod, 1, 52))).setPages(new ResearchPage("tc.research_page.ROD_silverwood_staff.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandRodSilverwoodStaff"))).setSecondary().setConcealed().setParents("ROD_silverwood").setParentsHidden("ROD_greatwood_staff").registerResearchItem();
+//      (new ResearchItem("WANDPED", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.MAGIC, 3).addAll(
+//              Aspects.EXCHANGE, 3).addAll(Aspects.ENERGY, 3), -9, -6, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.WANDPED.1"), new ResearchPage((InfusionRecipe)recipes.get("WandPed"))).setConcealed().setParents("INFUSION", "NODEPRESERVE", "NODESTABILIZER").registerResearchItem();
+//      (new ResearchItem("VISAMULET", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.MAGIC, 6).addAll(
+//              Aspects.ENERGY, 3).addAll(Aspects.VOID, 3), -9, -8, 2, new ItemStack(ConfigItems.itemAmuletVis, 1, 1))).setPages(new ResearchPage("tc.research_page.VISAMULET.1"), new ResearchPage((InfusionRecipe)recipes.get("VisAmulet")), new ResearchPage("tc.research_page.VISAMULET.2")).setConcealed().setParents("WANDPED").registerResearchItem();
+//      (new ResearchItem("WANDPEDFOC", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 6).addAll(Aspects.MAGIC, 6).addAll(
+//              Aspects.EXCHANGE, 6).addAll(Aspects.ENERGY, 3).addAll(Aspects.TOOL, 3), -10, -7, 3, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 8))).setPages(new ResearchPage("tc.research_page.WANDPEDFOC.1"), new ResearchPage((InfusionRecipe)recipes.get("WandPedFocus"))).setSecondary().setConcealed().setParents("WANDPED").registerResearchItem();
+//      (new ResearchItem("NODESTABILIZER", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 4).addAll(Aspects.ORDER, 4).addAll(
+//              Aspects.ENERGY, 4), -7, -4, 1, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9))).setPages(new ResearchPage("tc.research_page.NODESTABILIZER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeStabilizerBlock")), new ResearchPage("tc.research_page.NODESTABILIZER.2")).setParents("NODEPRESERVE").registerResearchItem();
+//      (new ResearchItem("NODESTABILIZERADV", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 9).addAll(Aspects.MAGIC, 6).addAll(
+//              Aspects.ORDER, 6).addAll(Aspects.ENERGY, 6), -8, -3, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9))).setPages(new ResearchPage("tc.research_page.NODESTABILIZERADV.1"), new ResearchPage((InfusionRecipe)recipes.get("NodeStabilizerAdv"))).setSecondary().setConcealed().setParents("NODESTABILIZER").registerResearchItem();
+//      (new ResearchItem("VISPOWER", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 3).addAll(Aspects.MECHANISM, 3).addAll(
+//              Aspects.ENERGY, 6), -5, -6, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 11))).setPages(new ResearchPage("tc.research_page.VISPOWER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeTransducer")), new ResearchPage("tc.research_page.VISPOWER.2"), new ResearchPage("tc.research_page.VISPOWER.3"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeRelay")), new ResearchPage("tc.research_page.VISPOWER.4"), new ResearchPage("tc.research_page.VISPOWER.5")).setParents("NODESTABILIZER").setSpecial().registerResearchItem();
+//      (new ResearchItem("VISCHARGERELAY", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3).addAll(
+//              Aspects.MECHANISM, 3).addAll(
+//              Aspects.ENERGY, 6), -7, -6, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 2))).setPages(new ResearchPage("tc.research_page.VISCHARGERELAY.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("NodeChargeRelay"))).setParents("VISPOWER", "WANDPED").setParentsHidden("ROD_greatwood").setSecondary().setConcealed().registerResearchItem();
+//      (new ResearchItem("FOCALMANIPULATION", "THAUMATURGY",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.MAGIC, 8)
+//                      .addAll(Aspects.TOOL, 8)
+//                      .addAll(Aspects.CRAFT, 5)
+//                      .addAll(Aspects.CRYSTAL, 5)
+//                      .addAll(Aspects.ENERGY, 5),
+//              -3, -8, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 13)))
+//              .setPages(new ResearchPage("tc.research_page.FOCALMANIPULATION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FocalManipulator")), new ResearchPage("tc.research_page.FOCALMANIPULATION.2"))
+//              .setParentsHidden("INFUSION", "FOCUSFIRE").setParents("VISPOWER").registerResearchItem();
+//      (new ResearchItem("VAMPBAT", "THAUMATURGY", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 5).addAll(Aspects.LIFE, 5).addAll(
+//              Aspects.MAGIC, 5), 4, -8, 1, new ResourceLocation("thaumcraft", "textures/foci/vampirebats.png"))).setPages(new ResearchPage("focus.upgrade.vampirebats.text")).setSecondary().setParents("FOCUSHELLBAT").setParentsHidden("FOCALMANIPULATION").registerResearchItem();
    }
 
    private static void initArtificeResearch() {
-      (new ResearchItem("BASICARTIFACE", "ARTIFICE", new LinkedHashAspectList<>(), 0, 1, 0, new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1))).setPages(new ResearchPage("tc.research_page.BASICARTIFACE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PrimalCharm")), new ResearchPage((IRecipe)recipes.get("MundaneAmulet")), new ResearchPage((IRecipe)recipes.get("MundaneRing")), new ResearchPage((IRecipe)recipes.get("MundaneBelt")), new ResearchPage((AbstractArcaneRecipe)recipes.get("MirrorGlass"))).setStub().setRound().setAutoUnlock().registerResearchItem();
-      (new ResearchItem("ARCANESTONE", "ARTIFICE", new LinkedHashAspectList<>(), 5, -2, 0, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6))).setPages(new ResearchPage("tc.research_page.ARCANESTONE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneStone1")), new ResearchPage((IRecipe)recipes.get("ArcaneStone2")), new ResearchPage((IRecipe)recipes.get("ArcaneStone3")), new ResearchPage((IRecipe)recipes.get("ArcaneStone4"))).setStub().setAutoUnlock().setRound().registerResearchItem();
-      (new ResearchItem("GRATE", "ARTIFICE", new LinkedHashAspectList<>(), 2, -1, 0, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.GRATE.1"), new ResearchPage((IRecipe)recipes.get("Grate"))).setStub().setAutoUnlock().setRound().registerResearchItem();
-      (new ResearchItem("TABLE", "ARTIFICE", new LinkedHashAspectList<>(), 0, -1, 0, new ItemStack(ConfigBlocks.blockTable))).setPages(new ResearchPage("tc.research_page.TABLE.1"), new ResearchPage((IRecipe)recipes.get("Table"))).setStub().setAutoUnlock().setRound().registerResearchItem();
-      (new ResearchItem("ARCTABLE", "ARTIFICE", new LinkedHashAspectList<>(), -1, -3, 0, new ItemStack(ConfigBlocks.blockTable, 1, 15))).setPages(new ResearchPage("tc.research_page.ARCTABLE.1"), new ResearchPage((List)recipes.get("ArcTable"))).setStub().setAutoUnlock().setRound().setParents("TABLE").registerResearchItem();
-      (new ResearchItem("RESTABLE", "ARTIFICE", new LinkedHashAspectList<>(), 1, -3, 0, new ItemStack(ConfigBlocks.blockTable, 1, 1))).setPages(new ResearchPage("tc.research_page.RESTABLE.1"), new ResearchPage((List)recipes.get("ResTable"))).setStub().setAutoUnlock().setRound().setParents("TABLE").registerResearchItem();
-      (new ResearchItem("THAUMOMETER", "ARTIFICE", new LinkedHashAspectList<>(), 2, 1, 0, new ItemStack(ThaumcraftItemInstances.THAUMOMETER()))).setStub().setAutoUnlock().setRound().setPages(new ResearchPage("tc.research_page.THAUMOMETER.1"), new ResearchPage((IRecipe)recipes.get("Thaumometer"))).registerResearchItem();
-      (new ResearchItem("PAVETRAVEL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.EARTH, 3).addAll(
-              Aspects.FLIGHT, 3), 4, -4, 1, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 2))).setPages(new ResearchPage("tc.research_page.PAVETRAVEL.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PaveTravel"))).setParents("ARCANESTONE").setSecondary().registerResearchItem();
-      (new ResearchItem("PAVEWARD", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MOTION, 3).addAll(Aspects.TRAP, 3).addAll(
-              Aspects.BEAST, 3), 6, -4, 1, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 3))).setPages(new ResearchPage("tc.research_page.PAVEWARD.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PaveWard")), new ResearchPage("tc.research_page.PAVEWARD.2")).setParents("ARCANESTONE").setSecondary().registerResearchItem();
-      (new ResearchItem("GOGGLES", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.AURA, 3).addAll(
-              Aspects.MAGIC, 3), 4, 1, 1, new ItemStack(ConfigItems.itemGoggles))).setPages(new ResearchPage("tc.research_page.GOGGLES.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Goggles"))).setParents("THAUMOMETER").setConcealed().registerResearchItem();
-      (new ResearchItem("ARCANEEAR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.ENERGY, 3).addAll(
-              Aspects.AIR, 3), 6, 0, 1, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 1))).setPages(new ResearchPage("tc.research_page.ARCANEEAR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneEar"))).setParents("GOGGLES").setConcealed().registerResearchItem();
-      (new ResearchItem("SINSTONE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.DARKNESS, 3).addAll(
-              Aspects.ELDRITCH, 3).addAll(Aspects.AURA, 3), 6, 2, 1, new ItemStack(ConfigItems.itemCompassStone, 1, 1))).setPages(new ResearchPage("tc.research_page.SINSTONE.1"), new ResearchPage((InfusionRecipe)recipes.get("SinStone"))).setParents("GOGGLES").setConcealed().registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("SINSTONE", 2);
-      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemCompassStone), 1);
-      (new ResearchItem("LEVITATOR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MOTION, 3).addAll(Aspects.FLIGHT, 3).addAll(
-              Aspects.AIR, 3), -3, -3, 1, new ItemStack(ConfigBlocks.blockLifter))).setPages(new ResearchPage("tc.research_page.LEVITATOR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Levitator"))).setConcealed().setParents("NITOR").registerResearchItem();
-      (new ResearchItem("INFERNALFURNACE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 6).addAll(Aspects.METAL, 3).addAll(
-              Aspects.CRAFT, 3).addAll(Aspects.AURA, 3), -4, -1, 2, new ResourceLocation("thaumcraft", "textures/misc/r_infernalfurnace.png"))).setPages(new ResearchPage("tc.research_page.INFERNALFURNACE.1"), new ResearchPage((List)recipes.get("InfernalFurnace")), new ResearchPage("tc.research_page.INFERNALFURNACE.2")).setParents("NITOR", "ALUMENTUM").setConcealed().registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("INFERNALFURNACE", 2);
-      (new ResearchItem("BELLOWS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 6).addAll(Aspects.MECHANISM, 3).addAll(
-              Aspects.MOTION, 3), -6, -2, 1, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 0))).setPages(new ResearchPage("tc.research_page.BELLOWS.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Bellows")), new ResearchPage("tc.research_page.BELLOWS.2")).setParents("INFERNALFURNACE").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("ENCHFABRIC", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 3).addAll(Aspects.MAGIC, 3), 0, 3, 1, new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()))).setPages(new ResearchPage("tc.research_page.ENCHFABRIC.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("EnchantedFabric")), new ResearchPage("tc.research_page.ENCHFABRIC.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeChest")), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeLegs")), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeBoots"))).setSecondary().registerResearchItem();
-      (new ResearchItem("INFUSION", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 6).addAll(Aspects.MECHANISM, 3).addAll(
-              Aspects.CRAFT, 6), -4, 5, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 2))).setPages(new ResearchPage("tc.research_page.INFUSION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("InfusionMatrix")), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcanePedestal")), new ResearchPage("tc.research_page.INFUSION.2"), new ResearchPage((List)recipes.get("InfusionAltar")), new ResearchPage("tc.research_page.INFUSION.3"), new ResearchPage("tc.research_page.INFUSION.4"), new ResearchPage("tc.research_page.INFUSION.5")).setParents("DISTILESSENTIA").setConcealed().registerResearchItem();
-      (new ResearchItem("FLUXSCRUB", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.TRAP, 3).addAll(
-              Aspects.AIR, 3).addAll(Aspects.WATER, 3), -8, -3, 1, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 14))).setPages(new ResearchPage("tc.research_page.FLUXSCRUB.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FluxScrubber"))).setParentsHidden("INFUSION").setParents("VISPOWER", "BELLOWS", "TUBES").setSecondary().registerResearchItem();
-      (new ResearchItem("RUNICARMOR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.ARMOR, 6).addAll(Aspects.AIR, 3).addAll(
-              Aspects.MAGIC, 3).addAll(
-              Aspects.ENERGY, 3).addAll(Aspects.MIND, 3), 3, 4, 3, new ItemStack(ConfigItems.itemRingRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICARMOR.1"), new ResearchPage("tc.research_page.RUNICARMOR.2"), new ResearchPage((InfusionRecipe)recipes.get("RunicRing")), new ResearchPage((InfusionRecipe)recipes.get("RunicAmulet")), new ResearchPage((InfusionRecipe)recipes.get("RunicGirdle"))).setParentsHidden("INFUSION").setParents("ENCHFABRIC").setConcealed().registerResearchItem();
-      (new ResearchItem("RUNICCHARGED", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
-              Aspects.ENERGY, 6), 2, 3, 2, new ItemStack(ConfigItems.itemRingRunic, 1, 2))).setPages(new ResearchPage("tc.research_page.RUNICCHARGED.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicRingCharged"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("RUNICHEALING", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
-              Aspects.HEAL, 4).addAll(Aspects.WATER, 4), 4, 3, 2, new ItemStack(ConfigItems.itemRingRunic, 1, 3))).setPages(new ResearchPage("tc.research_page.RUNICHEALING.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicRingHealing"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("RUNICKINETIC", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
-              Aspects.AIR, 6), 2, 5, 2, new ItemStack(ConfigItems.itemGirdleRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICKINETIC.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicGirdleKinetic"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
-      (new ResearchItem("RUNICEMERGENCY", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
-              Aspects.EARTH, 4).addAll(Aspects.VOID, 4), 4, 5, 2, new ItemStack(ConfigItems.itemAmuletRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICEMERGENCY.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicAmuletEmergency"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
-      ArrayList<AbstractArcaneRecipe> banners = new ArrayList<>();
-
-      for(int a = 0; a < 16; ++a) {
-         banners.add((AbstractArcaneRecipe)recipes.get("Banner_" + a));
-      }
-
-      ItemStack is = new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 8);
-      is.setTagCompound(new NBTTagCompound());
-      is.stackTagCompound.setByte("color", (byte)10);
-      (new ResearchItem("BANNERS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.CLOTH, 3).addAll(
-              Aspects.MAGIC, 1), 4, 8, 1, is)).setPages(new ResearchPage("tc.research_page.BANNERS.1"), new ResearchPage(banners.toArray(new AbstractArcaneRecipe[0]))).setHidden().setItemTriggers(new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 8)).setSecondary().registerResearchItem();
-      ArrayList<InfusionRecipe> raug = new ArrayList<>();
-
-      for(int a = 0; a <= 4; ++a) {
-         ItemStack in = new ItemStack(ConfigItems.itemChestRobe);
-         if (a > 0) {
-            in.setTagInfo("RS.HARDEN", new NBTTagByte((byte)a));
-         }
-
-         raug.add(new InfusionRunicAugmentRecipe(in));
-      }
-
-      (new ResearchItem("RUNICAUGMENTATION", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
-              Aspects.EXCHANGE, 4).addAll(Aspects.GREED, 4), 6, 4, 1, new ResourceLocation("thaumcraft", "textures/misc/r_runicupg.png"))).setPages(new ResearchPage("tc.research_page.RUNICAUGMENTATION.1"), new ResearchPage(raug.toArray(new InfusionRecipe[0])), new ResearchPage("tc.research_page.RUNICAUGMENTATION.2")).setParents("RUNICARMOR").setConcealed().registerResearchItem();
-      (new ResearchItem("BOOTSTRAVELLER", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.EARTH, 3).addAll(
-              Aspects.FLIGHT, 3).addAll(Aspects.WATER, 3), -1, 5, 2, new ItemStack(ConfigItems.itemBootsTraveller))).setPages(new ResearchPage("tc.research_page.BOOTSTRAVELLER.1"), new ResearchPage((InfusionRecipe)recipes.get("BootsTraveller"))).setParents("ENCHFABRIC", "INFUSION").setConcealed().registerResearchItem();
-      (new ResearchItem("HOVERHARNESS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FLIGHT, 6).addAll(Aspects.TRAVEL, 6).addAll(
-              Aspects.AIR, 6).addAll(Aspects.MECHANISM, 3), 1, 7, 3, new ItemStack(ConfigItems.itemHoverHarness))).setPages(new ResearchPage("tc.research_page.HOVERHARNESS.1"), new ResearchPage((InfusionRecipe)recipes.get("HoverHarness")), new ResearchPage("tc.research_page.HOVERHARNESS.2")).setParents("BOOTSTRAVELLER").setConcealed().registerResearchItem();
-      (new ResearchItem("HOVERGIRDLE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FLIGHT, 6).addAll(Aspects.TRAVEL, 3).addAll(
-              Aspects.AIR, 3).addAll(Aspects.MOTION, 6), 2, 7, 3, new ItemStack(ConfigItems.itemGirdleHover))).setPages(new ResearchPage("tc.research_page.HOVERGIRDLE.1"), new ResearchPage((InfusionRecipe)recipes.get("HoverGirdle"))).setHidden().setAspectTriggers(
-              Aspects.FLIGHT).setParents("HOVERHARNESS").setSecondary().registerResearchItem();
-      if (Config.allowMirrors) {
-         (new ResearchItem("MIRROR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
-                 Aspects.DARKNESS, 3).addAll(Aspects.CRYSTAL, 3), -1, 8, 2, new ItemStack(ConfigBlocks.blockMirror, 1, 0))).setPages(new ResearchPage("tc.research_page.MIRROR.1"), new ResearchPage("tc.research_page.MIRROR.2"), new ResearchPage((InfusionRecipe)recipes.get("Mirror")), new ResearchPage("tc.research_page.MIRROR.3")).setHidden().setEntityTriggers("Enderman").setItemTriggers(new ItemStack(Items.ender_pearl), new ItemStack(Blocks.portal, 1, 32767), new ItemStack(Blocks.end_portal, 1, 32767), new ItemStack(Blocks.end_portal_frame, 1, 32767)).setParents("INFUSION").registerResearchItem();
-         (new ResearchItem("MIRRORHAND", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
-                 Aspects.CRYSTAL, 3).addAll(Aspects.TRAVEL, 3), 1, 9, 2, new ItemStack(ConfigItems.itemHandMirror))).setPages(new ResearchPage("tc.research_page.MIRRORHAND.1"), new ResearchPage((InfusionRecipe)recipes.get("MirrorHand"))).setConcealed().setSecondary().setParents("MIRROR").registerResearchItem();
-         (new ResearchItem("MIRRORESSENTIA", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
-                 Aspects.WATER, 3).addAll(Aspects.MAGIC, 3), -1, 10, 2, new ItemStack(ConfigBlocks.blockMirror, 1, 6))).setPages(new ResearchPage("tc.research_page.MIRRORESSENTIA.1"), new ResearchPage((InfusionRecipe)recipes.get("MirrorEssentia")), new ResearchPage("tc.research_page.MIRRORESSENTIA.2")).setSecondary().setConcealed().setParents("MIRROR").registerResearchItem();
-      }
-
-      (new ResearchItem("ARCANEBORE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MINE, 6).addAll(Aspects.MOTION, 3).addAll(
-              Aspects.MECHANISM, 3).addAll(Aspects.TOOL, 3), -3, 8, 2, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.ARCANEBORE.1"), new ResearchPage((InfusionRecipe)recipes.get("ArcaneBore")), new ResearchPage("tc.research_page.ARCANEBORE.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneBoreBase")), new ResearchPage("tc.research_page.ARCANEBORE.3")).setConcealed().setParents("FOCUSEXCAVATION", "INFUSION").registerResearchItem();
-      (new ResearchItem("ARCANELAMP", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.LIGHT, 3).addAll(Aspects.SENSES, 3).addAll(
-              Aspects.DARKNESS, 3), -3, 1, 1, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7))).setPages(new ResearchPage("tc.research_page.ARCANELAMP.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneLamp")), new ResearchPage("ARCANEBORE", "tc.research_page.ARCANELAMP.2")).setSecondary().setParents("NITOR").registerResearchItem();
-      (new ResearchItem("LAMPGROWTH", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.LIGHT, 3).addAll(Aspects.PLANT, 6).addAll(
-              Aspects.LIFE, 3).addAll(Aspects.CROP, 3), -4, 3, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 8))).setPages(new ResearchPage("tc.research_page.LAMPGROWTH.1"), new ResearchPage((InfusionRecipe)recipes.get("LampGrowth"))).setHidden().setAspectTriggers(
-              Aspects.LIGHT, Aspects.CROP).setParents("ARCANELAMP", "INFUSION").registerResearchItem();
-      (new ResearchItem("LAMPFERTILITY", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.BEAST, 6).addAll(Aspects.LIFE, 6).addAll(
-              Aspects.LIGHT, 3), -2, 3, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 13))).setPages(new ResearchPage("tc.research_page.LAMPFERTILITY.1"), new ResearchPage((InfusionRecipe)recipes.get("LampFertility"))).setHidden().setAspectTriggers(
-              Aspects.LIGHT, Aspects.LIFE).setParents("ARCANELAMP", "INFUSION").registerResearchItem();
-      (new ResearchItem("BONEBOW",
-              "ARTIFICE",
-              (new LinkedHashAspectList<>())
-                      .addAll(Aspects.WEAPON, 3)
-                      .addAll(Aspects.AIR, 3)
-                      .addAll(Aspects.MOTION, 3),
-              -7, 1, 1,
-              new ItemStack(ConfigItems.itemBowBone)))
-              .setPages(new ResearchPage("tc.research_page.BONEBOW.1"),
-                      new ResearchPage((AbstractArcaneRecipe)recipes.get("BoneBow")))
-              .setHidden()
-              .setItemTriggers(
-                      new ItemStack(Items.bow, 1, 32767),
-                      new ItemStack(Items.bone)
-              )
-              .registerResearchItem();
-      ArrayList<AbstractArcaneRecipe> rcbb = new ArrayList<>();
-
-      for(int a = 0; a < 6; ++a) {
-         rcbb.add((AbstractArcaneRecipe)recipes.get("PrimalArrow_" + a));
-      }
-
-      (new ResearchItem("PRIMALARROW", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.AIR, 3).addAll(
-              Aspects.FIRE, 3).addAll(Aspects.WATER, 3).addAll(Aspects.EARTH, 3).addAll(Aspects.ORDER, 3).addAll(
-              Aspects.ENTROPY, 3), -9, 0, 2, new ItemStack(ConfigItems.itemPrimalArrow, 1, 32767))).setPages(new ResearchPage("tc.research_page.PRIMALARROW.1"), new ResearchPage(rcbb.toArray(new AbstractArcaneRecipe[0])), new ResearchPage("tc.research_page.PRIMALARROW.2"), new ResearchPage("tc.research_page.PRIMALARROW.3")).setConcealed().setParents("BONEBOW").registerResearchItem();
-      (new ResearchItem("ELEMENTALAXE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.WATER, 3).addAll(
-              Aspects.MOTION, 3), -7, 4, 2, new ItemStack(ConfigItems.itemAxeElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALAXE.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalAxe")), new ResearchPage("tc.research_page.ELEMENTALAXE.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
-      (new ResearchItem("ELEMENTALPICK", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.FIRE, 3).addAll(
-              Aspects.SENSES, 3), -7, 3, 2, new ItemStack(ConfigItems.itemPickElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALPICK.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalPick")), new ResearchPage("tc.research_page.ELEMENTALPICK.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
-      (new ResearchItem("ELEMENTALSWORD", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.AIR, 3).addAll(
-              Aspects.ENERGY, 3), -7, 5, 2, new ItemStack(ConfigItems.itemSwordElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALSWORD.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalSword"))).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
-      (new ResearchItem("ELEMENTALSHOVEL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EARTH, 3).addAll(
-              Aspects.CRAFT, 3), -7, 6, 2, new ItemStack(ConfigItems.itemShovelElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALSHOVEL.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalShovel")), new ResearchPage("tc.research_page.ELEMENTALSHOVEL.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
-      (new ResearchItem("ELEMENTALHOE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.LIFE, 3).addAll(
-              Aspects.CROP, 3), -7, 7, 2, new ItemStack(ConfigItems.itemHoeElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALHOE.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalHoe"))).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
-      if (Config.wardedStone) {
-         (new ResearchItem("WARDEDARCANA", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.MIND, 3).addAll(
-                 Aspects.MECHANISM, 3).addAll(Aspects.ARMOR, 3), -5, -4, 2, new ItemStack(ConfigItems.itemArcaneDoor))).setPages(new ResearchPage("tc.research_page.WARDEDARCANA.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneDoor")), new ResearchPage("tc.research_page.WARDEDARCANA.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("IronKey")), new ResearchPage((AbstractArcaneRecipe)recipes.get("GoldKey")), new ResearchPage("tc.research_page.WARDEDARCANA.3"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcanePressurePlate")), new ResearchPage("tc.research_page.WARDEDARCANA.4"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WardedGlass"))).setParents("THAUMIUM").registerResearchItem();
-      }
-
-      (new ResearchItem("JARBRAIN", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 3).addAll(Aspects.MIND, 3).addAll(
-              Aspects.UNDEAD, 3).addAll(Aspects.GREED, 3), -5, 9, 2, new ItemStack(ConfigBlocks.blockJar, 1, 1))).setPages(new ResearchPage("tc.research_page.JARBRAIN.1"), new ResearchPage((InfusionRecipe)recipes.get("JarBrain"))).setParents("INFUSION").setHidden().setItemTriggers(new ItemStack(QUICK_SILVER)).setEntityTriggers("Thaumcraft.BrainyZombie", "Thaumcraft.GiantBrainyZombie").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("JARBRAIN", 3);
-      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigBlocks.blockJar, 1, 1), 1);
-      (new ResearchItem("INFUSIONENCHANTMENT", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 6).addAll(Aspects.MIND, 3).addAll(
-              Aspects.WEAPON, 3).addAll(Aspects.ARMOR, 3).addAll(Aspects.TOOL, 3), -6, 11, 3, new ResourceLocation("thaumcraft", "textures/misc/r_enchant.png"))).setPages(new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.1"), new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.2"), new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.3"), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnchRepair")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnchHaste")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch0")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch1")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch2")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch3")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch4")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch5")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch6")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch7")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch8")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch9")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch10")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch11")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch12")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch13")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch14")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch15")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch16")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch17")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch18")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch19")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch20")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch21"))).setConcealed().setParents("JARBRAIN").registerResearchItem();
-      (new ResearchItem("ARMORFORTRESS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ARMOR, 5).addAll(
-              Aspects.CRAFT, 5), -8, 9, 2, new ItemStack(ConfigItems.itemHelmetFortress))).setPages(new ResearchPage("tc.research_page.ARMORFORTRESS.1"), new ResearchPage("tc.research_page.ARMORFORTRESS.2"), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressHelm")), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressChest")), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressLegs"))).setParents("THAUMIUM", "INFUSIONENCHANTMENT").setHidden().setAspectTriggers(
-              Aspects.ARMOR).registerResearchItem();
-      (new ResearchItem("HELMGOGGLES", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 5).addAll(Aspects.AURA, 3).addAll(
-              Aspects.ARMOR, 3), -9, 7, 2, new ItemStack(ConfigItems.itemGoggles))).setPages(new ResearchPage("tc.research_page.HELMGOGGLES.1"), new ResearchPage((InfusionRecipe)recipes.get("HelmGoggles"))).setParentsHidden("GOGGLES").setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
-      (new ResearchItem("MASKGRINNINGDEVIL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.HEAL, 5).addAll(Aspects.MIND, 5).addAll(
-              Aspects.ARMOR, 3), -10, 8, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask0.png"))).setPages(new ResearchPage("tc.research_page.MASKGRINNINGDEVIL.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskGrinningDevil"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
-      (new ResearchItem("MASKANGRYGHOST", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.ENTROPY, 5).addAll(Aspects.DEATH, 5).addAll(
-              Aspects.ARMOR, 3), -10, 9, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask1.png"))).setPages(new ResearchPage("tc.research_page.MASKANGRYGHOST.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskAngryGhost"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
-      (new ResearchItem("MASKSIPPINGFIEND", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.UNDEAD, 5).addAll(Aspects.LIFE, 5).addAll(
-              Aspects.ARMOR, 3), -10, 10, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask2.png"))).setPages(new ResearchPage("tc.research_page.MASKSIPPINGFIEND.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskSippingFiend"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("MASKANGRYGHOST", 1);
-      ThaumcraftApi.addWarpToResearch("MASKSIPPINGFIEND", 1);
+//      (new ResearchItem("BASICARTIFACE", "ARTIFICE", new LinkedHashAspectList<>(), 0, 1, 0, new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1))).setPages(new ResearchPage("tc.research_page.BASICARTIFACE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PrimalCharm")), new ResearchPage((IRecipe)recipes.get("MundaneAmulet")), new ResearchPage((IRecipe)recipes.get("MundaneRing")), new ResearchPage((IRecipe)recipes.get("MundaneBelt")), new ResearchPage((AbstractArcaneRecipe)recipes.get("MirrorGlass"))).setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("ARCANESTONE", "ARTIFICE", new LinkedHashAspectList<>(), 5, -2, 0, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6))).setPages(new ResearchPage("tc.research_page.ARCANESTONE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneStone1")), new ResearchPage((IRecipe)recipes.get("ArcaneStone2")), new ResearchPage((IRecipe)recipes.get("ArcaneStone3")), new ResearchPage((IRecipe)recipes.get("ArcaneStone4"))).setStub().setAutoUnlock().setRound().registerResearchItem();
+//      (new ResearchItem("GRATE", "ARTIFICE", new LinkedHashAspectList<>(), 2, -1, 0, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.GRATE.1"), new ResearchPage((IRecipe)recipes.get("Grate"))).setStub().setAutoUnlock().setRound().registerResearchItem();
+//      (new ResearchItem("TABLE", "ARTIFICE", new LinkedHashAspectList<>(), 0, -1, 0, new ItemStack(ConfigBlocks.blockTable))).setPages(new ResearchPage("tc.research_page.TABLE.1"), new ResearchPage((IRecipe)recipes.get("Table"))).setStub().setAutoUnlock().setRound().registerResearchItem();
+//      (new ResearchItem("ARCTABLE", "ARTIFICE", new LinkedHashAspectList<>(), -1, -3, 0, new ItemStack(ConfigBlocks.blockTable, 1, 15))).setPages(new ResearchPage("tc.research_page.ARCTABLE.1"), new ResearchPage((List)recipes.get("ArcTable"))).setStub().setAutoUnlock().setRound().setParents("TABLE").registerResearchItem();
+//      (new ResearchItem("RESTABLE", "ARTIFICE", new LinkedHashAspectList<>(), 1, -3, 0, new ItemStack(ConfigBlocks.blockTable, 1, 1))).setPages(new ResearchPage("tc.research_page.RESTABLE.1"), new ResearchPage((List)recipes.get("ResTable"))).setStub().setAutoUnlock().setRound().setParents("TABLE").registerResearchItem();
+//      (new ResearchItem("THAUMOMETER", "ARTIFICE", new LinkedHashAspectList<>(), 2, 1, 0, new ItemStack(ThaumcraftItemInstances.THAUMOMETER()))).setStub().setAutoUnlock().setRound().setPages(new ResearchPage("tc.research_page.THAUMOMETER.1"), new ResearchPage((IRecipe)recipes.get("Thaumometer"))).registerResearchItem();
+//      (new ResearchItem("PAVETRAVEL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.EARTH, 3).addAll(
+//              Aspects.FLIGHT, 3), 4, -4, 1, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 2))).setPages(new ResearchPage("tc.research_page.PAVETRAVEL.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PaveTravel"))).setParents("ARCANESTONE").setSecondary().registerResearchItem();
+//      (new ResearchItem("PAVEWARD", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MOTION, 3).addAll(Aspects.TRAP, 3).addAll(
+//              Aspects.BEAST, 3), 6, -4, 1, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 3))).setPages(new ResearchPage("tc.research_page.PAVEWARD.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("PaveWard")), new ResearchPage("tc.research_page.PAVEWARD.2")).setParents("ARCANESTONE").setSecondary().registerResearchItem();
+//      (new ResearchItem("GOGGLES", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.AURA, 3).addAll(
+//              Aspects.MAGIC, 3), 4, 1, 1, new ItemStack(ConfigItems.itemGoggles))).setPages(new ResearchPage("tc.research_page.GOGGLES.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Goggles"))).setParents("THAUMOMETER").setConcealed().registerResearchItem();
+//      (new ResearchItem("ARCANEEAR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.ENERGY, 3).addAll(
+//              Aspects.AIR, 3), 6, 0, 1, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 1))).setPages(new ResearchPage("tc.research_page.ARCANEEAR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneEar"))).setParents("GOGGLES").setConcealed().registerResearchItem();
+//      (new ResearchItem("SINSTONE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.DARKNESS, 3).addAll(
+//              Aspects.ELDRITCH, 3).addAll(Aspects.AURA, 3), 6, 2, 1, new ItemStack(ConfigItems.itemCompassStone, 1, 1))).setPages(new ResearchPage("tc.research_page.SINSTONE.1"), new ResearchPage((InfusionRecipe)recipes.get("SinStone"))).setParents("GOGGLES").setConcealed().registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("SINSTONE", 2);
+//      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemCompassStone), 1);
+//      (new ResearchItem("LEVITATOR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MOTION, 3).addAll(Aspects.FLIGHT, 3).addAll(
+//              Aspects.AIR, 3), -3, -3, 1, new ItemStack(ConfigBlocks.blockLifter))).setPages(new ResearchPage("tc.research_page.LEVITATOR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Levitator"))).setConcealed().setParents("NITOR").registerResearchItem();
+//      (new ResearchItem("INFERNALFURNACE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 6).addAll(Aspects.METAL, 3).addAll(
+//              Aspects.CRAFT, 3).addAll(Aspects.AURA, 3), -4, -1, 2, new ResourceLocation("thaumcraft", "textures/misc/r_infernalfurnace.png"))).setPages(new ResearchPage("tc.research_page.INFERNALFURNACE.1"), new ResearchPage((List)recipes.get("InfernalFurnace")), new ResearchPage("tc.research_page.INFERNALFURNACE.2")).setParents("NITOR", "ALUMENTUM").setConcealed().registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("INFERNALFURNACE", 2);
+//      (new ResearchItem("BELLOWS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 6).addAll(Aspects.MECHANISM, 3).addAll(
+//              Aspects.MOTION, 3), -6, -2, 1, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 0))).setPages(new ResearchPage("tc.research_page.BELLOWS.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("Bellows")), new ResearchPage("tc.research_page.BELLOWS.2")).setParents("INFERNALFURNACE").setSecondary().setConcealed().registerResearchItem();
+//      (new ResearchItem("ENCHFABRIC", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 3).addAll(Aspects.MAGIC, 3), 0, 3, 1, new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()))).setPages(new ResearchPage("tc.research_page.ENCHFABRIC.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("EnchantedFabric")), new ResearchPage("tc.research_page.ENCHFABRIC.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeChest")), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeLegs")), new ResearchPage((AbstractArcaneRecipe)recipes.get("RobeBoots"))).setSecondary().registerResearchItem();
+//      (new ResearchItem("INFUSION", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 6).addAll(Aspects.MECHANISM, 3).addAll(
+//              Aspects.CRAFT, 6), -4, 5, 2, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 2))).setPages(new ResearchPage("tc.research_page.INFUSION.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("InfusionMatrix")), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcanePedestal")), new ResearchPage("tc.research_page.INFUSION.2"), new ResearchPage((List)recipes.get("InfusionAltar")), new ResearchPage("tc.research_page.INFUSION.3"), new ResearchPage("tc.research_page.INFUSION.4"), new ResearchPage("tc.research_page.INFUSION.5")).setParents("DISTILESSENTIA").setConcealed().registerResearchItem();
+//      (new ResearchItem("FLUXSCRUB", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.TRAP, 3).addAll(
+//              Aspects.AIR, 3).addAll(Aspects.WATER, 3), -8, -3, 1, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 14))).setPages(new ResearchPage("tc.research_page.FLUXSCRUB.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("FluxScrubber"))).setParentsHidden("INFUSION").setParents("VISPOWER", "BELLOWS", "TUBES").setSecondary().registerResearchItem();
+//      (new ResearchItem("RUNICARMOR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.ARMOR, 6).addAll(Aspects.AIR, 3).addAll(
+//              Aspects.MAGIC, 3).addAll(
+//              Aspects.ENERGY, 3).addAll(Aspects.MIND, 3), 3, 4, 3, new ItemStack(ConfigItems.itemRingRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICARMOR.1"), new ResearchPage("tc.research_page.RUNICARMOR.2"), new ResearchPage((InfusionRecipe)recipes.get("RunicRing")), new ResearchPage((InfusionRecipe)recipes.get("RunicAmulet")), new ResearchPage((InfusionRecipe)recipes.get("RunicGirdle"))).setParentsHidden("INFUSION").setParents("ENCHFABRIC").setConcealed().registerResearchItem();
+//      (new ResearchItem("RUNICCHARGED", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
+//              Aspects.ENERGY, 6), 2, 3, 2, new ItemStack(ConfigItems.itemRingRunic, 1, 2))).setPages(new ResearchPage("tc.research_page.RUNICCHARGED.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicRingCharged"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
+//      (new ResearchItem("RUNICHEALING", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
+//              Aspects.HEAL, 4).addAll(Aspects.WATER, 4), 4, 3, 2, new ItemStack(ConfigItems.itemRingRunic, 1, 3))).setPages(new ResearchPage("tc.research_page.RUNICHEALING.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicRingHealing"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
+//      (new ResearchItem("RUNICKINETIC", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
+//              Aspects.AIR, 6), 2, 5, 2, new ItemStack(ConfigItems.itemGirdleRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICKINETIC.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicGirdleKinetic"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
+//      (new ResearchItem("RUNICEMERGENCY", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
+//              Aspects.EARTH, 4).addAll(Aspects.VOID, 4), 4, 5, 2, new ItemStack(ConfigItems.itemAmuletRunic, 1, 1))).setPages(new ResearchPage("tc.research_page.RUNICEMERGENCY.1"), new ResearchPage((InfusionRecipe)recipes.get("RunicAmuletEmergency"))).setParents("RUNICARMOR").setSecondary().setConcealed().registerResearchItem();
+//      ArrayList<AbstractArcaneRecipe> banners = new ArrayList<>();
+//
+//      for(int a = 0; a < 16; ++a) {
+//         banners.add((AbstractArcaneRecipe)recipes.get("Banner_" + a));
+//      }
+//
+//      ItemStack is = new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 8);
+//      is.setTagCompound(new NBTTagCompound());
+//      is.stackTagCompound.setByte("color", (byte)10);
+//      (new ResearchItem("BANNERS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.CLOTH, 3).addAll(
+//              Aspects.MAGIC, 1), 4, 8, 1, is)).setPages(new ResearchPage("tc.research_page.BANNERS.1"), new ResearchPage(banners.toArray(new AbstractArcaneRecipe[0]))).setHidden().setItemTriggers(new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 8)).setSecondary().registerResearchItem();
+//      ArrayList<InfusionRecipe> raug = new ArrayList<>();
+//
+//      for(int a = 0; a <= 4; ++a) {
+//         ItemStack in = new ItemStack(ConfigItems.itemChestRobe);
+//         if (a > 0) {
+//            in.setTagInfo("RS.HARDEN", new NBTTagByte((byte)a));
+//         }
+//
+//         raug.add(new InfusionRunicAugmentRecipe(in));
+//      }
+//
+//      (new ResearchItem("RUNICAUGMENTATION", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 3).addAll(Aspects.ARMOR, 3).addAll(
+//              Aspects.EXCHANGE, 4).addAll(Aspects.GREED, 4), 6, 4, 1, new ResourceLocation("thaumcraft", "textures/misc/r_runicupg.png"))).setPages(new ResearchPage("tc.research_page.RUNICAUGMENTATION.1"), new ResearchPage(raug.toArray(new InfusionRecipe[0])), new ResearchPage("tc.research_page.RUNICAUGMENTATION.2")).setParents("RUNICARMOR").setConcealed().registerResearchItem();
+//      (new ResearchItem("BOOTSTRAVELLER", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 3).addAll(Aspects.EARTH, 3).addAll(
+//              Aspects.FLIGHT, 3).addAll(Aspects.WATER, 3), -1, 5, 2, new ItemStack(ConfigItems.itemBootsTraveller))).setPages(new ResearchPage("tc.research_page.BOOTSTRAVELLER.1"), new ResearchPage((InfusionRecipe)recipes.get("BootsTraveller"))).setParents("ENCHFABRIC", "INFUSION").setConcealed().registerResearchItem();
+//      (new ResearchItem("HOVERHARNESS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FLIGHT, 6).addAll(Aspects.TRAVEL, 6).addAll(
+//              Aspects.AIR, 6).addAll(Aspects.MECHANISM, 3), 1, 7, 3, new ItemStack(ConfigItems.itemHoverHarness))).setPages(new ResearchPage("tc.research_page.HOVERHARNESS.1"), new ResearchPage((InfusionRecipe)recipes.get("HoverHarness")), new ResearchPage("tc.research_page.HOVERHARNESS.2")).setParents("BOOTSTRAVELLER").setConcealed().registerResearchItem();
+//      (new ResearchItem("HOVERGIRDLE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.FLIGHT, 6).addAll(Aspects.TRAVEL, 3).addAll(
+//              Aspects.AIR, 3).addAll(Aspects.MOTION, 6), 2, 7, 3, new ItemStack(ConfigItems.itemGirdleHover))).setPages(new ResearchPage("tc.research_page.HOVERGIRDLE.1"), new ResearchPage((InfusionRecipe)recipes.get("HoverGirdle"))).setHidden().setAspectTriggers(
+//              Aspects.FLIGHT).setParents("HOVERHARNESS").setSecondary().registerResearchItem();
+//      if (Config.allowMirrors) {
+//         (new ResearchItem("MIRROR", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
+//                 Aspects.DARKNESS, 3).addAll(Aspects.CRYSTAL, 3),
+//                 -1, 8, 2, new ItemStack(ConfigBlocks.blockMirror, 1, 0)))
+//                 .setPages(new ResearchPage("tc.research_page.MIRROR.1"), new ResearchPage("tc.research_page.MIRROR.2"),
+//                 new ResearchPage((InfusionRecipe)recipes.get("Mirror")), new ResearchPage("tc.research_page.MIRROR.3"))
+//                 .setHidden().setEntityTriggers("Enderman")
+//                 .setItemTriggers(new ItemStack(Items.ender_pearl),
+//                 new ItemStack(Blocks.portal, 1, 32767),
+//                 new ItemStack(Blocks.end_portal, 1, 32767),
+//                 new ItemStack(Blocks.end_portal_frame, 1, 32767))
+//                 .setParents("INFUSION").registerResearchItem();
+//         (new ResearchItem("MIRRORHAND", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
+//                 Aspects.CRYSTAL, 3).addAll(Aspects.TRAVEL, 3), 1, 9, 2, new ItemStack(ConfigItems.itemHandMirror))).setPages(new ResearchPage("tc.research_page.MIRRORHAND.1"), new ResearchPage((InfusionRecipe)recipes.get("MirrorHand"))).setConcealed().setSecondary().setParents("MIRROR").registerResearchItem();
+//         (new ResearchItem("MIRRORESSENTIA", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TRAVEL, 6).addAll(Aspects.ELDRITCH, 3).addAll(
+//                 Aspects.WATER, 3).addAll(Aspects.MAGIC, 3), -1, 10, 2, new ItemStack(ConfigBlocks.blockMirror, 1, 6))).setPages(new ResearchPage("tc.research_page.MIRRORESSENTIA.1"), new ResearchPage((InfusionRecipe)recipes.get("MirrorEssentia")), new ResearchPage("tc.research_page.MIRRORESSENTIA.2")).setSecondary().setConcealed().setParents("MIRROR").registerResearchItem();
+//      }
+//
+//      (new ResearchItem("ARCANEBORE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MINE, 6).addAll(Aspects.MOTION, 3).addAll(
+//              Aspects.MECHANISM, 3).addAll(Aspects.TOOL, 3), -3, 8, 2, new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 5))).setPages(new ResearchPage("tc.research_page.ARCANEBORE.1"), new ResearchPage((InfusionRecipe)recipes.get("ArcaneBore")), new ResearchPage("tc.research_page.ARCANEBORE.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneBoreBase")), new ResearchPage("tc.research_page.ARCANEBORE.3")).setConcealed().setParents("FOCUSEXCAVATION", "INFUSION").registerResearchItem();
+//      (new ResearchItem("ARCANELAMP", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.LIGHT, 3).addAll(Aspects.SENSES, 3).addAll(
+//              Aspects.DARKNESS, 3), -3, 1, 1, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7))).setPages(new ResearchPage("tc.research_page.ARCANELAMP.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneLamp")), new ResearchPage("ARCANEBORE", "tc.research_page.ARCANELAMP.2")).setSecondary().setParents("NITOR").registerResearchItem();
+//      (new ResearchItem("LAMPGROWTH", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.LIGHT, 3).addAll(Aspects.PLANT, 6).addAll(
+//              Aspects.LIFE, 3).addAll(Aspects.CROP, 3), -4, 3, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 8))).setPages(new ResearchPage("tc.research_page.LAMPGROWTH.1"), new ResearchPage((InfusionRecipe)recipes.get("LampGrowth"))).setHidden().setAspectTriggers(
+//              Aspects.LIGHT, Aspects.CROP).setParents("ARCANELAMP", "INFUSION").registerResearchItem();
+//      (new ResearchItem("LAMPFERTILITY", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.BEAST, 6).addAll(Aspects.LIFE, 6).addAll(
+//              Aspects.LIGHT, 3), -2, 3, 2, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 13))).setPages(new ResearchPage("tc.research_page.LAMPFERTILITY.1"), new ResearchPage((InfusionRecipe)recipes.get("LampFertility"))).setHidden().setAspectTriggers(
+//              Aspects.LIGHT, Aspects.LIFE).setParents("ARCANELAMP", "INFUSION").registerResearchItem();
+//      (new ResearchItem("BONEBOW",
+//              "ARTIFICE",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.WEAPON, 3)
+//                      .addAll(Aspects.AIR, 3)
+//                      .addAll(Aspects.MOTION, 3),
+//              -7, 1, 1,
+//              new ItemStack(ConfigItems.itemBowBone)))
+//              .setPages(new ResearchPage("tc.research_page.BONEBOW.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("BoneBow")))
+//              .setHidden()
+//              .setItemTriggers(
+//                      new ItemStack(Items.bow, 1, 32767),
+//                      new ItemStack(Items.bone)
+//              )
+//              .registerResearchItem();
+//      ArrayList<AbstractArcaneRecipe> rcbb = new ArrayList<>();
+//
+//      for(int a = 0; a < 6; ++a) {
+//         rcbb.add((AbstractArcaneRecipe)recipes.get("PrimalArrow_" + a));
+//      }
+//
+//      (new ResearchItem("PRIMALARROW", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.AIR, 3).addAll(
+//              Aspects.FIRE, 3).addAll(Aspects.WATER, 3).addAll(Aspects.EARTH, 3).addAll(Aspects.ORDER, 3).addAll(
+//              Aspects.ENTROPY, 3), -9, 0, 2, new ItemStack(ConfigItems.itemPrimalArrow, 1, 32767))).setPages(new ResearchPage("tc.research_page.PRIMALARROW.1"), new ResearchPage(rcbb.toArray(new AbstractArcaneRecipe[0])), new ResearchPage("tc.research_page.PRIMALARROW.2"), new ResearchPage("tc.research_page.PRIMALARROW.3")).setConcealed().setParents("BONEBOW").registerResearchItem();
+//      (new ResearchItem("ELEMENTALAXE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.WATER, 3).addAll(
+//              Aspects.MOTION, 3), -7, 4, 2, new ItemStack(ConfigItems.itemAxeElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALAXE.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalAxe")), new ResearchPage("tc.research_page.ELEMENTALAXE.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
+//      (new ResearchItem("ELEMENTALPICK", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.FIRE, 3).addAll(
+//              Aspects.SENSES, 3), -7, 3, 2, new ItemStack(ConfigItems.itemPickElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALPICK.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalPick")), new ResearchPage("tc.research_page.ELEMENTALPICK.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
+//      (new ResearchItem("ELEMENTALSWORD", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.AIR, 3).addAll(
+//              Aspects.ENERGY, 3), -7, 5, 2, new ItemStack(ConfigItems.itemSwordElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALSWORD.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalSword"))).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
+//      (new ResearchItem("ELEMENTALSHOVEL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EARTH, 3).addAll(
+//              Aspects.CRAFT, 3), -7, 6, 2, new ItemStack(ConfigItems.itemShovelElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALSHOVEL.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalShovel")), new ResearchPage("tc.research_page.ELEMENTALSHOVEL.2")).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
+//      (new ResearchItem("ELEMENTALHOE", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.LIFE, 3).addAll(
+//              Aspects.CROP, 3), -7, 7, 2, new ItemStack(ConfigItems.itemHoeElemental))).setPages(new ResearchPage("tc.research_page.ELEMENTALHOE.1"), new ResearchPage((InfusionRecipe)recipes.get("ElementalHoe"))).setParents("THAUMIUM", "INFUSION").setConcealed().registerResearchItem();
+//      if (Config.wardedStone) {
+//         (new ResearchItem("WARDEDARCANA", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 6).addAll(Aspects.MIND, 3).addAll(
+//                 Aspects.MECHANISM, 3).addAll(Aspects.ARMOR, 3), -5, -4, 2, new ItemStack(ConfigItems.itemArcaneDoor))).setPages(new ResearchPage("tc.research_page.WARDEDARCANA.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcaneDoor")), new ResearchPage("tc.research_page.WARDEDARCANA.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("IronKey")), new ResearchPage((AbstractArcaneRecipe)recipes.get("GoldKey")), new ResearchPage("tc.research_page.WARDEDARCANA.3"), new ResearchPage((AbstractArcaneRecipe)recipes.get("ArcanePressurePlate")), new ResearchPage("tc.research_page.WARDEDARCANA.4"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WardedGlass"))).setParents("THAUMIUM").registerResearchItem();
+//      }
+//
+//      (new ResearchItem("JARBRAIN", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 3).addAll(Aspects.MIND, 3).addAll(
+//              Aspects.UNDEAD, 3).addAll(Aspects.GREED, 3), -5, 9, 2,
+//              new ItemStack(ConfigBlocks.blockJar, 1, 1)))
+//              .setPages(new ResearchPage("tc.research_page.JARBRAIN.1"),
+//                      new ResearchPage((InfusionRecipe)recipes.get("JarBrain")))
+//              .setParents("INFUSION").setHidden()
+//              .setItemTriggers(new ItemStack(QUICK_SILVER))
+//              .setEntityTriggers("Thaumcraft.BrainyZombie", "Thaumcraft.GiantBrainyZombie")
+//              .registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("JARBRAIN", 3);
+//      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigBlocks.blockJar, 1, 1), 1);
+//      (new ResearchItem("INFUSIONENCHANTMENT", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.MAGIC, 6).addAll(Aspects.MIND, 3).addAll(
+//              Aspects.WEAPON, 3).addAll(Aspects.ARMOR, 3).addAll(Aspects.TOOL, 3), -6, 11, 3, new ResourceLocation("thaumcraft", "textures/misc/r_enchant.png"))).setPages(new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.1"), new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.2"), new ResearchPage("tc.research_page.INFUSIONENCHANTMENT.3"), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnchRepair")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnchHaste")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch0")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch1")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch2")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch3")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch4")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch5")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch6")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch7")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch8")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch9")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch10")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch11")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch12")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch13")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch14")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch15")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch16")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch17")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch18")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch19")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch20")), new ResearchPage((SimpleInfusionEnchantmentRecipe)recipes.get("InfEnch21"))).setConcealed().setParents("JARBRAIN").registerResearchItem();
+//      (new ResearchItem("ARMORFORTRESS", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ARMOR, 5).addAll(
+//              Aspects.CRAFT, 5), -8, 9, 2, new ItemStack(ConfigItems.itemHelmetFortress))).setPages(new ResearchPage("tc.research_page.ARMORFORTRESS.1"), new ResearchPage("tc.research_page.ARMORFORTRESS.2"), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressHelm")), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressChest")), new ResearchPage((InfusionRecipe)recipes.get("ThaumiumFortressLegs"))).setParents("THAUMIUM", "INFUSIONENCHANTMENT").setHidden().setAspectTriggers(
+//              Aspects.ARMOR).registerResearchItem();
+//      (new ResearchItem("HELMGOGGLES", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 5).addAll(Aspects.AURA, 3).addAll(
+//              Aspects.ARMOR, 3), -9, 7, 2, new ItemStack(ConfigItems.itemGoggles))).setPages(new ResearchPage("tc.research_page.HELMGOGGLES.1"), new ResearchPage((InfusionRecipe)recipes.get("HelmGoggles"))).setParentsHidden("GOGGLES").setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
+//      (new ResearchItem("MASKGRINNINGDEVIL", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.HEAL, 5).addAll(Aspects.MIND, 5).addAll(
+//              Aspects.ARMOR, 3), -10, 8, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask0.png"))).setPages(new ResearchPage("tc.research_page.MASKGRINNINGDEVIL.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskGrinningDevil"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
+//      (new ResearchItem("MASKANGRYGHOST", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.ENTROPY, 5).addAll(Aspects.DEATH, 5).addAll(
+//              Aspects.ARMOR, 3), -10, 9, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask1.png"))).setPages(new ResearchPage("tc.research_page.MASKANGRYGHOST.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskAngryGhost"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
+//      (new ResearchItem("MASKSIPPINGFIEND", "ARTIFICE", (new LinkedHashAspectList<>()).addAll(Aspects.UNDEAD, 5).addAll(Aspects.LIFE, 5).addAll(
+//              Aspects.ARMOR, 3), -10, 10, 2, new ResourceLocation("thaumcraft", "textures/misc/r_mask2.png"))).setPages(new ResearchPage("tc.research_page.MASKSIPPINGFIEND.1"), new ResearchPage((InfusionRecipe)recipes.get("MaskSippingFiend"))).setParents("ARMORFORTRESS").setConcealed().setSecondary().registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("MASKANGRYGHOST", 1);
+//      ThaumcraftApi.addWarpToResearch("MASKSIPPINGFIEND", 1);
    }
 
    private static void initAlchemyResearch() {
-      (new ResearchItem("PHIAL", "ALCHEMY", new LinkedHashAspectList<>(), 0, -2, 0, new ItemStack(ConfigItems.itemEssence, 1, 0))).setPages(new ResearchPage("tc.research_page.PHIAL.1"), new ResearchPage((IRecipe)recipes.get("Phial"))).setStub().setRound().setAutoUnlock().registerResearchItem();
+//      (new ResearchItem("PHIAL", "ALCHEMY", new LinkedHashAspectList<>(), 0, -2, 0, new ItemStack(ConfigItems.itemEssence, 1, 0))).setPages(new ResearchPage("tc.research_page.PHIAL.1"), new ResearchPage((IRecipe)recipes.get("Phial"))).setStub().setRound().setAutoUnlock().registerResearchItem();
       ArrayList<CrucibleRecipe> cruc = new ArrayList<>();
 
       for(int a = 0; a < 6; ++a) {

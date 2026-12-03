@@ -13,8 +13,6 @@ import thaumcraft.common.lib.events.EventHandlerRunic;
 
 import java.util.ArrayList;
 
-import static com.linearity.opentc4.utils.vanilla1710.Vanilla1710Utils.ignoresDamage;
-import static com.linearity.opentc4.utils.vanilla1710.Vanilla1710Utils.setIgnoresDamage;
 
 //TODO:Impl with current API
 public class InfusionRunicAugmentRecipe /*extends InfusionRecipe*/ {
