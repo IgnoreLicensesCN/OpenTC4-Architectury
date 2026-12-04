@@ -183,10 +183,12 @@ public class FXBoreParticles extends ThaumcraftParticle {
                 this.bCol *= (color & 255) / 255f;
             }
         } else if (itemInstance != null && itemInstance instanceof ItemColorOwner colorOwner) {
-            int color = colorOwner.getColorFromItemStack(itemInstance.getDefaultInstance());
-            this.rCol *= (color >> 16 & 255) / 255f;
-            this.gCol *= (color >> 8 & 255) / 255f;
-            this.bCol *= (color & 255) / 255f;
+            var color = colorOwner.opentc4$getColorFromItemStack(itemInstance.getDefaultInstance());
+            if (color != null) {
+                this.rCol *= (color >> 16 & 255) / 255f;
+                this.gCol *= (color >> 8 & 255) / 255f;
+                this.bCol *= (color & 255) / 255f;
+            }
         }
         return this;
     }

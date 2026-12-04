@@ -3,6 +3,7 @@ package thaumcraft.common.lib.network.fx;
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
+import net.minecraft.core.BlockPos;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
@@ -14,14 +15,14 @@ public class PacketFXBlockSparkleS2C extends ThaumcraftBaseS2CMessage {
    public static final String ID = OpenTC4.MOD_ID + ":block_sparkle";
    public static MessageType messageType;
 
-   private final int x;
-   private final int y;
-   private final int z;
+   private final BlockPos pos;
    private final int color;
+   public PacketFXBlockSparkleS2C(BlockPos pos, @RGBColor int color) {
+      this.pos = pos;
+      this.color = color;
+   }
    public PacketFXBlockSparkleS2C(int x, int y, int z,@RGBColor int color) {
-      this.x = x;
-      this.y = y;
-      this.z = z;
+      this.pos = new BlockPos(x, y, z);
       this.color = color;
    }
 
@@ -32,17 +33,13 @@ public class PacketFXBlockSparkleS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void write(FriendlyByteBuf buf) {
-      buf.writeInt(x);
-      buf.writeInt(y);
-      buf.writeInt(z);
+      buf.writeBlockPos(pos);
       buf.writeInt(color);
    }
 
    public static PacketFXBlockSparkleS2C decode(FriendlyByteBuf buf) {
       return new PacketFXBlockSparkleS2C(
-              buf.readInt(),
-              buf.readInt(),
-              buf.readInt(),
+              buf.readBlockPos(),
               buf.readInt()
       );
    }
@@ -52,7 +49,7 @@ public class PacketFXBlockSparkleS2C extends ThaumcraftBaseS2CMessage {
       context.queue(() -> {
          var world = Minecraft.getInstance().level;
          if (world != null) {
-            ClientFXUtils.blockSparkle(world, x, y, z, color, 7);
+            ClientFXUtils.blockSparkle(world, pos.getX(),pos.getY(),pos.getZ(), color, 7);
          }
       });
    }

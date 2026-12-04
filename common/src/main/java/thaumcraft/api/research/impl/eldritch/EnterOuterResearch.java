@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
@@ -17,7 +18,7 @@ public final class EnterOuterResearch extends ResearchItem {
 
     public static final ResourceLocation ADVANCEMENT_ENTER_OUTER = new ResourceLocation(OpenTC4.MOD_ID,"story/enter_outer");
     @Override
-    public boolean isLivingEntityCompletedResearch(LivingEntity living) {
+    public boolean isLivingEntityCompletedResearch(@Nullable LivingEntity living) {
         var result = super.isLivingEntityCompletedResearch(living);
         if (result){
             return true;

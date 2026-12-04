@@ -2,6 +2,7 @@ package thaumcraft.api.research.impl.eldritch;
 
 import com.linearity.opentc4.OpenTC4;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.scan.ThaumcraftScannedTypes;
@@ -17,7 +18,7 @@ public final class RevelationsInTheOuterLandsResearch extends ResearchItem {
     }
 
     @Override
-    public boolean isLivingEntityCompletedResearch(LivingEntity living) {
+    public boolean isLivingEntityCompletedResearch(@Nullable LivingEntity living) {
         var researchInfo = ResearchAndScannedInfo.getFromLiving(living);
         if (researchInfo == null) {
             return false;

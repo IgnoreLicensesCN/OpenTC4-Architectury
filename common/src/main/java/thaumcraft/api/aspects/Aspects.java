@@ -1,5 +1,6 @@
 package thaumcraft.api.aspects;
 
+import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import dev.architectury.registry.registries.RegistrySupplier;

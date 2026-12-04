@@ -18,5 +18,4 @@ public class ThaumcraftFishingHookMixin extends FishingHook implements Thaumcraf
     public boolean opentc4$fishingHookSuper$canHitEntity(Entity beingHit) {
         return super.canHitEntity(beingHit);
     }
-
 }

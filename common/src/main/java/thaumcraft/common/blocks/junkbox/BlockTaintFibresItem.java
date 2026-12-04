@@ -12,7 +12,7 @@ public class BlockTaintFibresItem /*extends ItemBlock*/{
 //      return par1;
 //   }
 //
-//   public int getColorFromItemStack(ItemStack par1ItemStack, int par2) {
+//   public int opentc4$getColorFromItemStack(ItemStack par1ItemStack, int par2) {
 //      return ThaumcraftWorldGenerator.biomeTaint.color;
 //   }
 //

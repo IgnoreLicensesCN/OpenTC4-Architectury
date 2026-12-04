@@ -73,20 +73,20 @@ public class WandManager implements IWandTriggerManager {
         return false;
     }
 
-    public static boolean createCrucible(ItemStack is, Player player, Level world, int x, int y, int z) {
-        WandCastingItem wand = (WandCastingItem) is.getItem();
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-            world.setBlockToAir(x, y, z);
-            world.setBlock(x, y, z, ConfigBlocks.blockMetalDevice, 0, 3);
-            world.notifyBlocksOfNeighborChange(x, y, z, world.getBlock(x, y, z));
-            world.markBlockForUpdate(x, y, z);
-            world.addBlockEvent(x, y, z, ConfigBlocks.blockMetalDevice, 1, 1);
-            return true;
-        } else {
-            return false;
-        }
-    }
+//    public static boolean createCrucible(ItemStack is, Player player, Level world, int x, int y, int z) {
+//        WandCastingItem wand = (WandCastingItem) is.getItem();
+//        if (Platform.getEnvironment() != Env.CLIENT) {
+//            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//            world.setBlockToAir(x, y, z);
+//            world.setBlock(x, y, z, ConfigBlocks.blockMetalDevice, 0, 3);
+//            world.notifyBlocksOfNeighborChange(x, y, z, world.getBlock(x, y, z));
+//            world.markBlockForUpdate(x, y, z);
+//            world.addBlockEvent(x, y, z, ConfigBlocks.blockMetalDevice, 1, 1);
+//            return true;
+//        } else {
+//            return false;
+//        }
+//    }
 
     public static boolean createInfusionAltar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
         WandCastingItem wand = (WandCastingItem) itemstack.getItem();
@@ -331,134 +331,134 @@ public class WandManager implements IWandTriggerManager {
         }
     }
 
-    public static boolean createArcaneFurnace(ItemStack itemstack, Player player, World world, int x, int y, int z) {
-        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//    public static boolean createArcaneFurnace(ItemStack itemstack, Player player, World world, int x, int y, int z) {
+//        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//
+//        for (int xx = x - 2; xx <= x; ++xx) {
+//            for (int yy = y - 2; yy <= y; ++yy) {
+//                for (int zz = z - 2; zz <= z; ++zz) {
+//                    if (fitArcaneFurnace(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(
+//                            Aspects.FIRE, 50).addAll(Aspects.EARTH, 50), true)) {
+//                        if (Platform.getEnvironment() != Env.CLIENT) {
+//                            replaceArcaneFurnace(world, xx, yy, zz);
+//                            return true;
+//                        }
+//
+//                        return false;
+//                    }
+//                }
+//            }
+//        }
+//
+//        return false;
+//    }
 
-        for (int xx = x - 2; xx <= x; ++xx) {
-            for (int yy = y - 2; yy <= y; ++yy) {
-                for (int zz = z - 2; zz <= z; ++zz) {
-                    if (fitArcaneFurnace(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(
-                            Aspects.FIRE, 50).addAll(Aspects.EARTH, 50), true)) {
-                        if (Platform.getEnvironment() != Env.CLIENT) {
-                            replaceArcaneFurnace(world, xx, yy, zz);
-                            return true;
-                        }
+//    public static boolean fitArcaneFurnace(World world, int x, int y, int z) {
+//        Block bo = Blocks.obsidian;
+//        Block bn = Blocks.nether_brick;
+//        Block bf = Blocks.iron_bars;
+//        Block bl = Blocks.lava;
+//        Block[][][] blueprint = new Block[][][]{
+//                {
+//                    {bn, bo, bn},
+//                    {bo, Blocks.air, bo},
+//                    {bn, bo, bn}},
+//                {
+//                    {bn, bo, bn},
+//                    {bo, bl, bo},
+//                    {bn, bo, bn}
+//                },
+//                {
+//                    {bn, bo, bn},
+//                    {bo, bo, bo},
+//                    {bn, bo, bn}
+//                }
+//        };
+//        boolean fencefound = false;
+//
+//        for (int yy = 0; yy < 3; ++yy) {
+//            for (int xx = 0; xx < 3; ++xx) {
+//                for (int zz = 0; zz < 3; ++zz) {
+//                    Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
+//                    if (world.isAirBlock(x + xx, y - yy + 2, z + zz)) {
+//                        block = Blocks.air;
+//                    }
+//
+//                    if (block != blueprint[yy][xx][zz]) {
+//                        if (yy != 1 || fencefound || block != bf || xx == zz || xx != 1 && zz != 1) {
+//                            return false;
+//                        }
+//
+//                        fencefound = true;
+//                    }
+//                }
+//            }
+//        }
+//
+//        return fencefound;
+//    }
 
-                        return false;
-                    }
-                }
-            }
-        }
+//    @Deprecated(forRemoval = true)
+//    public static boolean replaceArcaneFurnace(World world, int x, int y, int z) {
+//        boolean fencefound = false;
+//
+//        for (int yy = 0; yy < 3; ++yy) {
+//            int step = 1;
+//
+//            for (int zz = 0; zz < 3; ++zz) {
+//                for (int xx = 0; xx < 3; ++xx) {
+//                    int md = step;
+//                    if (world.getBlock(x + xx, y + yy, z + zz) == Blocks.lava || world.getBlock(x + xx, y + yy, z + zz) == Blocks.flowing_lava) {
+//                        md = 0;
+//                    }
+//
+//                    if (world.getBlock(x + xx, y + yy, z + zz) == Blocks.iron_bars) {
+//                        md = 10;
+//                    }
+//
+//                    if (!world.isAirBlock(x + xx, y + yy, z + zz)) {
+//                        world.setBlock(x + xx, y + yy, z + zz, ConfigBlocks.blockArcaneFurnace, md, 0);
+//                        world.addBlockEvent(x + xx, y + yy, z + zz, ConfigBlocks.blockArcaneFurnace, 1, 4);
+//                    }
+//
+//                    ++step;
+//                }
+//            }
+//        }
+//
+//        for (int yy = 0; yy < 3; ++yy) {
+//            for (int zz = 0; zz < 3; ++zz) {
+//                for (int xx = 0; xx < 3; ++xx) {
+//                    world.markBlockForUpdate(x + xx, y + yy, z + zz);
+//                }
+//            }
+//        }
+//
+//        world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//        return fencefound;
+//    }
 
-        return false;
-    }
-
-    public static boolean fitArcaneFurnace(World world, int x, int y, int z) {
-        Block bo = Blocks.obsidian;
-        Block bn = Blocks.nether_brick;
-        Block bf = Blocks.iron_bars;
-        Block bl = Blocks.lava;
-        Block[][][] blueprint = new Block[][][]{
-                {
-                    {bn, bo, bn},
-                    {bo, Blocks.air, bo},
-                    {bn, bo, bn}},
-                {
-                    {bn, bo, bn},
-                    {bo, bl, bo},
-                    {bn, bo, bn}
-                },
-                {
-                    {bn, bo, bn},
-                    {bo, bo, bo},
-                    {bn, bo, bn}
-                }
-        };
-        boolean fencefound = false;
-
-        for (int yy = 0; yy < 3; ++yy) {
-            for (int xx = 0; xx < 3; ++xx) {
-                for (int zz = 0; zz < 3; ++zz) {
-                    Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
-                    if (world.isAirBlock(x + xx, y - yy + 2, z + zz)) {
-                        block = Blocks.air;
-                    }
-
-                    if (block != blueprint[yy][xx][zz]) {
-                        if (yy != 1 || fencefound || block != bf || xx == zz || xx != 1 && zz != 1) {
-                            return false;
-                        }
-
-                        fencefound = true;
-                    }
-                }
-            }
-        }
-
-        return fencefound;
-    }
-
-    @Deprecated(forRemoval = true)
-    public static boolean replaceArcaneFurnace(World world, int x, int y, int z) {
-        boolean fencefound = false;
-
-        for (int yy = 0; yy < 3; ++yy) {
-            int step = 1;
-
-            for (int zz = 0; zz < 3; ++zz) {
-                for (int xx = 0; xx < 3; ++xx) {
-                    int md = step;
-                    if (world.getBlock(x + xx, y + yy, z + zz) == Blocks.lava || world.getBlock(x + xx, y + yy, z + zz) == Blocks.flowing_lava) {
-                        md = 0;
-                    }
-
-                    if (world.getBlock(x + xx, y + yy, z + zz) == Blocks.iron_bars) {
-                        md = 10;
-                    }
-
-                    if (!world.isAirBlock(x + xx, y + yy, z + zz)) {
-                        world.setBlock(x + xx, y + yy, z + zz, ConfigBlocks.blockArcaneFurnace, md, 0);
-                        world.addBlockEvent(x + xx, y + yy, z + zz, ConfigBlocks.blockArcaneFurnace, 1, 4);
-                    }
-
-                    ++step;
-                }
-            }
-        }
-
-        for (int yy = 0; yy < 3; ++yy) {
-            for (int zz = 0; zz < 3; ++zz) {
-                for (int xx = 0; xx < 3; ++xx) {
-                    world.markBlockForUpdate(x + xx, y + yy, z + zz);
-                }
-            }
-        }
-
-        world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-        return fencefound;
-    }
-
-    public static boolean createThaumonomicon(ItemStack itemstack, Player player, Level world, int x, int y, int z) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            var wand = itemstack.getItem();
-            if (wand instanceof IWandFocusEngineItem engine && engine.canApplyFocus() && engine.getFocusItemStack(itemstack) != null) {
-                return false;
-            } else {
-                world.setBlockAndUpdate(new BlockPos(x, y, z),Blocks.AIR.defaultBlockState());
-                EntitySpecialItem entityItem = new EntitySpecialItem(world, (float) x + 0.5F, (float) y + 0.3F, (float) z + 0.5F, new ItemStack(ConfigItems.itemThaumonomicon));
-                entityItem.motionY = 0.0F;
-                entityItem.motionX = 0.0F;
-                entityItem.motionZ = 0.0F;
-                world.spawnEntityInWorld(entityItem);
-                PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
-                world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-                return true;
-            }
-        } 
-        else {
-            return false;
-        }
-    }
+//    public static boolean createThaumonomicon(ItemStack itemstack, Player player, Level world, int x, int y, int z) {
+//        if (Platform.getEnvironment() != Env.CLIENT) {
+//            var wand = itemstack.getItem();
+//            if (wand instanceof IWandFocusEngineItem engine && engine.canApplyFocus() && engine.getFocusItemStack(itemstack) != null) {
+//                return false;
+//            } else {
+//                world.setBlockAndUpdate(new BlockPos(x, y, z),Blocks.AIR.defaultBlockState());
+//                EntitySpecialItem entityItem = new EntitySpecialItem(world, (float) x + 0.5F, (float) y + 0.3F, (float) z + 0.5F, new ItemStack(ConfigItems.itemThaumonomicon));
+//                entityItem.motionY = 0.0F;
+//                entityItem.motionX = 0.0F;
+//                entityItem.motionZ = 0.0F;
+//                world.spawnEntityInWorld(entityItem);
+//                PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
+//                world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//                return true;
+//            }
+//        }
+//        else {
+//            return false;
+//        }
+//    }
 
     private static boolean createOculus(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
         if (Platform.getEnvironment() != Env.CLIENT) {
@@ -803,24 +803,23 @@ public class WandManager implements IWandTriggerManager {
 
 
     @Override
-    public boolean performTrigger(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
+    public boolean performTrigger(Level level, ItemStack wand, LivingEntity wandUser, BlockPos pos, Direction side) {
         boolean returnFlag = false;
-        var playerName = player.getGameProfile().getName();
-        returnFlag = createThaumonomicon(wand, player, level, x, y, z);
-        if (returnFlag) {return true;}
-        returnFlag = createCrucible(wand, player, level, x, y, z);
-        if (returnFlag) {return true;}
+//        returnFlag = createThaumonomicon(wand, player, level, x, y, z);
+//        if (returnFlag) {return true;}
+//        returnFlag = createCrucible(wand, player, level, x, y, z);
+//        if (returnFlag) {return true;}
 
-        var clickedBlock = level.getBlockState(pos).getBlock();
-        if (clickedBlock == Blocks.IRON_BARS) {
-            if (ResearchManager.isResearchComplete(playerName, "INFERNALFURNACE")) {
-                var matchResult = INFERNAL_FURNACE_CONSTRUCT_MATCHER.match(level,pos);
-                if (matchResult != null) {
-                    INFERNAL_FURNACE_PLACER.place(level,pos,matchResult);
-                    return true;
-                }
-            }
-        }
+//        var clickedBlock = level.getBlockState(pos).getBlock();
+//        if (clickedBlock == Blocks.IRON_BARS) {
+//            if (ResearchManager.isResearchComplete(playerName, "INFERNALFURNACE")) {
+//                var matchResult = INFERNAL_FURNACE_CONSTRUCT_MATCHER.match(level,pos);
+//                if (matchResult != null) {
+//                    INFERNAL_FURNACE_PLACER.place(level,pos,matchResult);
+//                    return true;
+//                }
+//            }
+//        }
 
         return false;
         switch (event) {

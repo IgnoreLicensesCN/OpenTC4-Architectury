@@ -90,6 +90,7 @@
     "entity.enemy.SpiderMixin",
     "entity.enemy.ZombieMixin",
     "item.ChorusFruitItemMixin",
+    "item.DyeableLeatherItemMixin",
     "item.ItemMixin",
     "item.ItemStackMixin",
     "item.MilkBucketItemMixin",

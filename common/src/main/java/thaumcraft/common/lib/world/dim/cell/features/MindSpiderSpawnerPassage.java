@@ -29,7 +29,7 @@ public class MindSpiderSpawnerPassage extends CellFeature {
                     }
 
                     world.setBlock(pos,Blocks.SPAWNER.defaultBlockState(),3);
-                    var be = getExistingBlockEntity(world,pos);
+                    var be = world.getBlockEntity(pos);
                     if (be instanceof SpawnerBlockEntity spawner) {
                         spawner.setEntityId(ThaumcraftEntities.ThaumcraftEntityTypeInstances.MIND_SPIDER(), RandomSource.create(random.nextLong()));
                     }

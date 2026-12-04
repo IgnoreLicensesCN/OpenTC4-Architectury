@@ -160,7 +160,7 @@ public abstract class ResearchItem
                 '}';
     }
 
-    public boolean isLivingEntityCompletedResearch(LivingEntity living){
+    public boolean isLivingEntityCompletedResearch(@Nullable LivingEntity living){
         var info = ResearchAndScannedInfo.getFromLiving(living);
         if (info == null) return false;
         return info.hasResearchID(this.id);

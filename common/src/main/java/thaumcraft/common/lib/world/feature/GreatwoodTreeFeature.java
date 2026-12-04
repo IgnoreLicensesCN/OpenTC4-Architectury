@@ -463,7 +463,7 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
 
                 //idk what does 0 and 3 use
                 worldGenLevel.setBlock(spawnerBlockPos, Blocks.SPAWNER.defaultBlockState(), 3);
-                BlockEntity var14 = getExistingBlockEntity(worldGenLevel, spawnerBlockPos);
+                BlockEntity var14 = worldGenLevel.getBlockEntity(spawnerBlockPos);
                 if (var14 instanceof SpawnerBlockEntity spawner) {
                     spawner.setEntityId(EntityType.CAVE_SPIDER,trueLevel.random);
 //                    var14.func_145881_a().setEntityName("CaveSpider");

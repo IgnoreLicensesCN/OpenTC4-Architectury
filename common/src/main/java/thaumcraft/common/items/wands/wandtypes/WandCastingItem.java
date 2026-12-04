@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Unmodifiable;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.ArrayCentiVisList;
+import thaumcraft.api.listeners.wand.WandInteractionManager;
 import thaumcraft.common.items.abstracts.wandabstraction.component.*;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.*;
 import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
@@ -237,9 +238,9 @@ public class WandCastingItem extends Item
     }
 
     @Override
-    public void storeCentiVisOwning(ItemStack itemStack, CentiVisList<Aspect> aspects) {
+    public void storeCentiVisOwning(ItemStack itemStack, CentiVisList<? extends Aspect> aspects) {
         CompoundTag tag = itemStack.getOrCreateTag();
-        WAND_OWING_VIS_ACCESSOR.writeToCompoundTag(tag, aspects);
+        WAND_OWING_VIS_ACCESSOR.writeToCompoundTag(tag, (CentiVisList<Aspect>) aspects);
     }
 
     //costs high and maybe should be cached
@@ -324,6 +325,13 @@ public class WandCastingItem extends Item
                 if (interactableBlock.useOnWandInteractable(useOnContext) == InteractionResult.CONSUME) {
                     result = InteractionResult.CONSUME;
                     entityUsingBlockMapping.put(useOnContext.getPlayer(), useOnContext.getClickedPos());
+                }
+            }
+            if (result != InteractionResult.CONSUME){
+                if (WandInteractionManager.tryTriggerEventForInteractAtBlockPos(
+                        useOnContext.getLevel(),usingWand,useOnContext.getPlayer(),useOnContext.getClickedPos(),useOnContext.getClickedFace()
+                )){
+                    result = InteractionResult.CONSUME;
                 }
             }
             return result;

@@ -1,5 +1,7 @@
 package thaumcraft.common.lib.world.structure;
 
+import com.google.common.collect.ClassToInstanceMap;
+import com.google.common.collect.MutableClassToInstanceMap;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -30,7 +32,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 
+import java.util.IdentityHashMap;
 import java.util.Optional;
 import java.util.Set;
 
@@ -256,7 +260,7 @@ public class MoundStructure extends Structure {
             {
                 var skeletonSpawnerPos = startPos.offset(4, 5, 4);
                 level.setBlock(skeletonSpawnerPos, Blocks.SPAWNER.defaultBlockState(), 3);
-                var skeletonSpawnerBlockEntity = getExistingBlockEntity(level, skeletonSpawnerPos);
+                var skeletonSpawnerBlockEntity = level.getBlockEntity(skeletonSpawnerPos);
                 if (skeletonSpawnerBlockEntity instanceof SpawnerBlockEntity spawner) {
                     spawner.setEntityId(EntityType.SKELETON, randomSource);
                 }
@@ -264,20 +268,20 @@ public class MoundStructure extends Structure {
             {
                 var zombieSpawnerPos = startPos.offset(4, 5, 14);
                 level.setBlock(zombieSpawnerPos, Blocks.SPAWNER.defaultBlockState(), 3);
-                var zombieSpawnerBlockEntity = getExistingBlockEntity(level, zombieSpawnerPos);
+                var zombieSpawnerBlockEntity = level.getBlockEntity(zombieSpawnerPos);
                 if (zombieSpawnerBlockEntity instanceof SpawnerBlockEntity spawner) {
                     spawner.setEntityId(EntityType.ZOMBIE, randomSource);
                 }
             }
             {
                 int value = randomSource.nextInt(200) + 400;//azanor forgot something?
+                ClassToInstanceMap<NodeGenContext> ctx = MutableClassToInstanceMap.create(new IdentityHashMap<>());
+                ctx.putInstance(NodeGenContext.DefaultNodeGenContext.class,NodeGenContext.DefaultNodeGenContext.EERIE_GEN);
                 createRandomNodeAt(
                         level,
                         startPos.offset(9, 8, 9),
                         randomSource,
-                        false,
-                        true,
-                        false
+                        ctx
                 );
             }
         }

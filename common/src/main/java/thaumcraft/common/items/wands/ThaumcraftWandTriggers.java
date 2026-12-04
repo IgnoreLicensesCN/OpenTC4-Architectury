@@ -7,7 +7,7 @@ import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.INFERNAL
 
 //TODO:ListenerManager(and one of them is Block(instance) map matchers(get another listenerManager))
 public class ThaumcraftWandTriggers {
-    public static final IWandTriggerManager INFERNAL_FURNACE_WAND_TRIGGER = (level,usingWand,player,pos,side) ->
+    public static final IWandTriggerManager INFERNAL_FURNACE_WAND_TRIGGER = (level,usingWand,wandUser,pos,side) ->
     {
         var matchInfo = INFERNAL_FURNACE_CONSTRUCT_MATCHER.match(level,pos);
         if (matchInfo != null) {
