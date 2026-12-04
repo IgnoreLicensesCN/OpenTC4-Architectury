@@ -8,7 +8,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
@@ -24,7 +26,7 @@ import java.util.List;
 import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
 import static thaumcraft.api.wands.WandUtils.getPrimalAspectCentiVisListWithValueCastedUnmodifiable;
 
-public class PrimalStaffRodItem extends ThaumcraftAspectRegenStaffRodItem implements ICraftingCostAspectOwnerComponentItem<Aspect>, IFocusUpgradeModifierComponentItem {
+public class PrimalStaffRodItem extends ThaumcraftAspectRegenStaffRodItem implements ICraftingCostAspectOwnerComponentItem<Aspect>, IFocusUpgradeModifierComponentItem , IWarpingGear {
     public PrimalStaffRodItem() {
         super(new Properties().rarity(Rarity.RARE), getPrimalAspectCentiVisListWithValueCastedUnmodifiable(25 * CENTIVIS_MULTIPLIER));
     }
@@ -81,5 +83,10 @@ public class PrimalStaffRodItem extends ThaumcraftAspectRegenStaffRodItem implem
                 }
             }
         }
+    }
+
+    @Override
+    public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
+        return 1;
     }
 }

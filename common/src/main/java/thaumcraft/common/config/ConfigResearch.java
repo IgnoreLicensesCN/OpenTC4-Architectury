@@ -1,50 +1,50 @@
 package thaumcraft.common.config;
 
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.IRecipe;
-import net.minecraft.nbt.NBTTagByte;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.resources.ResourceLocation;
-import thaumcraft.api.ThaumcraftApi;
-import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
-import thaumcraft.api.aspects.Aspects;
-import thaumcraft.api.crafting.arcane.ShapedArcaneRecipe;
-import thaumcraft.api.crafting.crucible.CrucibleRecipe;
-import thaumcraft.api.crafting.infusion.InfusionRecipe;
-import thaumcraft.api.crafting.infusion.SimpleInfusionEnchantmentRecipe;
-import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
-import thaumcraft.api.nodes.NodeType;
-import thaumcraft.api.research.client.ResearchCategory;
-import thaumcraft.api.research.ResearchItem;
-import thaumcraft.api.research.client.ResearchPage;
-import thaumcraft.common.blocks.junkbox.ItemJarNode;
-import thaumcraft.common.items.ThaumcraftItemInstances;
-import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
-import thaumcraft.common.lib.crafting.InfusionRunicAugmentRecipe;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
+//import net.minecraft.world.level.block.Blocks;
+//import net.minecraft.world.item.Items;
+//import net.minecraft.world.item.ItemStack;
+//import net.minecraft.world.item.crafting.IRecipe;
+//import net.minecraft.nbt.NBTTagByte;
+//import net.minecraft.nbt.NBTTagCompound;
+//import net.minecraft.resources.ResourceLocation;
+//import thaumcraft.api.ThaumcraftApi;
+//import thaumcraft.api.aspects.Aspect;
+//import thaumcraft.api.aspects.aspectlists.AspectList;
+//import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
+//import thaumcraft.api.aspects.Aspects;
+//import thaumcraft.api.crafting.arcane.ShapedArcaneRecipe;
+//import thaumcraft.api.crafting.crucible.CrucibleRecipe;
+//import thaumcraft.api.crafting.infusion.InfusionRecipe;
+//import thaumcraft.api.crafting.infusion.SimpleInfusionEnchantmentRecipe;
+//import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
+//import thaumcraft.api.nodes.NodeType;
+//import thaumcraft.api.research.client.ResearchCategory;
+//import thaumcraft.api.research.ResearchItem;
+//import thaumcraft.api.research.client.ResearchPage;
+//import thaumcraft.common.blocks.junkbox.ItemJarNode;
+//import thaumcraft.common.items.ThaumcraftItemInstances;
+//import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
+//import thaumcraft.common.lib.crafting.InfusionRunicAugmentRecipe;
+//
+//import java.util.ArrayList;
+//import java.util.HashMap;
+//import java.util.List;
+@Deprecated(forRemoval = true)
 public class ConfigResearch {
-   public static ItemStack wand = null;
-   public static HashMap<String,Object> recipes = new HashMap<>();
+//   public static ItemStack wand = null;
+//   public static HashMap<String,Object> recipes = new HashMap<>();
 
    public static void init() {
-      wand = new ItemStack(ConfigItems.WandCastingItem, 1, 0);
-      ((WandCastingItem)wand.getItem()).setCap(wand, ConfigItems.IRON_WAND_CAP);
-      ((WandCastingItem)wand.getItem()).setRod(wand, ConfigItems.WOOD_WAND_ROD);
-      initCategories();
-      initBasicResearch();
-      initThaumaturgyResearch();
-      initAlchemyResearch();
-      initArtificeResearch();
-      initGolemancyResearch();
-      initEldritchResearch();
+//      wand = new ItemStack(ConfigItems.WandCastingItem, 1, 0);
+//      ((WandCastingItem)wand.getItem()).setCap(wand, ConfigItems.IRON_WAND_CAP);
+//      ((WandCastingItem)wand.getItem()).setRod(wand, ConfigItems.WOOD_WAND_ROD);
+//      initCategories();
+//      initBasicResearch();
+//      initThaumaturgyResearch();
+//      initAlchemyResearch();
+//      initArtificeResearch();
+//      initGolemancyResearch();
+//      initEldritchResearch();
    }
 
    private static void initCategories() {
@@ -910,23 +910,23 @@ public class ConfigResearch {
 //              .setSecondary().setParents("PRIMPEARL")
 //              .registerResearchItem();
 //      ThaumcraftApi.addWarpToResearch("PRIMNODE", 1);
-      (new ResearchItem("ADVALCHEMYFURNACE", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 1).addAll(Aspects.MAGIC, 1).addAll(
-              Aspects.ORDER, 1).addAll(Aspects.ENTROPY, 1), -2, 6, 1, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3))).setPages(new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("AdvAlchemyConstruct")), new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.2"), new ResearchPage((List)recipes.get("AdvAlchemyFurnace"))).setSecondary().setParents("PRIMPEARL", "DISTILESSENTIA", "VISPOWER").registerResearchItem();
-      (new ResearchItem("PRIMALCRUSHER", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MINE, 6).addAll(Aspects.TOOL, 6).addAll(
-              Aspects.ENTROPY, 6).addAll(Aspects.VOID, 6).addAll(Aspects.WEAPON, 6).addAll(Aspects.ELDRITCH, 6).addAll(
-              Aspects.GREED, 6), 2, 5, 2, new ItemStack(ConfigItems.itemPrimalCrusher))).setPages(new ResearchPage("tc.research_page.PRIMALCRUSHER.1"), new ResearchPage((InfusionRecipe)recipes.get("PrimalCrusher")), new ResearchPage("tc.research_page.PRIMALCRUSHER.2")).setConcealed().setParents("PRIMPEARL").setParentsHidden("VOIDMETAL", "ELEMENTALPICK", "ELEMENTALSHOVEL").registerResearchItem();
-      (new ResearchItem("SANITYCHECK", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 5).addAll(Aspects.ELDRITCH, 3).addAll(
-              Aspects.SENSES, 5), 2, 2, 1, new ItemStack(ConfigItems.itemSanityChecker))).setPages(new ResearchPage("tc.research_page.SANITYCHECK.1"), new ResearchPage((InfusionRecipe)recipes.get("SanityCheck"))).setParents("ELDRITCHMINOR").registerResearchItem();
-      (new ResearchItem("VOIDMETAL", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ELDRITCH, 3).addAll(
-              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 2, -2, 2, new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1))).setPages(new ResearchPage("tc.research_page.VOIDMETAL.1"), new ResearchPage((CrucibleRecipe)recipes.get("VoidMetal")), new ResearchPage("tc.research_page.VOIDMETAL.2"), new ResearchPage((IRecipe)recipes.get("VoidAxe")), new ResearchPage((IRecipe)recipes.get("VoidSword")), new ResearchPage((IRecipe)recipes.get("VoidPick")), new ResearchPage((IRecipe)recipes.get("VoidShovel")), new ResearchPage((IRecipe)recipes.get("VoidHoe")), new ResearchPage((IRecipe)recipes.get("VoidHelm")), new ResearchPage((IRecipe)recipes.get("VoidChest")), new ResearchPage((IRecipe)recipes.get("VoidLegs")), new ResearchPage((IRecipe)recipes.get("VoidBoots"))).setParents("THAUMIUM", "ELDRITCHMINOR").registerResearchItem();
-      (new ResearchItem("ESSENTIARESERVOIR", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 5).addAll(Aspects.VOID, 3).addAll(
-              Aspects.EXCHANGE, 3).addAll(Aspects.MAGIC, 5).addAll(Aspects.VOID, 5), 4, -3, 2, new ItemStack(ConfigBlocks.blockEssentiaReservoir))).setPages(new ResearchPage("tc.research_page.ESSENTIARESERVOIR.1"), new ResearchPage((InfusionRecipe)recipes.get("EssentiaReservoir")), new ResearchPage("tc.research_page.ESSENTIARESERVOIR.2")).setParents("VOIDMETAL", "CENTRIFUGE", "INFUSION").registerResearchItem();
-      (new ResearchItem("CAP_void", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 5).addAll(Aspects.ELDRITCH, 5).addAll(
-              Aspects.TOOL, 3).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3), 5, -1, 3, new ItemStack(ConfigItems.itemWandCap, 1, 7))).setPages(new ResearchPage("tc.research_page.CAP_void.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapVoidInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapVoid"))).setConcealed().setParents("CAP_thaumium", "VOIDMETAL").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("CAP_void", 1);
-      (new ResearchItem("ARMORVOIDFORTRESS", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.ARMOR, 5).addAll(Aspects.ELDRITCH, 3).addAll(
-              Aspects.CLOTH, 3).addAll(
-              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 0, -3, 3, new ItemStack(ConfigItems.itemHelmetVoidRobe))).setPages(new ResearchPage("tc.research_page.ARMORVOIDFORTRESS.1"), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeHelm")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeChest")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeLegs"))).setParents("VOIDMETAL", "ENCHFABRIC", "ELDRITCHMAJOR").setConcealed().setSecondary().registerResearchItem();
+//      (new ResearchItem("ADVALCHEMYFURNACE", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 1).addAll(Aspects.MAGIC, 1).addAll(
+//              Aspects.ORDER, 1).addAll(Aspects.ENTROPY, 1), -2, 6, 1, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3))).setPages(new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("AdvAlchemyConstruct")), new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.2"), new ResearchPage((List)recipes.get("AdvAlchemyFurnace"))).setSecondary().setParents("PRIMPEARL", "DISTILESSENTIA", "VISPOWER").registerResearchItem();
+//      (new ResearchItem("PRIMALCRUSHER", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MINE, 6).addAll(Aspects.TOOL, 6).addAll(
+//              Aspects.ENTROPY, 6).addAll(Aspects.VOID, 6).addAll(Aspects.WEAPON, 6).addAll(Aspects.ELDRITCH, 6).addAll(
+//              Aspects.GREED, 6), 2, 5, 2, new ItemStack(ConfigItems.itemPrimalCrusher))).setPages(new ResearchPage("tc.research_page.PRIMALCRUSHER.1"), new ResearchPage((InfusionRecipe)recipes.get("PrimalCrusher")), new ResearchPage("tc.research_page.PRIMALCRUSHER.2")).setConcealed().setParents("PRIMPEARL").setParentsHidden("VOIDMETAL", "ELEMENTALPICK", "ELEMENTALSHOVEL").registerResearchItem();
+//      (new ResearchItem("SANITYCHECK", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 5).addAll(Aspects.ELDRITCH, 3).addAll(
+//              Aspects.SENSES, 5), 2, 2, 1, new ItemStack(ConfigItems.itemSanityChecker))).setPages(new ResearchPage("tc.research_page.SANITYCHECK.1"), new ResearchPage((InfusionRecipe)recipes.get("SanityCheck"))).setParents("ELDRITCHMINOR").registerResearchItem();
+//      (new ResearchItem("VOIDMETAL", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ELDRITCH, 3).addAll(
+//              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 2, -2, 2, new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1))).setPages(new ResearchPage("tc.research_page.VOIDMETAL.1"), new ResearchPage((CrucibleRecipe)recipes.get("VoidMetal")), new ResearchPage("tc.research_page.VOIDMETAL.2"), new ResearchPage((IRecipe)recipes.get("VoidAxe")), new ResearchPage((IRecipe)recipes.get("VoidSword")), new ResearchPage((IRecipe)recipes.get("VoidPick")), new ResearchPage((IRecipe)recipes.get("VoidShovel")), new ResearchPage((IRecipe)recipes.get("VoidHoe")), new ResearchPage((IRecipe)recipes.get("VoidHelm")), new ResearchPage((IRecipe)recipes.get("VoidChest")), new ResearchPage((IRecipe)recipes.get("VoidLegs")), new ResearchPage((IRecipe)recipes.get("VoidBoots"))).setParents("THAUMIUM", "ELDRITCHMINOR").registerResearchItem();
+//      (new ResearchItem("ESSENTIARESERVOIR", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 5).addAll(Aspects.VOID, 3).addAll(
+//              Aspects.EXCHANGE, 3).addAll(Aspects.MAGIC, 5).addAll(Aspects.VOID, 5), 4, -3, 2, new ItemStack(ConfigBlocks.blockEssentiaReservoir))).setPages(new ResearchPage("tc.research_page.ESSENTIARESERVOIR.1"), new ResearchPage((InfusionRecipe)recipes.get("EssentiaReservoir")), new ResearchPage("tc.research_page.ESSENTIARESERVOIR.2")).setParents("VOIDMETAL", "CENTRIFUGE", "INFUSION").registerResearchItem();
+//      (new ResearchItem("CAP_void", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 5).addAll(Aspects.ELDRITCH, 5).addAll(
+//              Aspects.TOOL, 3).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3), 5, -1, 3, new ItemStack(ConfigItems.itemWandCap, 1, 7))).setPages(new ResearchPage("tc.research_page.CAP_void.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapVoidInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapVoid"))).setConcealed().setParents("CAP_thaumium", "VOIDMETAL").registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("CAP_void", 1);
+//      (new ResearchItem("ARMORVOIDFORTRESS", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.ARMOR, 5).addAll(Aspects.ELDRITCH, 3).addAll(
+//              Aspects.CLOTH, 3).addAll(
+//              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 0, -3, 3, new ItemStack(ConfigItems.itemHelmetVoidRobe))).setPages(new ResearchPage("tc.research_page.ARMORVOIDFORTRESS.1"), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeHelm")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeChest")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeLegs"))).setParents("VOIDMETAL", "ENCHFABRIC", "ELDRITCHMAJOR").setConcealed().setSecondary().registerResearchItem();
 //      (new ResearchItem("FOCUSPRIMAL",
 //              "ELDRITCH", (new LinkedHashAspectList<>())
 //              .addAll(Aspects.AIR, 6)
@@ -941,33 +941,33 @@ public class ConfigResearch {
 //                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusPrimal"))).setConcealed().setParents("ELDRITCHMINOR").registerResearchItem();
 //      ThaumcraftApi.addWarpToResearch("FOCUSPRIMAL", 2);
 //      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemFocusPrimal), 1);
-      (new ResearchItem("ROD_primal_staff", "ELDRITCH",
-              (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 9)
-                      .addAll(Aspects.EARTH, 9)
-                      .addAll(Aspects.FIRE, 9)
-                      .addAll(Aspects.WATER, 9)
-                      .addAll(Aspects.ORDER, 9)
-                      .addAll(Aspects.ENTROPY, 9)
-                      .addAll(Aspects.TOOL, 9)
-                      .addAll(Aspects.MAGIC, 12),
-              6, 2, 3,
-              new ItemStack(ConfigItems.itemWandRod, 1, 100)))
-              .setPages(new ResearchPage("tc.research_page.ROD_primal_staff.1"),
-                      new ResearchPage((InfusionRecipe)recipes.get("WandRodPrimalStaff")))
-              .setHidden()
-              .setEntityTriggers("Thaumcraft.PrimalOrb")
-              .setItemTriggers(new ItemStack(ConfigItems.itemFocusPrimal))
-              .setParents("FOCUSPRIMAL")
-              .setParentsHidden("ROD_silverwood_staff",
-                      "ROD_bone_staff",
-                      "ROD_greatwood_staff",
-                      "ROD_blaze_staff",
-                      "ROD_reed_staff",
-                      "ROD_obsidian_staff",
-                      "ROD_quartz_staff",
-                      "ROD_ice_staff")
-              .registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("ROD_primal_staff", 3);
-      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemWandRod, 1, 100), 1);
+//      (new ResearchItem("ROD_primal_staff", "ELDRITCH",
+//              (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 9)
+//                      .addAll(Aspects.EARTH, 9)
+//                      .addAll(Aspects.FIRE, 9)
+//                      .addAll(Aspects.WATER, 9)
+//                      .addAll(Aspects.ORDER, 9)
+//                      .addAll(Aspects.ENTROPY, 9)
+//                      .addAll(Aspects.TOOL, 9)
+//                      .addAll(Aspects.MAGIC, 12),
+//              6, 2, 3,
+//              new ItemStack(ConfigItems.itemWandRod, 1, 100)))
+//              .setPages(new ResearchPage("tc.research_page.ROD_primal_staff.1"),
+//                      new ResearchPage((InfusionRecipe)recipes.get("WandRodPrimalStaff")))
+//              .setHidden()
+//              .setEntityTriggers("Thaumcraft.PrimalOrb")
+//              .setItemTriggers(new ItemStack(ConfigItems.itemFocusPrimal))
+//              .setParents("FOCUSPRIMAL")
+//              .setParentsHidden("ROD_silverwood_staff",
+//                      "ROD_bone_staff",
+//                      "ROD_greatwood_staff",
+//                      "ROD_blaze_staff",
+//                      "ROD_reed_staff",
+//                      "ROD_obsidian_staff",
+//                      "ROD_quartz_staff",
+//                      "ROD_ice_staff")
+//              .registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("ROD_primal_staff", 3);
+//      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemWandRod, 1, 100), 1);
    }
 }

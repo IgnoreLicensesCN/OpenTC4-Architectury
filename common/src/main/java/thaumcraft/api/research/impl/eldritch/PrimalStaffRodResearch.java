@@ -24,7 +24,7 @@ public final class PrimalStaffRodResearch extends ResearchNoteUnlockedAndCopyabl
         super(ID,
                 3,
                 List.of(FOCUS_PRIMAL.id,SILVERWOOD_STAFF_ROD.id,BONE_STAFF_ROD.id,GREATWOOD_STAFF_ROD.id,BLAZE_STAFF_ROD.id,REED_STAFF_ROD.id,OBSIDIAN_STAFF_ROD.id,QUARTZ_STAFF_ROD.id,ICE_STAFF_ROD.id),
-                0,
+                3,
                 () -> Set.of(PRIMAL_ORB().arch$registryName()),
                 Set::of,
                 () -> Set.of(PRIMAL_FOCUS().arch$registryName())
