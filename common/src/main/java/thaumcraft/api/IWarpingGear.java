@@ -27,6 +27,7 @@ public interface IWarpingGear {
 	 */
     int getWarp(ItemStack itemstack,@Nullable Entity entityEquipped);
 
+	//will be called by Item#appendHoverText(mixin injected)
 	default void addWarpTooltip(ItemStack itemStack, Level level, List<Component> list, TooltipFlag tooltipFlag)
 	{
 		int warp = getWarp(itemStack,null);

@@ -16,9 +16,5 @@ public class ThaumiumArmorItem extends ArmorItem implements IAugmentationRunicSh
         super(armorMaterial, type, properties);
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-    }
+
 }

@@ -53,14 +53,6 @@ public class VoidRobeArmorItem extends DyeableArmorItem
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-        addVisDiscountToolTip(itemStack, level, list, tooltipFlag, null, null);
-        addWarpTooltip(itemStack, level, list, tooltipFlag);
-    }
-
-    @Override
     public int getVisCostPercentDecrease(ItemStack stack, @Nullable LivingEntity living, @Nullable Aspect aspect) {
         return 5;
     }

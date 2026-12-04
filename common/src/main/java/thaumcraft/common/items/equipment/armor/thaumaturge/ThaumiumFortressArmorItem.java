@@ -24,11 +24,7 @@ public class ThaumiumFortressArmorItem extends ArmorItem implements IAugmentatio
         this(ThaumcraftToolAndArmorMaterial.THAUMIUM_FORTRESS, type, new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-    }
+
 
     @Override
     public float modifyDamageAfterCalculatedArmorAbsorb(LivingEntity living, ItemStack selfStack, float currentOutput, DamageSource damageSource, float input) {

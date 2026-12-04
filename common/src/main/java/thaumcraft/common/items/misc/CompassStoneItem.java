@@ -26,9 +26,5 @@ public class CompassStoneItem extends Item implements IWarpingGear {
         return 1;
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addWarpTooltip(itemStack, level, list, tooltipFlag);
-    }
+    
 }

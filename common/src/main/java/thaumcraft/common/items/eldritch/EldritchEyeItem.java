@@ -25,11 +25,11 @@ public class EldritchEyeItem extends Item {
         super(new Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
 
+    private static final Component ELDRITCH_EYE_TEXT = Component.translatable("item.EldritchEyeItem.text").withStyle(ChatFormatting.DARK_PURPLE);
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, world, tooltip, flag);
-        tooltip.add(Component.translatable("item.EldritchEyeItem.text")
-                .withStyle(ChatFormatting.DARK_PURPLE));
+        tooltip.add(ELDRITCH_EYE_TEXT);
     }
 
     @Override

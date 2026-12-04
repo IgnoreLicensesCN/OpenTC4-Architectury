@@ -262,7 +262,6 @@ public class WandCastingItem extends Item
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         appendWandHoverText(this, stack, level, list, tooltipFlag, null);
-        addWarpTooltip(stack, level, list, tooltipFlag);
     }
 
 

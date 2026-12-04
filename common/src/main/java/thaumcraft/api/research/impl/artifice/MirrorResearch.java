@@ -25,9 +25,9 @@ public final class MirrorResearch extends ResearchNoteUnlockedAndCopyableResearc
                 2,
                 List.of(INFUSION.id),
                 0,
-                Set.of(EntityType.ENDERMAN.arch$registryName()),
-                Set.of(),
-                Set.of(Items.ENDER_PEARL.arch$registryName(),Items.END_PORTAL_FRAME.arch$registryName())/*TODO:[maybe wont finished] scanned portal block*/
+                () ->   Set.of(EntityType.ENDERMAN.arch$registryName()),
+                Set::of,
+                () ->   Set.of(Items.ENDER_PEARL.arch$registryName(),Items.END_PORTAL_FRAME.arch$registryName())/*TODO:[maybe wont finished] scanned portal block*/
         );
     }
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TRAVEL, 6, Aspects.ELDRITCH, 3, Aspects.DARKNESS, 3, Aspects.CRYSTAL, 3);

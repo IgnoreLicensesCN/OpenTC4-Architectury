@@ -25,9 +25,9 @@ public final class HellBatFocusResearch extends ResearchNoteUnlockedAndCopyableR
                 2,
                 List.of(FIRE_FOCUS.id,INFUSION.id),
                 2,
-                Set.of(FIRE_BAT().arch$registryName()),
-                Set.of(Aspects.FIRE),
-                Set.of()
+                () ->  Set.of(FIRE_BAT().arch$registryName()),
+                () ->  Set.of(Aspects.FIRE),
+                Set::of
         );
     }
 

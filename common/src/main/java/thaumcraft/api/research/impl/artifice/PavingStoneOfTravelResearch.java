@@ -12,7 +12,7 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import java.util.List;
 
 public final class PavingStoneOfTravelResearch extends AspectUnlockableResearchWithParents {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"PAVETRAVEL");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"paving_stone_of_travel");
     public PavingStoneOfTravelResearch() {
         super(ID,GIVEN_ASPECTS, List.of(ARCANESTONE.id));
     }

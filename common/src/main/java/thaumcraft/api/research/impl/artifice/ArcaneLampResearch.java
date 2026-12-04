@@ -11,6 +11,8 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+import static thaumcraft.api.research.ThaumcraftResearches.NITOR;
+
 public final class ArcaneLampResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_lamp");
     public ArcaneLampResearch() {

@@ -26,9 +26,9 @@ public final class BrainJarResearch extends ResearchNoteUnlockedAndCopyableResea
                 2,
                 List.of(INFUSION.id),
                 3,
-                Set.of(BRAINY_ZOMBIE().arch$registryName(),GIANT_BRAINY_ZOMBIE().arch$registryName()),
-                Set.of(),
-                Set.of(QUICK_SILVER().arch$registryName())
+                () -> Set.of(BRAINY_ZOMBIE().arch$registryName(),GIANT_BRAINY_ZOMBIE().arch$registryName()),
+                Set::of,
+                () -> Set.of(QUICK_SILVER().arch$registryName())
         );
     }
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.HUNGER, 3, Aspects.MIND, 3, Aspects.UNDEAD, 3, Aspects.GREED, 3);

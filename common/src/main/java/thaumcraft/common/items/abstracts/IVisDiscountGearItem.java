@@ -39,7 +39,11 @@ public interface IVisDiscountGearItem {
 	@PercentageIntValue
 	int getVisCostPercentDecrease(ItemStack stack, @Nullable LivingEntity living, @Nullable Aspect aspect);
 
-	default void addVisDiscountToolTip(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag, @Nullable LivingEntity livingWatchingThis, @Nullable Aspect aspect) {
+	//will be called by Item#appendHoverText(mixin injected)
+	default void addVisDiscountToolTip(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+		addVisDiscountToolTipFor(itemStack,level,list,tooltipFlag,null,null);
+	}
+	default void addVisDiscountToolTipFor(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag, @Nullable LivingEntity livingWatchingThis, @Nullable Aspect aspect) {
 		var costDecrease = this.getVisCostPercentDecrease(stack, livingWatchingThis, aspect);
 		if (costDecrease != 0){
 			var componentToAdd = Component.translatable("tc.visdiscount",

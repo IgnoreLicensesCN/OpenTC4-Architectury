@@ -206,10 +206,4 @@ public class HellBatFocusItem extends BasicFocusItem implements IWarpingGear {
     public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
         return 1;
     }
-
-    @Override
-    public void appendHoverText(ItemStack focusStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(focusStack, level, list, tooltipFlag);
-        addWarpTooltip(focusStack, level, list, tooltipFlag);
-    }
 }

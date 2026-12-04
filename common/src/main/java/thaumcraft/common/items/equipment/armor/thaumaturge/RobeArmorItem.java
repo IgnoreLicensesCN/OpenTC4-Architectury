@@ -59,10 +59,5 @@ public class RobeArmorItem extends DyeableArmorItem implements IAugmentationRuni
         return type == Type.BOOTS?1:2;
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addVisDiscountToolTip(itemStack,level,list,tooltipFlag,null,null);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-    }
+
 }

@@ -71,10 +71,11 @@ public class VisAmuletItem extends AccessoryItem implements
         return CAPACITY;
     }
 
+    private static final Component VIS_AMULET_TEXT = Component.translatable("item.ItemAmuletVis.text").withStyle(ChatFormatting.AQUA);
     @Override
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
-        list.add(Component.translatable("item.ItemAmuletVis.text").withStyle(ChatFormatting.AQUA));
+        list.add(VIS_AMULET_TEXT);
         var centiVisOwning = getAllCentiVisOwning(itemStack);
         getAllCentiVisCapacity(itemStack).forEach(
                 (aspect, amount) -> {

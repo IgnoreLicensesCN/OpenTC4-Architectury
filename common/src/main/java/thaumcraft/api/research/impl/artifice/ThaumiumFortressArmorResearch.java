@@ -23,9 +23,9 @@ public final class ThaumiumFortressArmorResearch extends ResearchNoteUnlockedAnd
                 2,
                 List.of(THAUMIUM.id, INFUSION_ENCHANTMENT.id),
                 0,
-                Set.of(),
-                Set.of(Aspects.ARMOR),
-                Set.of()
+                Set::of,
+                () ->  Set.of(Aspects.ARMOR),
+                Set::of
         );
     }
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.METAL, 3, Aspects.ARMOR, 5, Aspects.CRAFT, 5);

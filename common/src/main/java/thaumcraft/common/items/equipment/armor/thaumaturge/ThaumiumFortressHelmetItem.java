@@ -51,9 +51,14 @@ public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
             list.add(stack.getDisplayName().copy().withStyle(style ->  style.withColor(stack.getRarity().color)));
             stack.getItem().appendHoverText(stack, level, list, tooltipFlag);
         }
+    }
+
+    @Override
+    public void addWarpTooltip(ItemStack itemStack, Level level, List<Component> list, TooltipFlag tooltipFlag) {
+        var components = getArmorComponents(itemStack);
         for (var stack:components) {
             if (stack.getItem() instanceof IWarpingGearComponent warpingGear) {
-                warpingGear.addWarpTooltipAsComponent(stack,helmetStack,level,list,tooltipFlag);
+                warpingGear.addWarpTooltipAsComponent(stack,itemStack,level,list,tooltipFlag);
             }
         }
     }

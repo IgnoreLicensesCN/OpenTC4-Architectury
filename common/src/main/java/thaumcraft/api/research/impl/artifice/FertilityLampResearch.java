@@ -23,9 +23,9 @@ public final class FertilityLampResearch extends ResearchNoteUnlockedAndCopyable
                 2,
                 List.of(ARCANE_LAMP.id,INFUSION.id),
                 0,
-                Set.of(),
-                Set.of(Aspects.LIGHT,Aspects.LIFE),
-                Set.of()
+                Set::of,
+                () ->  Set.of(Aspects.LIGHT,Aspects.LIFE),
+                Set::of
         );
     }
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.BEAST, 6, Aspects.LIFE, 6, Aspects.LIGHT, 3);

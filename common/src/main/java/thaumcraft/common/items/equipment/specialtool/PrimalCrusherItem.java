@@ -64,11 +64,7 @@ public class PrimalCrusherItem extends SwordItem implements IWarpingGear, IDowsi
         return 2;
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addWarpTooltip(itemStack, level, list, tooltipFlag);
-    }
+    
 
     public static final BlockPos[][] blockPosOffsetsOfDirection = new BlockPos[Direction.values().length][];
     static {

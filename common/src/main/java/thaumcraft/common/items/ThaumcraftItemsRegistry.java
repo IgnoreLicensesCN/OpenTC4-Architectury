@@ -737,9 +737,7 @@ public class ThaumcraftItemsRegistry {
     );
     public static final RegistrySupplier<BucketItem> SUPPLIER_DEATH_FLUID_BUCKET = ITEMS.register(
             "death_fluid_bucket",
-            () -> new BucketItem(
-                    ThaumcraftFluids.ThaumcraftFluidInstances.DEATH_FLUID(), new Item.Properties().craftRemainder(
-                    Items.BUCKET).stacksTo(1))
+            DeathFluidBucketItem::new
     );
     public static final RegistrySupplier<BucketItem> SUPPLIER_PURE_FLUID_BUCKET = ITEMS.register(
             "pure_fluid_bucket",

@@ -43,7 +43,6 @@ public class VoidSwordItem extends SwordItem implements IWarpingGear {
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
         list.add(Component.translatable("enchantment.special.sapless").withStyle(ChatFormatting.GOLD));
-        addWarpTooltip(itemStack, level, list, tooltipFlag);
     }
 
     @Override

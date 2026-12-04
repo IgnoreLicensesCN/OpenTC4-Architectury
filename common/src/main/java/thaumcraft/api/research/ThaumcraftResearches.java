@@ -1,21 +1,24 @@
 package thaumcraft.api.research;
 
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.api.research.impl.alchemy.BathSaltsResearch;
-import thaumcraft.api.research.impl.artifice.BoneBowResearch;
+import thaumcraft.api.research.impl.alchemy.puremetal.*;
+import thaumcraft.api.research.impl.alchemy.transmetal.*;
 import thaumcraft.api.research.impl.basics.*;
 import thaumcraft.api.research.impl.basics.introduction.*;
-import thaumcraft.api.research.impl.eldritch.EldritchMajorResearch;
-import thaumcraft.api.research.impl.eldritch.EldritchMinorResearch;
-import thaumcraft.api.research.impl.eldritch.FocusPrimalResearch;
-import thaumcraft.api.research.impl.eldritch.PrimePearlResearch;
+import thaumcraft.api.research.impl.eldritch.*;
+import thaumcraft.api.research.impl.golemancy.basicupgrades.*;
+import thaumcraft.api.research.impl.golemancy.decorations.*;
+import thaumcraft.api.research.impl.golemancy.golem.*;
+import thaumcraft.api.research.impl.golemancy.golemcore.*;
 import thaumcraft.api.research.impl.thaumaturgy.*;
 import thaumcraft.api.research.impl.thaumaturgy.focus.*;
-import thaumcraft.api.research.impl.thaumaturgy.introduction.ThaumaturgyIntroducingResearch;
+import thaumcraft.api.research.impl.thaumaturgy.introduction.*;
 import thaumcraft.api.research.impl.thaumaturgy.staffrod.*;
 import thaumcraft.api.research.impl.thaumaturgy.wandcap.*;
 import thaumcraft.api.research.impl.thaumaturgy.wandrod.*;
 import thaumcraft.api.research.impl.artifice.*;
+import thaumcraft.api.research.impl.alchemy.*;
+import thaumcraft.api.research.impl.golemancy.*;
 
 
 public class ThaumcraftResearches {
@@ -130,8 +133,81 @@ public class ThaumcraftResearches {
     public static @NotNull AngryGhostFaceplateResearch ANGRY_GHOST_FACEPLATE = new AngryGhostFaceplateResearch();
     public static @NotNull SippingFiendFaceplateResearch SIPPING_FIEND_FACEPLATE = new SippingFiendFaceplateResearch();
     //=========end artifice
-
+    public static @NotNull NitorResearch NITOR = new NitorResearch();
+    public static @NotNull AlumentumResearch ALUMENTUM = new AlumentumResearch();
+    public static @NotNull AlchemicalDuplicationResearch ALCHEMICAL_DUPLICATION = new AlchemicalDuplicationResearch();
+    public static @NotNull AlchemicalManufactureResearch ALCHEMICAL_MANUFACTURE = new AlchemicalManufactureResearch();
+    public static @NotNull EntropicProcessingResearch ENTROPIC_PROCESSING = new EntropicProcessingResearch();
+    public static @NotNull DeathLiquidResearch DEATH_LIQUID = new DeathLiquidResearch();
+    public static @NotNull TaintedBottleResearch TAINTED_BOTTLE = new TaintedBottleResearch();
+    public static @NotNull ThaumiumResearch THAUMIUM = new ThaumiumResearch();
+    public static @NotNull PureIronResearch PURE_IRON = new PureIronResearch();
+    public static @NotNull PureGoldResearch PURE_GOLD = new PureGoldResearch();
+    public static @NotNull PureCopperResearch PURE_COPPER = new PureCopperResearch();
+    public static @NotNull PureTinResearch PURE_TIN = new PureTinResearch();
+    public static @NotNull PureSilverResearch PURE_SILVER = new PureSilverResearch();
+    public static @NotNull PureLeadResearch PURE_LEAD = new PureLeadResearch();
+    public static @NotNull TransIronResearch TRANS_IRON = new TransIronResearch();
+    public static @NotNull TransGoldResearch TRANS_GOLD = new TransGoldResearch();
+    public static @NotNull TransCopperResearch TRANS_COPPER = new TransCopperResearch();
+    public static @NotNull TransTinResearch TRANS_TIN = new TransTinResearch();
+    public static @NotNull TransSilverResearch TRANS_SILVER = new TransSilverResearch();
+    public static @NotNull TransLeadResearch TRANS_LEAD = new TransLeadResearch();
+    public static @NotNull TallowResearch TALLOW = new TallowResearch();
+    public static @NotNull EthernalBloomResearch ETHEREAL_BLOOM = new EthernalBloomResearch();
     public static @NotNull BathSaltsResearch BATH_SALTS = new BathSaltsResearch();
+    public static @NotNull SanitySoapResearch SANITY_SOAP = new SanitySoapResearch();
+    public static @NotNull ArcaneSpaResearch ARCANE_SPA = new ArcaneSpaResearch();
+    public static @NotNull DistillEssentiaResearch DISTILL_ESSENTIA = new DistillEssentiaResearch();
+    public static @NotNull JarLabelResearch JAR_LABEL = new JarLabelResearch();
+    public static @NotNull VoidJarResearch VOID_JAR = new VoidJarResearch();
+    public static @NotNull TubesResearch TUBES = new TubesResearch();
+    public static @NotNull TubeFilterResearch TUBE_FILTER = new TubeFilterResearch();
+    public static @NotNull EssentiaCrystalResearch ESSENTIA_CRYSTAL = new EssentiaCrystalResearch();
+    public static @NotNull EssentiaCentrifugeResearch ESSENTIA_CENTRIFUGE = new EssentiaCentrifugeResearch();
+    public static @NotNull ThaumatoriumResearch THAUMATORIUM = new ThaumatoriumResearch();
+    //=========end alchemy
+
+    public static @NotNull HungryChestResearch HUNGRY_CHEST = new HungryChestResearch();
+    public static @NotNull GolemFetterResearch GOLEM_FETTER = new GolemFetterResearch();
+    public static @NotNull TravellingTrunkResearch TRAVELLING_TRUNK = new TravellingTrunkResearch();
+    public static @NotNull StrawGolemResearch STRAW_GOLEM = new StrawGolemResearch();
+    public static @NotNull WoodGolemResearch WOOD_GOLEM = new WoodGolemResearch();
+    public static @NotNull TallowGolemResearch TALLOW_GOLEM = new TallowGolemResearch();
+    public static @NotNull ClayGolemResearch CLAY_GOLEM = new ClayGolemResearch();
+    public static @NotNull FleshGolemResearch FLESH_GOLEM = new FleshGolemResearch();
+    public static @NotNull StoneGolemResearch STONE_GOLEM = new StoneGolemResearch();
+    public static @NotNull IronGolemResearch IRON_GOLEM = new IronGolemResearch();
+    public static @NotNull ThaumiumGolemResearch THAUMIUM_GOLEM = new ThaumiumGolemResearch();
+    public static @NotNull GolemBellResearch GOLEM_BELL = new GolemBellResearch();
+    public static @NotNull GatherGolemCoreResearch GATHER_CORE = new GatherGolemCoreResearch();
+    public static @NotNull FillGolemCoreResearch FILL_CORE = new FillGolemCoreResearch();
+    public static @NotNull EmptyGolemCoreResearch EMPTY_CORE = new EmptyGolemCoreResearch();
+    public static @NotNull SortingGolemCoreResearch SORTING_CORE = new SortingGolemCoreResearch();
+    public static @NotNull UseGolemCoreResearch USE_CORE = new UseGolemCoreResearch();
+    public static @NotNull HarvestGolemCoreResearch HARVEST_CORE = new HarvestGolemCoreResearch();
+    public static @NotNull FishingGolemCoreResearch FISHING_CORE = new FishingGolemCoreResearch();
+    public static @NotNull LumberGolemCoreResearch LUMBER_CORE = new LumberGolemCoreResearch();
+    public static @NotNull GuardGolemCoreResearch GUARD_CORE = new GuardGolemCoreResearch();
+    public static @NotNull ButcherGolemCoreResearch BUTCHER_CORE = new ButcherGolemCoreResearch();
+    public static @NotNull LiquidGolemCoreResearch LIQUID_CORE = new LiquidGolemCoreResearch();
+    public static @NotNull AlchemyGolemCoreResearch ALCHEMY_CORE = new AlchemyGolemCoreResearch();
+    public static @NotNull AirGolemUpgradeResearch AIR_GOLEM_UPGRADE = new AirGolemUpgradeResearch();
+    public static @NotNull EarthGolemUpgradeResearch EARTH_GOLEM_UPGRADE = new EarthGolemUpgradeResearch();
+    public static @NotNull FireGolemUpgradeResearch FIRE_GOLEM_UPGRADE = new FireGolemUpgradeResearch();
+    public static @NotNull WaterGolemUpgradeResearch WATER_GOLEM_UPGRADE = new WaterGolemUpgradeResearch();
+    public static @NotNull OrderGolemUpgradeResearch ORDER_GOLEM_UPGRADE = new OrderGolemUpgradeResearch();
+    public static @NotNull EntropyGolemUpgradeResearch ENTROPY_GOLEM_UPGRADE = new EntropyGolemUpgradeResearch();
+    public static @NotNull AdvancedGolemResearch ADVANCED_GOLEM = new AdvancedGolemResearch();
+    public static @NotNull TinyHatResearch TINY_HAT = new TinyHatResearch();
+    public static @NotNull TinyGlassesResearch TINY_GLASSES = new TinyGlassesResearch();
+    public static @NotNull TinyBowtieResearch TINY_BOWTIE = new TinyBowtieResearch();
+    public static @NotNull TinyFezResearch TINY_FEZ = new TinyFezResearch();
+    public static @NotNull TinyDartResearch TINY_DART = new TinyDartResearch();
+    public static @NotNull TinyVisorResearch TINY_VISOR = new TinyVisorResearch();
+    public static @NotNull TinyArmorResearch TINY_ARMOR = new TinyArmorResearch();
+    public static @NotNull TinyHammerResearch TINY_HAMMER = new TinyHammerResearch();
+    //=========end golemancy
 
     public static @NotNull FocusPrimalResearch FOCUS_PRIMAL = new FocusPrimalResearch();
     public static @NotNull ResearchItem ENTER_OUTER = ;
@@ -139,8 +215,6 @@ public class ThaumcraftResearches {
     public static @NotNull EldritchMinorResearch ELDRITCH_MINOR = new EldritchMinorResearch();
     public static @NotNull EldritchMajorResearch ELDRITCH_MAJOR = new EldritchMajorResearch();
     public static @NotNull PrimePearlResearch PRIME_PEARL = new PrimePearlResearch();
-
-    public static @NotNull ResearchItem THAUMIUM = ;
 
     public static void init() {
     }

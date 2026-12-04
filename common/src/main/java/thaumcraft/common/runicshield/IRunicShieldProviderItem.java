@@ -34,6 +34,7 @@ public interface IRunicShieldProviderItem {
 	@Unmodifiable
     CalcCacheableObject2IntMap<AbstractRunicShieldType<?>> getRunicCharge(ItemStack itemstack);
 
+	//will be called by Item#appendHoverText(mixin injected)
 	default void addShieldToolTip(ItemStack itemStack, Level level, List<Component> list, TooltipFlag tooltipFlag){
 		var providingShield = this.getRunicCharge(itemStack);
 		providingShield.wrapped.forEach(

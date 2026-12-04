@@ -59,9 +59,12 @@ public class ThaumostaticHarnessItem extends ArmorItem implements
     @Override
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addVisDiscountToolTip(itemStack,level,list,tooltipFlag,null,Aspects.AIR);
-        addVisDiscountToolTip(itemStack,level,list,tooltipFlag,null,null);
-        addShieldToolTip(itemStack,level,list,tooltipFlag);
+    }
+
+    @Override
+    public void addVisDiscountToolTip(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag) {
+        IVisDiscountGearItem.super.addVisDiscountToolTip(stack, world, tooltip, flag);
+        addVisDiscountToolTipFor(stack,world,tooltip,flag,null,Aspects.AIR);
     }
 
     @Override

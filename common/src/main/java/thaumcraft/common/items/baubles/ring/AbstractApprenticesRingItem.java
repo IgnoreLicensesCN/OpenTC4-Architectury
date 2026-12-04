@@ -47,8 +47,7 @@ public class AbstractApprenticesRingItem extends AccessoryItem
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addVisDiscountToolTip(itemStack,level,list,tooltipFlag,null,aspect);
+    public void addVisDiscountToolTip(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+        addVisDiscountToolTipFor(itemStack,level,list,tooltipFlag,null,aspect);
     }
 }

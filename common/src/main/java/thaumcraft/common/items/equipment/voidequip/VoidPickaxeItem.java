@@ -29,7 +29,7 @@ public class VoidPickaxeItem extends PickaxeItem implements IWarpingGear {
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
         list.add(Component.translatable("enchantment.special.sapless").withStyle(ChatFormatting.GOLD));//added not vanilla feature
-        addWarpTooltip(itemStack, level, list, tooltipFlag);
+        
     }
 
     @Override

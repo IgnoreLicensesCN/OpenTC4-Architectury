@@ -28,13 +28,7 @@ public class CultistBootsItem extends ArmorItem implements IVisDiscountGearItem,
         return 1;
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addVisDiscountToolTip(itemStack,level,list,tooltipFlag,null,null);
-        addShieldToolTip(itemStack,level,list,tooltipFlag);
-        addWarpTooltip(itemStack,level,list,tooltipFlag);
-    }
+
 
     @Override
     public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {

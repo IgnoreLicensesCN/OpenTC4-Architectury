@@ -13,6 +13,8 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+import static thaumcraft.api.research.ThaumcraftResearches.*;
+
 public final class InfernalFurnaceResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"infernal_furnace");
     public InfernalFurnaceResearch() {

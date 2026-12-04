@@ -64,11 +64,7 @@ public class TravellerBootsItem extends ArmorItem implements IAugmentationRunicS
 
         return modifiers;
     }
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-    }
+
 
     public static final Vec3 inputVecForward = new Vec3(0, 0, 1);
     @Override

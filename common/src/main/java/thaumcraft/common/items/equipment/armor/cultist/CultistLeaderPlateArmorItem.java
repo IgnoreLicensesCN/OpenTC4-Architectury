@@ -16,9 +16,4 @@ public class CultistLeaderPlateArmorItem extends ArmorItem implements IAugmentat
         this(ArmorMaterials.IRON, type, new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        super.appendHoverText(itemStack, level, list, tooltipFlag);
-        addShieldToolTip(itemStack, level, list, tooltipFlag);
-    }
 }

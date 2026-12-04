@@ -13,10 +13,12 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+import static thaumcraft.api.research.ThaumcraftResearches.DISTILL_ESSENTIA;
+
 public final class InfusionResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"infusion");
     public InfusionResearch() {
-        super(ID,2, List.of(DISTILESSENTIA.id));
+        super(ID,2, List.of(DISTILL_ESSENTIA.id));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 6, Aspects.MECHANISM, 3, Aspects.CRAFT, 6);
