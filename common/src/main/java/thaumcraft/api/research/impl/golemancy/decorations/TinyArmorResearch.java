@@ -16,9 +16,9 @@ public final class TinyArmorResearch extends AspectUnlockableResearchWithParents
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"tiny_armor");
     public TinyArmorResearch() {
         super(ID,GIVEN_ASPECTS, List.of(),0,
-                Set.of(),
-                Set.of(Aspects.ARMOR),
-                Set.of());
+                Set::of,
+                () -> Set.of(Aspects.ARMOR),
+                Set::of);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ARMOR, 2, Aspects.GREED, 1);

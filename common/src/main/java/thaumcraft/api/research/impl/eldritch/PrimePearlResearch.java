@@ -9,7 +9,7 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import static thaumcraft.common.items.ThaumcraftItemInstances.PRIME_PEARL;
 
-public class PrimePearlResearch extends ResearchItem {
+public final class PrimePearlResearch extends ResearchItem {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "prime_pearl");
     public PrimePearlResearch() {
         super(ID);

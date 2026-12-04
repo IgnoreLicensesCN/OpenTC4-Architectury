@@ -1,9 +1,6 @@
 package thaumcraft.api.research.impl.golemancy.decorations;
 
 import com.linearity.opentc4.OpenTC4;
-import dev.architectury.extensions.injected.InjectedRegistryEntryExtension;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
@@ -13,12 +10,8 @@ import thaumcraft.api.research.implexample.AspectUnlockableResearchWithParentsWi
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
-import static net.minecraft.tags.ItemTags.WOOL;
-import static thaumcraft.api.research.ThaumcraftResearches.*;
 import static thaumcraft.api.research.impl.golemancy.decorations.TinyFezResearch.WOOLS_SUPPLIER;
 
 public final class TinyBowtieResearch extends AspectUnlockableResearchWithParentsWithWarpAndTriggers {

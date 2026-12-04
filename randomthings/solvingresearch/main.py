@@ -5,100 +5,117 @@ from javalang.tree import StatementExpression, MethodDeclaration
 
 text = '''
 public class ConfigResearch {
-private static void initGolemancyResearch() {
-      (new ResearchItem("HUNGRYCHEST", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 3).addAll(Aspects.VOID, 3), -1, 0, 1, new ItemStack(ConfigBlocks.blockChestHungry))).setPages(new ResearchPage("tc.research_page.HUNGRYCHEST.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("HungryChest"))).setSecondary().registerResearchItem();
-      (new ResearchItem("GOLEMFETTER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.TRAP, 3).addAll(Aspects.MECHANISM, 3), 4, 8, 1, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 9))).setPages(new ResearchPage("tc.research_page.GOLEMFETTER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("GolemFetter"))).setParents("GOLEMSTONE").setSecondary().registerResearchItem();
-      (new ResearchItem("TRAVELTRUNK", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 3).addAll(Aspects.TRAVEL, 3).addAll(
-              Aspects.TREE, 3).addAll(
-              Aspects.VOID, 3), 0, 4, 2, new ItemStack(ConfigItems.itemTrunkSpawner))).setPages(new ResearchPage("tc.research_page.TRAVELTRUNK.1"), new ResearchPage((InfusionRecipe)recipes.get("TravelTrunk")), new ResearchPage("tc.research_page.TRAVELTRUNK.2"), new ResearchPage("UPGRADEAIR", "tc.research_page.TRAVELTRUNK.UAI"), new ResearchPage("UPGRADEEARTH", "tc.research_page.TRAVELTRUNK.UEA"), new ResearchPage("UPGRADEFIRE", "tc.research_page.TRAVELTRUNK.UFI"), new ResearchPage("UPGRADEWATER", "tc.research_page.TRAVELTRUNK.UWA"), new ResearchPage("UPGRADEORDER", "tc.research_page.TRAVELTRUNK.UOR"), new ResearchPage("UPGRADEENTROPY", "tc.research_page.TRAVELTRUNK.UEN")).setConcealed().setParents("INFUSION", "GOLEMWOOD").registerResearchItem();
-      (new ResearchItem("GOLEMSTRAW", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 3).addAll(Aspects.MOTION, 3).addAll(
-              Aspects.CROP, 3).addAll(
-              Aspects.EXCHANGE, 3), 0, 2, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 0))).setPages(new ResearchPage("tc.research_page.GOLEMSTRAW.1"), new ResearchPage("tc.research_page.GOLEMSTRAW.2"), new ResearchPage((CrucibleRecipe)recipes.get("GolemStraw")), new ResearchPage("tc.research_page.GOLEMSTRAW.3")).setParents("HUNGRYCHEST").registerResearchItem()/*.setSiblings("COREGATHER", "GOLEMBELL")*/;
-      (new ResearchItem("GOLEMWOOD", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 4).addAll(Aspects.MOTION, 4).addAll(
-              Aspects.TREE, 3).addAll(
-              Aspects.EXCHANGE, 3), 2, 4, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 1))).setPages(new ResearchPage("tc.research_page.GOLEMWOOD.1"), new ResearchPage((CrucibleRecipe)recipes.get("GolemWood"))).setSecondary().setParents("GOLEMSTRAW").registerResearchItem();
-      (new ResearchItem("GOLEMTALLOW", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 3).addAll(Aspects.MOTION, 3).addAll(
-              Aspects.FLESH, 3).addAll(Aspects.MAGIC, 3).addAll(
-              Aspects.EXCHANGE, 3), 4, 6, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 2))).setPages(new ResearchPage("tc.research_page.GOLEMTALLOW.1"), new ResearchPage((IRecipe)recipes.get("BlockTallow")), new ResearchPage((CrucibleRecipe)recipes.get("GolemTallow"))).setConcealed().setParents("GOLEMCLAY", "TALLOW").registerResearchItem();
-      (new ResearchItem("GOLEMCLAY", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 6).addAll(Aspects.MOTION, 6).addAll(
-              Aspects.EARTH, 3).addAll(Aspects.EXCHANGE, 3), 2, 6, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 3))).setPages(new ResearchPage("tc.research_page.GOLEMCLAY.1"), new ResearchPage((CrucibleRecipe)recipes.get("GolemClay"))).setSecondary().setConcealed().setParents("GOLEMWOOD").registerResearchItem();
-      (new ResearchItem("GOLEMFLESH", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 7).addAll(Aspects.MOTION, 7).addAll(
-              Aspects.FLESH, 6).addAll(
-              Aspects.EXCHANGE, 3), 4, 4, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 4))).setPages(new ResearchPage("tc.research_page.GOLEMFLESH.1"), new ResearchPage((IRecipe)recipes.get("BlockFlesh")), new ResearchPage((CrucibleRecipe)recipes.get("GolemFlesh"))).setConcealed().setParents("GOLEMWOOD").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("GOLEMFLESH", 3);
-      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemGolemPlacer, 1, 4), 1);
-      (new ResearchItem("GOLEMSTONE", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 6).addAll(Aspects.MOTION, 6).addAll(
-              Aspects.EARTH, 3).addAll(Aspects.EXCHANGE, 3), 2, 8, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 5))).setPages(new ResearchPage("tc.research_page.GOLEMSTONE.1"), new ResearchPage((CrucibleRecipe)recipes.get("GolemStone"))).setSecondary().setConcealed().setParents("GOLEMCLAY").registerResearchItem();
-      (new ResearchItem("GOLEMIRON", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 9).addAll(Aspects.MOTION, 9).addAll(
-              Aspects.METAL, 3).addAll(Aspects.EXCHANGE, 3), 0, 10, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 6))).setPages(new ResearchPage("tc.research_page.GOLEMIRON.1"), new ResearchPage((CrucibleRecipe)recipes.get("GolemIron"))).setSecondary().setConcealed().setParents("GOLEMSTONE").registerResearchItem();
-      (new ResearchItem("GOLEMTHAUMIUM", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SOUL, 10).addAll(Aspects.MOTION, 10).addAll(
-              Aspects.METAL, 3).addAll(Aspects.MAGIC, 3).addAll(Aspects.EXCHANGE, 3), 2, 10, 2, new ItemStack(ConfigItems.itemGolemPlacer, 1, 7))).setPages(new ResearchPage("tc.research_page.GOLEMTHAUMIUM.1"), new ResearchPage((IRecipe)recipes.get("BlockThaumium")), new ResearchPage((CrucibleRecipe)recipes.get("GolemThaumium"))).setConcealed().setParents("GOLEMIRON", "THAUMIUM").registerResearchItem();
-      (new ResearchItem("GOLEMBELL", "GOLEMANCY", new LinkedHashAspectList<>(), 3, 0, 0, new ItemStack(ConfigItems.itemGolemBell))).setPages(new ResearchPage("tc.research_page.GOLEMBELL.1"), new ResearchPage("tc.research_page.GOLEMBELL.2"), new ResearchPage((AbstractArcaneRecipe)recipes.get("GolemBell"))).setParents("GOLEMSTRAW").setStub().registerResearchItem();
-      (new ResearchItem("COREGATHER", "GOLEMANCY", new LinkedHashAspectList<>(), -3, 3, 1, new ItemStack(ConfigItems.itemGolemCore, 1, 2))).setPages(new ResearchPage("tc.research_page.COREGATHER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("CoreBlank")), new ResearchPage("tc.research_page.COREGATHER.2"), new ResearchPage((CrucibleRecipe)recipes.get("CoreGather"))).setConcealed().setParents("GOLEMSTRAW").setStub().registerResearchItem();
-      (new ResearchItem("COREFILL", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.VOID, 3), -5, 3, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 0))).setPages(new ResearchPage("tc.research_page.COREFILL.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreFill"))).setConcealed().setSecondary().setParents("COREGATHER").registerResearchItem();
-      (new ResearchItem("COREEMPTY", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.GREED, 3), -5, 1, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 1))).setPages(new ResearchPage("tc.research_page.COREEMPTY.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreEmpty"))).setConcealed().setSecondary().setParents("COREGATHER").registerResearchItem();
-      (new ResearchItem("CORESORTING", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.GREED, 3).addAll(Aspects.HUNGER, 3), -7, 2, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 10))).setPages(new ResearchPage("tc.research_page.CORESORTING.1"), new ResearchPage((InfusionRecipe)recipes.get("CoreSorting"))).setConcealed().setSecondary().setParents("COREEMPTY", "COREFILL", "INFUSION").registerResearchItem();
-      (new ResearchItem("COREUSE", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.TOOL, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.MECHANISM, 3).addAll(Aspects.MAN, 3), -7, 0, 3, new ItemStack(ConfigItems.itemGolemCore, 1, 8))).setPages(new ResearchPage("tc.research_page.COREUSE.1"), new ResearchPage("tc.research_page.COREUSE.2"), new ResearchPage((InfusionRecipe)recipes.get("CoreUse")), new ResearchPage("UPGRADEAIR", "tc.research_page.COREUSE.3")).setConcealed().setParents("COREEMPTY", "INFUSION").registerResearchItem();
-      (new ResearchItem("COREHARVEST", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.HARVEST, 6).addAll(Aspects.CROP, 3).addAll(
-              Aspects.TRAVEL, 3), -2, 5, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 3))).setPages(new ResearchPage("tc.research_page.COREHARVEST.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreHarvest")), new ResearchPage("UPGRADEORDER", "tc.research_page.COREHARVEST.2")).setConcealed().setParents("COREGATHER").registerResearchItem();
-      (new ResearchItem("COREFISHING", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 3).addAll(Aspects.HARVEST, 3).addAll(
-              Aspects.BEAST, 3).addAll(Aspects.HUNGER, 3), -2, 7, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 11))).setPages(new ResearchPage("tc.research_page.COREFISHING.1"), new ResearchPage((InfusionRecipe)recipes.get("CoreFishing")), new ResearchPage("UPGRADEAIR", "tc.research_page.COREFISHING.2"), new ResearchPage("UPGRADEFIRE", "tc.research_page.COREFISHING.3"), new ResearchPage("UPGRADEORDER", "tc.research_page.COREFISHING.4"), new ResearchPage("UPGRADEENTROPY", "tc.research_page.COREFISHING.5")).setConcealed().setSecondary().setParents("COREHARVEST", "INFUSION").registerResearchItem();
-      (new ResearchItem("CORELUMBER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 6).addAll(Aspects.HARVEST, 3).addAll(
-              Aspects.TOOL, 3).addAll(
-              Aspects.ENERGY, 3), -1, 7, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 7))).setPages(new ResearchPage("tc.research_page.CORELUMBER.1"), new ResearchPage((InfusionRecipe)recipes.get("CoreLumber"))).setConcealed().setSecondary().setParents("COREHARVEST", "ELEMENTALAXE").registerResearchItem();
-      (new ResearchItem("COREGUARD", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.TRAP, 3).addAll(
-              Aspects.SENSES, 3), -4, 5, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 4))).setPages(new ResearchPage("tc.research_page.COREGUARD.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreGuard")), new ResearchPage("UPGRADEORDER", "tc.research_page.COREGUARD.2")).setConcealed().setParents("COREGATHER").registerResearchItem();
-      (new ResearchItem("COREBUTCHER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WEAPON, 3).addAll(Aspects.BEAST, 3).addAll(
-              Aspects.SENSES, 3).addAll(Aspects.HARVEST, 3), -3, 7, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 9))).setPages(new ResearchPage("tc.research_page.COREBUTCHER.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreButcher"))).setConcealed().setSecondary().setParents("COREGUARD", "COREHARVEST").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("COREBUTCHER", 1);
-      (new ResearchItem("CORELIQUID", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 3).addAll(Aspects.EXCHANGE, 3).addAll(
-              Aspects.TRAVEL, 3), -7, 4, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 5))).setPages(new ResearchPage("tc.research_page.CORELIQUID.1"), new ResearchPage((CrucibleRecipe)recipes.get("CoreLiquid")), new ResearchPage("UPGRADEENTROPY", "tc.research_page.CORELIQUID.2")).setConcealed().setParents("COREFILL").registerResearchItem();
-      (new ResearchItem("COREALCHEMY", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 3).addAll(Aspects.TRAVEL, 3).addAll(
-              Aspects.MAGIC, 3).addAll(
-              Aspects.ENERGY, 3), -9, 3, 2, new ItemStack(ConfigItems.itemGolemCore, 1, 6))).setPages(new ResearchPage("tc.research_page.COREALCHEMY.1"), new ResearchPage((InfusionRecipe)recipes.get("CoreAlchemy")), new ResearchPage("tc.research_page.COREALCHEMY.2")).setConcealed().setSecondary().setParents("CORELIQUID", "INFUSION").registerResearchItem();
-      (new ResearchItem("UPGRADEAIR", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 6).addAll(Aspects.MOTION, 3), 7, -3, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 0))).setPages(new ResearchPage("tc.research_page.UPGRADEAIR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeAir"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      (new ResearchItem("UPGRADEEARTH", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 6).addAll(Aspects.LIFE, 3), 6, -2, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 1))).setPages(new ResearchPage("tc.research_page.UPGRADEEARTH.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeEarth"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      (new ResearchItem("UPGRADEFIRE", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 6).addAll(Aspects.ENERGY, 3), 5, -1, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 2))).setPages(new ResearchPage("tc.research_page.UPGRADEFIRE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeFire"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      (new ResearchItem("UPGRADEWATER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 6).addAll(Aspects.SENSES, 3), 5, 1, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 3))).setPages(new ResearchPage("tc.research_page.UPGRADEWATER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeWater"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      (new ResearchItem("UPGRADEORDER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 6).addAll(Aspects.MIND, 3), 6, 2, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 4))).setPages(new ResearchPage("tc.research_page.UPGRADEORDER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeOrder"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      (new ResearchItem("UPGRADEENTROPY", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.ENTROPY, 6).addAll(Aspects.MIND, 3), 7, 3, 1, new ItemStack(ConfigItems.itemGolemUpgrade, 1, 5))).setPages(new ResearchPage("tc.research_page.UPGRADEENTROPY.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("UpgradeEntropy"))).setConcealed().setSecondary().setParents("GOLEMBELL").registerResearchItem();
-      ItemStack ag = new ItemStack(ConfigItems.itemGolemPlacer, 1, 32767);
-      ag.setTagInfo("advanced", new NBTTagByte((byte)1));
-      (new ResearchItem("ADVANCEDGOLEM", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.LIFE, 3).addAll(Aspects.ENERGY, 3).addAll(
-              Aspects.MIND, 6).addAll(Aspects.SENSES, 3), 8, 0, 2, ag)).setPages(new ResearchPage("tc.research_page.ADVANCEDGOLEM.1"), new ResearchPage((InfusionRecipe)recipes.get("AdvancedGolem"))).setConcealed().setParents("INFUSION", "UPGRADEAIR", "UPGRADEEARTH", "UPGRADEFIRE", "UPGRADEWATER", "UPGRADEORDER", "UPGRADEENTROPY").registerResearchItem();
-      ThaumcraftApi.addWarpToResearch("ADVANCEDGOLEM", 5);
-      (new ResearchItem("TINYHAT", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 2).addAll(Aspects.LIFE, 1).addAll(
-              Aspects.GREED, 1), 5, 10, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 0))).setPages(new ResearchPage("tc.research_page.TINYHAT.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyHat"))).setHidden().setSecondary().setItemTriggers(new ItemStack(Blocks.wool, 1, 32767)).setAspectTriggers(
-              Aspects.CLOTH).registerResearchItem();
-      (new ResearchItem("TINYGLASSES", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 2).addAll(Aspects.SENSES, 1).addAll(
-              Aspects.GREED, 1), 6, 10, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 1))).setPages(new ResearchPage("tc.research_page.TINYGLASSES.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyGlasses"))).setHidden().setSecondary().setItemTriggers(new ItemStack(Blocks.wool, 1, 32767)).setAspectTriggers(
-              Aspects.CLOTH).registerResearchItem();
-      (new ResearchItem("TINYBOWTIE", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 2).addAll(Aspects.TRAVEL, 1).addAll(
-              Aspects.GREED, 1), 7, 10, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 2))).setPages(new ResearchPage("tc.research_page.TINYBOWTIE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyBowtie"))).setHidden().setSecondary().setItemTriggers(new ItemStack(Blocks.wool, 1, 32767)).setAspectTriggers(
-              Aspects.CLOTH).registerResearchItem();
-      (new ResearchItem("TINYFEZ", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.CLOTH, 2).addAll(Aspects.ENERGY, 1).addAll(
-              Aspects.GREED, 1), 8, 10, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 3))).setPages(new ResearchPage("tc.research_page.TINYFEZ.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyFez"))).setHidden().setSecondary().setItemTriggers(new ItemStack(Blocks.wool, 1, 32767)).setAspectTriggers(
-              Aspects.CLOTH).registerResearchItem();
-      (new ResearchItem("TINYDART", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.FLIGHT, 1).addAll(Aspects.WEAPON, 2).addAll(
-              Aspects.GREED, 1), 5, 11, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 4))).setPages(new ResearchPage("tc.research_page.TINYDART.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyDart"))).setHidden().setSecondary().setAspectTriggers(
-              Aspects.WEAPON).registerResearchItem();
-      (new ResearchItem("TINYVISOR", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1).addAll(Aspects.ARMOR, 2).addAll(
-              Aspects.GREED, 1), 6, 11, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 5))).setPages(new ResearchPage("tc.research_page.TINYVISOR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyVisor"))).setHidden().setSecondary().setAspectTriggers(
-              Aspects.ARMOR).registerResearchItem();
-      (new ResearchItem("TINYARMOR", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1).addAll(Aspects.ARMOR, 2).addAll(
-              Aspects.GREED, 1), 7, 11, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 6))).setPages(new ResearchPage("tc.research_page.TINYARMOR.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyArmor"))).setHidden().setSecondary().setAspectTriggers(
-              Aspects.ARMOR).registerResearchItem();
-      (new ResearchItem("TINYHAMMER", "GOLEMANCY", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1).addAll(Aspects.WEAPON, 2).addAll(
-              Aspects.GREED, 1), 8, 11, 1, new ItemStack(ConfigItems.itemGolemDecoration, 1, 7))).setPages(new ResearchPage("tc.research_page.TINYHAMMER.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("TinyHammer"))).setHidden().setSecondary().setAspectTriggers(
-              Aspects.WEAPON).registerResearchItem();
+private static void initEldritchResearch() {
+//      (new ResearchItem("ELDRITCHMINOR", "ELDRITCH", new LinkedHashAspectList<>(), 1, 0, 0, new ResourceLocation("thaumcraft", "textures/misc/r_eldritchminor.png"))).setPages(new ResearchPage("tc.research_page.ELDRITCHMINOR.1"), new ResearchPage((CrucibleRecipe)recipes.get("VoidSeed"))).setHidden().setRound().setSpecial().registerResearchItem();
+//      (new ResearchItem("ELDRITCHMAJOR", "ELDRITCH", new LinkedHashAspectList<>(), -1, 0, 0, new ResourceLocation("thaumcraft", "textures/misc/r_eldritchmajor.png"))).setPages(new ResearchPage("tc.research_page.ELDRITCHMAJOR.1"), new ResearchPage("tc.research_page.ELDRITCHMAJOR.2")).setStub().setHidden().setRound().setSpecial().registerResearchItem();
+//      new ResearchItem(
+//              "OCULUS",
+//              "ELDRITCH",
+//              new LinkedHashAspectList<>()
+//                      .addAll(Aspects.MIND, 3)
+//                      .addAll(Aspects.DARKNESS, 3)
+//                      .addAll(Aspects.EXCHANGE, 3)
+//                      .addAll(Aspects.TRAVEL, 6)
+//                      .addAll(Aspects.ELDRITCH, 6)
+//              , -2, 2, 1,
+//              new ItemStack(ThaumcraftItemInstances.ELDRITCH_EYE()))
+//              .setPages(new ResearchPage("tc.research_page.OCULUS.1")
+//                      , new ResearchPage((InfusionRecipe)recipes.get("EldritchEye")),
+//                      new ResearchPage("tc.research_page.OCULUS.2"))
+//              .setRound().setConcealed().setParents("CRIMSON", "ELDRITCHMAJOR").setSpecial().registerResearchItem();
+//
+//      ThaumcraftApi.addWarpToResearch("OCULUS", 6);
+//      (new ResearchItem("ENTEROUTER", "ELDRITCH", new LinkedHashAspectList<>(), -3, 4, 1, new ResourceLocation("thaumcraft", "textures/misc/r_outer.png"))).setPages(new ResearchPage("tc.research_page.ENTEROUTER.1")).setStub().setHidden().setRound().setParents("OCULUS").registerResearchItem();
+//      (new ResearchItem("OUTERREV", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.ELDRITCH, 4).addAll(Aspects.MIND, 4), -5, 3, 1, new ResourceLocation("thaumcraft", "textures/misc/r_outerrev.png"))).setPages(new ResearchPage("tc.research_page.OUTERREV.1")).setItemTriggers(new ItemStack(ConfigBlocks.blockEldritch, 1, 5), new ItemStack(ConfigBlocks.blockEldritch, 1, 10)).setLost().setSecondary().setSpecial().setParents("ENTEROUTER").registerResearchItem();
+//      (new ResearchItem("PRIMPEARL", "ELDRITCH",
+//              (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 8).addAll(Aspects.EARTH, 8).addAll(Aspects.FIRE, 8).addAll(Aspects.WATER, 8).addAll(
+//                      Aspects.ORDER, 8).addAll(Aspects.ENTROPY, 8),
+//              0, 4,
+//              1,
+//              new ItemStack(ThaumcraftItemInstances.PRIME_PEARL()))
+//      ).setPages(
+//              new ResearchPage("tc.research_page.PRIMPEARL.1"),
+//              new ResearchPage("tc.research_page.PRIMPEARL.2")
+//      )
+//              .setItemTriggers(new ItemStack(ThaumcraftItemInstances.PRIME_PEARL()))
+//              .setLost()
+//              .setSecondary()
+//              .setSpecial()
+//              .setParents("ELDRITCHMINOR")
+//              .registerResearchItem();
+//      (new ResearchItem("PRIMNODE", "ELDRITCH", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.AURA, 1)
+//              .addAll(Aspects.MAGIC, 1)
+//              .addAll(Aspects.ORDER, 1)
+//              .addAll(Aspects.ENTROPY, 1),
+//              0, 6, 1, new ResourceLocation("thaumcraft", "textures/misc/r_nodes_2.png")))
+//              .setPages(new ResearchPage("tc.research_page.PRIMNODE.1"))
+//              .setSecondary().setParents("PRIMPEARL")
+//              .registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("PRIMNODE", 1);
+      (new ResearchItem("ADVALCHEMYFURNACE", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.AURA, 1).addAll(Aspects.MAGIC, 1).addAll(
+              Aspects.ORDER, 1).addAll(Aspects.ENTROPY, 1), -2, 6, 1, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3))).setPages(new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("AdvAlchemyConstruct")), new ResearchPage("tc.research_page.ADVALCHEMYFURNACE.2"), new ResearchPage((List)recipes.get("AdvAlchemyFurnace"))).setSecondary().setParents("PRIMPEARL", "DISTILESSENTIA", "VISPOWER").registerResearchItem();
+      (new ResearchItem("PRIMALCRUSHER", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MINE, 6).addAll(Aspects.TOOL, 6).addAll(
+              Aspects.ENTROPY, 6).addAll(Aspects.VOID, 6).addAll(Aspects.WEAPON, 6).addAll(Aspects.ELDRITCH, 6).addAll(
+              Aspects.GREED, 6), 2, 5, 2, new ItemStack(ConfigItems.itemPrimalCrusher))).setPages(new ResearchPage("tc.research_page.PRIMALCRUSHER.1"), new ResearchPage((InfusionRecipe)recipes.get("PrimalCrusher")), new ResearchPage("tc.research_page.PRIMALCRUSHER.2")).setConcealed().setParents("PRIMPEARL").setParentsHidden("VOIDMETAL", "ELEMENTALPICK", "ELEMENTALSHOVEL").registerResearchItem();
+      (new ResearchItem("SANITYCHECK", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 5).addAll(Aspects.ELDRITCH, 3).addAll(
+              Aspects.SENSES, 5), 2, 2, 1, new ItemStack(ConfigItems.itemSanityChecker))).setPages(new ResearchPage("tc.research_page.SANITYCHECK.1"), new ResearchPage((InfusionRecipe)recipes.get("SanityCheck"))).setParents("ELDRITCHMINOR").registerResearchItem();
+      (new ResearchItem("VOIDMETAL", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ELDRITCH, 3).addAll(
+              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 2, -2, 2, new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1))).setPages(new ResearchPage("tc.research_page.VOIDMETAL.1"), new ResearchPage((CrucibleRecipe)recipes.get("VoidMetal")), new ResearchPage("tc.research_page.VOIDMETAL.2"), new ResearchPage((IRecipe)recipes.get("VoidAxe")), new ResearchPage((IRecipe)recipes.get("VoidSword")), new ResearchPage((IRecipe)recipes.get("VoidPick")), new ResearchPage((IRecipe)recipes.get("VoidShovel")), new ResearchPage((IRecipe)recipes.get("VoidHoe")), new ResearchPage((IRecipe)recipes.get("VoidHelm")), new ResearchPage((IRecipe)recipes.get("VoidChest")), new ResearchPage((IRecipe)recipes.get("VoidLegs")), new ResearchPage((IRecipe)recipes.get("VoidBoots"))).setParents("THAUMIUM", "ELDRITCHMINOR").registerResearchItem();
+      (new ResearchItem("ESSENTIARESERVOIR", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 5).addAll(Aspects.VOID, 3).addAll(
+              Aspects.EXCHANGE, 3).addAll(Aspects.MAGIC, 5).addAll(Aspects.VOID, 5), 4, -3, 2, new ItemStack(ConfigBlocks.blockEssentiaReservoir))).setPages(new ResearchPage("tc.research_page.ESSENTIARESERVOIR.1"), new ResearchPage((InfusionRecipe)recipes.get("EssentiaReservoir")), new ResearchPage("tc.research_page.ESSENTIARESERVOIR.2")).setParents("VOIDMETAL", "CENTRIFUGE", "INFUSION").registerResearchItem();
+      (new ResearchItem("CAP_void", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 5).addAll(Aspects.ELDRITCH, 5).addAll(
+              Aspects.TOOL, 3).addAll(Aspects.MAGIC, 3).addAll(Aspects.AURA, 3), 5, -1, 3, new ItemStack(ConfigItems.itemWandCap, 1, 7))).setPages(new ResearchPage("tc.research_page.CAP_void.1"), new ResearchPage((AbstractArcaneRecipe)recipes.get("WandCapVoidInert")), new ResearchPage((InfusionRecipe)recipes.get("WandCapVoid"))).setConcealed().setParents("CAP_thaumium", "VOIDMETAL").registerResearchItem();
+      ThaumcraftApi.addWarpToResearch("CAP_void", 1);
+      (new ResearchItem("ARMORVOIDFORTRESS", "ELDRITCH", (new LinkedHashAspectList<>()).addAll(Aspects.ARMOR, 5).addAll(Aspects.ELDRITCH, 3).addAll(
+              Aspects.CLOTH, 3).addAll(
+              Aspects.DARKNESS, 3).addAll(Aspects.VOID, 5), 0, -3, 3, new ItemStack(ConfigItems.itemHelmetVoidRobe))).setPages(new ResearchPage("tc.research_page.ARMORVOIDFORTRESS.1"), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeHelm")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeChest")), new ResearchPage((InfusionRecipe)recipes.get("VoidRobeLegs"))).setParents("VOIDMETAL", "ENCHFABRIC", "ELDRITCHMAJOR").setConcealed().setSecondary().registerResearchItem();
+//      (new ResearchItem("FOCUSPRIMAL",
+//              "ELDRITCH", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.AIR, 6)
+//              .addAll(Aspects.WATER, 6)
+//              .addAll(Aspects.FIRE, 6)
+//              .addAll(Aspects.EARTH, 6)
+//              .addAll(Aspects.ORDER, 6)
+//              .addAll(Aspects.ENTROPY, 6)
+//              .addAll(Aspects.MAGIC, 6),
+//              4, 1, 2, new ItemStack(ConfigItems.itemFocusPrimal)))
+//              .setPages(new ResearchPage("tc.research_page.FOCUSPRIMAL.1"),
+//                      new ResearchPage((AbstractArcaneRecipe)recipes.get("FocusPrimal"))).setConcealed().setParents("ELDRITCHMINOR").registerResearchItem();
+//      ThaumcraftApi.addWarpToResearch("FOCUSPRIMAL", 2);
+//      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemFocusPrimal), 1);
+      (new ResearchItem("ROD_primal_staff", "ELDRITCH",
+              (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 9)
+                      .addAll(Aspects.EARTH, 9)
+                      .addAll(Aspects.FIRE, 9)
+                      .addAll(Aspects.WATER, 9)
+                      .addAll(Aspects.ORDER, 9)
+                      .addAll(Aspects.ENTROPY, 9)
+                      .addAll(Aspects.TOOL, 9)
+                      .addAll(Aspects.MAGIC, 12),
+              6, 2, 3,
+              new ItemStack(ConfigItems.itemWandRod, 1, 100)))
+              .setPages(new ResearchPage("tc.research_page.ROD_primal_staff.1"),
+                      new ResearchPage((InfusionRecipe)recipes.get("WandRodPrimalStaff")))
+              .setHidden()
+              .setEntityTriggers("Thaumcraft.PrimalOrb")
+              .setItemTriggers(new ItemStack(ConfigItems.itemFocusPrimal))
+              .setParents("FOCUSPRIMAL")
+              .setParentsHidden("ROD_silverwood_staff",
+                      "ROD_bone_staff",
+                      "ROD_greatwood_staff",
+                      "ROD_blaze_staff",
+                      "ROD_reed_staff",
+                      "ROD_obsidian_staff",
+                      "ROD_quartz_staff",
+                      "ROD_ice_staff")
+              .registerResearchItem();
+      ThaumcraftApi.addWarpToResearch("ROD_primal_staff", 3);
+      ThaumcraftApi.addWarpToItem(new ItemStack(ConfigItems.itemWandRod, 1, 100), 1);
    }
 }
 '''
-categoryName = 'golemancy'
+categoryName = 'eldritch'
 ignoreMethods = {"setPages","registerResearchItem","setConcealed","setSpecial","setRound","setAutoUnlock","setStub","setHidden"}
 
 consideredMethods = {"setParents","setParentsHidden","setSecondary","setAspectTriggers","setEntityTriggers","setItemTriggers"}

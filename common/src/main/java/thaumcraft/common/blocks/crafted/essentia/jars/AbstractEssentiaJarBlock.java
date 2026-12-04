@@ -38,7 +38,7 @@ import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingB
 public abstract class AbstractEssentiaJarBlock extends JarBlock
         implements EntityBlock,
         IAspectLabelAttachableBlock,
-        IEssentiaContainerItemFillerBlock<Aspect>,
+        IEssentiaContainerItemFillerBlock,
         IEssentiaContainerItemFillableBlock<Aspect>
 {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -89,7 +89,7 @@ public abstract class AbstractEssentiaJarBlock extends JarBlock
             BlockState blockState,
             ItemStack stackToFill,
             IEssentiaContainerItem<Aspect> itemToFill,
-            @NotNull("empty -> any") Aspect aspect) {
+            @NotNull Aspect aspect) {
         if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof EssentiaJarBlockEntity essentiaJar) {
             return essentiaJar.canFillEssentiaContainerItem(stackToFill, itemToFill, aspect);
         }

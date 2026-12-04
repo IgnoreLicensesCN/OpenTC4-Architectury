@@ -54,8 +54,8 @@ public class VisAmuletItem extends AccessoryItem implements
     }
 
     @Override
-    public void storeCentiVisOwning(ItemStack itemStack, CentiVisList<Aspect> aspects) {
-        VIS_AMULET_OWING_VIS.writeToCompoundTag(itemStack.getOrCreateTag(), aspects);
+    public void storeCentiVisOwning(ItemStack itemStack, CentiVisList<? extends Aspect> aspects) {
+        VIS_AMULET_OWING_VIS.writeToCompoundTag(itemStack.getOrCreateTag(), (CentiVisList<Aspect>) aspects);
     }
 
     private static final @Unmodifiable CentiVisList<Aspect> CAPACITY = UnmodifiableCentiVisList.of(

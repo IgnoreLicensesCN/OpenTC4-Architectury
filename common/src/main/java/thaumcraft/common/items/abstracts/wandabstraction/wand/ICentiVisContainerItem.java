@@ -37,7 +37,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
      * @param itemStack vis owner
      * @param aspects to store
      */
-    void storeCentiVisOwning(ItemStack itemStack, CentiVisList<Asp> aspects);
+    void storeCentiVisOwning(ItemStack itemStack, CentiVisList<? extends Asp> aspects);
     default void storeCentiVisOwning(ItemStack itemStack, Asp aspect, int vis){
         var centiVisList = new LinkedHashCentiVisList<Asp>();
         centiVisList.put(aspect,vis);

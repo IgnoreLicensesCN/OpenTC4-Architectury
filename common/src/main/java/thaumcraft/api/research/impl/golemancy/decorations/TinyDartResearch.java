@@ -12,8 +12,6 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import java.util.List;
 import java.util.Set;
 
-import static thaumcraft.api.research.ThaumcraftResearches.*;
-
 public final class TinyDartResearch extends AspectUnlockableResearchWithParentsWithWarpAndTriggers {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"tiny_dart");
     public TinyDartResearch() {

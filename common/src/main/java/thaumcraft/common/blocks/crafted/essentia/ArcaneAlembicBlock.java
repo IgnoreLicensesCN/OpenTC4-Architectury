@@ -35,14 +35,11 @@ import thaumcraft.common.blocks.abstracts.IAspectLabelAttachableBlock;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
 import thaumcraft.common.tiles.crafted.essentiabe.ArcaneAlembicBlockEntity;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-
 public class ArcaneAlembicBlock extends SuppressedWarningBlock
         implements EntityBlock,
         IWandInteractableBlockOrBlockEntity,
         IAspectLabelAttachableBlock,
-        IEssentiaContainerItemFillerBlock<Aspect>
-{
+        IEssentiaContainerItemFillerBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public ArcaneAlembicBlock(Properties properties) {
         super(properties);

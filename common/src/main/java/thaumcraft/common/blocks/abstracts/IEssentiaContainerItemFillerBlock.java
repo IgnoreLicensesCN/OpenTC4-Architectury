@@ -10,14 +10,14 @@ import thaumcraft.api.aspects.IEssentiaContainerItem;
 
 import net.minecraft.world.level.Level;
 
-public interface IEssentiaContainerItemFillerBlock<Asp extends Aspect> {
+public interface IEssentiaContainerItemFillerBlock {
     boolean canFillEssentiaContainerItem(
             Level level,
             BlockPos blockPos,
             BlockState blockState,
             ItemStack stackToFill,
-            IEssentiaContainerItem<Asp> itemToFill,
-            @NotNull("empty -> any") Asp aspect
+            IEssentiaContainerItem<Aspect> itemToFill,
+            @NotNull Aspect aspect
     );
     //usually called when jar right-click block with this(maybe golem will also call this one day):
     @RecommendedLogicalSide(RecommendedLogicalSide.LogicalSide.SERVER)
@@ -26,7 +26,7 @@ public interface IEssentiaContainerItemFillerBlock<Asp extends Aspect> {
             BlockPos blockPos,
             BlockState blockState,
             ItemStack stackToFill,
-            IEssentiaContainerItem<Asp> itemToFill,
+            IEssentiaContainerItem<Aspect> itemToFill,
             int minAmount
     );
 }

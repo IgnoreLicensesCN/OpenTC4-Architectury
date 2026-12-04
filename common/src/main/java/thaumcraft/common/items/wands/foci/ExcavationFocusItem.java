@@ -158,7 +158,6 @@ public class ExcavationFocusItem extends BasicFocusItem {
     private static final BlockPos MAX = new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
 
     @Override
-    @SuppressWarnings("unchecked")
     public void onUsingFocusTick(ItemStack usingWand, ItemStack focusStack, LivingEntity user, int count) {
 
         if (!checkAndSetCooldown(focusStack,usingWand,user)) {
@@ -168,7 +167,8 @@ public class ExcavationFocusItem extends BasicFocusItem {
 
         var wandItem = usingWand.getItem();
         var focusItem = focusStack.getItem();
-        if (!((wandItem instanceof ICentiVisContainerItem<? extends Aspect> containerNotCasted) && (focusItem instanceof IWandFocusItem<? extends Aspect> wandFocusItem))
+        if (!((wandItem instanceof ICentiVisContainerItem<? extends Aspect> containerNotCasted)
+                && (focusItem instanceof IWandFocusItem<? extends Aspect> wandFocusItem))
         ){
             user.stopUsingItem();
             return;

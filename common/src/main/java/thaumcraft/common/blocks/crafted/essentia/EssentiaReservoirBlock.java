@@ -32,7 +32,7 @@ import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingB
 
 //TODO:Smaller bound
 public class EssentiaReservoirBlock extends SuppressedWarningBlock implements
-        IEssentiaContainerItemFillerBlock<Aspect>,
+        IEssentiaContainerItemFillerBlock,
         IWandInteractableBlockOrBlockEntity,
         EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -67,7 +67,7 @@ public class EssentiaReservoirBlock extends SuppressedWarningBlock implements
             BlockState blockState,
             ItemStack stackToFill,
             IEssentiaContainerItem<Aspect> itemToFill,
-            @NotNull("empty -> any") Aspect aspect) {
+            @NotNull Aspect aspect) {
         if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof EssentiaReservoirBlockEntity reservoir) {
             return reservoir.canFillAspectContainerItem(stackToFill, itemToFill, aspect);
         }

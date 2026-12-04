@@ -8,6 +8,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
+import thaumcraft.api.research.implexample.ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpWithParents;
 import thaumcraft.api.research.implexample.ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
@@ -15,10 +16,10 @@ import java.util.List;
 
 import static thaumcraft.api.research.ThaumcraftResearches.*;
 
-public final class FleshGolemResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
+public final class FleshGolemResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"flesh_golem");
     public FleshGolemResearch() {
-        super(ID,2, List.of(WOOD_GOLEM.id));
+        super(ID,2, List.of(WOOD_GOLEM.id),3);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SOUL, 7, Aspects.MOTION, 7, Aspects.FLESH, 6, Aspects.EXCHANGE, 3);

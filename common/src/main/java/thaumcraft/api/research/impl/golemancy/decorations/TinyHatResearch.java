@@ -12,7 +12,6 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 import java.util.List;
 import java.util.Set;
 
-import static thaumcraft.api.research.ThaumcraftResearches.*;
 import static thaumcraft.api.research.impl.golemancy.decorations.TinyFezResearch.WOOLS_SUPPLIER;
 
 public final class TinyHatResearch extends AspectUnlockableResearchWithParentsWithWarpAndTriggers {

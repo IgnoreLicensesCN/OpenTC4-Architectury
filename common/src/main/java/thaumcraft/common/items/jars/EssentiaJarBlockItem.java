@@ -44,8 +44,7 @@ public class EssentiaJarBlockItem extends BlockItem implements IEssentiaFuelProv
         var pos = useOnContext.getClickedPos();
         var state = level.getBlockState(pos);
         var stack = useOnContext.getItemInHand();
-        if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock<? extends Aspect> fillerNotCasted) {
-            var filler = (IEssentiaContainerItemFillerBlock<Aspect>) fillerNotCasted;
+        if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock filler) {
             if (filler.canFillEssentiaContainerItem(
                     level, pos, state, stack, this, ASPECT_FILTER.readFromCompoundTag(stack.getOrCreateTag())
             )) {

@@ -19,7 +19,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static net.minecraft.tags.ItemTags.WOOL;
-import static thaumcraft.api.research.ThaumcraftResearches.*;
 
 public final class TinyFezResearch extends AspectUnlockableResearchWithParentsWithWarpAndTriggers {
     public static final CacheInstanceSupplier<Set<ResourceLocation>> WOOLS_SUPPLIER = new CacheInstanceSupplier<>(() -> BuiltInRegistries.ITEM.stream().filter(i -> i.getDefaultInstance().is(WOOL)).map(InjectedRegistryEntryExtension::arch$registryName).filter(Objects::nonNull).collect(Collectors.toUnmodifiableSet()));

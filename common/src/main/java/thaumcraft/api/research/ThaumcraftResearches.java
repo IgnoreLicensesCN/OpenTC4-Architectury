@@ -209,12 +209,23 @@ public class ThaumcraftResearches {
     public static @NotNull TinyHammerResearch TINY_HAMMER = new TinyHammerResearch();
     //=========end golemancy
 
-    public static @NotNull FocusPrimalResearch FOCUS_PRIMAL = new FocusPrimalResearch();
-    public static @NotNull ResearchItem ENTER_OUTER = ;
-    public static @NotNull ResearchItem PRIME_PEARL_NODE_CONTROL = ;
     public static @NotNull EldritchMinorResearch ELDRITCH_MINOR = new EldritchMinorResearch();
     public static @NotNull EldritchMajorResearch ELDRITCH_MAJOR = new EldritchMajorResearch();
+    public static @NotNull PrimalFocusResearch FOCUS_PRIMAL = new PrimalFocusResearch();
+    public static @NotNull EnterOuterResearch ENTER_OUTER = new EnterOuterResearch();
+    public static @NotNull RevelationsInTheOuterLandsResearch REVELATIONS_IN_THE_OUTER_LANDS = new RevelationsInTheOuterLandsResearch();
     public static @NotNull PrimePearlResearch PRIME_PEARL = new PrimePearlResearch();
+    public static @NotNull PrimePearlNodeControlResearch PRIME_PEARL_NODE_CONTROL = new PrimePearlNodeControlResearch();
+    public static @NotNull AdvancedAlchemyFurnaceResearch ADVANCED_ALCHEMY_FURNACE = new AdvancedAlchemyFurnaceResearch();
+
+    public static @NotNull PrimalCrusherResearch PRIMAL_CRUSHER = new PrimalCrusherResearch();
+    public static @NotNull SanityCheckResearch SANITY_CHECK = new SanityCheckResearch();
+    public static @NotNull VoidMetalResearch VOID_METAL = new VoidMetalResearch();
+    public static @NotNull EssentiaReservoirResearch ESSENTIA_RESERVOIR = new EssentiaReservoirResearch();
+    public static @NotNull VoidWandCapResearch VOID_WAND_CAP = new VoidWandCapResearch();
+    public static @NotNull VoidFortressArmorResearch VOID_FORTRESS_ARMOR = new VoidFortressArmorResearch();
+    public static @NotNull PrimalStaffRodResearch PRIMAL_STAFF_ROD = new PrimalStaffRodResearch();
+    //end eldritch
 
     public static void init() {
     }

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "entered_nether": {
+      "conditions": {
+        "to": "thaumcraft:outer"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.story.enter_the_outer.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "thaumcraft:eldritch_eye"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.story.enter_the_outer.title"
+    }
+  },
+  "requirements": [
+    [
+    ]
+  ],
+  "sends_telemetry_event": true
+}

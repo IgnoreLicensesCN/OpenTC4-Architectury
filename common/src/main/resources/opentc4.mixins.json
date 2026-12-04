@@ -58,6 +58,7 @@
     "accessors.IntegerPropertyAccessor",
     "accessors.LivingEntityAccessor",
     "accessors.MobAccessor",
+    "accessors.PlayerAdvancementsAccessor",
     "accessors.ProjectileAccessor",
     "accessors.RangedAttackGoalAccessor",
     "accessors.ServerGamePacketListenerImplAccessor",

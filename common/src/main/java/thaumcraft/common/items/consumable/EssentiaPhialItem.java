@@ -39,8 +39,8 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
         var stack = useOnContext.getItemInHand();
         var essentiaOwning = getAspect(stack);
         if (essentiaOwning.isEmpty()){
-            if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock<? extends Aspect> fillerNotCasted) {
-                var filler = (IEssentiaContainerItemFillerBlock<Aspect>) fillerNotCasted;
+            if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock fillerNotCasted) {
+                var filler = (IEssentiaContainerItemFillerBlock) fillerNotCasted;
                 if (filler.canFillEssentiaContainerItem(
                         level, pos, state, stack, this, Aspects.EMPTY)
                 ) {

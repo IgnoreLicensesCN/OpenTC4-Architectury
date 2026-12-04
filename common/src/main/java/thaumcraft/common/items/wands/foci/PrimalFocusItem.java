@@ -5,11 +5,14 @@ import com.linearity.opentc4.utils.random.EasyLCGGenerator;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
@@ -23,7 +26,7 @@ import static thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumption
 import static thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes.*;
 import static thaumcraft.common.items.wands.foci.PrimalFocusItem$Cost.RANDOM_COSTS;
 
-public class PrimalFocusItem extends BasicFocusItem{
+public class PrimalFocusItem extends BasicFocusItem implements IWarpingGear {
 
 
     public PrimalFocusItem(Properties properties) {
@@ -82,5 +85,10 @@ public class PrimalFocusItem extends BasicFocusItem{
         user.swing(interactionHand);
 
         return InteractionResultHolder.sidedSuccess(wandStack,level.isClientSide);
+    }
+
+    @Override
+    public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
+        return 1;
     }
 }

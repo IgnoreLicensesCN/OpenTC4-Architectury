@@ -15,14 +15,14 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
-public class FocusPrimalResearch
+public final class PrimalFocusResearch
         extends ResearchNoteUnlockedResearchWithParentsAndWarp
         implements
         IThemedAspectOwnerResearch,
         IResearchNoteCopyable,
         IStringBasedSingleResearchClueOwner {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"primal_focus");
-    public FocusPrimalResearch() {
+    public PrimalFocusResearch() {
         super(ID,
                 2,
                 List.of(EldritchMinorResearch.ID),

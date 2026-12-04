@@ -17,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
@@ -67,9 +66,8 @@ public class WandUtils {
         int pos = list.size();
         String tt2 = "";
         boolean shiftKeyDownFlag = OpenTC4CommonProxy.INSTANCE.isShiftKeyDown();
-        if (wandItem instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted) {
+        if (wandItem instanceof ICentiVisContainerItem<?> centiVisContainer) {
             var tt = Component.empty();
-            var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerNotCasted;
             var visOwning = centiVisContainer.getAllCentiVisOwning(wandStack);
             var visCapacity = centiVisContainer.getAllCentiVisCapacity(wandStack);
 
@@ -104,7 +102,7 @@ public class WandUtils {
             LivingEntity livingEntity,
             Aspect aspect,
             int aspectAmount,
-            CentiVisList<Aspect> visCapacity,
+            CentiVisList<? extends Aspect> visCapacity,
             boolean shiftKeyDownFlag,
             MutableComponent tt) {
         String amountString = String.valueOf(((float) aspectAmount) / 100.0F);
@@ -120,8 +118,8 @@ public class WandUtils {
         if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
             var focusStack = engine.getFocusItemStack(wandStack);
             var focusItem = focusStack.getItem();
-            if (focusItem instanceof IWandFocusItem<?> wandFocusItemNotCasted) {
-                IWandFocusItem<Aspect> wandFocusItem = (IWandFocusItem<Aspect>) wandFocusItemNotCasted;
+            if (focusItem instanceof IWandFocusItem<?> wandFocusItem) {
+                /*(IWandFocusItem<Aspect>)*/
                 var upgrades = wandFocusItem.getAppliedFocusUpgrades(wandStack);
                 int amt = wandFocusItem.getCentiVisCost(focusStack, upgrades).get(aspect);
                 if (amt > 0) {

@@ -2,12 +2,12 @@ package thaumcraft.common.items.golem.golems.advanced;
 
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.common.entities.golems.typedgolems.advanced.AdvancedTallowGolemEntity;
-import thaumcraft.common.items.golem.golems.BaseGolemPlacerItem;
 
 import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.ADVANCED_TALLOW_GOLEM;
 
-public class AdvancedTallowGolemItem extends BaseGolemPlacerItem<AdvancedTallowGolemEntity> {
+public class AdvancedTallowGolemItem extends AbstractAdvancedGolemItem<AdvancedTallowGolemEntity> implements IWarpingGear {
 
     public AdvancedTallowGolemItem() {
         this(new Properties().stacksTo(1));
@@ -20,4 +20,5 @@ public class AdvancedTallowGolemItem extends BaseGolemPlacerItem<AdvancedTallowG
     public @NotNull EntityType<AdvancedTallowGolemEntity> getEntityTypeToPlace() {
         return ADVANCED_TALLOW_GOLEM();
     }
+
 }
