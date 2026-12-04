@@ -9,6 +9,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+
 //only for research needs this.
 //store some string and tell both side "Oh we have something."
 //you may need some i-ma-gi-na-tion to use this.
@@ -17,7 +20,7 @@ public class ClueResourceLocation extends VariedResourceLocation<String, ClueRes
     public static final ClueResourceLocation EMPTY = new ClueResourceLocation("", "");
     public static final VariedResourceLocationBuilder<String, ClueResourceLocation> BUILDER = ClueResourceLocation::of;
     public static final VariedResourceLocationParser<String, ClueResourceLocation> PARSER = ClueResourceLocation::of;
-
+    
     protected ClueResourceLocation(String string, String string2, @Nullable ResourceLocation.Dummy dummy) {
         super(string, string2, dummy);
     }
@@ -83,4 +86,19 @@ public class ClueResourceLocation extends VariedResourceLocation<String, ClueRes
     public static @NotNull("null -> empty") ClueResourceLocation ofExisting(ResourceLocation resLoc) {
         return ofExisting(resLoc.getNamespace(), resLoc.getPath());
     }
+    public static DataResult<ClueResourceLocation> readDataResult(String string) {
+        try {
+            return DataResult.success(ClueResourceLocation.of(string));
+        } catch (ResourceLocationException var2) {
+            return DataResult.error(() -> "Not a valid resource location: " + string + " " + var2.getMessage());
+        }
+    }
+    
+    public static final ClueResourceLocation[] EMPTY_ARRAY = new ClueResourceLocation[0];
+    public static final Codec<ClueResourceLocation> CODEC = Codec.STRING.comapFlatMap(
+    ClueResourceLocation::readDataResult,
+    ClueResourceLocation::toString).stable();
+    public static final Codec<Set<ClueResourceLocation>> RESOURCE_SET_CODEC =
+            ClueResourceLocation.CODEC.listOf()
+            .xmap(a -> Set.of(a.toArray(EMPTY_ARRAY)), List::copyOf);
 }

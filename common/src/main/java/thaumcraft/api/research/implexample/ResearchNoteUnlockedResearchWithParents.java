@@ -1,6 +1,7 @@
 package thaumcraft.api.research.implexample;
 
 import com.linearity.opentc4.OpenTC4;
+import lombok.Getter;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Range;
 import thaumcraft.api.research.ResearchItem;
@@ -9,10 +10,11 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+@Getter
 public abstract class ResearchNoteUnlockedResearchWithParents
         extends ResearchNoteUnlockedResearch
         implements IResearchParentsOwner {
-    List<ResearchItemResourceLocation> parents;
+    private final List<ResearchItemResourceLocation> parents;
     public ResearchNoteUnlockedResearchWithParents(
             ResearchItemResourceLocation key,
             @Range(from = 1, to = 3) int complexity,

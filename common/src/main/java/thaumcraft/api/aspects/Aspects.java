@@ -1,6 +1,7 @@
 package thaumcraft.api.aspects;
 
 import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
 import dev.architectury.registry.registries.RegistrySupplier;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
@@ -134,4 +135,13 @@ public class Aspects {
     public static Collection<CompoundAspect> getCompoundAspects() {
         return COMPOUND_ASPECTS.values();
     }
+
+
+    public static final Codec<Aspect> CODEC = AspectResourceLocation.CODEC.xmap(
+            ALL_ASPECTS::get,
+            Aspect::getAspectKey
+    );
+    private static final Aspect[] EMPTY_ARRAY = new Aspect[0];
+    public static final Codec<Set<Aspect>> ASPECT_SET_CODEC = CODEC.listOf()
+            .xmap(a -> Set.of(a.toArray(EMPTY_ARRAY)), List::copyOf);
 }

@@ -1,5 +1,6 @@
 package thaumcraft.api.research.implexample;
 
+import lombok.Getter;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
@@ -11,6 +12,7 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+@Getter
 public class AspectUnlockableResearchWithParents extends SimpleAspectUnlockedResearch
         implements IAspectUnlockableResearch, IResearchParentsOwner {
 
@@ -35,11 +37,6 @@ public class AspectUnlockableResearchWithParents extends SimpleAspectUnlockedRes
             }
         }
         return true;
-    }
-
-    @Override
-    public List<ResearchItemResourceLocation> getParents() {
-        return parents;
     }
 
     @Override

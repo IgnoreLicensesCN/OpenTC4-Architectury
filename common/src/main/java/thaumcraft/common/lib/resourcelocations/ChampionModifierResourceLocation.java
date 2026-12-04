@@ -10,6 +10,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+
 
 //only for research needs this.
 //store some string and tell both side "Oh we have something."
@@ -19,7 +22,7 @@ public class ChampionModifierResourceLocation extends VariedResourceLocation<Cha
     public static final ChampionModifierResourceLocation EMPTY = new ChampionModifierResourceLocation("", "");
     public static final VariedResourceLocationBuilder<ChampionModifier, ChampionModifierResourceLocation> BUILDER = ChampionModifierResourceLocation::of;
     public static final VariedResourceLocationParser<ChampionModifier, ChampionModifierResourceLocation> PARSER = ChampionModifierResourceLocation::of;
-
+    
     protected ChampionModifierResourceLocation(String string, String string2, @Nullable ResourceLocation.Dummy dummy) {
         super(string, string2, dummy);
     }
@@ -85,4 +88,19 @@ public class ChampionModifierResourceLocation extends VariedResourceLocation<Cha
     public static @NotNull("null -> empty") ChampionModifierResourceLocation ofExisting(ResourceLocation resLoc) {
         return ofExisting(resLoc.getNamespace(), resLoc.getPath());
     }
+    public static DataResult<ChampionModifierResourceLocation> readDataResult(String string) {
+        try {
+            return DataResult.success(ChampionModifierResourceLocation.of(string));
+        } catch (ResourceLocationException var2) {
+            return DataResult.error(() -> "Not a valid resource location: " + string + " " + var2.getMessage());
+        }
+    }
+    
+    public static final ChampionModifierResourceLocation[] EMPTY_ARRAY = new ChampionModifierResourceLocation[0];
+    public static final Codec<ChampionModifierResourceLocation> CODEC = Codec.STRING.comapFlatMap(
+    ChampionModifierResourceLocation::readDataResult,
+    ChampionModifierResourceLocation::toString).stable();
+    public static final Codec<Set<ChampionModifierResourceLocation>> RESOURCE_SET_CODEC =
+            ChampionModifierResourceLocation.CODEC.listOf()
+            .xmap(a -> Set.of(a.toArray(EMPTY_ARRAY)), List::copyOf);
 }

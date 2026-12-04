@@ -9,6 +9,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+
 //oh here we go again, another "any-string" resourceLocation
 //you can mark your scanned type with this
 //you may need some i-ma-gi-na-tion to use this.
@@ -17,7 +20,7 @@ public class ScannedTypeResourceLocation extends VariedResourceLocation<String, 
     public static final ScannedTypeResourceLocation EMPTY = new ScannedTypeResourceLocation("", "");
     public static final VariedResourceLocationBuilder<String, ScannedTypeResourceLocation> BUILDER = ScannedTypeResourceLocation::of;
     public static final VariedResourceLocationParser<String, ScannedTypeResourceLocation> PARSER = ScannedTypeResourceLocation::of;
-
+    
     protected ScannedTypeResourceLocation(String string, String string2, @Nullable ResourceLocation.Dummy dummy) {
         super(string, string2, dummy);
     }
@@ -83,4 +86,19 @@ public class ScannedTypeResourceLocation extends VariedResourceLocation<String, 
     public static @NotNull("null -> empty") ScannedTypeResourceLocation ofExisting(ResourceLocation resLoc) {
         return ofExisting(resLoc.getNamespace(), resLoc.getPath());
     }
+    public static DataResult<ScannedTypeResourceLocation> readDataResult(String string) {
+        try {
+            return DataResult.success(ScannedTypeResourceLocation.of(string));
+        } catch (ResourceLocationException var2) {
+            return DataResult.error(() -> "Not a valid resource location: " + string + " " + var2.getMessage());
+        }
+    }
+    
+    public static final ScannedTypeResourceLocation[] EMPTY_ARRAY = new ScannedTypeResourceLocation[0];
+    public static final Codec<ScannedTypeResourceLocation> CODEC = Codec.STRING.comapFlatMap(
+    ScannedTypeResourceLocation::readDataResult,
+    ScannedTypeResourceLocation::toString).stable();
+    public static final Codec<Set<ScannedTypeResourceLocation>> RESOURCE_SET_CODEC =
+            ScannedTypeResourceLocation.CODEC.listOf()
+            .xmap(a -> Set.of(a.toArray(EMPTY_ARRAY)), List::copyOf);
 }

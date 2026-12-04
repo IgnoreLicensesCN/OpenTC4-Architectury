@@ -1,5 +1,6 @@
 package thaumcraft.api.research.implexample;
 
+import lombok.Getter;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
@@ -8,6 +9,7 @@ import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IAspectUnlockableResearch;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
+@Getter
 public class SimpleAspectUnlockedResearch extends ResearchItem implements IAspectUnlockableResearch {
     private final AspectList<Aspect> aspects;
 

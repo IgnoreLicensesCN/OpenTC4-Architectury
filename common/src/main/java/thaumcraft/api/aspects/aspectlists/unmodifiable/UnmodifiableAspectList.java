@@ -1,6 +1,7 @@
 package thaumcraft.api.aspects.aspectlists.unmodifiable;
 
 import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
+import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
@@ -387,4 +388,15 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
 
+    public static final Codec<AspectList<Aspect>> CODEC = Codec.unboundedMap(
+            Aspects.CODEC,
+            Codec.INT
+    ).xmap(
+            a -> new UnmodifiableAspectList<>(new Object2IntLinkedOpenHashMap<>(a)),
+            u -> {
+                var result = new Object2IntLinkedOpenHashMap<Aspect>();
+                u.forEach(result::put);
+                return result;
+            }
+    );
 }
