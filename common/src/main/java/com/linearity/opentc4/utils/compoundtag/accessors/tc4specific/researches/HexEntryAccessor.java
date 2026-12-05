@@ -34,4 +34,10 @@ public class HexEntryAccessor extends CompoundTagAccessor<HexEntry> {
         return aspectResLocAccessorInternal.compoundTagHasKey(tag)
                 && hexTypeAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        aspectResLocAccessorInternal.removeFromCompoundTag(tag);
+        hexTypeAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

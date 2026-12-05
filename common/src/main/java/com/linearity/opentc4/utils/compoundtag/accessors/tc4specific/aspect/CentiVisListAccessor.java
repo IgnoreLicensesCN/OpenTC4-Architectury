@@ -1,6 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
@@ -55,6 +55,11 @@ public class CentiVisListAccessor extends CompoundTagAccessor<CentiVisList<Aspec
             listTag.add(compound);
         });
         listTagAccessorInternal.writeToCompoundTag(tag, listTag);
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
     }
 
     @Override

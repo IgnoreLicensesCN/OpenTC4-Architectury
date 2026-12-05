@@ -35,4 +35,9 @@ public class ModifiableConcurrentSetTagAccessor<T> extends CompoundTagAccessor<S
     public boolean compoundTagHasKey(CompoundTag tag) {
         return accessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        accessorInternal.removeFromCompoundTag(tag);
+    }
 }

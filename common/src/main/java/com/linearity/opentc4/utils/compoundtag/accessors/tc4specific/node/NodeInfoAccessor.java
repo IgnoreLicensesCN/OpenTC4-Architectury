@@ -1,6 +1,7 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.node;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.CompoundTagAccessorImpl;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.ResourceLocationTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.ModifiableAspectListAccessor;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +13,7 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
     private final NodeModifierAccessor nodeModifierAccessor;
     private final ModifiableAspectListAccessor nodeAspectsAccessor;
     private final ModifiableAspectListAccessor nodeAspectsBaseAccessor;
+    private final CompoundTagAccessorImpl wrappedAccessor;
 
     public NodeInfoAccessor(String tagKey) {
         super(tagKey);
@@ -20,10 +22,12 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
         this.nodeModifierAccessor = new NodeModifierAccessor(tagKey + "_modifier");
         this.nodeAspectsAccessor = new ModifiableAspectListAccessor(tagKey + "_aspects");
         this.nodeAspectsBaseAccessor = new ModifiableAspectListAccessor(tagKey + "_aspects_base");
+        this.wrappedAccessor = new CompoundTagAccessorImpl(tagKey + "_wrapped");
     }
 
     @Override
     public NodeInfo readFromCompoundTag(CompoundTag tag) {
+        tag = wrappedAccessor.readFromCompoundTag(tag);
         return new NodeInfo(
                 nodeIdAccessor.readFromCompoundTag(tag),
                 nodeTypeAccessor.readFromCompoundTag(tag),
@@ -35,21 +39,22 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
 
     @Override
     public void writeToCompoundTag(CompoundTag tag, NodeInfo value) {
-        nodeIdAccessor.writeToCompoundTag(tag, value.nodeId);
-        nodeTypeAccessor.writeToCompoundTag(tag, value.nodeType);
-        nodeModifierAccessor.writeToCompoundTag(tag, value.nodeModifier);
-        nodeAspectsAccessor.writeToCompoundTag(tag, value.nodeAspects);
-        nodeAspectsBaseAccessor.writeToCompoundTag(tag, value.nodeAspectsBase);
+        var innerTag = new CompoundTag();
+        nodeIdAccessor.writeToCompoundTag(innerTag, value.nodeId);
+        nodeTypeAccessor.writeToCompoundTag(innerTag, value.nodeType);
+        nodeModifierAccessor.writeToCompoundTag(innerTag, value.nodeModifier);
+        nodeAspectsAccessor.writeToCompoundTag(innerTag, value.nodeAspects);
+        nodeAspectsBaseAccessor.writeToCompoundTag(innerTag, value.nodeAspectsBase);
+        wrappedAccessor.writeToCompoundTag(tag,innerTag);
     }
 
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
-        return
-                nodeIdAccessor.compoundTagHasKey(tag)
-                        && nodeTypeAccessor.compoundTagHasKey(tag)
-                        && nodeModifierAccessor.compoundTagHasKey(tag)
-                        && nodeAspectsAccessor.compoundTagHasKey(tag)
-                        && nodeAspectsBaseAccessor.compoundTagHasKey(tag);
+        return wrappedAccessor.compoundTagHasKey(tag);
+    }
 
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        wrappedAccessor.removeFromCompoundTag(tag);
     }
 }

@@ -1,7 +1,8 @@
-package com.linearity.opentc4.utils.compoundtag.accessors;
+package com.linearity.opentc4.utils.compoundtag.accessors.utility;
 
 import com.linearity.annotations.ModifiableCopy;
 import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
+import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 
 //2026/10/18:if you want to access my tags,use this.I will cache some objects and save life with this.
@@ -29,6 +30,12 @@ public abstract class CacheableCompoundTagAccessor<T> extends CompoundTagAccesso
         @Override
         public boolean compoundTagHasKey(CompoundTag tag) {
             return accessorWrapped.compoundTagHasKey(tag);
+        }
+
+        @Override
+        public void removeFromCompoundTag(CompoundTag tag) {
+            accessorWrapped.removeFromCompoundTag(tag);
+            super.removeFromCompoundTag(tag);
         }
     }
     public static abstract class WrappedAndCopyForReturn<T,AccessorClass extends CompoundTagAccessor<T>> extends Wrapped<T,AccessorClass> {
@@ -76,5 +83,14 @@ public abstract class CacheableCompoundTagAccessor<T> extends CompoundTagAccesso
 
         cacheableTag.opentc4$setTagCache(this,result);
         return result;
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        removeCache((IAccessorCacheableTag) tag);
+    }
+
+    protected void removeCache(IAccessorCacheableTag tag) {
+        tag.opentc4$removeTagCache(this);
     }
 }

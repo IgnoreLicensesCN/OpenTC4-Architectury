@@ -28,4 +28,10 @@ public class SimplePairAccessor<A,B> extends CompoundTagAccessor<SimplePair<A,B>
     public boolean compoundTagHasKey(CompoundTag tag) {
         return aAccessor.compoundTagHasKey(tag) && bAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        aAccessor.removeFromCompoundTag(tag);
+        bAccessor.removeFromCompoundTag(tag);
+    }
 }

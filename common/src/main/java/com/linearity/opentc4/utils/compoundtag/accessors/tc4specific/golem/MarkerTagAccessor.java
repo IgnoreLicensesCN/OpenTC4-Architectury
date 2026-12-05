@@ -51,4 +51,9 @@ public class MarkerTagAccessor extends CompoundTagAccessor<Marker> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return wrappedAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        wrappedAccessor.removeFromCompoundTag(tag);
+    }
 }

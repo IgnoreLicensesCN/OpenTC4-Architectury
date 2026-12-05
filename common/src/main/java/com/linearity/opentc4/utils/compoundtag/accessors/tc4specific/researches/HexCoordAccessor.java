@@ -32,4 +32,10 @@ public class HexCoordAccessor extends CompoundTagAccessor<HexCoord> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return qAccessorInternal.compoundTagHasKey(tag) && rAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        qAccessorInternal.removeFromCompoundTag(tag);
+        rAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

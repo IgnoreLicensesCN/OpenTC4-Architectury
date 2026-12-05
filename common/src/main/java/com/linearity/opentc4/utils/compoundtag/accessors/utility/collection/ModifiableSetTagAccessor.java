@@ -36,4 +36,9 @@ public class ModifiableSetTagAccessor<T> extends CompoundTagAccessor<Set<T>> {
     public void readFromCompoundTagInto(CompoundTag tag, Set<T> intoSet) {
         accessorInternal.readFromCompoundTagInto(tag,intoSet);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        accessorInternal.removeFromCompoundTag(tag);
+    }
 }

@@ -65,4 +65,9 @@ public class Object2IntLinkedOpenHashMapAccessor<K> extends CompoundTagAccessor<
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

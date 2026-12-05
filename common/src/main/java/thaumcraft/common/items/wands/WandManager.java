@@ -645,55 +645,55 @@ public class WandManager implements IWandTriggerManager {
         return false;
     }
 
-    public static void toggleMisc(ItemStack itemstack, Level world, Player player) {
-        if (itemstack.getItem() instanceof WandCastingItem) {
-            WandCastingItem wand = (WandCastingItem) itemstack.getItem();
-            if (wand.getFocus(itemstack) != null && wand.getFocus(itemstack) instanceof IArchitectDisplayItem && wand.getFocus(itemstack).isUpgradedWith(wand.getFocusItem(itemstack), ThaumcraftFocusUpgradeTypes.ARCHITECT)) {
-                int dim = getAreaDim(itemstack);
-                IArchitectDisplayItem fa = (IArchitectDisplayItem) wand.getFocus(itemstack);
-                if (player.isSneaking()) {
-                    ++dim;
-                    if (dim > (wand.getFocusItem(itemstack).getItem() instanceof ItemFocusTrade ? 2 : 3)) {
-                        dim = 0;
-                    }
-
-                    setAreaDim(itemstack, dim);
-                } else {
-                    int areax = getAreaX(itemstack);
-                    int areay = getAreaY(itemstack);
-                    int areaz = getAreaZ(itemstack);
-                    if (dim == 0) {
-                        ++areax;
-                        ++areaz;
-                        ++areay;
-                    } else if (dim == 1) {
-                        ++areax;
-                    } else if (dim == 2) {
-                        ++areaz;
-                    } else if (dim == 3) {
-                        ++areay;
-                    }
-
-                    if (areax > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
-                        areax = 0;
-                    }
-
-                    if (areaz > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
-                        areaz = 0;
-                    }
-
-                    if (areay > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
-                        areay = 0;
-                    }
-
-                    setAreaX(itemstack, areax);
-                    setAreaY(itemstack, areay);
-                    setAreaZ(itemstack, areaz);
-                }
-            }
-
-        }
-    }
+//    public static void toggleMisc(ItemStack itemstack, Level world, Player player) {
+//        if (itemstack.getItem() instanceof WandCastingItem) {
+//            WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//            if (wand.getFocus(itemstack) != null && wand.getFocus(itemstack) instanceof IArchitectDisplayItem && wand.getFocus(itemstack).isUpgradedWith(wand.getFocusItem(itemstack), ThaumcraftFocusUpgradeTypes.ARCHITECT)) {
+//                int dim = getAreaDim(itemstack);
+//                IArchitectDisplayItem fa = (IArchitectDisplayItem) wand.getFocus(itemstack);
+//                if (player.isSneaking()) {
+//                    ++dim;
+//                    if (dim > (wand.getFocusItem(itemstack).getItem() instanceof ItemFocusTrade ? 2 : 3)) {
+//                        dim = 0;
+//                    }
+//
+//                    setAreaDim(itemstack, dim);
+//                } else {
+//                    int areax = getAreaX(itemstack);
+//                    int areay = getAreaY(itemstack);
+//                    int areaz = getAreaZ(itemstack);
+//                    if (dim == 0) {
+//                        ++areax;
+//                        ++areaz;
+//                        ++areay;
+//                    } else if (dim == 1) {
+//                        ++areax;
+//                    } else if (dim == 2) {
+//                        ++areaz;
+//                    } else if (dim == 3) {
+//                        ++areay;
+//                    }
+//
+//                    if (areax > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
+//                        areax = 0;
+//                    }
+//
+//                    if (areaz > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
+//                        areaz = 0;
+//                    }
+//
+//                    if (areay > wand.getFocus(itemstack).getMaxAreaSize(wand.getFocusItem(itemstack))) {
+//                        areay = 0;
+//                    }
+//
+//                    setAreaX(itemstack, areax);
+//                    setAreaY(itemstack, areay);
+//                    setAreaZ(itemstack, areaz);
+//                }
+//            }
+//
+//        }
+//    }
 
     public static int getAreaDim(ItemStack stack) {
         return stack.hasTagCompound() && stack.stackTagCompound.hasKey("aread") ? stack.stackTagCompound.getInteger("aread") : 0;

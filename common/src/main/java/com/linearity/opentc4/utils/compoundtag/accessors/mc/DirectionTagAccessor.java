@@ -1,6 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.mc;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ByteTagAccessor;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -30,5 +30,10 @@ public class DirectionTagAccessor extends CacheableCompoundTagAccessor<Direction
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return byteTagAccessor.compoundTagHasKey(tag);
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        byteTagAccessor.removeFromCompoundTag(tag);
     }
 }

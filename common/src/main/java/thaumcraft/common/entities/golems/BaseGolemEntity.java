@@ -89,16 +89,16 @@ public abstract class BaseGolemEntity
         InteractionOverrideMob,
         ILuckOwnerEntity,
         FishingHookOwner {
-    public static final UUID SPEED_MODOFIER_UUID = UUID.fromString("6b9a6842-f707-498a-8a58-f0c2fa3d88f4");
+    public static final UUID SPEED_MODIFIER_UUID = UUID.fromString("6b9a6842-f707-498a-8a58-f0c2fa3d88f4");
 
     public AttributeModifier getSpeedModifierAttribute() {
-        return new AttributeModifier(SPEED_MODOFIER_UUID,
+        return new AttributeModifier(SPEED_MODIFIER_UUID,
                 "golem speed modifier", abilitiesData.speedMultiplier, AttributeModifier.Operation.MULTIPLY_TOTAL
         );
     }
 
     public AttributeModifier getFreezingSpeedModifierAttribute() {
-        return new AttributeModifier(SPEED_MODOFIER_UUID,
+        return new AttributeModifier(SPEED_MODIFIER_UUID,
                 "golem speed modifier", 0, AttributeModifier.Operation.MULTIPLY_TOTAL
         );
     }
@@ -106,7 +106,7 @@ public abstract class BaseGolemEntity
     public void resetSpeedModifier() {
         var attrInstance = getAttribute(Attributes.MOVEMENT_SPEED);
         if (attrInstance != null) {
-            attrInstance.removeModifier(SPEED_MODOFIER_UUID);
+            attrInstance.removeModifier(SPEED_MODIFIER_UUID);
             attrInstance.addPermanentModifier(getSpeedModifierAttribute());
         }
     }
@@ -114,7 +114,7 @@ public abstract class BaseGolemEntity
     public void freezeSpeedModifier() {
         var attrInstance = getAttribute(Attributes.MOVEMENT_SPEED);
         if (attrInstance != null) {
-            attrInstance.removeModifier(SPEED_MODOFIER_UUID);
+            attrInstance.removeModifier(SPEED_MODIFIER_UUID);
             attrInstance.addPermanentModifier(getFreezingSpeedModifierAttribute());
         }
     }

@@ -51,4 +51,9 @@ public class ModifiableMapAccessor<K,V> extends CompoundTagAccessor<Map<K,V>> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

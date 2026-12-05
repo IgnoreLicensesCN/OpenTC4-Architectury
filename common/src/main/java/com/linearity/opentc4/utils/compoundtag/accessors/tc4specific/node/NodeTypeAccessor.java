@@ -27,4 +27,9 @@ public class NodeTypeAccessor extends CompoundTagAccessor<NodeType> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return resAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        resAccessor.removeFromCompoundTag(tag);
+    }
 }

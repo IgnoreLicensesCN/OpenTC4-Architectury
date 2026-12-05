@@ -63,4 +63,9 @@ public class ModifiableListAccessor<T> extends CompoundTagAccessor<List<T>> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listAccessor.removeFromCompoundTag(tag);
+    }
 }

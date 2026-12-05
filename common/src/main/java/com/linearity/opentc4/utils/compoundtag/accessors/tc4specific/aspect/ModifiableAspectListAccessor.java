@@ -1,6 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
@@ -9,9 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
 public class ModifiableAspectListAccessor extends CompoundTagAccessor<AspectList<Aspect>> {
     protected final ListTagAccessor listTagAccessorInternal;
@@ -83,5 +81,10 @@ public class ModifiableAspectListAccessor extends CompoundTagAccessor<AspectList
         public void readFromCompoundTagInto(CompoundTag tag, AspectList<Aspect> into) {
             accessorWrapped.readFromCompoundTagInto(tag,into);
         }
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
     }
 }

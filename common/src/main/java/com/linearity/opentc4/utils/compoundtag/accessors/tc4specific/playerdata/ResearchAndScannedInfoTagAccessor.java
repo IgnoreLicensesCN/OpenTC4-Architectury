@@ -71,4 +71,9 @@ public class ResearchAndScannedInfoTagAccessor extends CompoundTagAccessor<Resea
     public boolean compoundTagHasKey(CompoundTag tag) {
         return wrappedTagAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        wrappedTagAccessor.removeFromCompoundTag(tag);
+    }
 }

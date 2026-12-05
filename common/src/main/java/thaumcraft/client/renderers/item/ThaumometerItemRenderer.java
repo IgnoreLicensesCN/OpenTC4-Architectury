@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.architectury.platform.Platform;
+import dev.architectury.utils.Env;
 import net.fabricmc.api.EnvType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -32,7 +33,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
     @Override
     public boolean render(/*ItemStack stack, ItemDisplayContext context, boolean bl, PoseStack poseStack,
                        MultiBufferSource bufferSource, int light, int overlay, BakedModel bakedModel*/Context context) {
-        if (Platform.getEnv() != EnvType.CLIENT) {
+        if (Platform.getEnvironment() != Env.CLIENT) {
             return false;
         }
         var stack = context.itemStack;

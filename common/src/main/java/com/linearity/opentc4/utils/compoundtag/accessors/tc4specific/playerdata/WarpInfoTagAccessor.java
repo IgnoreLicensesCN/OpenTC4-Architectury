@@ -41,4 +41,9 @@ public class WarpInfoTagAccessor extends CompoundTagAccessor<WarpInfo> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return wrapTagAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        wrapTagAccessor.removeFromCompoundTag(tag);
+    }
 }

@@ -1,7 +1,7 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.utility.collection;
 
 import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
-import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
@@ -68,5 +68,10 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
     }
 }

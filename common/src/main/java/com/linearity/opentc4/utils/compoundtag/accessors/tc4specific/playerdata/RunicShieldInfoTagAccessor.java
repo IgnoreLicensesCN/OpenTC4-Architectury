@@ -29,7 +29,7 @@ public class RunicShieldInfoTagAccessor extends CompoundTagAccessor<RunicShieldI
         });
     }
 
-    private final CompoundTagAccessorImpl warpTagAccessor = new CompoundTagAccessorImpl(tagKey);
+    private final CompoundTagAccessorImpl wrapTagAccessor = new CompoundTagAccessorImpl(tagKey);
     private final IntTagAccessor rechargeDelayAccessor = new IntTagAccessor(tagKey + "_recharge_delay");
     private final Object2IntLinkedOpenHashMapAccessor<RunicShieldTypeResourceLocation> shieldChargedAccessor
             = new Object2IntLinkedOpenHashMapAccessor<>(
@@ -57,7 +57,7 @@ public class RunicShieldInfoTagAccessor extends CompoundTagAccessor<RunicShieldI
 
     @Override
     public RunicShieldInfo readFromCompoundTag(CompoundTag tag) {
-        tag = warpTagAccessor.readFromCompoundTag(tag);
+        tag = wrapTagAccessor.readFromCompoundTag(tag);
         RunicShieldInfo result = new RunicShieldInfo();
         result.rechargeDelay = rechargeDelayAccessor.readIntFromCompoundTag(tag);
         {
@@ -115,11 +115,16 @@ public class RunicShieldInfoTagAccessor extends CompoundTagAccessor<RunicShieldI
             );
             additionalInfoAccessor.writeToCompoundTag(tag,additionalToWrite);
         }
-        warpTagAccessor.writeToCompoundTag(tagOuter,tag);
+        wrapTagAccessor.writeToCompoundTag(tagOuter,tag);
     }
 
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
-        return warpTagAccessor.compoundTagHasKey(tag);
+        return wrapTagAccessor.compoundTagHasKey(tag);
+    }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        wrapTagAccessor.removeFromCompoundTag(tag);
     }
 }

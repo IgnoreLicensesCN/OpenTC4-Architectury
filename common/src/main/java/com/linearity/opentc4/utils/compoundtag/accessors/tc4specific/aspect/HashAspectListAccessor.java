@@ -51,4 +51,9 @@ public class HashAspectListAccessor extends CompoundTagAccessor<AspectList<Aspec
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listTagAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

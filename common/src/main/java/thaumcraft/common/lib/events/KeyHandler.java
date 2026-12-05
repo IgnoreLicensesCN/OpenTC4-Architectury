@@ -111,7 +111,7 @@ public class KeyHandler {
                   Player player = mc.player;
                   if (player != null && !this.keyPressedG) {
                      lastPressG = System.currentTimeMillis();
-                     new PacketItemKeyC2S(player.level().dimension(),1,player.getMainHandItem().isEmpty()?0:1).sendToServer();
+//                     new PacketItemKeyC2S(player.level().dimension(),1,player.getMainHandItem().isEmpty()?0:1).sendToServer();
 //                     PacketHandler.INSTANCE.sendToServer(new PacketItemKeyToServer(player, 1));
                   }
 

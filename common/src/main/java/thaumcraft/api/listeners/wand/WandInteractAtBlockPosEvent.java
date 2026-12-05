@@ -178,15 +178,14 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                                     wandUser,
                                     cost,
                                     true,
-                                    ThaumcraftWandConsumptionTypes.CONSUMPTION_MULTIBLOCK_CONSTRUCT,!level.isClientSide
+                                    ThaumcraftWandConsumptionTypes.CONSUMPTION_MULTIBLOCK_CONSTRUCT,
+                                    !level.isClientSide
             )) {
-                if (!level.isClientSide
-                ){
+                if (!level.isClientSide){
                     multipartPlacer.place(level, pos, matchResult);
                 }
                 return true;
             }
-
             return false;
         }
 

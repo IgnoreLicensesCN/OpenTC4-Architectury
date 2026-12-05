@@ -10,6 +10,7 @@ import java.util.Map;
 public interface IAccessorCacheableTag {
     <T> @Nullable T opentc4$getTagCache(CompoundTagAccessor<T> accessor);
     <T> void opentc4$setTagCache(CompoundTagAccessor<T> accessor, T value);
+    <T> void opentc4$removeTagCache(CompoundTagAccessor<T> accessor);
 
     @ApiStatus.Internal
     Map<String,Object> opentc4$getAccessorCachedObjects();

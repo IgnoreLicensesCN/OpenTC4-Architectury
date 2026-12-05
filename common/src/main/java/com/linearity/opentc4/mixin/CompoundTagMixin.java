@@ -36,6 +36,12 @@ public class CompoundTagMixin implements IAccessorCacheableTag {
         opentc4$accessorCachedObjects.put(accessor.tagKey, value);
     }
 
+    @Override
+    public <T> void opentc4$removeTagCache(CompoundTagAccessor<T> accessor) {
+        opentc4$checkAccessorWhenDebug(accessor);
+        opentc4$accessorCachedObjects.remove(accessor.tagKey);
+    }
+
     @ModifyReturnValue(
             method = "copy()Lnet/minecraft/nbt/CompoundTag;",
             at = @At("RETURN")

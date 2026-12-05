@@ -27,4 +27,9 @@ public class HexTypeAccessor extends CompoundTagAccessor<HexType> {
     public boolean compoundTagHasKey(CompoundTag tag) {
         return intTypeAccessorInternal.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        intTypeAccessorInternal.removeFromCompoundTag(tag);
+    }
 }

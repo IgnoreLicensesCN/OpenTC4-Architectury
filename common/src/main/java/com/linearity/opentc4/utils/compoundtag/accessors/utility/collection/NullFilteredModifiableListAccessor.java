@@ -64,4 +64,9 @@ public class NullFilteredModifiableListAccessor<T> extends CompoundTagAccessor<L
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listAccessor.compoundTagHasKey(tag);
     }
+
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        listAccessor.removeFromCompoundTag(tag);
+    }
 }

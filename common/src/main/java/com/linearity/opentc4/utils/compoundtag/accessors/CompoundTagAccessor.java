@@ -1,6 +1,8 @@
 package com.linearity.opentc4.utils.compoundtag.accessors;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.InstanceConversionAccessor;
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.*;
@@ -13,8 +15,10 @@ public abstract class CompoundTagAccessor<T> {
     public static final Map<String,Throwable> TEST_ONLY_COMPOUND_TAG_TRACER = new HashMap<>();
     public static List<Class<?>> AVOID_CHECKING_CLASSES = new ArrayList<>();
     static {
-        AVOID_CHECKING_CLASSES.add(
-                CacheableCompoundTagAccessor.Wrapped.class
+        AVOID_CHECKING_CLASSES.addAll(List.of(
+                CacheableCompoundTagAccessor.Wrapped.class,
+                InstanceConversionAccessor.class
+                )
         );
     }
     protected CompoundTagAccessor(String tagKey) {
@@ -39,6 +43,10 @@ public abstract class CompoundTagAccessor<T> {
     public abstract T readFromCompoundTag(CompoundTag tag);
 
     public abstract void writeToCompoundTag(CompoundTag tag, T value);
+
+    public void removeFromCompoundTag(CompoundTag tag){
+        tag.remove(tagKey);
+    };
 
     //true when tag(arg of this method) contains tagKey
     public abstract boolean compoundTagHasKey(CompoundTag tag);

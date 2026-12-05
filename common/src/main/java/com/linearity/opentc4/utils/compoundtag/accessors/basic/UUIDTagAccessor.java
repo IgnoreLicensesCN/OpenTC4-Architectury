@@ -27,6 +27,12 @@ public class UUIDTagAccessor extends CompoundTagAccessor<UUID> {
     }
 
     @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        mostPart.removeFromCompoundTag(tag);
+        leastPart.removeFromCompoundTag(tag);
+    }
+
+    @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return mostPart.compoundTagHasKey(tag) && leastPart.compoundTagHasKey(tag);
     }

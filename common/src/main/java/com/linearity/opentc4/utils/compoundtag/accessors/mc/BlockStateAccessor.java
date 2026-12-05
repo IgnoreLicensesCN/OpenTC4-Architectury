@@ -43,6 +43,11 @@ public class BlockStateAccessor extends CompoundTagAccessor<BlockState> {
     }
 
     @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        accessor.removeFromCompoundTag(tag);
+    }
+
+    @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return tag.contains(tagKey);
     }

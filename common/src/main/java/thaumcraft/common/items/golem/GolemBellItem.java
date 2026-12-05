@@ -1,6 +1,5 @@
 package thaumcraft.common.items.golem;
 
-import com.linearity.opentc4.Consts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -9,14 +8,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.client.lib.UtilsFX;
+import thaumcraft.client.lib.UtilsFXMigrated;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.entities.golems.IItemStackCollapsibleGolem;
@@ -57,6 +58,18 @@ public class GolemBellItem extends Item {
     }
 
     @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+        if (player.isShiftKeyDown()) {
+            var stack = player.getItemInHand(interactionHand);
+            var tag = stack.getTag();
+            if (tag != null) {
+                MARKERS.removeFromCompoundTag(tag);
+            }
+        }
+        return super.use(level, player, interactionHand);
+    }
+
+    @Override
     public @NotNull InteractionResult useOn(UseOnContext useOnContext) {
         var usingStack = useOnContext.getItemInHand();
         var stackTag = usingStack.getOrCreateTag();
@@ -84,7 +97,7 @@ public class GolemBellItem extends Item {
                             }
                             if (level.isClientSide()){
                                 if (newColor != INVALID_MARKER_COLOR){
-                                    player.sendSystemMessage(Component.translatable("tc.markerchange", UtilsFX.colorNames[newColor-1]));
+                                    player.sendSystemMessage(Component.translatable("tc.markerchange", UtilsFXMigrated.colorNames[newColor-1]));
                                 }else {
                                     player.sendSystemMessage(Component.translatable("tc.markerchangeany"));
                                 }

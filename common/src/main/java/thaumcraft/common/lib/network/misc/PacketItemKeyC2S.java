@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.common.entities.golems.ItemGolemBell;
+import thaumcraft.common.items.golem.GolemBellItem;
 import thaumcraft.common.items.wands.WandManager;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 
@@ -63,17 +64,11 @@ public class PacketItemKeyC2S extends BaseC2SMessage {
         ItemStack stack = player.getItemInHand(interactionHand);
         if (stack.isEmpty()) return;
 
-        // key == 0 : Golem Bell 重置标记
-        if (key == 0 && stack.getItem() instanceof ItemGolemBell) {
-            ItemGolemBell.resetMarkers(stack, level, player);
-            return;
-        }
-
         // key == 1 : Wand 切换模式
-        if (key == 1 && stack.getItem() instanceof WandCastingItem) {
-            WandManager.toggleMisc(stack, level, player);
-            return;
-        }
+//        if (key == 1 && stack.getItem() instanceof WandCastingItem) {
+//            WandManager.toggleMisc(stack, level, player);
+//            return;
+//        }
 
 //        // key == 1 : 元素铲切换朝向
 //        if (key == 1 && stack.getItem() instanceof ElementalShovelItem shovel) {
