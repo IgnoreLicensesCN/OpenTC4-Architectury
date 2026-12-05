@@ -1,6 +1,9 @@
 package com.linearity.opentc4.recipeclean.blockmatch;
 
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.material.Fluids;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 
@@ -9,6 +12,11 @@ public class BlockMatcherPresents {
     public static final SimpleBlockMatcher OBSIDIAN_MATCHER = SimpleBlockMatcher.of(Blocks.OBSIDIAN);
     public static final SimpleBlockMatcher NETHER_BRICKS_MATCHER = SimpleBlockMatcher.of(Blocks.NETHER_BRICKS);
     public static final SimpleBlockMatcher IRON_BARS_MATCHER = SimpleBlockMatcher.of(Blocks.IRON_BARS);
+    public static final IBlockMatcher WOOD_HALF_BRICK_MATCHER = (atLevel, state, pos)
+            -> state.is(BlockTags.WOODEN_SLABS)
+            && state.hasProperty(SlabBlock.TYPE)
+            && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+    public static final TagBlockMatcher GLASS_BLOCK_MATCHER = TagBlockMatcher.of(ThaumcraftBlocks.Tags.GLASS_BLOCKS);
     public static final SimpleFluidMatcher LAVA_SOURCE_MATCHER = new SimpleFluidMatcher(Fluids.LAVA, true);
 
     public static final SimpleBlockMatcher ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER = SimpleBlockMatcher.of(

@@ -198,51 +198,51 @@ public class WandManager implements IWandTriggerManager {
         return false;
     }
 
-    public static boolean createThaumatorium(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
-        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
-        if (world.getBlock(x, y + 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y + 1, z) != 9 || world.getBlock(x, y - 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 1, z) != 0) {
-            if (world.getBlock(x, y - 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 1, z) != 9 || world.getBlock(x, y - 2, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 2, z) != 0) {
-                return false;
-            }
+//    public static boolean createThaumatorium(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
+//        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//        if (world.getBlock(x, y + 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y + 1, z) != 9 || world.getBlock(x, y - 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 1, z) != 0) {
+//            if (world.getBlock(x, y - 1, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 1, z) != 9 || world.getBlock(x, y - 2, z) != ConfigBlocks.blockMetalDevice || world.getBlockMetadata(x, y - 2, z) != 0) {
+//                return false;
+//            }
+//
+//            --y;
+//        }
+//
+//        if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>())
+//                .addAll(Aspects.FIRE, 15).addAll(Aspects.ORDER, 30).addAll(
+//                Aspects.WATER, 30), true) && Platform.getEnvironment() != Env.CLIENT) {
+//            world.setBlock(x, y, z, ConfigBlocks.blockMetalDevice, 10, 0);
+//            world.setBlock(x, y + 1, z, ConfigBlocks.blockMetalDevice, 11, 0);
+//            TileEntity tile = world.getTileEntity(x, y, z);
+//            if (tile instanceof TileThaumatorium) {
+//                ((TileThaumatorium) tile).facing = Direction.getOrientation(side);
+//            }
+//
+//            world.markBlockForUpdate(x, y, z);
+//            world.markBlockForUpdate(x, y + 1, z);
+//            world.notifyBlockChange(x, y, z, ConfigBlocks.blockMetalDevice);
+//            world.notifyBlockChange(x, y + 1, z, ConfigBlocks.blockMetalDevice);
+//            PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
+//            PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y + 1, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
+//            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//            return true;
+//        }
+//        else {
+//            return false;
+//        }
+//    }
 
-            --y;
-        }
-
-        if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>())
-                .addAll(Aspects.FIRE, 15).addAll(Aspects.ORDER, 30).addAll(
-                Aspects.WATER, 30), true) && Platform.getEnvironment() != Env.CLIENT) {
-            world.setBlock(x, y, z, ConfigBlocks.blockMetalDevice, 10, 0);
-            world.setBlock(x, y + 1, z, ConfigBlocks.blockMetalDevice, 11, 0);
-            TileEntity tile = world.getTileEntity(x, y, z);
-            if (tile instanceof TileThaumatorium) {
-                ((TileThaumatorium) tile).facing = Direction.getOrientation(side);
-            }
-
-            world.markBlockForUpdate(x, y, z);
-            world.markBlockForUpdate(x, y + 1, z);
-            world.notifyBlockChange(x, y, z, ConfigBlocks.blockMetalDevice);
-            world.notifyBlockChange(x, y + 1, z, ConfigBlocks.blockMetalDevice);
-            PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
-            PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y + 1, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
-            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-            return true;
-        }
-        else {
-            return false;
-        }
-    }
-
-    static boolean containsMatch(boolean strict, List<ItemStack> inputs, ItemStack... targets) {
-        for (ItemStack input : inputs) {
-            for (ItemStack target : targets) {
-                if (OreDictionary.itemMatches(input, target, strict)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
+//    static boolean containsMatch(boolean strict, List<ItemStack> inputs, ItemStack... targets) {
+//        for (ItemStack input : inputs) {
+//            for (ItemStack target : targets) {
+//                if (OreDictionary.itemMatches(input, target, strict)) {
+//                    return true;
+//                }
+//            }
+//        }
+//
+//        return false;
+//    }
 
     public static boolean fitNodeJar(World world, int x, int y, int z) {
         int[][][] blueprint = new int[][][]{{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 3, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}};

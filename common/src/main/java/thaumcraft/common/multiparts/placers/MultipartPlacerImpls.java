@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -16,9 +17,12 @@ import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.Adv
 import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceUpperFenceBlock;
 import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.AbstractInfernalFurnaceComponent;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
+import thaumcraft.common.multiparts.MultipartMatchInfo;
+import thaumcraft.common.tiles.crafted.jars.NodeJarBlockEntity;
+import thaumcraft.common.tiles.node.NodeBlockEntity;
 
-import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.THAUMATORIUM_BOTTOM;
-import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.THAUMATORIUM_TOP;
+import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.*;
 import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceCornerBlock.*;
 import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceEdgeXAxisBlock.*;
 import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceEdgeYAxisBlock.*;
@@ -27,6 +31,7 @@ import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.Infern
 import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.InfusionAltarPlacerImpls.getPillarPlacerDown;
 import static com.linearity.opentc4.ComplexHorizontalDirection.*;
 import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.InfusionAltarPlacerImpls.getPillarPlacerUp;
+import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.NodeJarPlacerImpls.*;
 
 public class MultipartPlacerImpls {
     public static class InfernalFurnaceBlockPlacerImpls {
@@ -195,7 +200,18 @@ public class MultipartPlacerImpls {
             });
         }
     }
-
+    public static class NodeJarPlacerImpls {
+        public static final IBlockPlacer AIR_PLACER = (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> placeAtLevel.setBlock(placeAtWorldPos, Blocks.AIR.defaultBlockState(), UPDATE_CLIENTS);
+        public static final IBlockPlacer NODE_TO_JAR_PLACER = (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> {
+            if (getExistingBlockEntity(placeAtLevel,placeAtWorldPos) instanceof NodeBlockEntity nodeBlockEntity){
+                var nodeInfo = nodeBlockEntity.getNodeInfo();
+                setBlockAndSparkle(placeAtLevel,placeAtWorldPos,NODE_JAR().defaultBlockState());
+                if (getExistingBlockEntity(placeAtLevel,placeAtWorldPos) instanceof NodeJarBlockEntity nodeJarBlockEntity){
+                    nodeJarBlockEntity.nodeInfo = nodeInfo;
+                }
+            }
+        };
+    }
     public static void setBlockAndSparkle(Level level, BlockPos pos, BlockState state) {
         if (level instanceof ServerLevel serverLevel){
             new PacketFXBlockSparkleS2C(pos, -9999).sendToAllAround(serverLevel, pos,32*32);
@@ -234,6 +250,32 @@ public class MultipartPlacerImpls {
                             {null,null,null,},
                     }
             },
-            new BlockPos(2,1,1)
+            new BlockPos(1,2,1)
+    );
+    public static final IMultipartPlacer NODE_JAR_PLACER = new SimpleMultipartPlacer(
+            new IBlockPlacer[][][]{
+
+                    {
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER, AIR_PLACER,},
+                    },
+                    {
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,NODE_TO_JAR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER, AIR_PLACER,},
+                    },
+                    {
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER, AIR_PLACER,},
+                    },
+                    {
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER,AIR_PLACER,},
+                            {AIR_PLACER,AIR_PLACER, AIR_PLACER,},
+                    },
+            },
+            new BlockPos(1,2,1)
     );
 }

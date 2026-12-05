@@ -91,6 +91,12 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 return createInfusionAltar(level, wand, wandUser, pos, side);
             }
         }),
+        CREATE_NODE_JAR(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+            @Override
+            public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+                return createNodeJar(level, wand, wandUser, pos, side);
+            }
+        }),
         ;
         private static int WEIGHT = 0;
         public final WandInteractAtBlockPosEvent event;
@@ -138,7 +144,24 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 Aspects.AIR,25,
                 Aspects.EARTH,25
         );
+        public static final CentiVisList<PrimalAspect> NODE_JAR_COST = UnmodifiableCentiVisList.of(
+                Aspects.FIRE, 70,
+                Aspects.WATER, 70,
+                Aspects.ORDER, 70,
+                Aspects.ENTROPY,70,
+                Aspects.AIR,70,
+                Aspects.EARTH,70
+        );
 
+        public static boolean createNodeJar(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+            return matchAndPlaceMultipart(
+                    level,wand,wandUser,pos,side,
+                    NODE_JAR,
+                    NODE_JAR_CONSTRUCT_MATCHER,
+                    NODE_JAR_PLACER,
+                    NODE_JAR_COST
+            );
+        }
         public static boolean createInfernalFurnace(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
             return matchAndPlaceMultipart(
                     level,wand,wandUser,pos,side,

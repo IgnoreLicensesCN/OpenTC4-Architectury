@@ -1634,6 +1634,9 @@ public class ThaumcraftBlocks {
     }
 
     public static class Tags {
+        public static final TagKey<Block> GLASS_BLOCKS = TagKey.create(
+                Registries.BLOCK, new ResourceLocation("c", "glass_blocks")
+        );
         public static final TagKey<Block> ANCIENT_LOCK_ERASES = TagKey.create(
                 Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "ancient_lock_erases")
         );
