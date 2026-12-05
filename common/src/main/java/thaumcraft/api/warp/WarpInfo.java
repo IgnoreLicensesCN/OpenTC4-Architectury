@@ -62,24 +62,24 @@ public class WarpInfo {
     public void addTempWarpAndSync(LivingEntity living,int amount) {
         addTempWarp(amount);
         if (living instanceof ServerPlayer serverPlayer) {
-            new PacketChangeWarpS2C((byte) 2, amount).sendTo(serverPlayer);
+            new PacketChangeWarpS2C((byte) 2, amount).opentc4$sendTo(serverPlayer);
         }
     }
     public void addPermWarpAndSync(LivingEntity living,int amount) {
         addPermWarp(amount);
         if (living instanceof ServerPlayer serverPlayer) {
-            new PacketChangeWarpS2C((byte) 0, amount).sendTo(serverPlayer);
+            new PacketChangeWarpS2C((byte) 0, amount).opentc4$sendTo(serverPlayer);
         }
     }
     public void addStickyWarpAndSync(LivingEntity living,int amount){
         addStickyWarp(amount);
         if (living instanceof ServerPlayer serverPlayer) {
-            new PacketChangeWarpS2C((byte) 1, amount).sendTo(serverPlayer);
+            new PacketChangeWarpS2C((byte) 1, amount).opentc4$sendTo(serverPlayer);
         }
     }
     public void syncWarpInfo(LivingEntity living) {
         if (living instanceof ServerPlayer serverPlayer) {
-            new PacketSyncWarpS2C(this).sendTo(serverPlayer);
+            new PacketSyncWarpS2C(this).opentc4$sendTo(serverPlayer);
         }
     }
 

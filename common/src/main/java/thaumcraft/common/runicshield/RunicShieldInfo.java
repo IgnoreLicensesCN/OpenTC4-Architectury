@@ -101,11 +101,11 @@ public class RunicShieldInfo {
     public boolean shouldSyncCharge = false;
 
     public void syncCapacitySendPacket(ServerPlayer player) {
-        new PacketUpdateRunicCapacityS2C(this.shieldCapacity).sendTo(player);
+        new PacketUpdateRunicCapacityS2C(this.shieldCapacity).opentc4$sendTo(player);
     }
 
     public void syncChargeSendPacket(ServerPlayer player) {
-        new PacketUpdateRunicChargeS2C(this.shieldCharged).sendTo(player);
+        new PacketUpdateRunicChargeS2C(this.shieldCharged).opentc4$sendTo(player);
     }
 
     public void syncCapacityClientSide(

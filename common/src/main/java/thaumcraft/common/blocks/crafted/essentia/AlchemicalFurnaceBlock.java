@@ -50,13 +50,13 @@ public class AlchemicalFurnaceBlock extends AbstractExtendedMenuProviderContaine
     }
 
     @Override
-    public @NotNull BlockState rotate(BlockState arg, Rotation arg2) {
-        return arg.setValue(FACING, arg2.rotate(arg.getValue(FACING)));
+    public @NotNull BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    public @NotNull BlockState mirror(BlockState arg, Mirror arg2) {
-        return arg.rotate(arg2.getRotation(arg.getValue(FACING)));
+    public @NotNull BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(FACING,mirror.mirror(state.getValue(FACING)));
     }
     
     @Override

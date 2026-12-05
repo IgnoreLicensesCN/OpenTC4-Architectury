@@ -72,7 +72,7 @@ public class PrimalCharmItem extends Item {
                                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC),
                         true //maybe cool?
                 );
-                new PacketClueCompleteS2C(clueLoc).sendTo(player);
+                new PacketClueCompleteS2C(clueLoc).opentc4$sendTo(player);
                 FOCUS_PRIMAL.giveClueToLiving(player);
             }
         }

@@ -74,9 +74,9 @@ public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
             var nextRun = PLAYER_PACKET_COOLDOWN.getOrDefault(serverPlayer,0);
             if (serverPlayer.tickCount >= nextRun) {
                 checkAndRebuildResultToSync();
-                new PacketSyncItemAspectsS2C().sendTo(serverPlayer);
+                new PacketSyncItemAspectsS2C().opentc4$sendTo(serverPlayer);
                 for (var splitPart:resultToSyncSplit){
-                    new PacketAddItemAspectsS2C(splitPart).sendTo(serverPlayer);
+                    new PacketAddItemAspectsS2C(splitPart).opentc4$sendTo(serverPlayer);
                 }
                 PLAYER_PACKET_COOLDOWN.put(serverPlayer,serverPlayer.tickCount + PACKET_COOLDOWN);
             }

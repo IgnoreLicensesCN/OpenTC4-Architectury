@@ -122,7 +122,7 @@ public final class OpenTC4 {
         GolemEssentiaJarSearchingHelper.init();
         CellStateProperties.init();
 
-        PLAYER_JOIN.register(player -> new PacketSyncPaletteS2C().sendTo(player));
+        PLAYER_JOIN.register(player -> new PacketSyncPaletteS2C().opentc4$sendTo(player));
     }
 
     public static void onClientStarted() {

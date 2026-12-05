@@ -64,4 +64,27 @@ public class MultipartMatcherImpls {
                     false,
                     false
             );
+    public static final IMultipartConstructMatcher INFUSION_ALTAR_CONSTRUCT_MATCHER =
+            SimpleMultipartConstructMatcher.of(
+                    new IBlockMatcher[][][]{
+                            {
+                                    {ARCANE_STONE_BRICKS_MATCHER,null                   ,ARCANE_STONE_BRICKS_MATCHER,},
+                                    {null                       ,ARCANE_PEDESTAL_MATCHER,null                       ,},
+                                    {ARCANE_STONE_BRICKS_MATCHER,null                   ,ARCANE_STONE_BRICKS_MATCHER,},
+                            },
+                            {
+                                    {ARCANE_STONE_BLOCK_MATCHER ,null                   ,ARCANE_STONE_BLOCK_MATCHER,},
+                                    {null                       ,null                   ,null                      ,},
+                                    {ARCANE_STONE_BLOCK_MATCHER ,null                   ,ARCANE_STONE_BLOCK_MATCHER,},
+                            },
+                            {
+                                    {null,null,null,},
+                                    {null,INFUSION_MATRIX_MATCHER,null,},
+                                    {null,null,null,},
+                            }
+                    },
+                    new BlockPos(2,1,1),
+                    false,false,false,
+                    false,false,false
+            );
 }

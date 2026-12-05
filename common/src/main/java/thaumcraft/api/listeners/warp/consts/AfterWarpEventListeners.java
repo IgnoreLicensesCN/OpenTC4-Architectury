@@ -30,7 +30,7 @@ public class AfterWarpEventListeners {
             BATH_SALTS.giveClueToLiving(living);
             if (living instanceof ServerPlayer serverPlayer) {
                 serverPlayer.sendSystemMessage(COMPONENT_NEED_SOAP, false);
-                new PacketClueCompleteS2C(BATH_SALTS.getNeededClue()).sendTo(serverPlayer);
+                new PacketClueCompleteS2C(BATH_SALTS.getNeededClue()).opentc4$sendTo(serverPlayer);
             }
         }
 
@@ -40,7 +40,7 @@ public class AfterWarpEventListeners {
             grantResearchAspect(living, 10);
             if (living instanceof ServerPlayer serverPlayer) {
                 ELDRITCH_MINOR.completeResearchFor(serverPlayer);
-                new PacketResearchCompleteS2C(EldritchMinorResearch.ID).sendTo(serverPlayer);
+                new PacketResearchCompleteS2C(EldritchMinorResearch.ID).opentc4$sendTo(serverPlayer);
             }
         }
 
@@ -49,7 +49,7 @@ public class AfterWarpEventListeners {
             grantResearchAspect(living, 20);
             if (living instanceof ServerPlayer serverPlayer) {
                 ELDRITCH_MAJOR.completeResearchFor(serverPlayer);
-                new PacketResearchCompleteS2C(EldritchMajorResearch.ID).sendTo(serverPlayer);
+                new PacketResearchCompleteS2C(EldritchMajorResearch.ID).opentc4$sendTo(serverPlayer);
             }
         }
     }

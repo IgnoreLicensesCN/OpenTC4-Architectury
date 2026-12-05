@@ -98,7 +98,7 @@ public class ResearchAndScannedInfo {
     public void addResearchAspectAndTrySyncToPlayer(Aspect aspect, int amount, LivingEntity living){
         this.addResearchAspect(aspect, amount);
         if (living instanceof ServerPlayer serverPlayer){
-            new PacketUpdateAspectS2C(aspect, amount, this.getResearchAspect(aspect)).sendTo(serverPlayer);
+            new PacketUpdateAspectS2C(aspect, amount, this.getResearchAspect(aspect)).opentc4$sendTo(serverPlayer);
         }
     }
     public void setResearchAspect(Aspect aspect,int amount){
@@ -110,7 +110,7 @@ public class ResearchAndScannedInfo {
     public void addScannedForTypeAndTrySyncToPlayer(LivingEntity living, ScannedTypeResourceLocation scannedType, ResourceLocation thingsScanned){
         addScannedForType(scannedType,thingsScanned);
         if (living instanceof ServerPlayer serverPlayer){
-            new PacketUpdateScannedS2C(scannedType,thingsScanned).sendTo(serverPlayer);
+            new PacketUpdateScannedS2C(scannedType,thingsScanned).opentc4$sendTo(serverPlayer);
         }
     }
     public boolean hasScannedForType(ScannedTypeResourceLocation scannedType,ResourceLocation thingsToKnowIfScanned){
@@ -155,16 +155,16 @@ public class ResearchAndScannedInfo {
         syncScannedSendPacket(player);
     }
     public void syncResearchSendPacket(ServerPlayer player){
-        new PacketSyncResearchCompletedS2C(this).sendTo(player);
+        new PacketSyncResearchCompletedS2C(this).opentc4$sendTo(player);
     }
     public void syncClueSendPacket(ServerPlayer player){
-        new PacketSyncResearchCompletedS2C(this).sendTo(player);
+        new PacketSyncResearchCompletedS2C(this).opentc4$sendTo(player);
     }
     public void syncOwningResearchSendPacket(ServerPlayer player){
-        new PacketSyncResearchAspectsS2C(owningResearchAspect).sendTo(player);
+        new PacketSyncResearchAspectsS2C(owningResearchAspect).opentc4$sendTo(player);
     }
     public void syncScannedSendPacket(ServerPlayer player){
-        new PacketSyncAllScannedS2C(scannedThings).sendTo(player);
+        new PacketSyncAllScannedS2C(scannedThings).opentc4$sendTo(player);
     }
     public void syncResearchClientSide(Collection<ResearchItemResourceLocation> researchIDs){
         this.completedResearches.clear();

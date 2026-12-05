@@ -106,7 +106,7 @@ public class WarpEventManager {
             }
             if (e.sendMistPacket) {
                 if (living instanceof ServerPlayer serverPlayer) {
-                    new PacketMistEventS2C((short) 0).sendTo(serverPlayer);
+                    new PacketMistEventS2C((short) 0).opentc4$sendTo(serverPlayer);
                 }
             }
             var warpInfo =  WarpInfo.getFromLivingEntity(living);

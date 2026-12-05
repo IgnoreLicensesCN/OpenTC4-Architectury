@@ -3,6 +3,7 @@ package thaumcraft.common.lib.network;
 import dev.architectury.networking.simple.BaseS2CMessage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.SERVER_PLAYER_TEST;
@@ -20,6 +21,9 @@ public abstract class ThaumcraftBaseS2CMessage extends BaseS2CMessage {
         levelAt.getEntities(
                 SERVER_PLAYER_TEST,
                 player -> player.distanceToSqr(posAt) <= rangeSq
-        ).forEach(this::sendTo);
+        ).forEach(this::opentc4$sendTo);
+    }
+    public void opentc4$sendTo(ServerPlayer player){
+        sendTo(player);
     }
 }

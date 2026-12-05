@@ -1,8 +1,7 @@
 package thaumcraft.common.blocks.multipartcomponent.infernalfurnace;
 
-import com.linearity.opentc4.VecTransformations;
+import com.linearity.opentc4.ComplexHorizontalDirection;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -12,9 +11,10 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.common.blocks.crafted.infusion.InfusionPillarBlock;
 
 public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent {
     public static final int CORNER_0_0_0 = 0;
@@ -33,18 +33,12 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
     public static final BlockPos SELF_POS_2_0_2 = new BlockPos(2, 0, 2);
     public static final BlockPos SELF_POS_2_2_0 = new BlockPos(2, 2, 0);
     public static final BlockPos SELF_POS_2_2_2 = new BlockPos(2, 2, 2);
-    public static final DirectionProperty CORNER_UP_OR_DOWN = BlockStateProperties.VERTICAL_DIRECTION;
-    public static final DirectionProperty AT_CORNER = BlockStateProperties.HORIZONTAL_FACING;
+    public static final BooleanProperty CORNER_UP = InfusionPillarBlock.ABOVE;
+    public static final EnumProperty<ComplexHorizontalDirection> AT_CORNER = ComplexHorizontalDirection.FACING;
 
     //    public static final IntegerProperty CORNER_TYPE = IntegerProperty.create("corner", 0, 7);
     public InfernalFurnaceCornerBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(
-                this.stateDefinition.any()
-                        .setValue(CORNER_UP_OR_DOWN, Direction.DOWN)
-                        .setValue(AT_CORNER, Direction.NORTH)
-                        .setValue(ROTATION_Y_AXIS, 0)
-        );
     }
 
     public InfernalFurnaceCornerBlock() {
@@ -54,34 +48,25 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
                 .lightLevel(s -> 1)
                 .requiresCorrectToolForDrops()
         );
-        this.registerDefaultState(
-                this.stateDefinition.any()
-                        .setValue(CORNER_UP_OR_DOWN, Direction.DOWN)
-                        .setValue(AT_CORNER, Direction.NORTH)
-                        .setValue(ROTATION_Y_AXIS, 0)
-        );
     }
 
     @Override
     public @NotNull BlockPos findSelfPosRelatedInMultipart(Level level, BlockState state, BlockPos pos) {
-        var upOrDown = state.getValue(CORNER_UP_OR_DOWN);
+        var above = state.getValue(CORNER_UP);
         var cornerAt = state.getValue(AT_CORNER);
-        return switch (upOrDown) {
-            case DOWN -> switch (cornerAt) {
-                case NORTH -> SELF_POS_0_0_0;
-                case EAST -> SELF_POS_0_0_2;
-                case SOUTH -> SELF_POS_0_2_2;
-                case WEST -> SELF_POS_0_2_0;
-                default -> throw new IllegalStateException("cornerAt should be horizontal but got " + cornerAt);
+        if (above){
+            return switch (cornerAt) {
+                case NORTH_WEST -> SELF_POS_2_0_0;
+                case NORTH_EAST -> SELF_POS_2_0_2;
+                case SOUTH_EAST -> SELF_POS_2_2_2;
+                case SOUTH_WEST -> SELF_POS_2_2_0;
             };
-            case UP -> switch (cornerAt) {
-                case NORTH -> SELF_POS_2_0_0;
-                case EAST -> SELF_POS_2_0_2;
-                case SOUTH -> SELF_POS_2_2_2;
-                case WEST -> SELF_POS_2_2_0;
-                default -> throw new IllegalStateException("cornerAt should be horizontal but got " + cornerAt);
-            };
-            default -> throw new IllegalStateException("upOrDown should be up or down but got " + upOrDown);
+        }
+        return switch (cornerAt) {
+            case NORTH_WEST -> SELF_POS_0_0_0;
+            case NORTH_EAST -> SELF_POS_0_0_2;
+            case SOUTH_EAST -> SELF_POS_0_2_2;
+            case SOUTH_WEST -> SELF_POS_0_2_0;
         };
     }
 
@@ -90,7 +75,7 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
     public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
         return blockState.setValue(
                 AT_CORNER,
-                VecTransformations.ComplexHorizontalDirection.ofMainDirection(blockState.getValue(AT_CORNER)).rotate(rotation).mainDirecton
+                (blockState.getValue(AT_CORNER)).rotate(rotation)
         );
     }
 
@@ -98,7 +83,7 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
     public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
         return blockState.setValue(
                 AT_CORNER,
-                VecTransformations.ComplexHorizontalDirection.ofMainDirection(blockState.getValue(AT_CORNER)).mirror(mirror).mainDirecton
+                (blockState.getValue(AT_CORNER)).mirror(mirror)
         );
     }
 
@@ -112,7 +97,7 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(CORNER_UP_OR_DOWN);
+        builder.add(CORNER_UP);
         builder.add(AT_CORNER);
     }
 }

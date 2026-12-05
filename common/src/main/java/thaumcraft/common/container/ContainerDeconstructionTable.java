@@ -46,7 +46,7 @@ public class ContainerDeconstructionTable extends Container {
       if (button == 1 && this.table.aspect != null) {
          Thaumcraft.proxy.playerKnowledge.addAspectPool(p.getCommandSenderName(), this.table.aspect, (short)1);
          ResearchManager.scheduleSave(p);
-         PacketHandler.INSTANCE.sendTo(new PacketAspectPool(this.table.aspect.getTag(), (short) 1, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(p.getCommandSenderName(), this.table.aspect)), (ServerPlayer)p);
+         PacketHandler.INSTANCE.opentc4$sendTo(new PacketAspectPool(this.table.aspect.getTag(), (short) 1, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(p.getCommandSenderName(), this.table.aspect)), (ServerPlayer)p);
          this.table.aspect = null;
          this.table.getLevel().markBlockForUpdate(this.table.xCoord, this.table.yCoord, this.table.zCoord);
       }

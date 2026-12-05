@@ -23,5 +23,17 @@ public class BlockMatcherPresents {
     public static final SimpleBlockMatcher ARCANE_ALEMBIC_MATCHER = SimpleBlockMatcher.of(
             ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_ALEMBIC()
     );
+    public static final SimpleBlockMatcher ARCANE_STONE_BRICKS_MATCHER = SimpleBlockMatcher.of(
+            ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_STONE_BRICKS()
+    );
+    public static final SimpleBlockMatcher ARCANE_STONE_BLOCK_MATCHER = SimpleBlockMatcher.of(
+            ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_STONE_BLOCK()
+    );
+    public static final SimpleBlockMatcher INFUSION_MATRIX_MATCHER = SimpleBlockMatcher.of(
+            ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_MATRIX()
+    );
+    public static final SimpleBlockMatcher ARCANE_PEDESTAL_MATCHER = SimpleBlockMatcher.of(
+            ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_PEDESTAL()
+    );
 
 }

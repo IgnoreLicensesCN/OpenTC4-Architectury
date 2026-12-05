@@ -111,7 +111,7 @@ public class TileResearchTable /*extends TileThaumcraft implements IInventory*/ 
 //               } else {
 //                  Thaumcraft.playerKnowledge.addAspectPool(player.getCommandSenderName(), aspect, (short)-1);
 //                  ResearchManager.scheduleSave(player);
-//                  PacketHandler.INSTANCE.sendTo(new PacketAspectPool(aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), aspect)), (ServerPlayer)player);
+//                  PacketHandler.INSTANCE.opentc4$sendTo(new PacketAspectPool(aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), aspect)), (ServerPlayer)player);
 //               }
 //            } else {
 //               float f = this.level().rand.nextFloat();
@@ -120,7 +120,7 @@ public class TileResearchTable /*extends TileThaumcraft implements IInventory*/ 
 //                  this.level().playSoundAtEntity(player, "random.orb", 0.2F, 0.9F + player.level().rand.nextFloat() * 0.2F);
 //                  Thaumcraft.proxy.playerKnowledge.addAspectPool(player.getCommandSenderName(), this.data.hexGrid.get(hex.toString()).aspect, (short)1);
 //                  ResearchManager.scheduleSave(player);
-//                  PacketHandler.INSTANCE.sendTo(new PacketAspectPool(this.data.hexGrid.get(hex.toString()).aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), this.data.hexGrid.get(hex.toString()).aspect)), (ServerPlayer)player);
+//                  PacketHandler.INSTANCE.opentc4$sendTo(new PacketAspectPool(this.data.hexGrid.get(hex.toString()).aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), this.data.hexGrid.get(hex.toString()).aspect)), (ServerPlayer)player);
 //               }
 //
 //               he = HexEntry.EMPTY;
@@ -385,7 +385,7 @@ public class TileResearchTable /*extends TileThaumcraft implements IInventory*/ 
 //         for(Aspect aspect : rr.tags.getAspects()) {
 //            Thaumcraft.proxy.playerKnowledge.addAspectPool(player.getCommandSenderName(), aspect, (short)(-(rr.tags.getAmount(aspect) + this.data.copiedCount)));
 //            ResearchManager.scheduleSave(player);
-//            PacketHandler.INSTANCE.sendTo(new PacketAspectPool(aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), aspect)), (ServerPlayer)player);
+//            PacketHandler.INSTANCE.opentc4$sendTo(new PacketAspectPool(aspect.getAspectKey(), (short) 0, Thaumcraft.proxy.playerKnowledge.getAspectPoolFor(player.getCommandSenderName(), aspect)), (ServerPlayer)player);
 //         }
 //
 //         InventoryUtils.consumeInventoryItem(player, Items.paper, 0);

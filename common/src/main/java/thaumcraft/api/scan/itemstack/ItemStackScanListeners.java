@@ -79,7 +79,7 @@ public enum ItemStackScanListeners {
     static {
         onScannedItemEvents.put(PRIME_PEARL(),context -> {
             if (context.livingScanning instanceof ServerPlayer serverPlayer) {
-                new PacketResearchCompleteS2C(PrimePearlResearch.ID).sendTo(serverPlayer);
+                new PacketResearchCompleteS2C(PrimePearlResearch.ID).opentc4$sendTo(serverPlayer);
             }
         });
     }

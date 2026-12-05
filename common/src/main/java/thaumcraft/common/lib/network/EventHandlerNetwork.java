@@ -7,16 +7,16 @@ public class EventHandlerNetwork {
 //      Side side = FMLCommonHandler.instance().getEffectiveSide();
 //      if (side == Side.SERVER) {
 //         Player p = event.player;
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncWipe(), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncResearch(p), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncScannedItems(p), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncScannedEntities(p), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncScannedPhenomena(p), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncAspects(p), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncWarp(p, (byte)0), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncWarp(p, (byte)1), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketSyncWarp(p, (byte)2), (ServerPlayer)p);
-//         PacketHandler.INSTANCE.sendTo(new PacketConfig(), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncWipe(), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncResearch(p), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncScannedItems(p), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncScannedEntities(p), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncScannedPhenomena(p), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncAspects(p), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncWarp(p, (byte)0), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncWarp(p, (byte)1), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketSyncWarp(p, (byte)2), (ServerPlayer)p);
+//         PacketHandler.INSTANCE.opentc4$sendTo(new PacketConfig(), (ServerPlayer)p);
 //      }
 //
 //   }

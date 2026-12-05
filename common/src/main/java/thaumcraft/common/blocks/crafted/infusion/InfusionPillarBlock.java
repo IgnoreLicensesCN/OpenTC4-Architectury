@@ -1,5 +1,6 @@
 package thaumcraft.common.blocks.crafted.infusion;
 
+import com.linearity.opentc4.ComplexHorizontalDirection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
@@ -7,7 +8,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
@@ -26,12 +27,12 @@ import java.util.Map;
 //(right handed up rotate 90)
 //TODO:Model
 public class InfusionPillarBlock extends SuppressedWarningBlock {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<ComplexHorizontalDirection> FACING = ComplexHorizontalDirection.FACING;
     public static final BooleanProperty ABOVE = BooleanProperty.create("above");
     public InfusionPillarBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(
-                this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ABOVE, false)
+                this.stateDefinition.any().setValue(FACING, ComplexHorizontalDirection.NORTH_EAST).setValue(ABOVE, false)
         );
     }
     public InfusionPillarBlock() {
@@ -56,15 +57,8 @@ public class InfusionPillarBlock extends SuppressedWarningBlock {
         }
         return selfState.getValue(FACING)==aboveOrDownState.getValue(FACING);
     }
-
-    public static final Map<Direction,BlockPos> OFFSET_TO_MATRIX = Map.of(
-            Direction.NORTH,BlockPos.ZERO.relative(Direction.NORTH.getOpposite()).relative(Direction.NORTH.getClockWise().getOpposite()),
-            Direction.WEST,BlockPos.ZERO.relative(Direction.WEST.getOpposite()).relative(Direction.SOUTH.getClockWise().getOpposite()),
-            Direction.SOUTH,BlockPos.ZERO.relative(Direction.SOUTH.getOpposite()).relative(Direction.EAST.getClockWise().getOpposite()),
-            Direction.EAST,BlockPos.ZERO.relative(Direction.EAST.getOpposite()).relative(Direction.NORTH.getClockWise().getOpposite())
-    );
     public void tickInfusionMatrix(LevelAccessor level,BlockState selfState,BlockPos selfPos){
-        var matrixPos = OFFSET_TO_MATRIX.get(selfState.getValue(FACING)).offset(selfPos).above();
+        var matrixPos = selfPos.offset(selfState.getValue(FACING).getOpposite().offset).above();
         if (!selfState.getValue(ABOVE)){
             matrixPos = matrixPos.above();
         }
@@ -88,11 +82,11 @@ public class InfusionPillarBlock extends SuppressedWarningBlock {
 
     @Override
     public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
-        return blockState.rotate(mirror.getRotation(blockState.getValue(FACING)));
+        return blockState.setValue(FACING,blockState.getValue(FACING).mirror(mirror));
     }
 
     @Override
     public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
-        return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
+        return blockState.setValue(FACING,blockState.getValue(FACING).rotate(rotation));
     }
 }

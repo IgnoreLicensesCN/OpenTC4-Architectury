@@ -1,6 +1,5 @@
 package thaumcraft.common.items.wands;
 
-import com.google.common.collect.MapMaker;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.minecraft.world.level.block.Block;
@@ -13,7 +12,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import com.linearity.opentc4.utils.equip.bauble.BaubleConsumer;
-import thaumcraft.api.IArchitectDisplayItem;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
@@ -25,11 +23,7 @@ import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.IWandTriggerManager;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
-import thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes;
 import thaumcraft.common.config.ConfigBlocks;
-import thaumcraft.common.config.ConfigItems;
-import thaumcraft.common.items.wands.foci.ItemFocusTrade;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 import thaumcraft.common.lib.network.PacketHandler;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
@@ -41,12 +35,10 @@ import java.util.*;
 import java.util.function.Function;
 
 import static com.linearity.opentc4.utils.equip.bauble.BaubleUtils.forEachBauble;
-import static thaumcraft.common.multiparts.constructmatch.MultipartMatcherImpls.INFERNAL_FURNACE_CONSTRUCT_MATCHER;
-import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.INFERNAL_FURNACE_PLACER;
 
 public class WandManager implements IWandTriggerManager {
-    static Map<Entity, Long> cooldownServer = new MapMaker().weakKeys().makeMap();
-    static Map<Entity, Long> cooldownClient = new MapMaker().weakKeys().makeMap();
+//    static Map<Entity, Long> cooldownServer = new MapMaker().weakKeys().makeMap();
+//    static Map<Entity, Long> cooldownClient = new MapMaker().weakKeys().makeMap();
 
 
     public static boolean consumeCentiVisFromInventory(Entity entityToCost, CentiVisList<Aspect> cost,WandConsumptionType consumptionType){
@@ -88,100 +80,100 @@ public class WandManager implements IWandTriggerManager {
 //        }
 //    }
 
-    public static boolean createInfusionAltar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
-        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//    public static boolean createInfusionAltar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
+//        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//
+//        for (int xx = x - 2; xx <= x; ++xx) {
+//            for (int yy = y - 2; yy <= y; ++yy) {
+//                for (int zz = z - 2; zz <= z; ++zz) {
+//                    if (fitInfusionAltar(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player,
+//                            new LinkedHashAspectList<>()
+//                                    .addAll(Aspects.FIRE, 25)
+//                                    .addAll(Aspects.EARTH, 25)
+//                                    .addAll(Aspects.ORDER, 25)
+//                                    .addAll(Aspects.AIR, 25)
+//                                    .addAll(Aspects.ENTROPY, 25)
+//                                    .addAll(Aspects.WATER, 25)
+//                            , true)) {
+//                        if (Platform.getEnvironment() != Env.CLIENT) {
+//                            replaceInfusionAltar(world, xx, yy, zz);
+//                            return true;
+//                        }
+//
+//                        return false;
+//                    }
+//                }
+//            }
+//        }
+//
+//        return false;
+//    }
 
-        for (int xx = x - 2; xx <= x; ++xx) {
-            for (int yy = y - 2; yy <= y; ++yy) {
-                for (int zz = z - 2; zz <= z; ++zz) {
-                    if (fitInfusionAltar(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player,
-                            new LinkedHashAspectList<>()
-                                    .addAll(Aspects.FIRE, 25)
-                                    .addAll(Aspects.EARTH, 25)
-                                    .addAll(Aspects.ORDER, 25)
-                                    .addAll(Aspects.AIR, 25)
-                                    .addAll(Aspects.ENTROPY, 25)
-                                    .addAll(Aspects.WATER, 25)
-                            , true)) {
-                        if (Platform.getEnvironment() != Env.CLIENT) {
-                            replaceInfusionAltar(world, xx, yy, zz);
-                            return true;
-                        }
+//    public static boolean fitInfusionAltar(World world, int x, int y, int z) {
+//        ItemStack br1 = new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6);
+//        ItemStack br2 = new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7);
+//        ItemStack bs = new ItemStack(ConfigBlocks.blockStoneDevice, 1, 2);
+//        new ItemStack(ConfigBlocks.blockStoneDevice, 1, 1);
+//        ItemStack[][][] blueprint = new ItemStack[][][]{{{null, null, null}, {null, bs, null}, {null, null, null}}, {{br1, null, br1}, {null, null, null}, {br1, null, br1}}, {{br2, null, br2}, {null, null, null}, {br2, null, br2}}};
+//
+//        for (int yy = 0; yy < 3; ++yy) {
+//            for (int xx = 0; xx < 3; ++xx) {
+//                for (int zz = 0; zz < 3; ++zz) {
+//                    if (blueprint[yy][xx][zz] == null) {
+//                        if (xx == 1 && zz == 1 && yy == 2) {
+//                            TileEntity t = world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                            if (!(t instanceof TilePedestal)) {
+//                                return false;
+//                            }
+//                        } else if (!world.isAirBlock(x + xx, y - yy + 2, z + zz)) {
+//                            return false;
+//                        }
+//                    } else {
+//                        Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
+//                        int md = world.getBlockMetadata(x + xx, y - yy + 2, z + zz);
+//                        if (!(new ItemStack(block, 1, md)).isItemEqual(blueprint[yy][xx][zz])) {
+//                            return false;
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        return true;
+//    }
 
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
-    public static boolean fitInfusionAltar(World world, int x, int y, int z) {
-        ItemStack br1 = new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6);
-        ItemStack br2 = new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7);
-        ItemStack bs = new ItemStack(ConfigBlocks.blockStoneDevice, 1, 2);
-        new ItemStack(ConfigBlocks.blockStoneDevice, 1, 1);
-        ItemStack[][][] blueprint = new ItemStack[][][]{{{null, null, null}, {null, bs, null}, {null, null, null}}, {{br1, null, br1}, {null, null, null}, {br1, null, br1}}, {{br2, null, br2}, {null, null, null}, {br2, null, br2}}};
-
-        for (int yy = 0; yy < 3; ++yy) {
-            for (int xx = 0; xx < 3; ++xx) {
-                for (int zz = 0; zz < 3; ++zz) {
-                    if (blueprint[yy][xx][zz] == null) {
-                        if (xx == 1 && zz == 1 && yy == 2) {
-                            TileEntity t = world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                            if (!(t instanceof TilePedestal)) {
-                                return false;
-                            }
-                        } else if (!world.isAirBlock(x + xx, y - yy + 2, z + zz)) {
-                            return false;
-                        }
-                    } else {
-                        Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
-                        int md = world.getBlockMetadata(x + xx, y - yy + 2, z + zz);
-                        if (!(new ItemStack(block, 1, md)).isItemEqual(blueprint[yy][xx][zz])) {
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-
-        return true;
-    }
-
-    public static void replaceInfusionAltar(World world, int x, int y, int z) {
-        int[][][] blueprint = new int[][][]{{{0, 0, 0}, {0, 9, 0}, {0, 0, 0}}, {{1, 0, 1}, {0, 0, 0}, {1, 0, 1}}, {{2, 0, 3}, {0, 0, 0}, {4, 0, 5}}};
-
-        for (int yy = 0; yy < 3; ++yy) {
-            for (int xx = 0; xx < 3; ++xx) {
-                for (int zz = 0; zz < 3; ++zz) {
-                    if (blueprint[yy][xx][zz] != 0) {
-                        if (blueprint[yy][xx][zz] == 1) {
-                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 4, 3);
-                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 1, 0);
-                        }
-
-                        if (blueprint[yy][xx][zz] > 1 && blueprint[yy][xx][zz] < 9) {
-                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 3, 3);
-                            TileInfusionPillar tip = (TileInfusionPillar) world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                            tip.orientation = (byte) blueprint[yy][xx][zz];
-                            world.markBlockForUpdate(x + xx, y - yy + 2, z + zz);
-                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 1, 0);
-                        }
-
-                        if (blueprint[yy][xx][zz] == 9) {
-                            TileInfusionMatrix tis = (TileInfusionMatrix) world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                            tis.active = true;
-                            world.markBlockForUpdate(x + xx, y - yy + 2, z + zz);
-                        }
-                    }
-                }
-            }
-        }
-
-        world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-    }
+//    public static void replaceInfusionAltar(World world, int x, int y, int z) {
+//        int[][][] blueprint = new int[][][]{{{0, 0, 0}, {0, 9, 0}, {0, 0, 0}}, {{1, 0, 1}, {0, 0, 0}, {1, 0, 1}}, {{2, 0, 3}, {0, 0, 0}, {4, 0, 5}}};
+//
+//        for (int yy = 0; yy < 3; ++yy) {
+//            for (int xx = 0; xx < 3; ++xx) {
+//                for (int zz = 0; zz < 3; ++zz) {
+//                    if (blueprint[yy][xx][zz] != 0) {
+//                        if (blueprint[yy][xx][zz] == 1) {
+//                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 4, 3);
+//                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 1, 0);
+//                        }
+//
+//                        if (blueprint[yy][xx][zz] > 1 && blueprint[yy][xx][zz] < 9) {
+//                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 3, 3);
+//                            TileInfusionPillar tip = (TileInfusionPillar) world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                            tip.orientation = (byte) blueprint[yy][xx][zz];
+//                            world.markBlockForUpdate(x + xx, y - yy + 2, z + zz);
+//                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockStoneDevice, 1, 0);
+//                        }
+//
+//                        if (blueprint[yy][xx][zz] == 9) {
+//                            TileInfusionMatrix tis = (TileInfusionMatrix) world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                            tis.active = true;
+//                            world.markBlockForUpdate(x + xx, y - yy + 2, z + zz);
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//    }
 
     public static boolean createNodeJar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
         WandCastingItem wand = (WandCastingItem) itemstack.getItem();
@@ -782,25 +774,25 @@ public class WandManager implements IWandTriggerManager {
         }
     }
 
-    @Deprecated(forRemoval = true)
-    public static float getCooldown(LivingEntity entityLiving) {
-        if (entityLiving.level().isClientSide()) {
-            return 0.f;
-        }
-        return (float) (cooldownClient.getOrDefault(entityLiving,System.currentTimeMillis()) - System.currentTimeMillis()) / 1000.0F;
-    }
+//    @Deprecated(forRemoval = true)
+//    public static float getCooldown(LivingEntity entityLiving) {
+//        if (entityLiving.level().isClientSide()) {
+//            return 0.f;
+//        }
+//        return (float) (cooldownClient.getOrDefault(entityLiving,System.currentTimeMillis()) - System.currentTimeMillis()) / 1000.0F;
+//    }
 
-    @Deprecated(forRemoval = true)
-    public static void setCooldown(LivingEntity entityLiving, int cd) {
-        if (cd == 0) {
-            cooldownClient.remove(entityLiving);
-            cooldownServer.remove(entityLiving);
-        } else if (entityLiving.level().isClientSide()) {
-            cooldownClient.put(entityLiving, System.currentTimeMillis() + (long) cd);
-        } else {
-            cooldownServer.put(entityLiving, System.currentTimeMillis() + (long) cd);
-        }
-    }
+//    @Deprecated(forRemoval = true)
+//    public static void setCooldown(LivingEntity entityLiving, int cd) {
+//        if (cd == 0) {
+//            cooldownClient.remove(entityLiving);
+//            cooldownServer.remove(entityLiving);
+//        } else if (entityLiving.level().isClientSide()) {
+//            cooldownClient.put(entityLiving, System.currentTimeMillis() + (long) cd);
+//        } else {
+//            cooldownServer.put(entityLiving, System.currentTimeMillis() + (long) cd);
+//        }
+//    }
 
 
 
@@ -834,11 +826,11 @@ public class WandManager implements IWandTriggerManager {
 //                    }
 //                }
 //                break;
-            case 3:
-                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "INFUSION")) {
-                    return createInfusionAltar(wand, player, level, x, y, z);
-                }
-                break;
+//            case 3:
+//                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "INFUSION")) {
+//                    return createInfusionAltar(wand, player, level, x, y, z);
+//                }
+//                break;
             case 4:
                 if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "NODEJAR")) {
                     return createNodeJar(wand, player, level, x, y, z);

@@ -58,7 +58,7 @@ public class GolemBellItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
         if (player.isShiftKeyDown()) {
             var stack = player.getItemInHand(interactionHand);
             var tag = stack.getTag();

@@ -239,7 +239,7 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
                 if (researchable.canLivingResearch(player)){
                     research.completeResearchFor(player);
                     if (player instanceof ServerPlayer serverPlayer) {
-                        new PacketResearchCompleteS2C(researchID).sendTo(serverPlayer);
+                        new PacketResearchCompleteS2C(researchID).opentc4$sendTo(serverPlayer);
                     }
                     stack.shrink(1);
                     level.playSound(player,player.blockPosition(),ThaumcraftSounds.LEARN, SoundSource.PLAYERS, 0.75F, 1.0F);

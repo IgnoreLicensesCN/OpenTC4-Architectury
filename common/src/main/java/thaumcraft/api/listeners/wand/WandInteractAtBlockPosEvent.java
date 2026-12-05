@@ -55,37 +55,44 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
 
     @AllArgsConstructor
     public enum DefaultImpl {
-        CREATE_THAUMONOMICON(new WandInteractAtBlockPosEvent(0) {
+        CREATE_THAUMONOMICON(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createThaumonomicon(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_CRUCIBLE(new WandInteractAtBlockPosEvent(100) {
+        CREATE_CRUCIBLE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createCrucible(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_INFERNAL_FURNACE(new WandInteractAtBlockPosEvent(200) {
+        CREATE_INFERNAL_FURNACE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createInfernalFurnace(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_ADVANCED_ALCHEMICAL_FURNACE(new WandInteractAtBlockPosEvent(300) {
+        CREATE_ADVANCED_ALCHEMICAL_FURNACE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createAdvancedAlchemicalFurnace(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_THAUMATORIUM(new WandInteractAtBlockPosEvent(400) {
+        CREATE_THAUMATORIUM(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createThaumatorium(level, wand, wandUser, pos, side);
             }
         }),
+        CREATE_INFUSION_ALTAR(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+            @Override
+            public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+                return createInfusionAltar(level, wand, wandUser, pos, side);
+            }
+        }),
         ;
+        private static int WEIGHT = 0;
         public final WandInteractAtBlockPosEvent event;
 
         public static boolean createThaumonomicon(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
@@ -123,6 +130,15 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
         public static final CentiVisList<PrimalAspect> INFERNAL_FURNACE_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 50,Aspects.EARTH, 50);
         public static final CentiVisList<PrimalAspect> ADVANCED_ALCHEMICAL_FURNACE_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 50,Aspects.WATER, 50,Aspects.ORDER, 50);
         public static final CentiVisList<PrimalAspect> THAUMATORIUM_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 15,Aspects.WATER, 30,Aspects.ORDER, 30);
+        public static final CentiVisList<PrimalAspect> INFUSION_ALTAR_COST = UnmodifiableCentiVisList.of(
+                Aspects.FIRE, 25,
+                Aspects.WATER, 25,
+                Aspects.ORDER, 25,
+                Aspects.ENTROPY,25,
+                Aspects.AIR,25,
+                Aspects.EARTH,25
+        );
+
         public static boolean createInfernalFurnace(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
             return matchAndPlaceMultipart(
                     level,wand,wandUser,pos,side,
@@ -161,6 +177,15 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 return true;
             }
             return false;
+        }
+        public static boolean createInfusionAltar(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+            return matchAndPlaceMultipart(
+                    level,wand,wandUser,pos,side,
+                    INFUSION,
+                    INFUSION_ALTAR_CONSTRUCT_MATCHER,
+                    INFUSION_ALTAR_PLACER,
+                    INFUSION_ALTAR_COST
+            );
         }
         public static <A extends Aspect> boolean matchAndPlaceMultipart(
                 Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side,

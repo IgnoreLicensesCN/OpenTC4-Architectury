@@ -326,8 +326,8 @@ public class CommonProxy /*implements IGuiHandler*/ {
 //   public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent e) {
 //      if (e.player instanceof EntityPlayerMP && !((EntityPlayerMP) e.player).playerNetServerHandler.netManager.isLocalChannel()) {
 //         // no point sending config over to a local client
-//         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfiguration(), (EntityPlayerMP) e.player);
-//         Thaumcraft.instance.CHANNEL.sendTo(new MessageSendConfigurationV2(), (EntityPlayerMP) e.player);
+//         Thaumcraft.instance.CHANNEL.opentc4$sendTo(new MessageSendConfiguration(), (EntityPlayerMP) e.player);
+//         Thaumcraft.instance.CHANNEL.opentc4$sendTo(new MessageSendConfigurationV2(), (EntityPlayerMP) e.player);
 //      }
 //   }
 }

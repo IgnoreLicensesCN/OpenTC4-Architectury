@@ -364,7 +364,7 @@ public class CommandThaumcraft {
     public static void giveClue(CommandSourceStack icommandsender, ServerPlayer player, ClueResourceLocation clueForResearch) {
         var info = ResearchAndScannedInfo.getFromLiving(player);
         info.addClue(clueForResearch);
-        new PacketClueCompleteS2C(clueForResearch).sendTo(player);
+        new PacketClueCompleteS2C(clueForResearch).opentc4$sendTo(player);
         player.sendSystemMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you clue " + clueForResearch));
         icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
     }
@@ -391,7 +391,7 @@ public class CommandThaumcraft {
 //                        parentResLoc -> giveRecursiveResearch(player, parentResLoc)
 //                );
 //            }
-//            new PacketResearchCompleteS2C(research.id).sendTo(player);
+//            new PacketResearchCompleteS2C(research.id).opentc4$sendTo(player);
 //            research.completeResearchFor(player);
 //         if (ResearchItem.getResearch(researchResLoc).siblings != null) {
 //            for(var rsi : ResearchItem.getResearch(researchResLoc).siblings) {

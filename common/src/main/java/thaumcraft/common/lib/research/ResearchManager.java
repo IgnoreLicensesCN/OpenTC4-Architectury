@@ -53,7 +53,7 @@ public class ResearchManager {
 //        if (!keys.isEmpty()) {
 //            var key = keys.get(world.getRandom().nextInt(keys.size()));
 //            if (player instanceof ServerPlayer serverPlayer) {
-//                new PacketClueCompleteS2C(key).sendTo(serverPlayer);
+//                new PacketClueCompleteS2C(key).opentc4$sendTo(serverPlayer);
 //            }else {
 //                LOGGER.warn("createclue:not a server player:{}",player.getGameProfile().getName());
 //            }
@@ -110,7 +110,7 @@ public class ResearchManager {
 //        if (!keys.isEmpty()) {
 //            var key = keys.get(world.getRandom().nextInt(keys.size()));
 //            if (player instanceof ServerPlayer serverPlayer) {
-//                new PacketClueCompleteS2C(key).sendTo(serverPlayer);
+//                new PacketClueCompleteS2C(key).opentc4$sendTo(serverPlayer);
 //            }else {
 //                LOGGER.warn("createclue:not a server playere:{}",player.getGameProfile().getName());
 //            }
@@ -325,7 +325,7 @@ public class ResearchManager {
 //            if (!isResearchComplete(player.getGameProfile().getName(), preReq)){return;}
 //        }
 //        if (isResearchComplete(player.getGameProfile().getName(), research)){return;}
-//        new PacketResearchCompleteS2C(research).sendTo(player);
+//        new PacketResearchCompleteS2C(research).opentc4$sendTo(player);
 //        Thaumcraft.researchManager.completeResearch(player, research);
 //        player.playSound(LEARN);//,.75f,1.f
 //    }

@@ -70,7 +70,7 @@ public class ScanManager {
         public static boolean onMeetAspectsToScan(LivingEntity living, AspectList<Aspect> aspects){
             if (aspects.isEmpty()){
                 if (living instanceof ServerPlayer serverPlayer){
-                    new PacketPlayerNotificationS2C(Component.translatable("tc.unknownobject")).sendTo(serverPlayer);
+                    new PacketPlayerNotificationS2C(Component.translatable("tc.unknownobject")).opentc4$sendTo(serverPlayer);
                 }
                 return false;
             }
@@ -80,7 +80,7 @@ public class ScanManager {
                 if (needToDiscover != null && aspectNeeded != null && living instanceof ServerPlayer serverPlayer){
                     new PacketPlayerNotificationS2C(Component.translatable("tc.discoveryerror",
                             aspectNeeded.getLocalizedDescription()
-                    )).sendTo(serverPlayer);
+                    )).opentc4$sendTo(serverPlayer);
                 }
                 return false;
             }
@@ -100,7 +100,7 @@ public class ScanManager {
                         if (livingCanDiscoverAspect(living, aspect)) {
                             info.addResearchAspectAndTrySyncToPlayer(aspect, 2,living);
                             if (living instanceof ServerPlayer serverPlayer) {
-                                new PacketAspectDiscoveryS2C(aspect).sendTo(serverPlayer);
+                                new PacketAspectDiscoveryS2C(aspect).opentc4$sendTo(serverPlayer);
                             }
                         }
                     info.addResearchAspectAndTrySyncToPlayer(aspect, amount,living);

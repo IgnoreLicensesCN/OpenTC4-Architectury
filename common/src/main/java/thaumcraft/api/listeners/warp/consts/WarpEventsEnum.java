@@ -198,7 +198,7 @@ public enum WarpEventsEnum {
             if (info.getStickyWarp() > 0) {
                 info.setStickyWarp(-1);
                 if (living instanceof ServerPlayer serverPlayer) {
-                    new PacketChangeWarpS2C((byte) 1, -1).sendTo(serverPlayer);
+                    new PacketChangeWarpS2C((byte) 1, -1).opentc4$sendTo(serverPlayer);
                 }
             }
 

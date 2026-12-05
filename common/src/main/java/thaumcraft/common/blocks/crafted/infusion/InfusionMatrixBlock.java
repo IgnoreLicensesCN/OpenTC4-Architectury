@@ -1,7 +1,7 @@
 package thaumcraft.common.blocks.crafted.infusion;
 
+import com.linearity.opentc4.ComplexHorizontalDirection;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
-import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -22,15 +22,11 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
-import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
 import thaumcraft.common.tiles.crafted.infusion.InfusionMatrixBlockEntity;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-import static thaumcraft.common.blocks.crafted.infusion.InfusionPillarBlock.ABOVE;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR;
 import static thaumcraft.common.blocks.crafted.infusion.InfusionPillarBlock.FACING;
 
 public class InfusionMatrixBlock extends SuppressedWarningBlock implements EntityBlock, IWandInteractableBlockOrBlockEntity {
@@ -55,25 +51,22 @@ public class InfusionMatrixBlock extends SuppressedWarningBlock implements Entit
         super.createBlockStateDefinition(builder);
         builder.add(LIT);
     }
-    public static final List<SimplePair<BlockPos,BlockState>> OFFSET_AND_STATE_TO_CHECK;
-    static {
-        List<SimplePair<BlockPos,BlockState>> list = new ArrayList<>(8);
-        var pillarDefaultState = ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR().defaultBlockState();
-        for (var dir: Direction.Plane.HORIZONTAL) {
-            var dirRotated90 = dir.getClockWise();
-            list.add(new SimplePair<>(
-                    new BlockPos(0,-1,0).relative(dir).relative(dirRotated90),pillarDefaultState.setValue(FACING,dir).setValue(ABOVE,true)
-            ));
-            list.add(new SimplePair<>(
-                    new BlockPos(0,-2,0).relative(dir).relative(dirRotated90),pillarDefaultState.setValue(FACING,dir).setValue(ABOVE,false)
-            ));
-        }
-        OFFSET_AND_STATE_TO_CHECK = List.copyOf(list);
-    }
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean checkPillar(LevelAccessor level, BlockPos selfPos, BlockState selfState) {
-        for (var pillarPosStatePair: OFFSET_AND_STATE_TO_CHECK) {
-            if (level.getBlockState(pillarPosStatePair.a().offset(selfPos)) != pillarPosStatePair.b()) {
+        var mutable = new BlockPos.MutableBlockPos();
+        for (var dir: ComplexHorizontalDirection.values()) {
+            mutable.set(selfPos);
+            var stateUp = level.getBlockState(mutable.move(dir.offset).move(Direction.DOWN));
+            var stateDown = level.getBlockState(mutable.move(dir.offset).move(Direction.DOWN));
+            if (
+                    !(
+                            stateUp.getBlock() == INFUSION_PILLAR()
+                            && stateDown.getBlock() == INFUSION_PILLAR()
+                            && stateUp.getValue(InfusionPillarBlock.ABOVE)
+                            && !stateDown.getValue(InfusionPillarBlock.ABOVE)
+                            && stateUp.getValue(FACING) == dir
+                            && stateDown.getValue(FACING) == dir
+                    )
+            ){
                 return false;
             }
         }

@@ -62,7 +62,7 @@ public class AdditionalPlayerDataManager {
     }
 
     public static void syncDataForJoinedPlayer(ServerPlayer player) {
-        new PacketSyncItemAspectsS2C().sendTo(player);
+        new PacketSyncItemAspectsS2C().opentc4$sendTo(player);
 
         var shieldInfo = RunicShieldInfo.getFromLiving(player);
         if (shieldInfo != null){

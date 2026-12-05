@@ -169,7 +169,7 @@ public class EldritchGuardianEntity extends DoorBreakingMonster implements Range
                     if (player.isAlive() && player instanceof ServerPlayer serverPlayer) {
                         double d5 = player.distanceToSqr(this);
                         if (d5 < d6) {
-                            new PacketMistEventS2C((short) 2).sendTo(serverPlayer);
+                            new PacketMistEventS2C((short) 2).opentc4$sendTo(serverPlayer);
                         }
                     }
                 }

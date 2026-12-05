@@ -56,7 +56,7 @@ public class PacketPlayerCompleteResearchWithAspectC2S extends BaseC2SMessage {
         aspectsCost.forEach((aspectTypeRequired,aspectsAmountCost) -> {
             info.addResearchAspectAndTrySyncToPlayer(aspectTypeRequired, (-aspectsAmountCost),player);
         });
-        new PacketResearchCompleteS2C(research.id).sendTo(player);
+        new PacketResearchCompleteS2C(research.id).opentc4$sendTo(player);
         research.completeResearchFor(player);
     }
 }

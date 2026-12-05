@@ -3,10 +3,13 @@ package com.linearity.opentc4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -201,69 +204,4 @@ public class VecTransformations {
         YZ; // 翻转 X
     }
 
-    public enum ComplexHorizontalDirection {
-        NORTH_WEST(new Direction[]{Direction.NORTH,Direction.WEST}, Direction.NORTH),
-        NORTH_EAST(new Direction[]{Direction.NORTH, Direction.EAST}, Direction.EAST),
-        SOUTH_EAST(new Direction[]{Direction.SOUTH, Direction.EAST}, Direction.SOUTH),
-        SOUTH_WEST(new Direction[]{Direction.SOUTH,Direction.WEST}, Direction.WEST),
-        ;
-        private final Direction[] directions;
-        public final Direction mainDirecton;
-
-        ComplexHorizontalDirection(Direction[] directions, Direction mainDirecton) {
-            this.directions = directions;
-            this.mainDirecton = mainDirecton;
-            Arrays.sort(this.directions, Comparator.comparingInt(Direction::ordinal));
-        }
-
-        private final EnumMap<Mirror, ComplexHorizontalDirection> mirrorResult = new  EnumMap<>(Mirror.class);
-        private final EnumMap<Rotation, ComplexHorizontalDirection> rotateResult = new  EnumMap<>(Rotation.class);
-        private static final EnumMap<Direction, ComplexHorizontalDirection> mainDirectionMapping = new  EnumMap<>(Direction.class);
-        public static ComplexHorizontalDirection ofMainDirection(Direction mainDirection) {
-            return mainDirectionMapping.computeIfAbsent(mainDirection,dir -> switch (dir){
-                case NORTH -> ComplexHorizontalDirection.NORTH_WEST;
-                case EAST -> ComplexHorizontalDirection.NORTH_EAST;
-                case SOUTH -> ComplexHorizontalDirection.SOUTH_EAST;
-                case WEST -> ComplexHorizontalDirection.SOUTH_WEST;
-                default -> throw new IllegalArgumentException("not impl yet for "+mainDirection);
-            });
-        }
-        public ComplexHorizontalDirection mirror(Mirror mirror) {
-            var result = mirrorResult.get(mirror);
-            if (result == null) {
-                var mirroredA = mirror.mirror(directions[0]);
-                var mirroredB = mirror.mirror(directions[1]);
-                var arr = new Direction[]{mirroredA, mirroredB};
-                result = findComplexDirectionForDirections(arr);
-                if (result == null){
-                    throw new IllegalStateException("cannot mirror directions:" + Arrays.toString(directions) + " for " + mirror);
-                }
-
-                mirrorResult.put(mirror, result);
-            }
-            return result;
-        }
-        public ComplexHorizontalDirection rotate(Rotation rotation) {
-            var result = rotateResult.get(rotation);
-            if (result == null) {
-                var rotatedA = rotation.rotate(directions[0]);
-                var rotatedB = rotation.rotate(directions[1]);
-                var arr = new Direction[]{rotatedA, rotatedB};
-                result = findComplexDirectionForDirections(arr);
-
-                rotateResult.put(rotation, result);
-            }
-            return result;
-        }
-
-        public static ComplexHorizontalDirection findComplexDirectionForDirections(Direction[] arr/*would be sorted*/) {
-            Arrays.sort(arr, Comparator.comparingInt(Direction::ordinal));
-            for (var complexDirection : ComplexHorizontalDirection.values()) {
-                if (Arrays.equals(complexDirection.directions, arr)) {
-                    return complexDirection;
-                }
-            }
-            return null;
-        }
-    }
 }

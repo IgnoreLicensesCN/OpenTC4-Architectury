@@ -37,7 +37,7 @@ public class WarpEvents {
 
    public static void spawnMist(LivingEntity living, int warp, int guardian) {
       if (living instanceof ServerPlayer serverPlayer) {
-         new PacketMistEventS2C((short)1).sendTo(serverPlayer);
+         new PacketMistEventS2C((short)1).opentc4$sendTo(serverPlayer);
       }
       if (guardian > 0) {
          guardian = Math.min(8, guardian);
@@ -62,7 +62,7 @@ public class WarpEvents {
          var aspect = aspectTypes.get(living.getRandom().nextInt(aspectTypes.size()));
          info.addResearchAspect(aspect, 1);
          if (serverPlayer != null) {
-            new PacketUpdateAspectS2C(aspect, 1, info.getResearchAspect(aspect)).sendTo(serverPlayer);
+            new PacketUpdateAspectS2C(aspect, 1, info.getResearchAspect(aspect)).opentc4$sendTo(serverPlayer);
          }
       }
    }

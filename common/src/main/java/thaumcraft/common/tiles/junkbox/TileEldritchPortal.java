@@ -60,7 +60,7 @@ public class TileEldritchPortal /*extends TileEntity*/ {
 //                     player.timeUntilPortal = 100;
 //                     player.mcServer.getConfigurationManager().transferPlayerToDimension(player, Config.dimensionOuterId, new TeleporterThaumcraft(mServer.worldServerForDimension(Config.dimensionOuterId)));
 //                     if (!ThaumcraftApiHelper.isResearchComplete(player.getCommandSenderName(), "ENTEROUTER")) {
-//                        PacketHandler.INSTANCE.sendTo(new PacketResearchComplete("ENTEROUTER"), player);
+//                        PacketHandler.INSTANCE.opentc4$sendTo(new PacketResearchComplete("ENTEROUTER"), player);
 //                        Thaumcraft.proxy.getResearchManager().completeResearch(player, "ENTEROUTER");
 //                     }
 //                  } else {

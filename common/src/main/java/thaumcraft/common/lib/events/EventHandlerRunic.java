@@ -61,13 +61,13 @@ public class EventHandlerRunic {
 //                  int charge = this.runicCharge.get(player.getEntityId());
 //                  if (charge > max[0]) {
 //                     this.runicCharge.put(player.getEntityId(), max[0]);
-//                     PacketHandler.INSTANCE.sendTo(new PacketRunicCharge(player, (short) max[0], max[0]), (ServerPlayer)player);
+//                     PacketHandler.INSTANCE.opentc4$sendTo(new PacketRunicCharge(player, (short) max[0], max[0]), (ServerPlayer)player);
 //                  }
 //               }
 //            } else {
 //               this.runicInfo.remove(player.getEntityId());
 //               this.runicCharge.put(player.getEntityId(), 0);
-//               PacketHandler.INSTANCE.sendTo(new PacketRunicCharge(player, (short) 0, 0), (ServerPlayer)player);
+//               PacketHandler.INSTANCE.opentc4$sendTo(new PacketRunicCharge(player, (short) 0, 0), (ServerPlayer)player);
 //            }
 //         }
 //
@@ -98,7 +98,7 @@ public class EventHandlerRunic {
 //            }
 //
 //            if (this.lastCharge.get(player.getEntityId()) != charge) {
-//               PacketHandler.INSTANCE.sendTo(new PacketRunicCharge(player, (short)charge, ((Integer[])this.runicInfo.get(player.getEntityId()))[0]), (ServerPlayer)player);
+//               PacketHandler.INSTANCE.opentc4$sendTo(new PacketRunicCharge(player, (short)charge, ((Integer[])this.runicInfo.get(player.getEntityId()))[0]), (ServerPlayer)player);
 //               this.lastCharge.put(player.getEntityId(), charge);
 //            }
 //         }
@@ -211,7 +211,7 @@ public class EventHandlerRunic {
 //            }
 //
 //            this.runicCharge.put(player.getEntityId(), charge);
-//            PacketHandler.INSTANCE.sendTo(new PacketRunicCharge(player, (short)charge, ((Integer[])this.runicInfo.get(player.getEntityId()))[0]), (ServerPlayer)player);
+//            PacketHandler.INSTANCE.opentc4$sendTo(new PacketRunicCharge(player, (short)charge, ((Integer[])this.runicInfo.get(player.getEntityId()))[0]), (ServerPlayer)player);
 //         }
 //      } else
 //         if (event.entity instanceof EntityMob

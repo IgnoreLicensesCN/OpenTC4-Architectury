@@ -10,8 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.api.listeners.warp.consts.WarpEvents;
+import thaumcraft.common.lib.network.ThaumcraftSendNextTickS2CMessage;
 import thaumcraft.common.runicshield.RunicShieldHandler;
 
+import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static thaumcraft.common.lib.events.EventHandlerEntity.repairInventoryItemsForPlayer;
 
 @Mixin(ServerPlayer.class)
@@ -23,6 +25,9 @@ public class ServerPlayerMixin {
 
         WarpEvents.checkWarpEvent(serverPlayer);
         repairInventoryItemsForPlayer(serverPlayer);
+        var nextTickMessages = opentc4$getOrCreateCachedObjectFrom(serverPlayer, ThaumcraftSendNextTickS2CMessage.SendToNextTickMessagesFakeField.class, ThaumcraftSendNextTickS2CMessage.SendToNextTickMessagesFakeField::new);
+        nextTickMessages.collapseMessages();
+        nextTickMessages.sendMessage(serverPlayer);
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
