@@ -1,5 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors;
 
+import com.linearity.annotations.ModifiableCopy;
 import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
 import net.minecraft.nbt.CompoundTag;
 
@@ -8,6 +9,40 @@ import net.minecraft.nbt.CompoundTag;
 //if anyone see how i access tags and ignore them just #getCompound("someString") i may...spam in their github issue
 //make sure what write inside wont be modified(or cache will be modified but tag wont)
 public abstract class CacheableCompoundTagAccessor<T> extends CompoundTagAccessor<T> {
+    public static class Wrapped<T,AccessorClass extends CompoundTagAccessor<T>> extends CacheableCompoundTagAccessor<T>{
+        protected final AccessorClass accessorWrapped;
+        public Wrapped(AccessorClass accessorWrapped) {
+            super(accessorWrapped.tagKey);
+            this.accessorWrapped = accessorWrapped;
+        }
+
+        @Override
+        public T readFromCompoundTagWithoutCache(CompoundTag tag) {
+            return accessorWrapped.readFromCompoundTag(tag);
+        }
+
+        @Override
+        public void writeToCompoundTagWithoutCache(CompoundTag tag, T value) {
+            accessorWrapped.writeToCompoundTag(tag, value);
+        }
+
+        @Override
+        public boolean compoundTagHasKey(CompoundTag tag) {
+            return accessorWrapped.compoundTagHasKey(tag);
+        }
+    }
+    public static abstract class WrappedAndCopyForReturn<T,AccessorClass extends CompoundTagAccessor<T>> extends Wrapped<T,AccessorClass> {
+        public WrappedAndCopyForReturn(AccessorClass accessorWrapped) {
+            super(accessorWrapped);
+        }
+        public abstract T copyResult(T toCopy);
+
+        @Override
+        @ModifiableCopy
+        public T readFromCompoundTag(CompoundTag tag) {
+            return copyResult(super.readFromCompoundTag(tag));
+        }
+    }
 
     protected CacheableCompoundTagAccessor(String tagKey) {
         super(tagKey);

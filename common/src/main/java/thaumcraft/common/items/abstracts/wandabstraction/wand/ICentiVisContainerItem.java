@@ -169,11 +169,14 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
     default boolean consumeAllCentiVis(
             @NotNull ItemStack is,
             @Nullable LivingEntity user,
-            @NotNull CentiVisList<Asp> aspects,
-            boolean doit, WandConsumptionType consumptionType,boolean serverSide) {
-        if (!aspects.isEmpty()) {
+            @NotNull CentiVisList<Asp> aspectsCost,
+            boolean doit,
+            WandConsumptionType consumptionType,
+            boolean serverSide) {
+        if (!aspectsCost.isEmpty()) {
             var allCentiVis = getAllCentiVisOwning(is);
-            boolean notEnoughCentiVis = aspects.forEachWithBreak((aspect,cost) -> {
+
+            boolean notEnoughCentiVis = aspectsCost.forEachWithBreak((aspect,cost) -> {
                 cost = (int) ((float) cost * getConsumptionModifier(is.getItem(),is, user, aspect, consumptionType));
                 return !allCentiVis.tryReduce(aspect, cost);
             });

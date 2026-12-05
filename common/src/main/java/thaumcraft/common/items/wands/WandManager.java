@@ -216,7 +216,8 @@ public class WandManager implements IWandTriggerManager {
             --y;
         }
 
-        if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 15).addAll(Aspects.ORDER, 30).addAll(
+        if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>())
+                .addAll(Aspects.FIRE, 15).addAll(Aspects.ORDER, 30).addAll(
                 Aspects.WATER, 30), true) && Platform.getEnvironment() != Env.CLIENT) {
             world.setBlock(x, y, z, ConfigBlocks.blockMetalDevice, 10, 0);
             world.setBlock(x, y + 1, z, ConfigBlocks.blockMetalDevice, 11, 0);
@@ -233,7 +234,8 @@ public class WandManager implements IWandTriggerManager {
             PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x, y + 1, z, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x, y, z, 32.0F));
             world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
             return true;
-        } else {
+        }
+        else {
             return false;
         }
     }
@@ -852,90 +854,90 @@ public class WandManager implements IWandTriggerManager {
                     return createOculus(wand, player, level, x, y, z, side);
                 }
                 break;
-            case 7:
-                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "ADVALCHEMYFURNACE")) {
-                    return createAdvancedAlchemicalFurnace(wand, player, level, x, y, z, side);
-                }
+//            case 7:
+//                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "ADVALCHEMYFURNACE")) {
+//                    return createAdvancedAlchemicalFurnace(wand, player, level, x, y, z, side);
+//                }
         }
 
         return false;
     }
 
-    private static boolean createAdvancedAlchemicalFurnace(ItemStack itemstack, Player player, Level world, int x, int y, int z, int side) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            int[][][] blueprint = new int[][][]{{{4, 4, 4}, {4, 3, 4}, {4, 4, 4}}, {{1, 2, 1}, {2, 0, 2}, {1, 2, 1}}};
-
-            for (int a = -1; a <= 1; ++a) {
-                for (int b = -1; b <= 1; ++b) {
-                    for (int c = -1; c <= 1; ++c) {
-                        if (world.getBlock(x + a, y + b, z + c) == ConfigBlocks.blockStoneDevice && world.getBlockMetadata(x + a, y + b, z + c) == 0) {
-                            for (int aa = -1; aa <= 1; ++aa) {
-                                for (int bb = 0; bb <= 1; ++bb) {
-                                    int cc = -1;
-
-                                    while (cc <= 1) {
-                                        if (blueprint[bb][aa + 1][cc + 1] != 1 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 1) {
-                                            if (blueprint[bb][aa + 1][cc + 1] != 2 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 9) {
-                                                if (blueprint[bb][aa + 1][cc + 1] != 4 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 3) {
-                                                    if (blueprint[bb][aa + 1][cc + 1] != 3 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockStoneDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 0) {
-                                                        ++cc;
-                                                        continue;
-                                                    }
-
-                                                    return false;
-                                                }
-
-                                                return false;
-                                            }
-
-                                            return false;
-                                        }
-
-                                        return false;
-                                    }
-                                }
-                            }
-
-                            WandCastingItem wand = (WandCastingItem) itemstack.getItem();
-                            if (!wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 50).addAll(
-                                    Aspects.WATER, 50).addAll(Aspects.ORDER, 50), true)) {
-                                return false;
-                            }
-
-                            world.setBlock(x + a, y + b, z + c, ConfigBlocks.blockAlchemyFurnace);
-                            world.setBlock(x + a - 1, y + b, z + c, ConfigBlocks.blockAlchemyFurnace, 1, 3);
-                            world.setBlock(x + a + 1, y + b, z + c, ConfigBlocks.blockAlchemyFurnace, 1, 3);
-                            world.setBlock(x + a, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 1, 3);
-                            world.setBlock(x + a, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 1, 3);
-                            world.setBlock(x + a - 1, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
-                            world.setBlock(x + a + 1, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
-                            world.setBlock(x + a + 1, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
-                            world.setBlock(x + a - 1, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
-                            world.setBlock(x + a - 1, y + b + 1, z + c, ConfigBlocks.blockAlchemyFurnace, 3, 3);
-                            world.setBlock(x + a + 1, y + b + 1, z + c, ConfigBlocks.blockAlchemyFurnace, 3, 3);
-                            world.setBlock(x + a, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 3, 3);
-                            world.setBlock(x + a, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 3, 3);
-                            world.setBlock(x + a - 1, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
-                            world.setBlock(x + a + 1, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
-                            world.setBlock(x + a + 1, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
-                            world.setBlock(x + a - 1, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
-                            world.playSoundEffect((double) (x + a) + (double) 0.5F, (double) (y + b) + (double) 0.5F, (double) (z + c) + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-
-                            for (int aa = -1; aa <= 1; ++aa) {
-                                for (int bb = 0; bb <= 1; ++bb) {
-                                    for (int cc = -1; cc <= 1; ++cc) {
-                                        PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x + a + aa, y + b + bb, z + c + cc, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x + a, y + b, z + c, 32.0F));
-                                    }
-                                }
-                            }
-
-                            return true;
-                        }
-                    }
-                }
-            }
-
-        }
-        return false;
-    }
+//    private static boolean createAdvancedAlchemicalFurnace(ItemStack itemstack, Player player, Level world, int x, int y, int z, int side) {
+//        if (Platform.getEnvironment() != Env.CLIENT) {
+//            int[][][] blueprint = new int[][][]{{{4, 4, 4}, {4, 3, 4}, {4, 4, 4}}, {{1, 2, 1}, {2, 0, 2}, {1, 2, 1}}};
+//
+//            for (int a = -1; a <= 1; ++a) {
+//                for (int b = -1; b <= 1; ++b) {
+//                    for (int c = -1; c <= 1; ++c) {
+//                        if (world.getBlock(x + a, y + b, z + c) == ConfigBlocks.blockStoneDevice && world.getBlockMetadata(x + a, y + b, z + c) == 0) {
+//                            for (int aa = -1; aa <= 1; ++aa) {
+//                                for (int bb = 0; bb <= 1; ++bb) {
+//                                    int cc = -1;
+//
+//                                    while (cc <= 1) {
+//                                        if (blueprint[bb][aa + 1][cc + 1] != 1 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 1) {
+//                                            if (blueprint[bb][aa + 1][cc + 1] != 2 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 9) {
+//                                                if (blueprint[bb][aa + 1][cc + 1] != 4 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockMetalDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 3) {
+//                                                    if (blueprint[bb][aa + 1][cc + 1] != 3 || world.getBlock(x + a + aa, y + b + bb, z + c + cc) == ConfigBlocks.blockStoneDevice && world.getBlockMetadata(x + a + aa, y + b + bb, z + c + cc) == 0) {
+//                                                        ++cc;
+//                                                        continue;
+//                                                    }
+//
+//                                                    return false;
+//                                                }
+//
+//                                                return false;
+//                                            }
+//
+//                                            return false;
+//                                        }
+//
+//                                        return false;
+//                                    }
+//                                }
+//                            }
+//
+//                            WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//                            if (!wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 50).addAll(
+//                                    Aspects.WATER, 50).addAll(Aspects.ORDER, 50), true)) {
+//                                return false;
+//                            }
+//
+//                            world.setBlock(x + a, y + b, z + c, ConfigBlocks.blockAlchemyFurnace);
+//                            world.setBlock(x + a - 1, y + b, z + c, ConfigBlocks.blockAlchemyFurnace, 1, 3);
+//                            world.setBlock(x + a + 1, y + b, z + c, ConfigBlocks.blockAlchemyFurnace, 1, 3);
+//                            world.setBlock(x + a, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 1, 3);
+//                            world.setBlock(x + a, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 1, 3);
+//                            world.setBlock(x + a - 1, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
+//                            world.setBlock(x + a + 1, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
+//                            world.setBlock(x + a + 1, y + b, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
+//                            world.setBlock(x + a - 1, y + b, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 4, 3);
+//                            world.setBlock(x + a - 1, y + b + 1, z + c, ConfigBlocks.blockAlchemyFurnace, 3, 3);
+//                            world.setBlock(x + a + 1, y + b + 1, z + c, ConfigBlocks.blockAlchemyFurnace, 3, 3);
+//                            world.setBlock(x + a, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 3, 3);
+//                            world.setBlock(x + a, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 3, 3);
+//                            world.setBlock(x + a - 1, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
+//                            world.setBlock(x + a + 1, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
+//                            world.setBlock(x + a + 1, y + b + 1, z + c - 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
+//                            world.setBlock(x + a - 1, y + b + 1, z + c + 1, ConfigBlocks.blockAlchemyFurnace, 2, 3);
+//                            world.playSoundEffect((double) (x + a) + (double) 0.5F, (double) (y + b) + (double) 0.5F, (double) (z + c) + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//
+//                            for (int aa = -1; aa <= 1; ++aa) {
+//                                for (int bb = 0; bb <= 1; ++bb) {
+//                                    for (int cc = -1; cc <= 1; ++cc) {
+//                                        PacketHandler.INSTANCE.sendToAllAround(new PacketFXBlockSparkleS2C(x + a + aa, y + b + bb, z + c + cc, -9999), new NetworkRegistry.TargetPoint(world.dimension(), x + a, y + b, z + c, 32.0F));
+//                                    }
+//                                }
+//                            }
+//
+//                            return true;
+//                        }
+//                    }
+//                }
+//            }
+//
+//        }
+//        return false;
+//    }
 }

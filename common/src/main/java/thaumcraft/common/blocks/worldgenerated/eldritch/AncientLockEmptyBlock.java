@@ -16,6 +16,8 @@ import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
 import thaumcraft.common.lib.world.dim.cell.features.bossroom.AbstractBossRoom;
 
+import static thaumcraft.common.lib.world.dim.cell.features.bossroom.AbstractBossRoom.BOSS_ROOM_INDEX;
+
 public class AncientLockEmptyBlock extends SuppressedWarningBlock {
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
     //     0     1
@@ -37,13 +39,17 @@ public class AncientLockEmptyBlock extends SuppressedWarningBlock {
                 .mapColor(MapColor.COLOR_BLACK)
                 .lightLevel(s -> 5)
                 .requiresCorrectToolForDrops());
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN).setValue(AbstractBossRoom.BOSS_ROOM_INDEX, 0));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FACING, Direction.DOWN)
+                .setValue(BOSS_ROOM_INDEX, 0)
+        );
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
+        builder.add(BOSS_ROOM_INDEX);
     }
 
     @Override
@@ -60,7 +66,7 @@ public class AncientLockEmptyBlock extends SuppressedWarningBlock {
                 ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_LOCK_INSERTED()
                         .defaultBlockState()
                         .setValue(FACING, state.getValue(FACING))
-                        .setValue(AbstractBossRoom.BOSS_ROOM_INDEX, state.getValue(AbstractBossRoom.BOSS_ROOM_INDEX))
+                        .setValue(BOSS_ROOM_INDEX, state.getValue(BOSS_ROOM_INDEX))
                 ,
                 3
         );

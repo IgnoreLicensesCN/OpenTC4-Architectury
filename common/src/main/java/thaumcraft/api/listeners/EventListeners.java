@@ -12,6 +12,7 @@ import thaumcraft.api.listeners.elementalhoe.check.ElementalHoeAffectiveManager;
 import thaumcraft.api.listeners.lamp.fertility.apply.FertilityLampAffectManager;
 import thaumcraft.api.listeners.lamp.fertility.check.FertilityLampAffectiveManager;
 import thaumcraft.api.listeners.researchtable.WriteAspectManager;
+import thaumcraft.api.listeners.wand.WandInteractionManager;
 import thaumcraft.api.listeners.wandconsumption.ConsumptionModifierCalculator;
 import thaumcraft.api.listeners.warp.WarpEventManager;
 import thaumcraft.api.listeners.worldgen.eldritch.bossgen.ThaumcraftEldritchBossProvider;
@@ -38,5 +39,6 @@ public class EventListeners {
         UseHarvestableCropChecker.init();
         ReplantPlaceableCropItemGetter.init();
         CropHarvester.init();
+        WandInteractionManager.init();
     }
 }

@@ -11,30 +11,31 @@ public class MultipartMatcherImpls {
                     new IBlockMatcher[][][]//[y][x][z]
                             {
                                     {
-                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER,NETHER_BRICKS_MATCHER},//y=0,x=0
-                                            {OBSIDIAN_MATCHER,OBSIDIAN_MATCHER,OBSIDIAN_MATCHER},//y=0,x=1
-                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER,NETHER_BRICKS_MATCHER},//y=0,x=2
+                                            {NETHER_BRICKS_MATCHER,   OBSIDIAN_MATCHER  ,NETHER_BRICKS_MATCHER},//y=0,x=0
+                                            {OBSIDIAN_MATCHER     ,   OBSIDIAN_MATCHER  ,OBSIDIAN_MATCHER},//y=0,x=1
+                                            {NETHER_BRICKS_MATCHER,   OBSIDIAN_MATCHER  ,NETHER_BRICKS_MATCHER},//y=0,x=2
                                     },//y=0
                                     {
-                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER,NETHER_BRICKS_MATCHER},//y=1,x=0
-                                            {OBSIDIAN_MATCHER, LAVA_SOURCE_MATCHER,OBSIDIAN_MATCHER},//y=1,x=1
-                                            {NETHER_BRICKS_MATCHER,IRON_BARS_MATCHER,NETHER_BRICKS_MATCHER},//y=1,x=2
+                                            {NETHER_BRICKS_MATCHER,  OBSIDIAN_MATCHER   ,NETHER_BRICKS_MATCHER},//y=1,x=0
+                                            {OBSIDIAN_MATCHER     , LAVA_SOURCE_MATCHER ,OBSIDIAN_MATCHER},//y=1,x=1
+                                            {NETHER_BRICKS_MATCHER,  IRON_BARS_MATCHER  ,NETHER_BRICKS_MATCHER},//y=1,x=2
+                                                                    /*click here*/
                                     },//y=1,
                                     {
-                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER,NETHER_BRICKS_MATCHER},//y=2,x=0
-                                            {OBSIDIAN_MATCHER,null,OBSIDIAN_MATCHER},//y=2,x=1
-                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER,NETHER_BRICKS_MATCHER},//y=2,x=2
+                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER     ,NETHER_BRICKS_MATCHER},//y=2,x=0
+                                            {OBSIDIAN_MATCHER     ,       null          ,OBSIDIAN_MATCHER},//y=2,x=1
+                                            {NETHER_BRICKS_MATCHER,OBSIDIAN_MATCHER     ,NETHER_BRICKS_MATCHER},//y=2,x=2
                                     },//y=2
                             },new BlockPos(2,1,1),
                     false,true,false,
                     false,false,false
             );
-    public static final IMultipartConstructMatcher ADVANCED_ALCHEMICAL_FURNACE_MATCHER =//TODO:Use in somewhere
+    public static final IMultipartConstructMatcher ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_MATCHER =
             SimpleMultipartConstructMatcher.of(
                     new IBlockMatcher[][][]{
                             {
                                     {ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER},
-                                    {ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ALCHEMICAL_FURNACE_MATCHER,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER},
+                                    {ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ALCHEMICAL_FURNACE_MATCHER/*click here*/,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER},
                                     {ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER,ADVANCED_ALCHEMICAL_CONSTRUCT_MATCHER},
                             },
                             {
@@ -43,6 +44,19 @@ public class MultipartMatcherImpls {
                                     {ARCANE_ALEMBIC_MATCHER,ALCHEMICAL_CONSTRUCT_MATCHER,ARCANE_ALEMBIC_MATCHER},
                             }
                     },new BlockPos(1,0,1),
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+            );
+    public static final IMultipartConstructMatcher THAUMATORIUM_CONSTRUCT_MATCHER =
+            SimpleMultipartConstructMatcher.of(
+                    new IBlockMatcher[][][]{
+                            {{ALCHEMICAL_CONSTRUCT_MATCHER}},
+                            {{ALCHEMICAL_CONSTRUCT_MATCHER}}
+                    },BlockPos.ZERO,
                     false,
                     false,
                     false,

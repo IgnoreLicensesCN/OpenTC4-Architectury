@@ -216,7 +216,7 @@ public class ThaumcraftResearches {
     public static @NotNull RevelationsInTheOuterLandsResearch REVELATIONS_IN_THE_OUTER_LANDS = new RevelationsInTheOuterLandsResearch();
     public static @NotNull PrimePearlResearch PRIME_PEARL = new PrimePearlResearch();
     public static @NotNull PrimePearlNodeControlResearch PRIME_PEARL_NODE_CONTROL = new PrimePearlNodeControlResearch();
-    public static @NotNull AdvancedAlchemyFurnaceResearch ADVANCED_ALCHEMY_FURNACE = new AdvancedAlchemyFurnaceResearch();
+    public static @NotNull AdvancedAlchemyFurnaceResearch ADVANCED_ALCHEMICAL_FURNACE = new AdvancedAlchemyFurnaceResearch();
 
     public static @NotNull PrimalCrusherResearch PRIMAL_CRUSHER = new PrimalCrusherResearch();
     public static @NotNull SanityCheckResearch SANITY_CHECK = new SanityCheckResearch();

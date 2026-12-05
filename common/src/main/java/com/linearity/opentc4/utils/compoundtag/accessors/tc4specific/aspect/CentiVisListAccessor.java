@@ -1,5 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 
+import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
@@ -59,5 +60,23 @@ public class CentiVisListAccessor extends CompoundTagAccessor<CentiVisList<Aspec
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
+    }
+
+    public static class WrappedAndCopyForReturn extends CacheableCompoundTagAccessor.WrappedAndCopyForReturn<CentiVisList<Aspect>,CentiVisListAccessor> {
+        public WrappedAndCopyForReturn(String key) {
+            super(new CentiVisListAccessor(key));
+        }
+
+        @Override
+        public CentiVisList<Aspect> copyResult(CentiVisList<Aspect> toCopy) {
+            var result = new LinkedHashCentiVisList<>(toCopy.size(),1);
+            result.addAll(toCopy);
+            return result;
+        }
+
+
+        public void readFromCompoundTagInto(CompoundTag tag, CentiVisList<Aspect> into) {
+            accessorWrapped.readFromCompoundTagInto(tag,into);
+        }
     }
 }

@@ -6,6 +6,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -44,6 +46,16 @@ public class AdvancedAlchemicalFurnaceUpperFenceBlock extends AbstractAdvancedAl
             case SOUTH -> POS_S;
             default -> throw new IllegalStateException("Direction Axis is Y:" + level + " " + state + " " + pos + " " + dir);
         };
+    }
+
+    @Override
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+        return blockState.setValue(FACING, rotation.rotate(blockState.getValue(FACING)));
+    }
+
+    @Override
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+        return blockState.setValue(FACING, mirror.mirror(blockState.getValue(FACING)));
     }
 
     @Override

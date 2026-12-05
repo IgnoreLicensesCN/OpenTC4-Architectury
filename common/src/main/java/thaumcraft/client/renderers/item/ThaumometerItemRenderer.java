@@ -1,5 +1,6 @@
 package thaumcraft.client.renderers.item;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -8,14 +9,10 @@ import com.mojang.math.Axis;
 import dev.architectury.platform.Platform;
 import net.fabricmc.api.EnvType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -24,7 +21,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
     public static final ThaumometerItemRenderer INSTANCE = new ThaumometerItemRenderer(100);
 
 //    private static final ResourceLocation SCANNER_OBJ = new ResourceLocation("thaumcraft", "textures/models/scanner.left");//loaded
-    private static final ResourceLocation SCAN_SCREEN = new ResourceLocation("thaumcraft", "textures/item/scanscreen.png");
+    private static final ResourceLocation SCAN_SCREEN = new ResourceLocation(OpenTC4.MOD_ID, "textures/item/scanscreen.png");
 
     public ThaumometerItemRenderer(int weight) {
         super(weight);
@@ -33,13 +30,20 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 
     //TODO:Render aspects.
     @Override
-    public boolean render(ItemStack stack, ItemDisplayContext context, boolean bl, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int light, int overlay, BakedModel bakedModel) {
+    public boolean render(/*ItemStack stack, ItemDisplayContext context, boolean bl, PoseStack poseStack,
+                       MultiBufferSource bufferSource, int light, int overlay, BakedModel bakedModel*/Context context) {
         if (Platform.getEnv() != EnvType.CLIENT) {
             return false;
         }
+        var stack = context.itemStack;
+        var itemDisplayContext = context.itemDisplayContext;
+        var poseStack = context.poseStack;
+        var bufferSource = context.multiBufferSource;
+        var light = context.light;
+        var overlay = context.overlay;
+        var bakedModel = context.bakedModel;
         var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
-        switch (context){
+        switch (itemDisplayContext){
             case FIRST_PERSON_RIGHT_HAND,FIRST_PERSON_LEFT_HAND -> {
                 if (player != null) {
                     if (player.isUsingItem()) {
@@ -79,7 +83,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         poseStack.pushPose();
 
         // 基础平移/缩放
-        switch (context) {
+        switch (itemDisplayContext) {
             case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND, THIRD_PERSON_LEFT_HAND,
                  GUI -> {
                 poseStack.mulPose(Axis.XP.rotationDegrees(90));
@@ -89,7 +93,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         }
         if (player != null) {
             if (player.isUsingItem() && stack == player.getUseItem()) {
-                switch (context) {
+                switch (itemDisplayContext) {
                     case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND -> {
                         poseStack.translate(horizonalOffset, closingOffset, verticalOffset);
                     }
@@ -130,6 +134,10 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         return true;
     }
     private void renderScanScreen(PoseStack poseStack, VertexConsumer consumer, int light, int overlay) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) {
+            return;
+        }
         poseStack.pushPose();
 
         // 移到 scanner 屏幕中心
@@ -144,7 +152,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         float height = 1.f;
 
         // 半透明 alpha
-        float alpha = (float)(190 + Math.sin(Minecraft.getInstance().player.tickCount * 0.1) * 10 + 10) / 255f;
+        float alpha = (float)(190 + Math.sin(player.tickCount * 0.1) * 10 + 10) / 255f;
 
         ResourceLocation scanscreen = new ResourceLocation("thaumcraft", "textures/item/scanscreen.png");
         RenderSystem.setShaderTexture(0, scanscreen);

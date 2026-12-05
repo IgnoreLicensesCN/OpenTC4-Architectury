@@ -1,21 +1,21 @@
 package thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace;
 
+import com.linearity.opentc4.VecTransformations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 
 import static thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceBaseBlock.SELF_POS_1_0_1;
 
 public class AdvancedAlchemicalFurnaceAlembicBlock extends AbstractAdvancedAlchemicalFurnaceComponent{
-    public static final IntegerProperty AT_CORNER = IntegerProperty.create("corner", 0, 3);
-    public static final int CORNER_NORTH_WEST = 0;
-    public static final int CORNER_NORTH_EAST = 1;
-    public static final int CORNER_SOUTH_EAST = 2;
-    public static final int CORNER_SOUTH_WEST = 3;
+    public static final DirectionProperty AT_CORNER = HorizontalDirectionalBlock.FACING;
     public static final BlockPos POS_RELATED_NORTH_WEST = SELF_POS_1_0_1.above().north().west();
     public static final BlockPos POS_RELATED_NORTH_EAST = SELF_POS_1_0_1.above().north().east();
     public static final BlockPos POS_RELATED_SOUTH_EAST = SELF_POS_1_0_1.above().south().east();
@@ -24,19 +24,33 @@ public class AdvancedAlchemicalFurnaceAlembicBlock extends AbstractAdvancedAlche
     public AdvancedAlchemicalFurnaceAlembicBlock(){
         super();
         this.registerDefaultState(
-                this.stateDefinition.any().setValue(AT_CORNER, CORNER_NORTH_WEST)
+                this.stateDefinition.any().setValue(AT_CORNER, VecTransformations.ComplexHorizontalDirection.NORTH_WEST.mainDirecton)
         );
     }
 
     @Override
     public @NotNull BlockPos findSelfPosRelatedInMultipart(Level level, BlockState state, BlockPos pos) {
-        return switch (state.getValue(AT_CORNER)){
-            case CORNER_NORTH_WEST -> POS_RELATED_NORTH_WEST;
-            case CORNER_NORTH_EAST -> POS_RELATED_NORTH_EAST;
-            case CORNER_SOUTH_EAST -> POS_RELATED_SOUTH_EAST;
-            case CORNER_SOUTH_WEST -> POS_RELATED_SOUTH_WEST;
-            default -> throw new IllegalStateException("Unexpected corner value: " + state.getValue(AT_CORNER));
+        return switch (VecTransformations.ComplexHorizontalDirection.ofMainDirection(state.getValue(AT_CORNER))){
+            case NORTH_WEST -> POS_RELATED_NORTH_WEST;
+            case NORTH_EAST -> POS_RELATED_NORTH_EAST;
+            case SOUTH_EAST -> POS_RELATED_SOUTH_EAST;
+            case SOUTH_WEST -> POS_RELATED_SOUTH_WEST;
         };
+    }
+    @Override
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+        return blockState.setValue(
+                AT_CORNER,
+                VecTransformations.ComplexHorizontalDirection.ofMainDirection(blockState.getValue(AT_CORNER)).rotate(rotation).mainDirecton
+        );
+    }
+
+    @Override
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+        return blockState.setValue(
+                AT_CORNER,
+                VecTransformations.ComplexHorizontalDirection.ofMainDirection(blockState.getValue(AT_CORNER)).mirror(mirror).mainDirecton
+        );
     }
 
     @Override

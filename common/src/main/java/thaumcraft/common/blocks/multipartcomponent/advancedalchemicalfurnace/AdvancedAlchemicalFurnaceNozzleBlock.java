@@ -7,6 +7,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -16,7 +18,6 @@ import thaumcraft.api.IValueContainerBasedComparatorSignalProviderBlockEntity;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.tiles.crafted.essentiabe.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceNozzleBlockEntity;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceBaseBlock.SELF_POS_1_0_1;
 
 public class AdvancedAlchemicalFurnaceNozzleBlock extends AbstractAdvancedAlchemicalFurnaceComponent implements EntityBlock {
@@ -43,6 +44,18 @@ public class AdvancedAlchemicalFurnaceNozzleBlock extends AbstractAdvancedAlchem
             case SOUTH -> POS_S;
             default -> throw new IllegalStateException("Direction Axis is Y:" + level + " " + state + " " + pos + " " + dir);
         };
+    }
+
+    @Override
+    public @NotNull BlockState mirror(BlockState blockState, Mirror mirror) {
+        var dir = blockState.getValue(FACING);
+        return blockState.setValue(FACING,mirror.mirror(dir));
+    }
+
+    @Override
+    public @NotNull BlockState rotate(BlockState blockState, Rotation rotation) {
+        var dir = blockState.getValue(FACING);
+        return blockState.setValue(FACING,rotation.rotate(dir));
     }
 
     @Override

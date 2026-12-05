@@ -3,8 +3,7 @@ package com.linearity.opentc4.utils.compoundtag.accessors;
 import com.linearity.opentc4.OpenTC4;
 import net.minecraft.nbt.CompoundTag;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 //2026/10/18:if you want to access my tags,use this.I will cache some objects and save life with this.
 //or cache would be invalid.
@@ -12,9 +11,20 @@ import java.util.Map;
 public abstract class CompoundTagAccessor<T> {
     public static final boolean AVOID_COMPOUND_TAG_KEY_COLLISION = true;
     public static final Map<String,Throwable> TEST_ONLY_COMPOUND_TAG_TRACER = new HashMap<>();
+    public static List<Class<?>> AVOID_CHECKING_CLASSES = new ArrayList<>();
+    static {
+        AVOID_CHECKING_CLASSES.add(
+                CacheableCompoundTagAccessor.Wrapped.class
+        );
+    }
     protected CompoundTagAccessor(String tagKey) {
         this.tagKey = tagKey;
         if (AVOID_COMPOUND_TAG_KEY_COLLISION) {
+            for (Class<?> clazz : AVOID_CHECKING_CLASSES) {
+                if (clazz.isInstance(this)){
+                    return;
+                }
+            }
             var stackTraceCurrent = new IllegalArgumentException("tagKey already exists");
             var stackTraceBefore = TEST_ONLY_COMPOUND_TAG_TRACER.put(tagKey, stackTraceCurrent);
             if (stackTraceBefore != null) {

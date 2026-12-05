@@ -1,5 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 
+import com.linearity.opentc4.utils.compoundtag.accessors.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
@@ -8,7 +9,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
+import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
 public class ModifiableAspectListAccessor extends CompoundTagAccessor<AspectList<Aspect>> {
     protected final ListTagAccessor listTagAccessorInternal;
@@ -61,5 +64,24 @@ public class ModifiableAspectListAccessor extends CompoundTagAccessor<AspectList
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return listTagAccessorInternal.compoundTagHasKey(tag);
+    }
+    public static class WrappedAndCopyForReturn
+            extends CacheableCompoundTagAccessor.WrappedAndCopyForReturn<AspectList<Aspect>,
+            ModifiableAspectListAccessor> {
+        public WrappedAndCopyForReturn(String key) {
+            super(new ModifiableAspectListAccessor(key));
+        }
+
+        @Override
+        public AspectList<Aspect> copyResult(AspectList<Aspect> toCopy) {
+            var result = new LinkedHashAspectList<>(toCopy.size(),1);
+            result.addAll(toCopy);
+            return result;
+        }
+
+
+        public void readFromCompoundTagInto(CompoundTag tag, AspectList<Aspect> into) {
+            accessorWrapped.readFromCompoundTagInto(tag,into);
+        }
     }
 }

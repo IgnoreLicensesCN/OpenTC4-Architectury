@@ -1,7 +1,11 @@
 package thaumcraft.client.renderers.item;
 
+import com.google.common.collect.ClassToInstanceMap;
+import com.google.common.collect.MutableClassToInstanceMap;
 import com.linearity.opentc4.mixin.client.accessors.ItemRendererAccessor;
 import com.mojang.blaze3d.vertex.PoseStack;
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.BakedModel;
@@ -9,7 +13,21 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.IdentityHashMap;
+
 public abstract class ItemRenderListener implements Comparable<ItemRenderListener> {
+    @AllArgsConstructor
+    public static class Context {
+        public final ItemStack itemStack;
+        public final ItemDisplayContext itemDisplayContext;
+        public final boolean bl;
+        public final PoseStack poseStack;
+        public final MultiBufferSource multiBufferSource;
+        public final int light;
+        public final int overlay;
+        public final BakedModel bakedModel;
+        public final ClassToInstanceMap<?> additionalInfo = MutableClassToInstanceMap.create(new IdentityHashMap<>());
+    }
     public final int weight;
     public ItemRenderListener(int weight) {
         this.weight = weight;
@@ -22,14 +40,7 @@ public abstract class ItemRenderListener implements Comparable<ItemRenderListene
 
     //true if cancel further renderers and vanilla #render
     public abstract boolean render(
-            ItemStack itemStack,
-            ItemDisplayContext itemDisplayContext,
-            boolean bl,
-            PoseStack poseStack,
-            MultiBufferSource multiBufferSource,
-            int i,
-            int j,
-            BakedModel bakedModel
+            Context context
     );
 
     public ItemRendererAccessor getItemRenderer() {

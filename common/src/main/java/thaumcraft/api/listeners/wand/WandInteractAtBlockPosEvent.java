@@ -13,22 +13,28 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
+import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.ThaumcraftSounds;
+import thaumcraft.common.blocks.crafted.essentia.thaumatorium.ThaumatoriumBottomBlock;
 import thaumcraft.common.entities.SpecialItemEntity;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
+import thaumcraft.common.multiparts.constructmatch.IMultipartConstructMatcher;
+import thaumcraft.common.multiparts.placers.IMultipartPlacer;
 
-import static thaumcraft.api.research.ThaumcraftResearches.INFERNAL_FURNACE;
+import static net.minecraft.world.level.block.Block.UPDATE_CLIENTS;
+import static thaumcraft.api.research.ThaumcraftResearches.*;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.CRUCIBLE;
 import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMONOMICON;
-import static thaumcraft.common.multiparts.constructmatch.MultipartMatcherImpls.INFERNAL_FURNACE_CONSTRUCT_MATCHER;
-import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.INFERNAL_FURNACE_PLACER;
+import static thaumcraft.common.multiparts.constructmatch.MultipartMatcherImpls.*;
+import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.*;
 
 @AllArgsConstructor
 public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInteractAtBlockPosEvent> {
@@ -67,6 +73,18 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 return createInfernalFurnace(level, wand, wandUser, pos, side);
             }
         }),
+        CREATE_ADVANCED_ALCHEMICAL_FURNACE(new WandInteractAtBlockPosEvent(300) {
+            @Override
+            public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+                return createAdvancedAlchemicalFurnace(level, wand, wandUser, pos, side);
+            }
+        }),
+        CREATE_THAUMATORIUM(new WandInteractAtBlockPosEvent(400) {
+            @Override
+            public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+                return createThaumatorium(level, wand, wandUser, pos, side);
+            }
+        }),
         ;
         public final WandInteractAtBlockPosEvent event;
 
@@ -103,18 +121,68 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
             return true;
         }
         public static final CentiVisList<PrimalAspect> INFERNAL_FURNACE_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 50,Aspects.EARTH, 50);
+        public static final CentiVisList<PrimalAspect> ADVANCED_ALCHEMICAL_FURNACE_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 50,Aspects.WATER, 50,Aspects.ORDER, 50);
+        public static final CentiVisList<PrimalAspect> THAUMATORIUM_COST = UnmodifiableCentiVisList.of(Aspects.FIRE, 15,Aspects.WATER, 30,Aspects.ORDER, 30);
         public static boolean createInfernalFurnace(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
-            if (!INFERNAL_FURNACE.isLivingEntityCompletedResearch(wandUser)){
+            return matchAndPlaceMultipart(
+                    level,wand,wandUser,pos,side,
+                    INFERNAL_FURNACE,
+                    INFERNAL_FURNACE_CONSTRUCT_MATCHER,
+                    INFERNAL_FURNACE_PLACER,
+                    INFERNAL_FURNACE_COST
+            );
+        }
+        public static boolean createAdvancedAlchemicalFurnace(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
+            return matchAndPlaceMultipart(
+                    level,wand,wandUser,pos,side,
+                    ADVANCED_ALCHEMICAL_FURNACE,
+                    ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_MATCHER,
+                    ADVANCED_ALCHEMICAL_FURNACE_PLACER,
+                    ADVANCED_ALCHEMICAL_FURNACE_COST
+            );
+        }
+        public static boolean createThaumatorium(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos,Direction side) {
+            if (matchAndPlaceMultipart(
+                    level,wand,wandUser,pos,side,
+                    THAUMATORIUM,
+                    THAUMATORIUM_CONSTRUCT_MATCHER,
+                    THAUMATORIUM_PLACER,
+                    THAUMATORIUM_COST
+            )){
+                var stateBelow = level.getBlockState(pos);
+                if (stateBelow.hasProperty(ThaumatoriumBottomBlock.FACING)){
+                    level.setBlock(pos,stateBelow.setValue(ThaumatoriumBottomBlock.FACING,side),UPDATE_CLIENTS);
+                }
+                pos = pos.above();
+                var stateUp = level.getBlockState(pos);
+                if (stateUp.hasProperty(ThaumatoriumBottomBlock.FACING)){
+                    level.setBlock(pos,stateUp.setValue(ThaumatoriumBottomBlock.FACING,side),UPDATE_CLIENTS);
+                }
+                return true;
+            }
+            return false;
+        }
+        public static <A extends Aspect> boolean matchAndPlaceMultipart(
+                Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side,
+                ResearchItem research, IMultipartConstructMatcher multipartMatcher, IMultipartPlacer multipartPlacer,
+                CentiVisList<A> cost
+                ) {
+            if (!research.isLivingEntityCompletedResearch(wandUser)){
                 return false;
             }
-            var matchResult = INFERNAL_FURNACE_CONSTRUCT_MATCHER.match(level,pos);
-            if (matchResult != null && wand.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted && ((ICentiVisContainerItem<PrimalAspect>)centiVisContainerNotCasted).consumeAllCentiVis(
-                    wand,wandUser,INFERNAL_FURNACE_COST,false, ThaumcraftWandConsumptionTypes.CONSUMPTION_MULTIBLOCK_CONSTRUCT,!level.isClientSide
+            var matchResult = multipartMatcher.match(level,pos);
+            if (matchResult != null && wand.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted &&
+                    ((ICentiVisContainerItem<A>)centiVisContainerNotCasted)
+                            .consumeAllCentiVis(
+                                    wand,
+                                    wandUser,
+                                    cost,
+                                    true,
+                                    ThaumcraftWandConsumptionTypes.CONSUMPTION_MULTIBLOCK_CONSTRUCT,!level.isClientSide
             )) {
-                if (!level.isClientSide && ((ICentiVisContainerItem<PrimalAspect>)centiVisContainerNotCasted).consumeAllCentiVis(
-                        wand,wandUser,INFERNAL_FURNACE_COST,true, ThaumcraftWandConsumptionTypes.CONSUMPTION_MULTIBLOCK_CONSTRUCT,true
-                )){
-                    INFERNAL_FURNACE_PLACER.place(level, pos, matchResult);
+                if (!level.isClientSide
+                ){
+                    multipartPlacer.place(level, pos, matchResult);
                 }
                 return true;
             }

@@ -7,13 +7,10 @@ import com.linearity.opentc4.utils.compoundtag.accessors.mc.BlockStateAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.mc.DirectionTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.mc.ItemStackTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.FocusUpgradeTypeTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.*;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.golem.MarkerTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.NullableCrucibleRecipeAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.AspectAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.ModifiableAspectListAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.CentiVisListAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.*;
-import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.CompoundAspectAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.node.NodeInfoAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.researches.HexGridAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.*;
@@ -110,10 +107,10 @@ public class Consts {
         public static final ItemStackTagAccessor WAND_CAP_ACCESSOR = new ItemStackTagAccessor("cap");
         public static final ItemStackTagAccessor WAND_ROD_ACCESSOR = new ItemStackTagAccessor("rod");
         public static final ItemStackTagAccessor WAND_FOCUS_ACCESSOR = new ItemStackTagAccessor("focus");
-        public static final CentiVisListAccessor WAND_OWING_VIS_ACCESSOR = new CentiVisListAccessor("owning_vis");
+        public static final CentiVisListAccessor.WrappedAndCopyForReturn WAND_OWING_VIS_ACCESSOR = new CentiVisListAccessor.WrappedAndCopyForReturn("owning_vis");
     }
     public static class VisAmuletCompoundTagAccessors {
-        public static final CentiVisListAccessor VIS_AMULET_OWING_VIS = new CentiVisListAccessor("owning_vis");
+        public static final CentiVisListAccessor.WrappedAndCopyForReturn VIS_AMULET_OWING_VIS = new CentiVisListAccessor.WrappedAndCopyForReturn("owning_vis");
     }
 
     public static class FocusUpgradeCompoundTagAccessors {
@@ -151,18 +148,18 @@ public class Consts {
         private static final String TICK_COUNT = "tick_count";
         public static final IntTagAccessor TICK_COUNT_ACCESSOR = new IntTagAccessor(TICK_COUNT);
         private static final String BONUS_ASPECT = "bonus_aspect";
-        public static final ModifiableAspectListAccessor BONUS_ASPECT_ACCESSOR = new ModifiableAspectListAccessor(BONUS_ASPECT);
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn BONUS_ASPECT_ACCESSOR = new ModifiableAspectListAccessor.WrappedAndCopyForReturn(BONUS_ASPECT);
     }
     public static class EnergizedAuraNodeBlockEntityTagAccessors {
         public static final NodeInfoAccessor NODE_INFO = NodeBlockEntityCompoundTagAccessors.NODE_INFO;
-        public static final CentiVisListAccessor NODE_CENTIVIS_BASE_ACCESSOR = new CentiVisListAccessor("centivis_base");
+        public static final CentiVisListAccessor.WrappedAndCopyForReturn NODE_CENTIVIS_BASE_ACCESSOR = new CentiVisListAccessor.WrappedAndCopyForReturn("centivis_base");
     }
     public static class NodeTransducerBlockEntityTagAccessors {
         public static final IntTagAccessor TRANSDUCER_TICK_COUNT = new IntTagAccessor("tick_count");
         public static final IntTagAccessor TRANSDUCER_STATUS_CODE = new IntTagAccessor("status_code");
     }
     public static class AlchemicalFurnaceBlockEntityTagAccessors {
-        public static final ModifiableAspectListAccessor ASPECTS_OWNING = new ModifiableAspectListAccessor("aspects_owning");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn ASPECTS_OWNING = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("aspects_owning");
         public static final IntTagAccessor COOKED_TIME = new IntTagAccessor("cooked_time");
         public static final IntTagAccessor REQUIRED_COOK_TIME = new IntTagAccessor("required_cook_time");
         public static final IntTagAccessor FUEL_REMAINING_TIME = new IntTagAccessor("fuel_remaining_time");
@@ -182,10 +179,10 @@ public class Consts {
         public static final AspectAccessor ASPECT_FILTER = new AspectAccessor("aspect_filter");
     }
     public static class EssentiaReservoirBlockEntityTagAccessors {
-        public static final ModifiableAspectListAccessor ASPECTS_OWNING = new ModifiableAspectListAccessor("aspects_owning");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn ASPECTS_OWNING = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("aspects_owning");
     }
     public static class AdvancedAlchemicalFurnaceBlockEntityTagAccessors {
-        public static final ModifiableAspectListAccessor ASPECTS_OWNING = new ModifiableAspectListAccessor("aspects_owning");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn ASPECTS_OWNING = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("aspects_owning");
         public static final IntTagAccessor FUEL_AMOUNT_FIRE = new IntTagAccessor("fuel_amount_fire");
         public static final IntTagAccessor FUEL_AMOUNT_ENTROPY = new IntTagAccessor("fuel_amount_entropy");
         public static final IntTagAccessor FUEL_AMOUNT_WATER = new IntTagAccessor("fuel_amount_water");
@@ -208,7 +205,7 @@ public class Consts {
         public static final NodeInfoAccessor NODE_INFO = new NodeInfoAccessor("jar_node_info");
     }
     public static class CrucibleTagAccessors {
-        public static final ModifiableAspectListAccessor OWNING_ASPECTS = new ModifiableAspectListAccessor("aspects");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn OWNING_ASPECTS = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("aspects");
         public static final IntTagAccessor HEAT = new IntTagAccessor("heat");
     }
     public static class SingleFluidContainerBlockEntityTagAccessors{
@@ -223,7 +220,7 @@ public class Consts {
 
     public static class ThaumatoriumBlockEntityTagAccessors {
         public static final NullFilteredModifiableListAccessor<CrucibleRecipe> RECIPES = new NullFilteredModifiableListAccessor<>("recipes",new NullableCrucibleRecipeAccessor("recipe"));
-        public static final ModifiableAspectListAccessor OWNING_ASPECTS = new ModifiableAspectListAccessor("aspects");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn OWNING_ASPECTS = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("aspects");
     }
 
     public static class ManaBeanBlockEntityOrItemStackTagAccessors {
@@ -242,7 +239,7 @@ public class Consts {
     }
 
     public static class EssentiaBufferBlockEntityTagAccessors {
-        public static final ModifiableAspectListAccessor OWNING_ASPECTS = new ModifiableAspectListAccessor("owning_aspects");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn OWNING_ASPECTS = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("owning_aspects");
         public static final ByteTagAccessor OPEN_SIDES = new ByteTagAccessor("open_sides");
         public static final ByteArrayTagAccessor SUCTION_LIMITS = new ByteArrayTagAccessor("suction_limits");
 
@@ -288,7 +285,7 @@ public class Consts {
     }
 
     public static class InfusionMatrixBlockEntityTagAccessors {
-        public static final ModifiableAspectListAccessor REQUIRING_ASPECTS = new ModifiableAspectListAccessor("requiring_aspects");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn REQUIRING_ASPECTS = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("requiring_aspects");
         public static final ModifiableListAccessor<ItemStack> REQUIRING_ITEMS = new ModifiableListAccessor<>("requiring_items",new ItemStackTagAccessor("i"));
         public static final ModifiableListAccessor<ItemStack> RETURNING_ITEMS = new ModifiableListAccessor<>("returning_items",new ItemStackTagAccessor("i"));
         public static final ItemStackTagAccessor CENTER_STACK = new ItemStackTagAccessor("center_stack");
@@ -303,7 +300,7 @@ public class Consts {
         public static final ItemStackTagAccessor STORED_ITEM = new ItemStackTagAccessor("stored_item");
     }
     public static class FocalManipulatorBlockEntityTagAccessors {
-        public static final CentiVisListAccessor CENTIVIS_REQUIRING = new CentiVisListAccessor("centivis_requiring");
+        public static final CentiVisListAccessor.WrappedAndCopyForReturn CENTIVIS_REQUIRING = new CentiVisListAccessor.WrappedAndCopyForReturn("centivis_requiring");
         public static final ResourceLocationTagAccessor UPGRADE_TP_APPLY = new ResourceLocationTagAccessor("upgrade_tp_apply");
         public static final ItemStackTagAccessor STORED_ITEM = new ItemStackTagAccessor("stored_item");
     }
@@ -377,7 +374,7 @@ public class Consts {
         public static final BooleanTagAccessor HEADLESS = new BooleanTagAccessor("headless");
     }
     public static class AspectOrbEntityTagAccessors {
-        public static final ModifiableAspectListAccessor OWNING_ASPECTS = new ModifiableAspectListAccessor("owning_aspects");
+        public static final ModifiableAspectListAccessor.WrappedAndCopyForReturn OWNING_ASPECTS = new ModifiableAspectListAccessor.WrappedAndCopyForReturn("owning_aspects");
         public static final IntTagAccessor HEALTH = new IntTagAccessor("health");
         public static final IntTagAccessor AGE = new IntTagAccessor("age");
     }
