@@ -3,6 +3,8 @@ package thaumcraft.common.blocks.worldgenerated.eldritch;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -15,13 +17,25 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.aspects.Aspects;
+import thaumcraft.api.aspects.PrimalAspect;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
+import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
+import thaumcraft.api.nodes.NodeType;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 import thaumcraft.common.tiles.eldritch.EldritchAltarBlockEntity;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
+import thaumcraft.common.tiles.node.NodeBlockEntity;
 
-public class EldritchAltarBlock extends SuppressedWarningBlock implements EntityBlock {
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_PORTAL;
+
+public class EldritchAltarBlock extends SuppressedWarningBlock implements EntityBlock, IWandInteractableBlockOrBlockEntity {
     public static final int EYES_LIMIT = 4;
     public static final int AS_SPAWNER_REQUIRES_EYE = 2;
 
@@ -66,6 +80,8 @@ public class EldritchAltarBlock extends SuppressedWarningBlock implements Entity
         return null;
     }
 
+
+
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level0, BlockState blockState0, BlockEntityType<T> blockEntityType) {
         if (blockEntityType == ThaumcraftBlockEntities.BlockEntityTypeInstances.ELDRITCH_ALTAR() && !level0.isClientSide) {
@@ -103,5 +119,29 @@ public class EldritchAltarBlock extends SuppressedWarningBlock implements Entity
 //            checkForMaze(level,state,pos);
         }
         return level.setBlock(pos,setState, 3);
+    }
+
+    public static final CentiVisList<PrimalAspect> OPEN_PORTAL_COST = UnmodifiableCentiVisList.of(
+            Aspects.AIR,100,Aspects.EARTH,100,Aspects.WATER,100,Aspects.FIRE,100,Aspects.ORDER,100,Aspects.ENTROPY,100
+    );
+    @Override
+    public @NotNull InteractionResult useOnWandInteractable(UseOnContext useOnContext) {
+        var level = useOnContext.getLevel();
+        var pos = useOnContext.getClickedPos();
+        var stack = useOnContext.getItemInHand();
+        var state = level.getBlockState(pos);
+        if (state.hasProperty(ELDRITCH_ALTAR_EYES) && state.getValue(ELDRITCH_ALTAR_EYES) >= EYES_LIMIT
+                && level.getBlockEntity(pos.above()) instanceof NodeBlockEntity nodeBlockEntity && nodeBlockEntity.getNodeType() == NodeType.DARK
+        ){
+            if (stack.getItem() instanceof ICentiVisContainerItem centiVisContainerItem){
+                if (centiVisContainerItem.consumeAllCentiVis(
+                        stack,useOnContext.getPlayer(),OPEN_PORTAL_COST,true, ThaumcraftWandConsumptionTypes.CONSUMPTION_OPEN_ELDRITCH_PORTAL,!level.isClientSide
+                )){
+                    level.setBlockAndUpdate(pos.above(),ELDRITCH_PORTAL().defaultBlockState());
+                    return InteractionResult.sidedSuccess(level.isClientSide);
+                }
+            }
+        }
+        return InteractionResult.PASS;
     }
 }

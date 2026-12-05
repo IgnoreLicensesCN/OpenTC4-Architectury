@@ -175,28 +175,28 @@ public class WandManager implements IWandTriggerManager {
 //        world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
 //    }
 
-    public static boolean createNodeJar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
-        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
-
-        for (int xx = x - 2; xx <= x; ++xx) {
-            for (int yy = y - 3; yy <= y; ++yy) {
-                for (int zz = z - 2; zz <= z; ++zz) {
-                    if (fitNodeJar(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(
-                            Aspects.FIRE, 70).addAll(Aspects.EARTH, 70).addAll(Aspects.ORDER, 70).addAll(Aspects.AIR, 70).addAll(
-                            Aspects.ENTROPY, 70).addAll(Aspects.WATER, 70), true)) {
-                        if (Platform.getEnvironment() != Env.CLIENT) {
-                            replaceNodeJar(world, xx, yy, zz);
-                            return true;
-                        }
-
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
+//    public static boolean createNodeJar(ItemStack itemstack, Player player, World world, int x, int y, int z) {
+//        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//
+//        for (int xx = x - 2; xx <= x; ++xx) {
+//            for (int yy = y - 3; yy <= y; ++yy) {
+//                for (int zz = z - 2; zz <= z; ++zz) {
+//                    if (fitNodeJar(world, xx, yy, zz) && wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(
+//                            Aspects.FIRE, 70).addAll(Aspects.EARTH, 70).addAll(Aspects.ORDER, 70).addAll(Aspects.AIR, 70).addAll(
+//                            Aspects.ENTROPY, 70).addAll(Aspects.WATER, 70), true)) {
+//                        if (Platform.getEnvironment() != Env.CLIENT) {
+//                            replaceNodeJar(world, xx, yy, zz);
+//                            return true;
+//                        }
+//
+//                        return false;
+//                    }
+//                }
+//            }
+//        }
+//
+//        return false;
+//    }
 
 //    public static boolean createThaumatorium(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
 //        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
@@ -244,86 +244,86 @@ public class WandManager implements IWandTriggerManager {
 //        return false;
 //    }
 
-    public static boolean fitNodeJar(World world, int x, int y, int z) {
-        int[][][] blueprint = new int[][][]{{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 3, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}};
-
-        for (int yy = 0; yy < 4; ++yy) {
-            for (int xx = 0; xx < 3; ++xx) {
-                for (int zz = 0; zz < 3; ++zz) {
-                    Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
-                    int md = world.getBlockMetadata(x + xx, y - yy + 2, z + zz);
-                    if (blueprint[yy][xx][zz] == 1 && !containsMatch(false, OreDictionary.getOres("slabWood"), new ItemStack(block, 1, md))) {
-                        return false;
-                    }
-
-                    if (blueprint[yy][xx][zz] == 2 && block != Blocks.glass) {
-                        return false;
-                    }
-
-                    if (blueprint[yy][xx][zz] == 3) {
-                        TileEntity tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                        if (!(tile instanceof INodeBlockEntity) || tile instanceof TileJarNode) {
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
-
-        return true;
-    }
-
-    public static void replaceNodeJar(World world, int x, int y, int z) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            int[][][] blueprint = new int[][][]{{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 3, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}};
-
-            for (int yy = 0; yy < 4; ++yy) {
-                for (int xx = 0; xx < 3; ++xx) {
-                    for (int zz = 0; zz < 3; ++zz) {
-                        if (blueprint[yy][xx][zz] == 3) {
-                            TileEntity tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                            INodeBlockEntity node = (INodeBlockEntity) tile;
-                            AspectList<Aspect>na = node.getAspects().copy();
-                            int nt = node.getNodeType().ordinal();
-                            int nm = -1;
-                            if (node.getNodeModifier() != null) {
-                                nm = node.getNodeModifier().ordinal();
-                            }
-
-                            if (world.getRandom().nextFloat() < 0.75F) {
-                                if (node.getNodeModifier() == null) {
-                                    nm = NodeModifier.PALE.ordinal();
-                                } else if (node.getNodeModifier() == NodeModifier.BRIGHT) {
-                                    nm = -1;
-                                } else if (node.getNodeModifier() == NodeModifier.PALE) {
-                                    nm = NodeModifier.FADING.ordinal();
-                                }
-                            }
-
-                            String nid = node.getId();
-                            node.setAspectsWithBase(new LinkedHashAspectList<>());
-                            world.removeTileEntity(x + xx, y - yy + 2, z + zz);
-                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockJar, 2, 3);
-                            tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
-                            TileJarNode jar = (TileJarNode) tile;
-                            jar.setAspectsWithBase(na);
-                            if (nm >= 0) {
-                                jar.setNodeModifier(NodeModifier.values()[nm]);
-                            }
-
-                            jar.setNodeType(NodeType.values()[nt]);
-                            jar.setId(nid);
-                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockJar, 9, 0);
-                        } else {
-                            world.setBlockToAir(x + xx, y - yy + 2, z + zz);
-                        }
-                    }
-                }
-            }
-
-            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-        }
-    }
+//    public static boolean fitNodeJar(World world, int x, int y, int z) {
+//        int[][][] blueprint = new int[][][]{{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 3, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}};
+//
+//        for (int yy = 0; yy < 4; ++yy) {
+//            for (int xx = 0; xx < 3; ++xx) {
+//                for (int zz = 0; zz < 3; ++zz) {
+//                    Block block = world.getBlock(x + xx, y - yy + 2, z + zz);
+//                    int md = world.getBlockMetadata(x + xx, y - yy + 2, z + zz);
+//                    if (blueprint[yy][xx][zz] == 1 && !containsMatch(false, OreDictionary.getOres("slabWood"), new ItemStack(block, 1, md))) {
+//                        return false;
+//                    }
+//
+//                    if (blueprint[yy][xx][zz] == 2 && block != Blocks.glass) {
+//                        return false;
+//                    }
+//
+//                    if (blueprint[yy][xx][zz] == 3) {
+//                        TileEntity tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                        if (!(tile instanceof INodeBlockEntity) || tile instanceof TileJarNode) {
+//                            return false;
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        return true;
+//    }
+//
+//    public static void replaceNodeJar(World world, int x, int y, int z) {
+//        if (Platform.getEnvironment() != Env.CLIENT) {
+//            int[][][] blueprint = new int[][][]{{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 3, 2}, {2, 2, 2}}, {{2, 2, 2}, {2, 2, 2}, {2, 2, 2}}};
+//
+//            for (int yy = 0; yy < 4; ++yy) {
+//                for (int xx = 0; xx < 3; ++xx) {
+//                    for (int zz = 0; zz < 3; ++zz) {
+//                        if (blueprint[yy][xx][zz] == 3) {
+//                            TileEntity tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                            INodeBlockEntity node = (INodeBlockEntity) tile;
+//                            AspectList<Aspect>na = node.getAspects().copy();
+//                            int nt = node.getNodeType().ordinal();
+//                            int nm = -1;
+//                            if (node.getNodeModifier() != null) {
+//                                nm = node.getNodeModifier().ordinal();
+//                            }
+//
+//                            if (world.getRandom().nextFloat() < 0.75F) {
+//                                if (node.getNodeModifier() == null) {
+//                                    nm = NodeModifier.PALE.ordinal();
+//                                } else if (node.getNodeModifier() == NodeModifier.BRIGHT) {
+//                                    nm = -1;
+//                                } else if (node.getNodeModifier() == NodeModifier.PALE) {
+//                                    nm = NodeModifier.FADING.ordinal();
+//                                }
+//                            }
+//
+//                            String nid = node.getId();
+//                            node.setAspectsWithBase(new LinkedHashAspectList<>());
+//                            world.removeTileEntity(x + xx, y - yy + 2, z + zz);
+//                            world.setBlock(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockJar, 2, 3);
+//                            tile = world.getTileEntity(x + xx, y - yy + 2, z + zz);
+//                            TileJarNode jar = (TileJarNode) tile;
+//                            jar.setAspectsWithBase(na);
+//                            if (nm >= 0) {
+//                                jar.setNodeModifier(NodeModifier.values()[nm]);
+//                            }
+//
+//                            jar.setNodeType(NodeType.values()[nt]);
+//                            jar.setId(nid);
+//                            world.addBlockEvent(x + xx, y - yy + 2, z + zz, ConfigBlocks.blockJar, 9, 0);
+//                        } else {
+//                            world.setBlockToAir(x + xx, y - yy + 2, z + zz);
+//                        }
+//                    }
+//                }
+//            }
+//
+//            world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//        }
+//    }
 
 //    public static boolean createArcaneFurnace(ItemStack itemstack, Player player, World world, int x, int y, int z) {
 //        WandCastingItem wand = (WandCastingItem) itemstack.getItem();
@@ -453,29 +453,30 @@ public class WandManager implements IWandTriggerManager {
 //            return false;
 //        }
 //    }
+//
+//    private static boolean createOculus(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
+//        if (Platform.getEnvironment() != Env.CLIENT) {
+//            TileEntity tile = world.getTileEntity(x, y, z);
+//            TileEntity node = world.getTileEntity(x, y + 1, z);
+//            if (node != null && tile instanceof TileEldritchAltar && ((TileEldritchAltar) tile).getEyes() == 4 && !((TileEldritchAltar) tile).isOpen() && node instanceof AbstractNodeBlockEntity && ((AbstractNodeBlockEntity) node).getNodeType() == NodeType.DARK && ((TileEldritchAltar) tile).checkForMaze()) {
+//                WandCastingItem wand = (WandCastingItem) itemstack.getItem();
+//                if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 100).addAll(
+//                        Aspects.FIRE, 100).addAll(Aspects.EARTH, 100).addAll(Aspects.WATER, 100).addAll(Aspects.ORDER, 100).addAll(
+//                        Aspects.ENTROPY, 100), true)) {
+//                    world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
+//                    ((TileEldritchAltar) tile).setOpen(true);
+//                    world.setBlockToAir(x, y + 1, z);
+//                    world.setBlock(x, y + 1, z, ConfigBlocks.blockEldritchPortal);
+//                    tile.markDirty();
+//                    world.markBlockForUpdate(x, y, z);
+//                }
+//            }
+//        }
+//
+//        return false;
+//    }
 
-    private static boolean createOculus(ItemStack itemstack, Player player, World world, int x, int y, int z, int side) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            TileEntity tile = world.getTileEntity(x, y, z);
-            TileEntity node = world.getTileEntity(x, y + 1, z);
-            if (node != null && tile instanceof TileEldritchAltar && ((TileEldritchAltar) tile).getEyes() == 4 && !((TileEldritchAltar) tile).isOpen() && node instanceof AbstractNodeBlockEntity && ((AbstractNodeBlockEntity) node).getNodeType() == NodeType.DARK && ((TileEldritchAltar) tile).checkForMaze()) {
-                WandCastingItem wand = (WandCastingItem) itemstack.getItem();
-                if (wand.consumeAllCentiVisCrafting(itemstack, player, (new LinkedHashAspectList<>()).addAll(Aspects.AIR, 100).addAll(
-                        Aspects.FIRE, 100).addAll(Aspects.EARTH, 100).addAll(Aspects.WATER, 100).addAll(Aspects.ORDER, 100).addAll(
-                        Aspects.ENTROPY, 100), true)) {
-                    world.playSoundEffect((double) x + (double) 0.5F, (double) y + (double) 0.5F, (double) z + (double) 0.5F, "thaumcraft:wand", 1.0F, 1.0F);
-                    ((TileEldritchAltar) tile).setOpen(true);
-                    world.setBlockToAir(x, y + 1, z);
-                    world.setBlock(x, y + 1, z, ConfigBlocks.blockEldritchPortal);
-                    tile.markDirty();
-                    world.markBlockForUpdate(x, y, z);
-                }
-            }
-        }
-
-        return false;
-    }
-
+    //TODO:PacketChangeFocusFromInventoryC2S(int inventoryIndex)and more
     private static BaubleConsumer<ItemFocusPouch> getItemFocusPouchBaubleConsumer(
             int offset,
             int[] pouchcountPointer,
@@ -687,92 +688,92 @@ public class WandManager implements IWandTriggerManager {
 //        }
 //    }
 
-    public static int getAreaDim(ItemStack stack) {
-        return stack.hasTagCompound() && stack.stackTagCompound.hasKey("aread") ? stack.stackTagCompound.getInteger("aread") : 0;
-    }
-
-    public static int getAreaX(ItemStack stack) {
-        WandCastingItem wand = (WandCastingItem) stack.getItem();
-        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areax")) {
-            int a = stack.stackTagCompound.getInteger("areax");
-            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
-                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-            }
-
-            return a;
-        } else {
-            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-        }
-    }
-
-    public static int getAreaY(ItemStack stack) {
-        WandCastingItem wand = (WandCastingItem) stack.getItem();
-        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areay")) {
-            int a = stack.stackTagCompound.getInteger("areay");
-            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
-                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-            }
-
-            return a;
-        } else {
-            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-        }
-    }
-
-    public static int getAreaZ(ItemStack stack) {
-        WandCastingItem wand = (WandCastingItem) stack.getItem();
-        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areaz")) {
-            int a = stack.stackTagCompound.getInteger("areaz");
-            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
-                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-            }
-
-            return a;
-        } else {
-            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
-        }
-    }
-
-    public static void setAreaX(ItemStack stack, int area) {
-        if (stack.hasTagCompound()) {
-            stack.stackTagCompound.setInteger("areax", area);
-        }
-
-    }
-
-    public static void setAreaY(ItemStack stack, int area) {
-        if (stack.hasTagCompound()) {
-            stack.stackTagCompound.setInteger("areay", area);
-        }
-
-    }
-
-    public static void setAreaZ(ItemStack stack, int area) {
-        if (stack.hasTagCompound()) {
-            stack.stackTagCompound.setInteger("areaz", area);
-        }
-
-    }
-
-    public static void setAreaDim(ItemStack stack, int dim) {
-        if (stack.hasTagCompound()) {
-            stack.stackTagCompound.setInteger("aread", dim);
-        }
-
-    }
-
-    @Deprecated(forRemoval = true)
-    public static boolean isOnCooldown(LivingEntity entityLiving) {
-        if (entityLiving.level().isClientSide() && cooldownClient.containsKey(entityLiving.getId())) {
-            return cooldownClient.get(entityLiving.getId()) > System.currentTimeMillis();
-        }
-        else if (Platform.getEnvironment() != Env.CLIENT && cooldownServer.containsKey(entityLiving.getId())) {
-            return cooldownServer.get(entityLiving.getId()) > System.currentTimeMillis();
-        }
-        else {
-            return false;
-        }
-    }
+//    public static int getAreaDim(ItemStack stack) {
+//        return stack.hasTagCompound() && stack.stackTagCompound.hasKey("aread") ? stack.stackTagCompound.getInteger("aread") : 0;
+//    }
+//
+//    public static int getAreaX(ItemStack stack) {
+//        WandCastingItem wand = (WandCastingItem) stack.getItem();
+//        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areax")) {
+//            int a = stack.stackTagCompound.getInteger("areax");
+//            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
+//                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//            }
+//
+//            return a;
+//        } else {
+//            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//        }
+//    }
+//
+//    public static int getAreaY(ItemStack stack) {
+//        WandCastingItem wand = (WandCastingItem) stack.getItem();
+//        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areay")) {
+//            int a = stack.stackTagCompound.getInteger("areay");
+//            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
+//                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//            }
+//
+//            return a;
+//        } else {
+//            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//        }
+//    }
+//
+//    public static int getAreaZ(ItemStack stack) {
+//        WandCastingItem wand = (WandCastingItem) stack.getItem();
+//        if (stack.hasTagCompound() && stack.stackTagCompound.hasKey("areaz")) {
+//            int a = stack.stackTagCompound.getInteger("areaz");
+//            if (a > wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack))) {
+//                a = wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//            }
+//
+//            return a;
+//        } else {
+//            return wand.getFocus(stack).getMaxAreaSize(wand.getFocusItem(stack));
+//        }
+//    }
+//
+//    public static void setAreaX(ItemStack stack, int area) {
+//        if (stack.hasTagCompound()) {
+//            stack.stackTagCompound.setInteger("areax", area);
+//        }
+//
+//    }
+//
+//    public static void setAreaY(ItemStack stack, int area) {
+//        if (stack.hasTagCompound()) {
+//            stack.stackTagCompound.setInteger("areay", area);
+//        }
+//
+//    }
+//
+//    public static void setAreaZ(ItemStack stack, int area) {
+//        if (stack.hasTagCompound()) {
+//            stack.stackTagCompound.setInteger("areaz", area);
+//        }
+//
+//    }
+//
+//    public static void setAreaDim(ItemStack stack, int dim) {
+//        if (stack.hasTagCompound()) {
+//            stack.stackTagCompound.setInteger("aread", dim);
+//        }
+//
+//    }
+//
+//    @Deprecated(forRemoval = true)
+//    public static boolean isOnCooldown(LivingEntity entityLiving) {
+//        if (entityLiving.level().isClientSide() && cooldownClient.containsKey(entityLiving.getId())) {
+//            return cooldownClient.get(entityLiving.getId()) > System.currentTimeMillis();
+//        }
+//        else if (Platform.getEnvironment() != Env.CLIENT && cooldownServer.containsKey(entityLiving.getId())) {
+//            return cooldownServer.get(entityLiving.getId()) > System.currentTimeMillis();
+//        }
+//        else {
+//            return false;
+//        }
+//    }
 
 //    @Deprecated(forRemoval = true)
 //    public static float getCooldown(LivingEntity entityLiving) {
@@ -796,9 +797,9 @@ public class WandManager implements IWandTriggerManager {
 
 
 
-    @Override
-    public boolean performTrigger(Level level, ItemStack wand, LivingEntity wandUser, BlockPos pos, Direction side) {
-        boolean returnFlag = false;
+//    @Override
+//    public boolean performTrigger(Level level, ItemStack wand, LivingEntity wandUser, BlockPos pos, Direction side) {
+//        boolean returnFlag = false;
 //        returnFlag = createThaumonomicon(wand, player, level, x, y, z);
 //        if (returnFlag) {return true;}
 //        returnFlag = createCrucible(wand, player, level, x, y, z);
@@ -815,8 +816,8 @@ public class WandManager implements IWandTriggerManager {
 //            }
 //        }
 
-        return false;
-        switch (event) {
+//        return false;
+//        switch (event) {
 //            case 2:
 //                if (ResearchManager.isResearchComplete(playerName, "INFERNALFURNACE")) {
 //                    var matchResult = INFERNAL_FURNACE_BEFORE_FORMING.match(level,pos);
@@ -831,29 +832,29 @@ public class WandManager implements IWandTriggerManager {
 //                    return createInfusionAltar(wand, player, level, x, y, z);
 //                }
 //                break;
-            case 4:
-                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "NODEJAR")) {
-                    return createNodeJar(wand, player, level, x, y, z);
-                }
-                break;
-            case 5:
-                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "THAUMATORIUM")) {
-                    return createThaumatorium(wand, player, level, x, y, z, side);
-                }
-                break;
-            case 6:
-                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "OCULUS")) {
-                    return createOculus(wand, player, level, x, y, z, side);
-                }
-                break;
+//            case 4:
+//                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "NODEJAR")) {
+//                    return createNodeJar(wand, player, level, x, y, z);
+//                }
+//                break;
+//            case 5:
+//                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "THAUMATORIUM")) {
+//                    return createThaumatorium(wand, player, level, x, y, z, side);
+//                }
+//                break;
+//            case 6:
+//                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "OCULUS")) {
+//                    return createOculus(wand, player, level, x, y, z, side);
+//                }
+//                break;
 //            case 7:
 //                if (ResearchManager.isResearchComplete(player.getCommandSenderName(), "ADVALCHEMYFURNACE")) {
 //                    return createAdvancedAlchemicalFurnace(wand, player, level, x, y, z, side);
 //                }
-        }
-
-        return false;
-    }
+//        }
+//
+//        return false;
+//    }
 
 //    private static boolean createAdvancedAlchemicalFurnace(ItemStack itemstack, Player player, Level world, int x, int y, int z, int side) {
 //        if (Platform.getEnvironment() != Env.CLIENT) {

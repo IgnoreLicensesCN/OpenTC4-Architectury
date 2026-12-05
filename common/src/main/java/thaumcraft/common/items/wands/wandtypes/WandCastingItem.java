@@ -315,23 +315,25 @@ public class WandCastingItem extends Item
                     .getBlockState(useOnContext.getClickedPos());
             InteractionResult result = InteractionResult.PASS;
             if (onBlockState.getBlock() instanceof IWandInteractableBlockOrBlockEntity interactableBlock) {
-                if (interactableBlock.useOnWandInteractable(useOnContext) == InteractionResult.CONSUME) {
-                    result = InteractionResult.CONSUME;
+                var usedResult = interactableBlock.useOnWandInteractable(useOnContext);
+                if (usedResult == InteractionResult.CONSUME || usedResult ==  InteractionResult.SUCCESS) {
+                    result = usedResult;
                     entityUsingBlockMapping.put(useOnContext.getPlayer(), useOnContext.getClickedPos());
                 }
             }
             if (LevelBlockEntityAccessing.getExistingBlockEntity(player.level(), useOnContext.getClickedPos())
                     instanceof IWandInteractableBlockOrBlockEntity interactableBlock) {
-                if (interactableBlock.useOnWandInteractable(useOnContext) == InteractionResult.CONSUME) {
-                    result = InteractionResult.CONSUME;
+                var usedResult = interactableBlock.useOnWandInteractable(useOnContext);
+                if (usedResult == InteractionResult.CONSUME || usedResult ==  InteractionResult.SUCCESS) {
+                    result = usedResult;
                     entityUsingBlockMapping.put(useOnContext.getPlayer(), useOnContext.getClickedPos());
                 }
             }
-            if (result != InteractionResult.CONSUME){
+            if (result != InteractionResult.CONSUME && result != InteractionResult.SUCCESS) {
                 if (WandInteractionManager.tryTriggerEventForInteractAtBlockPos(
                         useOnContext.getLevel(),usingWand,useOnContext.getPlayer(),useOnContext.getClickedPos(),useOnContext.getClickedFace()
                 )){
-                    result = InteractionResult.CONSUME;
+                    result = InteractionResult.sidedSuccess(player.level().isClientSide());
                 }
             }
             return result;

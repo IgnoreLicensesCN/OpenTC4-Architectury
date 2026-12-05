@@ -10,6 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 
+/*TODO:Extend*/
 public class WandConsumptionType {
     public final WandConsumptionTypeResourceLocation id;
 
