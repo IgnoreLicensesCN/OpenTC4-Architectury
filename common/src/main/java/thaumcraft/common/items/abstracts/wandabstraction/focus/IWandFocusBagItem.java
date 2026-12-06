@@ -11,4 +11,5 @@ public interface IWandFocusBagItem {
     void insertStackToFocusBag(ItemStack bagStack, @Modifiable /*the count will be modified*/ ItemStack stackToInsert);
     @ModifiableCopy
     List<ItemStack> getStacksWithSlotOrder(ItemStack bagStack);//TODO:Change focus action C2S with packet BaubleSlot and InventorySlot
+    int getBagSize(ItemStack bagStack);
 }

@@ -168,6 +168,7 @@ public class ThaumcraftEldritchBossProvider {
             if (level == null){
                 return;
             }
+            var mutable = new BlockPos.MutableBlockPos();
             notifyNearPlayers(level,lockPos,Component.translatable("tc.boss.crimson"));
 
             int x = cx * 16 + 16;
@@ -177,7 +178,7 @@ public class ThaumcraftEldritchBossProvider {
             for(int a = -4; a <= 4; ++a) {
                 for(int b = -4; b <= 4; ++b) {
                     if ((Math.abs(a) != 2 && Math.abs(b) != 2 || !level.random.nextBoolean()) && (Math.abs(a) != 3 && Math.abs(b) != 3 || !(level.random.nextFloat() > 0.33F)) && (Math.abs(a) != 4 && Math.abs(b) != 4 || !(level.random.nextFloat() > 0.25F))) {
-                        level.setBlockAndUpdate(new BlockPos(x + b, y + 1, z + a), ANCIENT_GATEWAY().defaultBlockState());
+                        level.setBlockAndUpdate(mutable.set(x + b, y + 1, z + a), ANCIENT_GATEWAY().defaultBlockState());
                     }
                 }
             }
@@ -185,12 +186,12 @@ public class ThaumcraftEldritchBossProvider {
             for(int a = 0; a < 5; ++a) {
                 for(int b = 0; b < 5; ++b) {
                     if (a == 0 || a == 4 || b == 0 || b == 4) {
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 2, z - 8 + a * 4), ANCIENT_STONE().defaultBlockState(), 3);
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 3, z - 8 + a * 4), GLYPHED_STONE().defaultBlockState(), 3);
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 4, z - 8 + a * 4), ANCIENT_STONE_SLAB().defaultBlockState().setValue(TYPE, SlabType.BOTTOM), 1, 3);
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 10, z - 8 + a * 4), ANCIENT_STONE().defaultBlockState(), 11, 3);
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 9, z - 8 + a * 4), GLYPHED_STONE().defaultBlockState(), 3);
-                        level.setBlock(new BlockPos(x - 8 + b * 4, y + 8, z - 8 + a * 4), ANCIENT_STONE_SLAB().defaultBlockState().setValue(TYPE, SlabType.TOP), 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 2, z - 8 + a * 4), ANCIENT_STONE().defaultBlockState(), 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 3, z - 8 + a * 4), GLYPHED_STONE().defaultBlockState(), 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 4, z - 8 + a * 4), ANCIENT_STONE_SLAB().defaultBlockState().setValue(TYPE, SlabType.BOTTOM), 1, 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 10, z - 8 + a * 4), ANCIENT_STONE().defaultBlockState(), 11, 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 9, z - 8 + a * 4), GLYPHED_STONE().defaultBlockState(), 3);
+                        level.setBlock(mutable.set(x - 8 + b * 4, y + 8, z - 8 + a * 4), ANCIENT_STONE_SLAB().defaultBlockState().setValue(TYPE, SlabType.TOP), 3);
                     }
                 }
             }
@@ -211,6 +212,7 @@ public class ThaumcraftEldritchBossProvider {
             final var posX = pos.getX();
             final var posY = pos.getY();
             final var posZ = pos.getZ();
+            var mutable = new BlockPos.MutableBlockPos();
             notifyNearPlayers(level,lockPos,Component.translatable("tc.boss.warden"));
 
             int x = cx * 16 + 16;
@@ -240,33 +242,33 @@ public class ThaumcraftEldritchBossProvider {
 
             CellFeature.genObelisk(level, x2, y + 4, z);
             CellFeature.genObelisk(level, x, y + 4, z2);
-            level.setBlockAndUpdate(new BlockPos(x2, y + 2, z), ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_CAPSTONE().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x, y + 2, z2), ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_CAPSTONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x2, y + 2, z), ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_CAPSTONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x, y + 2, z2), ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_CAPSTONE().defaultBlockState());
 
             for(int a = -1; a <= 1; ++a) {
                 for(int b = -1; b <= 1; ++b) {
                     if (a != 0 && b != 0 && level.random.nextFloat() < 0.9F) {
                         float rr = level.random.nextFloat();
                         int md = rr < 0.1F ? 2 : (rr < 0.3F ? 1 : 0);
-                        level.setBlockAndUpdate(new BlockPos(x2 + a, y + 2, z + b), ThaumcraftBlocks.ThaumcraftBlockInstances.URN_LOOT().defaultBlockState().setValue(DEFAULT_RARITY_PROPERTY,md));
+                        level.setBlockAndUpdate(mutable.set(x2 + a, y + 2, z + b), ThaumcraftBlocks.ThaumcraftBlockInstances.URN_LOOT().defaultBlockState().setValue(DEFAULT_RARITY_PROPERTY,md));
                     }
 
                     if (a != 0 && b != 0 && level.random.nextFloat() < 0.9F) {
                         float rr = level.random.nextFloat();
                         int md = rr < 0.1F ? 2 : (rr < 0.3F ? 1 : 0);
-                        level.setBlockAndUpdate(new BlockPos(x + a, y + 2, z2 + b), ThaumcraftBlocks.ThaumcraftBlockInstances.URN_LOOT().defaultBlockState().setValue(DEFAULT_RARITY_PROPERTY,md));
+                        level.setBlockAndUpdate(mutable.set(x + a, y + 2, z2 + b), ThaumcraftBlocks.ThaumcraftBlockInstances.URN_LOOT().defaultBlockState().setValue(DEFAULT_RARITY_PROPERTY,md));
                     }
                 }
             }
 
-            level.setBlockAndUpdate(new BlockPos(x - 2, y + 3, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x - 2, y + 3, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x + 2, y + 3, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x + 2, y + 3, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x - 2, y + 2, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x - 2, y + 2, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x + 2, y + 2, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
-            level.setBlockAndUpdate(new BlockPos(x + 2, y + 2, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x - 2, y + 3, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x - 2, y + 3, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x + 2, y + 3, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x + 2, y + 3, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.RUNED_STONE().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x - 2, y + 2, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x - 2, y + 2, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x + 2, y + 2, z - 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
+            level.setBlockAndUpdate(mutable.set(x + 2, y + 2, z + 2), ThaumcraftBlocks.ThaumcraftBlockInstances.ANCIENT_STONE_PEDESTAL().defaultBlockState());
 
 
             genStairPedestal(level,x2, y, z2);
@@ -281,7 +283,7 @@ public class ThaumcraftEldritchBossProvider {
             boss.setPos(x2 + 0.5F, y + 3, z2 + 0.5F);
             boss.setXRot(f);
             boss.setYRot(f1);
-            boss.restrictTo(new BlockPos(x, y + 2, z), 32);
+            boss.restrictTo(mutable.set(x, y + 2, z), 32);
             level.addFreshEntity(boss);
         }
 
@@ -294,9 +296,10 @@ public class ThaumcraftEldritchBossProvider {
             int z = cz * 16 + 16;
             if (!(level instanceof ServerLevel serverLevel)){return;}
             var holderTaint = ThaumcraftBiomeLookups.biomeHolderForLevel(serverLevel, ThaumcraftBiomes.TAINT_KEY);
+            var mutable = new BlockPos.MutableBlockPos();
             for(int a = -12; a <= 12; ++a) {
                 for(int b = -12; b <= 12; ++b) {
-                    var pickPos = new BlockPos(x+b,y,z+a);
+                    var pickPos = mutable.set(x+b,y,z+a);
                     setPosTaint(serverLevel, pickPos,holderTaint);
 
 

@@ -162,14 +162,14 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         }
     }
 
-    default boolean consumeAllCentiVisCrafting(ItemStack is, @Nullable LivingEntity user, CentiVisList<Asp> aspects, boolean doit,boolean serverSide) {
+    default boolean consumeAllCentiVisCrafting(ItemStack is, @Nullable LivingEntity user, CentiVisList<?> aspects, boolean doit,boolean serverSide) {
         return this.consumeAllCentiVis(is, user, aspects, doit, ThaumcraftWandConsumptionTypes.CONSUMPTION_CRAFTING,serverSide);
     }
 
     default boolean consumeAllCentiVis(
             @NotNull ItemStack is,
             @Nullable LivingEntity user,
-            @NotNull CentiVisList<Asp> aspectsCost,
+            @NotNull CentiVisList<?> aspectsCost,
             boolean doit,
             WandConsumptionType consumptionType,
             boolean serverSide) {

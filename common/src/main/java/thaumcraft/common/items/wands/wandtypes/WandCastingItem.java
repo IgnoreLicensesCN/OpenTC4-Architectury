@@ -46,6 +46,7 @@ import static thaumcraft.api.wands.WandUtils.appendWandHoverText;
 
 //maybe just an example,you can also make you own one.
 //i will use interface instead of (item instanceof WandCastingItem wandCasting)
+/*assumed stack size 1*/
 public class WandCastingItem extends Item
         implements
         //oh it's too looooooong. but it's reasonable i have to say
@@ -209,20 +210,23 @@ public class WandCastingItem extends Item
     }
 
     @Override
-    public @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand, ItemStack focus) {
+    public @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand,@Modifiable ItemStack focus) {
         if (!canApplyFocus()) {
             throw new IllegalStateException("cannot change focus but called changeFocusItemStack!");
         }
-        var tag = wand.getTag();
-        if (tag == null) {
-            return ItemStack.EMPTY;
+        if (wand.getCount() > 1){
+            throw new  IllegalStateException("cannot change focus with more than one wand at the same time!");
         }
+        if (!(focus.getItem() instanceof IWandFocusItem<?>) && !focus.isEmpty()) {
+            throw new IllegalStateException("changing into " + focus + " is not IWandFocusItem!");
+        }
+        var tag = wand.getOrCreateTag();
         if (!WAND_FOCUS_ACCESSOR.compoundTagHasKey(tag)) {
-            WAND_FOCUS_ACCESSOR.writeToCompoundTag(tag, focus);
+            WAND_FOCUS_ACCESSOR.writeToCompoundTag(tag, focus.split(1));
             return ItemStack.EMPTY;
         }
         var result = WAND_FOCUS_ACCESSOR.readFromCompoundTag(tag);
-        WAND_FOCUS_ACCESSOR.writeToCompoundTag(tag, focus);
+        WAND_FOCUS_ACCESSOR.writeToCompoundTag(tag, focus.isEmpty() ? ItemStack.EMPTY : focus.split(1));
         return result;
     }
 

@@ -14,5 +14,5 @@ public interface IWandFocusEngineItem {
     @NotNull("null -> empty")
     ItemStack getFocusItemStack(ItemStack wand);
     //returns focus it owns before
-    @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand, ItemStack focus);
+    @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand,@Modifiable/*usually take 1*/ ItemStack focus);
 }

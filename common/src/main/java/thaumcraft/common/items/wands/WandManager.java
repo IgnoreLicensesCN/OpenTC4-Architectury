@@ -1,34 +1,15 @@
 package thaumcraft.common.items.wands;
 
-import dev.architectury.platform.Platform;
-import dev.architectury.utils.Env;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import com.linearity.opentc4.utils.equip.bauble.BaubleConsumer;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
-import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.listeners.wandconsumption.WandConsumptionType;
-import thaumcraft.api.nodes.INodeBlockEntity;
-import thaumcraft.api.nodes.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
-import thaumcraft.common.items.abstracts.wandabstraction.IWandTriggerManager;
-import thaumcraft.common.config.ConfigBlocks;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
-import thaumcraft.common.lib.network.PacketHandler;
-import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
-import thaumcraft.common.lib.research.ResearchManager;
-import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 import thaumcraft.common.tiles.junkbox.*;
 
 import java.util.*;
@@ -36,7 +17,7 @@ import java.util.function.Function;
 
 import static com.linearity.opentc4.utils.equip.bauble.BaubleUtils.forEachBauble;
 
-public class WandManager implements IWandTriggerManager {
+public class WandManager /*implements IWandTriggerManager*/ {
 //    static Map<Entity, Long> cooldownServer = new MapMaker().weakKeys().makeMap();
 //    static Map<Entity, Long> cooldownClient = new MapMaker().weakKeys().makeMap();
 

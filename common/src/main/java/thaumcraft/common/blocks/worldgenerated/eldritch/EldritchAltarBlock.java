@@ -133,7 +133,7 @@ public class EldritchAltarBlock extends SuppressedWarningBlock implements Entity
         if (state.hasProperty(ELDRITCH_ALTAR_EYES) && state.getValue(ELDRITCH_ALTAR_EYES) >= EYES_LIMIT
                 && level.getBlockEntity(pos.above()) instanceof NodeBlockEntity nodeBlockEntity && nodeBlockEntity.getNodeType() == NodeType.DARK
         ){
-            if (stack.getItem() instanceof ICentiVisContainerItem centiVisContainerItem){
+            if (stack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItem){
                 if (centiVisContainerItem.consumeAllCentiVis(
                         stack,useOnContext.getPlayer(),OPEN_PORTAL_COST,true, ThaumcraftWandConsumptionTypes.CONSUMPTION_OPEN_ELDRITCH_PORTAL,!level.isClientSide
                 )){

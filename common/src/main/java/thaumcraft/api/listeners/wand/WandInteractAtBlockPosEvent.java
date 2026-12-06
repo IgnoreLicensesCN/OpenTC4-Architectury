@@ -220,7 +220,7 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
             }
             var matchResult = multipartMatcher.match(level,pos);
             if (matchResult != null && wand.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted &&
-                    ((ICentiVisContainerItem<A>)centiVisContainerNotCasted)
+                    centiVisContainerNotCasted
                             .consumeAllCentiVis(
                                     wand,
                                     wandUser,

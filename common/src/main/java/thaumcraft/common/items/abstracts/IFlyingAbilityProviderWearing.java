@@ -57,7 +57,7 @@ public interface IFlyingAbilityProviderWearing {
                 List<ILivingEntityEquippedSlotAccess> accessesToRemove = new ArrayList<>(flyingProviderAtSlots.size());
                 for (var slotAccess : flyingProviderAtSlots) {
                     var stack = slotAccess.getEquippedStack(player);
-                    if (stack.isEmpty() || !(stack.getItem() instanceof IFlyingAbilityProviderWearing flyingAbilityProvider)) {
+                    if (stack == null || stack.isEmpty() || !(stack.getItem() instanceof IFlyingAbilityProviderWearing flyingAbilityProvider)) {
                         accessesToRemove.add(slotAccess);
                     }else if (flyingAbilityProvider.canProvideFlyingAbilityWhenEquipped(stack,player)) {
                         canFlyWithFlyingProvider[0] = true;

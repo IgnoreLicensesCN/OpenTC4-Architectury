@@ -5,10 +5,9 @@ import io.wispforest.accessories.api.AccessoriesCapability;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
-
-import static com.linearity.opentc4.OpenTC4.platformUtils;
 
 public record EquippedBaubleSlot(
         String slotType,
@@ -34,19 +33,20 @@ public record EquippedBaubleSlot(
     }
 
     @Override
+    @Nullable
     public ItemStack getEquippedStack(LivingEntity living) {
         var capability = AccessoriesCapability.get(living);
         if (capability != null) {
             var container = capability.getContainers().get(slotType);
             if (container == null){
-                return ItemStack.EMPTY;
+                return null;
             }
-            if (container.getSize() <= index){
-                return ItemStack.EMPTY;
+            if (container.getSize() <= index || index < 0){
+                return null;
             }
             return container.getAccessories().getItem(index);
         }
-        return ItemStack.EMPTY;
+        return null;
     }
 }
 

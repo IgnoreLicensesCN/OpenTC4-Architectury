@@ -84,6 +84,8 @@ public class PacketHandler {
 
         PacketSyncPaletteS2C.messageType = INSTANCE.registerS2C(PacketSyncPaletteS2C.ID, PacketSyncPaletteS2C::decode);
 
+        PacketChangeFocusC2S.messageType = INSTANCE.registerC2S(PacketChangeFocusC2S.ID, PacketChangeFocusC2S::decode);
+
 //        int idx = 0;
 //      INSTANCE.registerMessage(PacketBiomeChange.class, PacketBiomeChange.class, idx++, Side.CLIENT);
 //      INSTANCE.registerMessage(PacketConfig.class, PacketConfig.class, idx++, Side.CLIENT);

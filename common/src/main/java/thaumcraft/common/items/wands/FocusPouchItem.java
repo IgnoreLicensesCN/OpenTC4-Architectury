@@ -57,4 +57,9 @@ public class FocusPouchItem extends AccessoryItem implements IBundleLikeItem, IW
     public @ModifiableCopy List<ItemStack> getStacksWithSlotOrder(ItemStack bagStack) {
         return getStacksInsideBundle(bagStack);
     }
+
+    @Override
+    public int getBagSize(ItemStack bagStack) {
+        return getBundleMaxItemCount(bagStack);
+    }
 }

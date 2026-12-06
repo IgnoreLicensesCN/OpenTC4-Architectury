@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 
 public interface AspectListUnmodifiableDefault<Asp extends Aspect> extends AspectList<Asp>{
     @Override
-    default boolean tryReduce(Asp key, int amount){
+    default boolean tryReduce(Aspect key, int amount){
         throw new UnsupportedOperationException("Unmodifiable!");
     }
 

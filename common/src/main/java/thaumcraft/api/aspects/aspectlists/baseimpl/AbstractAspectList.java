@@ -134,11 +134,11 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * @param amount to remove
      * @return succeed(false if will lead to negative)
      */
-    public boolean tryReduce(Asp key, int amount) {
+    public boolean tryReduce(Aspect key, int amount) {
         var currentAmount = this.get(key);
         if (currentAmount >= amount) {
             int am = currentAmount - amount;
-            aspects.put(key, am);
+            aspects.put((Asp) key, am);
             visSize -= amount;
             return true;
         }

@@ -74,7 +74,7 @@ public interface AspectList<Asp extends Aspect> {
 	 * @param amount to remove
 	 * @return succeed(false if will lead to negative)
 	 */
-	boolean tryReduce(Asp key, int amount);
+	boolean tryReduce(Aspect key, int amount);
 
 	/**
 	 * Reduces the amount of an aspect in this collection by the given amount.
