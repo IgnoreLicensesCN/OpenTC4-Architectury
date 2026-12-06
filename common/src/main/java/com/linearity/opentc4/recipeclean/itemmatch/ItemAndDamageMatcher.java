@@ -1,5 +1,11 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -10,6 +16,12 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ItemAndDamageMatcher extends RecipeItemMatcher{
+    public static final Codec<ItemAndDamageMatcher> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(ItemAndDamageMatcher::getItem),
+                    Codec.INT.fieldOf("damage").forGetter(ItemAndDamageMatcher::getDamage)
+            ).apply(i, ItemAndDamageMatcher::of)
+    );
     private record ItemAndDamageCacheKey(Item item, int damage) {
         @Override
         public boolean equals(Object o) {
@@ -27,7 +39,9 @@ public class ItemAndDamageMatcher extends RecipeItemMatcher{
     }
 
     private static final Map<ItemAndDamageCacheKey,ItemAndDamageMatcher> cache = new ConcurrentHashMap<>();
+    @Getter
     private final Item item;
+    @Getter
     private final int damage;
     private ItemAndDamageMatcher(ItemStack stack) {
         this(stack.getItem(),stack.getDamageValue());
@@ -65,5 +79,11 @@ public class ItemAndDamageMatcher extends RecipeItemMatcher{
     @Override
     public String toString() {
         return  "ItemAndDamageMatcher{" + "item=" + item + ", damage=" + damage + '}';
+    }
+
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"item_and_damage");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

@@ -4,10 +4,7 @@ package thaumcraft.common.lib.network;
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.simple.SimpleNetworkManager;
 import thaumcraft.common.lib.network.fx.*;
-import thaumcraft.common.lib.network.gamedata.PacketAddItemAspectsS2C;
-import thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S;
-import thaumcraft.common.lib.network.gamedata.PacketSyncItemAspectsS2C;
-import thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C;
+import thaumcraft.common.lib.network.gamedata.*;
 import thaumcraft.common.lib.network.misc.*;
 import thaumcraft.common.lib.network.playerdata.updatedata.*;
 import thaumcraft.common.lib.network.toserveraction.*;
@@ -83,6 +80,7 @@ public class PacketHandler {
         PacketSetGolemConfigC2S.messageType = INSTANCE.registerC2S(PacketSetGolemConfigC2S.ID, PacketSetGolemConfigC2S::decode);
 
         PacketSyncPaletteS2C.messageType = INSTANCE.registerS2C(PacketSyncPaletteS2C.ID, PacketSyncPaletteS2C::decode);
+        PacketSyncRecipesS2C.messageType = INSTANCE.registerS2C(PacketSyncRecipesS2C.ID, PacketSyncRecipesS2C::decode);
 
         PacketChangeFocusC2S.messageType = INSTANCE.registerC2S(PacketChangeFocusC2S.ID, PacketChangeFocusC2S::decode);
 

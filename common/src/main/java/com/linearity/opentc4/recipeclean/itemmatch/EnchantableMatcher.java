@@ -1,6 +1,12 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
 import com.linearity.annotations.JEILikeOnly;
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -11,18 +17,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class EnchantableMatcher extends RecipeItemMatcher{
+public class EnchantableMatcher extends RecipeItemMatcher {
+    public static final Codec<EnchantableMatcher> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    BuiltInRegistries.ENCHANTMENT.byNameCodec().fieldOf("enchantment").forGetter(EnchantableMatcher::getEnchantment)
+            ).apply(i, EnchantableMatcher::of)
+    );
 
+    @Getter
     private final Enchantment enchantment;
     private EnchantableMatcher(Enchantment enchantment) {
         this.enchantment = enchantment;
     }
     @Override
     public boolean matches(@NotNull ItemStack stack) {
-        return enchantment.canEnchant(stack) && enchantment.getMaxLevel() > EnchantmentHelper.getItemEnchantmentLevel(enchantment,stack);
+        return enchantment.canEnchant(stack)
+                && enchantment.getMaxLevel() > EnchantmentHelper.getItemEnchantmentLevel(enchantment,stack);
     }
 
-    public static final List<ItemStack> enchantedBookSample = List.of(Items.ENCHANTED_BOOK.getDefaultInstance());
+    private static final List<ItemStack> enchantedBookSample = List.of(Items.ENCHANTED_BOOK.getDefaultInstance());
     @Override
     public @JEILikeOnly @NotNull List<ItemStack> getAvailableItemStackSample() {
         return enchantedBookSample;
@@ -35,5 +48,11 @@ public class EnchantableMatcher extends RecipeItemMatcher{
     @Override
     public String toString() {
         return "EnchantableMatcher{" + "enchantment=" + enchantment + '}';
+    }
+
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"enchantable");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

@@ -1,5 +1,10 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -9,9 +14,19 @@ import java.util.List;
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
 
 public class ItemMatcherSum extends RecipeItemMatcher{
+    public static final Codec<ItemMatcherSum> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("matchers").forGetter(a -> Arrays.asList(a.getMatchers()))
+            ).apply(i, ItemMatcherSum::new)
+    );
+    @Getter
     private final RecipeItemMatcher[] matchers;
     public ItemMatcherSum(RecipeItemMatcher... matchers) {
         this.matchers = matchers;
+    }
+
+    public ItemMatcherSum(List<RecipeItemMatcher> recipeItemMatchers) {
+        this.matchers = recipeItemMatchers.toArray(new RecipeItemMatcher[0]);
     }
 
     @Override
@@ -32,5 +47,10 @@ public class ItemMatcherSum extends RecipeItemMatcher{
     @Override
     public String toString() {
         return Arrays.toString(matchers);
+    }
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"matcher_sum");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

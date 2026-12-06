@@ -1,20 +1,30 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.common.lib.utils.InventoryUtils;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
-public class IgnoresDamageItemStackMatcher extends RecipeItemMatcher {
-    private static final Map<ItemStack,IgnoresDamageItemStackMatcher> cache = new ConcurrentHashMap<>();
+public class IgnoresDamageAndCountItemStackMatcher extends RecipeItemMatcher {
+    public static final Codec<IgnoresDamageAndCountItemStackMatcher> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    ItemStack.CODEC.fieldOf("item_stack").forGetter(IgnoresDamageAndCountItemStackMatcher::getStack)
+            ).apply(i, IgnoresDamageAndCountItemStackMatcher::of)
+    );
+    private static final Map<ItemStack, IgnoresDamageAndCountItemStackMatcher> cache = new ConcurrentHashMap<>();
+    @Getter
     private final ItemStack stack;
     private final ItemStack[] returnSample;
     private final AtomicInteger damageSample = new AtomicInteger(0);
-    private IgnoresDamageItemStackMatcher(final ItemStack stack) {
+    private IgnoresDamageAndCountItemStackMatcher(final ItemStack stack) {
         this.stack = stack.copy();
         this.returnSample = new ItemStack[]{stack};
     }
@@ -24,7 +34,6 @@ public class IgnoresDamageItemStackMatcher extends RecipeItemMatcher {
         if (this.stack.isEmpty() && b.isEmpty()) return true;
         if (this.stack.isEmpty() || b.isEmpty()) return false;
 
-        // NBT 比较
         boolean nbtEqual = ItemStack.isSameItemSameTags(this.stack, b);
 
         return this.stack.getItem() == b.getItem() && nbtEqual;
@@ -46,8 +55,8 @@ public class IgnoresDamageItemStackMatcher extends RecipeItemMatcher {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof IgnoresDamageItemStackMatcher that)) return false;
-        return Objects.equals(stack, that.stack);
+        if (!(o instanceof IgnoresDamageAndCountItemStackMatcher that)) return false;
+        return matches(that.stack) && that.matches(stack);
     }
 
     @Override
@@ -55,12 +64,21 @@ public class IgnoresDamageItemStackMatcher extends RecipeItemMatcher {
         return stack.hashCode();
     }
 
-    public @NotNull IgnoresDamageItemStackMatcher of(ItemStack stack) {
-        return cache.computeIfAbsent(stack, IgnoresDamageItemStackMatcher::new);
+    public static @NotNull IgnoresDamageAndCountItemStackMatcher of(ItemStack stack) {
+        if (stack.isEmpty()){
+            stack = ItemStack.EMPTY;
+        }
+        return cache.computeIfAbsent(stack, IgnoresDamageAndCountItemStackMatcher::new);
     }
 
     @Override
     public String toString() {
-        return "IgnoresDamageItemStackMatcher{" + "stack=" + stack + '}';
+        return "IgnoresDamageAndCountItemStackMatcher{" + "stack=" + stack + '}';
+    }
+
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"ignores_damage_and_count_itemstack");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

@@ -521,7 +521,13 @@ public class InfusionMatrixBlockEntity
         }
 
 
-        startCrafting(player.getGameProfile().getName(),matchedRecipe,centerStack,componentStacks,matchedRecipe.getRemainingStacks(componentStacks),componentStacksAndInstability.rightInt());
+        startCrafting(
+                player.getGameProfile().getName(),
+                matchedRecipe,centerStack,
+                componentStacks,
+                matchedRecipe.getRemainingStacks(componentStacks),
+                componentStacksAndInstability.rightInt()
+        );
 
         return InteractionResult.SUCCESS;
     }
@@ -783,7 +789,7 @@ public class InfusionMatrixBlockEntity
             return null;
         }
         InfusionRecipe chosenRecipe = null;
-        for (var infusionRecipe : unmodifiableInfusionRecipes){
+        for (var infusionRecipe : INFUSION_RECIPES_VIEW.values()){
             if (infusionRecipe.matches(componentStacks,centerStack,this.level,player,getBlockPos())){
                 if (chosenRecipe == null){
                     chosenRecipe = infusionRecipe;

@@ -1501,7 +1501,7 @@ public class ThaumcraftItemsRegistry {
         );
         CLUSTER_ITEMS.put(CINNABAR_ORES,cinnabarRegistrySupplier);
     }
-    public static void onDatapackReloaded(){
+    public static void onDatapackReload(){
         CLUSTER_ITEMS.values().forEach(supplier -> supplier.get().registerDowsing());
         Collection<Recipe<?>> recipesToAdd = new ArrayList<>();
         final Item[] emptyItemArr = new Item[0];

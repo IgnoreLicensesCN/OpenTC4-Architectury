@@ -1,5 +1,7 @@
 package thaumcraft.api.research;
 
+import com.mojang.serialization.Codec;
+import lombok.Getter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -11,9 +13,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static thaumcraft.api.listeners.warp.WarpEventManager.addResearchWarpTo;
 
+@Getter
 public abstract class ResearchItem
 {
 
+    //keep for interface
     /**
 	 * A short string used as a key for this research. Must be unique
 	 */
@@ -175,9 +179,8 @@ public abstract class ResearchItem
         }
     }
 
-    //keep for interface
-    public ResearchItemResourceLocation getId() {
-        return id;
-    }
-
+    public static final Codec<ResearchItem> CODEC = ResearchItemResourceLocation.CODEC.xmap(
+            RESEARCH_ITEMS_VIEW::get,
+            ResearchItem::getId
+    );
 }

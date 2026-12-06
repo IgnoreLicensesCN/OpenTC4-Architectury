@@ -10,8 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
 import thaumcraft.common.items.wands.WandManager;
 
-import static com.linearity.opentc4.utils.equip.bauble.BaubleUtils.forEachBauble;
-
+//TODO:Key and renderings to change focus
 public class PacketChangeFocusC2S extends BaseC2SMessage {
     public static final String ID = OpenTC4.MOD_ID + ":change_focus";
 

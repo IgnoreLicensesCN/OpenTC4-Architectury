@@ -4,6 +4,8 @@ import com.linearity.opentc4.chatcomponent.ComponentRendering;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import thaumcraft.api.crafting.InfusionRecipeReloadListener;
+import thaumcraft.api.crafting.ThaumcraftRecipes;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
 import thaumcraft.common.entities.championmod.ChampionModifierManager;
 import thaumcraft.common.entities.golems.GolemEssentiaJarSearchingHelper;
@@ -25,6 +27,7 @@ import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.items.ThaumcraftItemsRegistry;
 import thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S;
 import thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C;
+import thaumcraft.common.lib.network.gamedata.PacketSyncRecipesS2C;
 import thaumcraft.common.lib.utils.CropUtils;
 import thaumcraft.common.lib.world.HolderCache;
 import thaumcraft.common.lib.world.ThaumcraftWorlds;
@@ -50,7 +53,7 @@ public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
     //remember to change flag for your need and change it back if possible
     public static boolean logDuplicate = true;
-    public static boolean throwDuplicate = true;
+    public static boolean throwDuplicate = false;
 
     public static boolean DEBUG_FLAG = true;
     public static class DebugFlags {
@@ -121,8 +124,12 @@ public final class OpenTC4 {
         CropUtils.init();
         GolemEssentiaJarSearchingHelper.init();
         CellStateProperties.init();
+        ThaumcraftRecipes.init();
 
-        PLAYER_JOIN.register(player -> new PacketSyncPaletteS2C().opentc4$sendTo(player));
+        PLAYER_JOIN.register(player -> {
+            new PacketSyncPaletteS2C().opentc4$sendTo(player);
+            new PacketSyncRecipesS2C().sendTo(player);
+        });
     }
 
     public static void onClientStarted() {
@@ -140,11 +147,10 @@ public final class OpenTC4 {
 
         ThaumcraftLootBags.onDatapackReload();
 
-        ThaumcraftItemsRegistry.onDatapackReloaded();
-        GolemHelper.onDatapackReloaded();
+        ThaumcraftItemsRegistry.onDatapackReload();
+        GolemHelper.onDatapackReload();
 
-        CellStateProperties.onDatapackReloaded();
-
+        ThaumcraftRecipes.onDatapackReload();
         //TODO:Recipes init here
     }
 }

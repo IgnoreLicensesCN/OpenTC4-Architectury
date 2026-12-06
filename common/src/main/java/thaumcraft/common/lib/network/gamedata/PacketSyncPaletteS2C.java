@@ -11,6 +11,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.*;
 
 import static thaumcraft.api.aspects.Aspects.ASPECT_READ_PALETTE_VIEW;
@@ -19,7 +20,7 @@ import static thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes.RUNIC_SHI
 import static thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes.RUNIC_SHIELD_WRITE_PALETTE_VIEW;
 
 @RequiredArgsConstructor
-public class PacketSyncPaletteS2C extends BaseS2CMessage {
+public class PacketSyncPaletteS2C extends ThaumcraftBaseS2CMessage {
     public static MessageType messageType;
     public static String ID = OpenTC4.MOD_ID + ":sync_palette";
     public static Int2ObjectMap<AspectResourceLocation> CLIENT_READ_ASPECT_PALETTE = ASPECT_READ_PALETTE_VIEW;

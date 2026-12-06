@@ -9,13 +9,14 @@ import net.minecraft.world.item.Item;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 import java.util.Map;
 
 import static thaumcraft.common.lib.network.ByteBufUtil.*;
 
 
-public class PacketAddItemAspectsS2C extends BaseS2CMessage {
+public class PacketAddItemAspectsS2C extends ThaumcraftBaseS2CMessage {
     public static MessageType messageType;
     public static String ID = OpenTC4.MOD_ID + ":add_item_aspects_result";
 

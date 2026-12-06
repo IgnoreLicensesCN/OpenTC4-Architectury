@@ -1,6 +1,8 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
 import com.linearity.annotations.JEILikeOnly;
+import com.linearity.opentc4.OpenTC4;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -10,7 +12,7 @@ import java.util.Map;
 
 public class ItemClassInstanceOfMatcher extends RecipeItemMatcher{
 
-    private final Class<?>  clazz;
+    private final Class<?> clazz;
     private final List<ItemStack> examples;
     public ItemClassInstanceOfMatcher(Class<?> clazz,List<ItemStack> exampleStacks) {
         this.clazz = clazz;
@@ -35,5 +37,10 @@ public class ItemClassInstanceOfMatcher extends RecipeItemMatcher{
         return "ItemClassInstanceOfMatcher{" +
                 "clazz=" + clazz +
                 '}';
+    }
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"clazz");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

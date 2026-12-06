@@ -1,5 +1,8 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -8,6 +11,7 @@ import java.util.List;
 //obviously,we need only one
 public class EmptyMatcher extends RecipeItemMatcher {
     public static final EmptyMatcher EMPTY_MATCHER = new EmptyMatcher();
+    public static final Codec<EmptyMatcher> CODEC = Codec.unit(EMPTY_MATCHER);
 
     private static final List<ItemStack> EMPTY_SINGLE = List.of(ItemStack.EMPTY);
     private EmptyMatcher() {}
@@ -19,5 +23,11 @@ public class EmptyMatcher extends RecipeItemMatcher {
     @Override
     public @NotNull List<ItemStack> getAvailableItemStackSample() {
         return EMPTY_SINGLE;
+    }
+
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"empty");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }

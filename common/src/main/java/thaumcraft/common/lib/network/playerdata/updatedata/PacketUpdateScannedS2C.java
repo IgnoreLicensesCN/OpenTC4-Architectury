@@ -7,9 +7,10 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 
-public class PacketUpdateScannedS2C extends BaseS2CMessage {
+public class PacketUpdateScannedS2C extends ThaumcraftBaseS2CMessage {
     public static final String ID = OpenTC4.MOD_ID + ":update_scanned";
     public static MessageType messageType;
 

@@ -11,8 +11,6 @@ import net.minecraft.world.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagByte;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagInt;
-import net.minecraftforge.oredict.RecipeSorter;
-import net.minecraftforge.oredict.RecipeSorter.Category;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 import thaumcraft.api.ThaumcraftApi;
@@ -25,63 +23,28 @@ import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 import thaumcraft.api.wands.WandCap;
 import thaumcraft.api.wands.WandRod;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock;
 import thaumcraft.common.items.ThaumcraftItemInstances;
-import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 import thaumcraft.common.lib.crafting.ArcaneSceptreRecipe;
 import thaumcraft.common.lib.crafting.ArcaneWandRecipe;
 import thaumcraft.common.lib.crafting.InfusionRunicAugmentRecipe;
 import thaumcraft.common.lib.crafting.ShapelessNBTOreRecipe;
 
-import java.util.Arrays;
-
 public class ConfigRecipes {
    static ItemStack basicWand;
 
    public static void init() {
-      ((WandCastingItem)basicWand.getItem()).setCap(basicWand, ConfigItems.IRON_WAND_CAP);
-      ((WandCastingItem)basicWand.getItem()).setRod(basicWand, ConfigItems.WOOD_WAND_ROD);
+//      ((WandCastingItem)basicWand.getItem()).setCap(basicWand, ConfigItems.IRON_WAND_CAP);
+//      ((WandCastingItem)basicWand.getItem()).setRod(basicWand, ConfigItems.WOOD_WAND_ROD);
       initializeSmelting();
       initializeNormalRecipes();
       initializeArcaneRecipes();
       initializeInfusionRecipes();
       initializeInfusionEnchantmentRecipes();
       initializeAlchemyRecipes();
-      initializeCompoundRecipes();
-      RecipeSorter.register("forge:shapelessorenbt", ShapelessNBTOreRecipe.class, Category.SHAPELESS, "after:forge:shapelessore");
-      RecipeSorter.register("forge:robearmordye", RecipesRobeArmorDyes.class, Category.SHAPELESS, "after:forge:shapelessorenbt");
-      RecipeSorter.register("forge:voidrobearmordye", RecipesVoidRobeArmorDyes.class, Category.SHAPELESS, "after:forge:robearmordye");
-   }
-
-   private static void initializeCompoundRecipes() {
-//      ItemStack empty = new ItemStack(ConfigBlocks.blockHole, 1, 15);
-//      ConfigResearch.recipes.put("Thaumonomicon", Arrays.asList(new LinkedHashAspectList<>(), 1, 2, 1, Arrays.asList(basicWand, new ItemStack(Blocks.bookshelf))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 0, Blocks.bookshelf, 0, "Thaumcraft");
-//      ConfigResearch.recipes.put("ArcTable", Arrays.asList(new LinkedHashAspectList<>(), 1, 2, 1, Arrays.asList(basicWand, new ItemStack(ConfigBlocks.blockTable))));
-//      ConfigResearch.recipes.put("ResTable", Arrays.asList(new LinkedHashAspectList<>(), 1, 2, 2, Arrays.asList(null, new ItemStack(ConfigItems.itemInkwell), new ItemStack(ConfigBlocks.blockTable), new ItemStack(ConfigBlocks.blockTable))));
-//      ConfigResearch.recipes.put("Crucible", Arrays.asList(new LinkedHashAspectList<>(), 1, 2, 1, Arrays.asList(basicWand, new ItemStack(Items.cauldron))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 1, Blocks.cauldron, -1, "Thaumcraft");
-//      ConfigResearch.recipes.put("InfernalFurnace", Arrays.asList((new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 50).addAll(
-//              Aspects.EARTH, 50), 3, 3, 3, Arrays.asList(new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), empty, new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.lava), new ItemStack(Blocks.iron_bars), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick), new ItemStack(Blocks.obsidian), new ItemStack(Blocks.nether_brick))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 2, Blocks.obsidian, -1, "Thaumcraft");
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 2, Blocks.nether_brick, -1, "Thaumcraft");
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 2, Blocks.iron_bars, -1, "Thaumcraft");
-//      ConfigResearch.recipes.put("InfusionAltar", Arrays.asList((new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 25).addAll(
-//              Aspects.EARTH, 25).addAll(Aspects.ORDER, 25).addAll(Aspects.AIR, 25).addAll(Aspects.ENTROPY, 25).addAll(
-//              Aspects.WATER, 25), 3, 3, 3, Arrays.asList(empty, null, empty, null, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 2), null, empty, null, empty, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6), null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6), null, null, null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6), null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 6), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7), null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7), null, new ItemStack(ConfigBlocks.blockStoneDevice, 1, 1), null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7), null, new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 7))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 3, ConfigBlocks.blockStoneDevice, 2, "Thaumcraft");
-//      ConfigResearch.recipes.put("NodeJar", Arrays.asList((new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 70).addAll(Aspects.EARTH, 70).addAll(
-//              Aspects.AIR, 70).addAll(Aspects.WATER, 70).addAll(Aspects.ORDER, 70).addAll(Aspects.ENTROPY, 70), 3, 4, 3, Arrays.asList("slabWood", "slabWood", "slabWood", "slabWood", "slabWood", "slabWood", "slabWood", "slabWood", "slabWood", new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(ConfigBlocks.blockAiry, 1, 5), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass), new ItemStack(Blocks.glass))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 4, Blocks.glass, -1, "Thaumcraft");
-//      ConfigResearch.recipes.put("Thaumatorium", Arrays.asList((new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 15).addAll(
-//              Aspects.ORDER, 30).addAll(Aspects.WATER, 30), 1, 3, 1, Arrays.asList(new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 0))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 5, ConfigBlocks.blockMetalDevice, 9, "Thaumcraft");
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 6, ConfigBlocks.blockEldritch, 0, "Thaumcraft");
-//      ConfigResearch.recipes.put("AdvAlchemyFurnace", Arrays.asList((new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 50).addAll(
-//              Aspects.WATER, 50).addAll(Aspects.ORDER, 50), 3, 2, 3, Arrays.asList(new ItemStack(ConfigBlocks.blockMetalDevice, 1, 1), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 1), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), empty, new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 1), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 1), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockStoneDevice, 1, 0), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3))));
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 7, ConfigBlocks.blockMetalDevice, 3, "Thaumcraft");
-//      WandTriggerRegistry.registerWandBlockTrigger(Thaumcraft.proxy.wandManager, 7, ConfigBlocks.blockMetalDevice, 9, "Thaumcraft_2");
+//      RecipeSorter.register("forge:shapelessorenbt", ShapelessNBTOreRecipe.class, Category.SHAPELESS, "after:forge:shapelessore");
+//      RecipeSorter.register("forge:robearmordye", RecipesRobeArmorDyes.class, Category.SHAPELESS, "after:forge:shapelessorenbt");
+//      RecipeSorter.register("forge:voidrobearmordye", RecipesVoidRobeArmorDyes.class, Category.SHAPELESS, "after:forge:robearmordye");
    }
 
    private static void initializeAlchemyRecipes() {

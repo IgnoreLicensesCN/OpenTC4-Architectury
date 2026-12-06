@@ -61,6 +61,4 @@ public class CellStateProperties {
         registerCellFeature(CellFeature.INVALID);//99
     }
 
-    public static void onDatapackReloaded() {
-    }
 }

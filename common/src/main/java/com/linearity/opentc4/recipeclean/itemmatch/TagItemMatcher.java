@@ -1,5 +1,11 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.Getter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,6 +17,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 
 public class TagItemMatcher extends RecipeItemMatcher {
+    public static final Codec<TagItemMatcher> CODEC = RecordCodecBuilder.create(
+            i -> i.group(
+                    TagKey.codec(Registries.ITEM).fieldOf("item_tag").forGetter(TagItemMatcher::getTag)
+            ).apply(i, TagItemMatcher::of)
+    );
+    @Getter
     private final TagKey<Item> tag;
     private final List<ItemStack> sampleView;
 
@@ -57,5 +69,10 @@ public class TagItemMatcher extends RecipeItemMatcher {
     @Override
     public String toString() {
         return "TagItemMatcher{" + "tag=" + tag + '}';
+    }
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"tag");
+    @Override
+    public @NotNull ResourceLocation type() {
+        return TYPE;
     }
 }
