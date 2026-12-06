@@ -146,15 +146,6 @@ public class PlatformUniqueUtilsForge extends PlatformUniqueUtils {
     public MinecraftServer getServer() {
         return server;
     }
-
-    @Override
-    public List<Item> getItemsFromTag(@NotNull TagKey<Item> tagKey) {
-        List<Item> items = new ArrayList<>();
-        ITag<Item> tag = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags().getTag(tagKey);
-        tag.forEach(items::add);
-        return items;
-    }
-
     //    @Override
 //    public boolean isItemStackMatchTag(ItemStack stack, String tagStr) {
 //        if (stack == null || tagStr == null) return false;

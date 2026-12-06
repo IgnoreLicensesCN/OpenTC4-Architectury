@@ -4,7 +4,6 @@ import com.linearity.opentc4.chatcomponent.ComponentRendering;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import thaumcraft.api.crafting.InfusionRecipeReloadListener;
 import thaumcraft.api.crafting.ThaumcraftRecipes;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
 import thaumcraft.common.entities.championmod.ChampionModifierManager;

@@ -4,6 +4,7 @@ import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.StrictItemStackMatcher;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -25,9 +26,9 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
     public SimpleCrucibleRecipe(
             @NotNull CrucibleRecipeResourceLocation recipeID,
             RecipeItemMatcher catalystMatcher,
+            ItemStack out,
             UnmodifiableAspectList<Aspect> aspectsRequiring,
-            ResearchItem research,
-            ItemStack out
+            @Nullable ResearchItem research
     ) {
         super(recipeID,research);
         this.catalyst = catalystMatcher;

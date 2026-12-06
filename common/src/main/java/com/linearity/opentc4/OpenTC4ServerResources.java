@@ -5,6 +5,7 @@ import thaumcraft.api.crafting.InfusionRecipeReloadListener;
 
 import java.util.List;
 
+//keep as example
 public class OpenTC4ServerResources {
     public final InfusionRecipeReloadListener infusionRecipeReloadListener = new InfusionRecipeReloadListener();
     public List<PreparableReloadListener> listeners() {

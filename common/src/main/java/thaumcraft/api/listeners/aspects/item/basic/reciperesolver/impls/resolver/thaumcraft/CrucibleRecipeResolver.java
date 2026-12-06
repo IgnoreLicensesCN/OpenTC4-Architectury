@@ -6,7 +6,7 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.IAspectC
 public class CrucibleRecipeResolver extends IAspectCalculableRecipeResolver {
 
     public CrucibleRecipeResolver(int weight) {
-        super(weight, CrucibleRecipe::getCrucibleRecipes,(recipe,aspList) -> {
+        super(weight, CrucibleRecipe.CRUCIBLE_RECIPES_VIEW::values,(recipe, aspList) -> {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
             aspListAdditional.forEach((asp,amount) ->

@@ -1,6 +1,8 @@
 package thaumcraft.api.crafting;
 
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
+import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
+import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 import thaumcraft.common.lib.network.gamedata.PacketSyncRecipesS2C;
 
@@ -23,5 +25,8 @@ public class ThaumcraftRecipes {
                     level -> new PacketSyncRecipesS2C().sendTo(level.players())
             );
         }
+        TagItemMatcher.onDatapackReload();
+        CrucibleRecipe.onDatapackReload();
     }
+
 }

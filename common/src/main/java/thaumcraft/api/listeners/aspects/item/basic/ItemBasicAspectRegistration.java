@@ -1,5 +1,6 @@
 package thaumcraft.api.listeners.aspects.item.basic;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -65,11 +66,7 @@ public class ItemBasicAspectRegistration {
             throw new RuntimeException(String.format("Tag %s already registered", tag));
         }
         REGISTERED_BASIC_ASPECTS_FOR_TAGS.put(tag, UnmodifiableAspectList.of(aspects));
-        var items = platformUtils.getItemsFromTag(tag);
-        if (items == null) {
-            return;
-        }
-        items.forEach(i -> {
+        BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).forEach(i -> {
             BASIC_ASPECTS_CALCULATED_WITH_ADDITIONAL_COMPLETELY_FROM_REGISTERED_CACHE.remove(i);
             ITEMS_WITH_REGISTERED_BASIC_ASPECT_INTERNAL.add(i);
         });

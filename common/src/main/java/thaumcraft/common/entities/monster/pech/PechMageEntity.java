@@ -1,6 +1,7 @@
 package thaumcraft.common.entities.monster.pech;
 
 import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -64,9 +65,7 @@ public class PechMageEntity extends AbstractPechEntity {
         {
             var forValue1 = new ArrayList<Supplier<ItemStack>>();
             forValue1.add(RANDOM_MANA_BEAN_SUPPLIER);
-            for (var i: platformUtils.getItemsFromTag(PRIMAL_SHARDS)){
-                forValue1.add(i::getDefaultInstance);
-            }
+            BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(PRIMAL_SHARDS)).forEach(i -> forValue1.add(i::getDefaultInstance));
             forValue1.add(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT()::getDefaultInstance);
             optionsByValue.add(new ObjectIntPair<>(forValue1, 1));
         }
@@ -94,7 +93,7 @@ public class PechMageEntity extends AbstractPechEntity {
         }
         {
             var forValue4 = new ArrayList<Supplier<ItemStack>>();
-            platformUtils.getItemsFromTag(CRYSTAL_CLUSTERS).forEach(item -> forValue4.add(item::getDefaultInstance));
+            BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(CRYSTAL_CLUSTERS)).forEach(item -> forValue4.add(item::getDefaultInstance));
             optionsByValue.add(new ObjectIntPair<>(forValue4, 4));
         }
         {

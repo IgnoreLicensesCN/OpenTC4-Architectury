@@ -13,8 +13,10 @@ import thaumcraft.api.crafting.InfusionRecipeReloadListener;
 import java.util.Map;
 
 //well i don't want this since it costs.
+//so you may want to add more recipes?place here,i will keep this an example for myself or others
 @AllArgsConstructor
 public class PacketSyncRecipesS2C extends BaseS2CMessage {
+    //TODO:[maybe wont finished]sha512 and file number verification and REQUEST sync
     public static final int JSON_LENGTH_LIMIT = 262144;
 
     public static MessageType messageType;
@@ -38,7 +40,8 @@ public class PacketSyncRecipesS2C extends BaseS2CMessage {
 
     public static PacketSyncRecipesS2C decode(FriendlyByteBuf buf) {
         var infusionMap = buf.readMap(FriendlyByteBuf::readResourceLocation, (b) -> InfusionRecipeReloadListener.GSON.toJsonTree(b.readUtf(JSON_LENGTH_LIMIT)));
-        return new PacketSyncRecipesS2C(infusionMap);
+        var result = new PacketSyncRecipesS2C(infusionMap);
+        return result;
     }
 
     @Override

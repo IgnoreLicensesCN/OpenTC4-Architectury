@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
+    public static boolean /*only server side checks*/ REALLY_SYNC_ASPECT_TO_CLIENT = true;
     public static MessageType messageType;
     public static String ID = OpenTC4.MOD_ID + ":require_sync_item_aspects";
     @Override
@@ -70,15 +71,17 @@ public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
     public static final int PACKET_COOLDOWN = 20*30;
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        if (context.getPlayer() instanceof ServerPlayer serverPlayer) {
-            var nextRun = PLAYER_PACKET_COOLDOWN.getOrDefault(serverPlayer,0);
-            if (serverPlayer.tickCount >= nextRun) {
-                checkAndRebuildResultToSync();
-                new PacketSyncItemAspectsS2C().opentc4$sendTo(serverPlayer);
-                for (var splitPart:resultToSyncSplit){
-                    new PacketAddItemAspectsS2C(splitPart).opentc4$sendTo(serverPlayer);
+        if (REALLY_SYNC_ASPECT_TO_CLIENT){
+            if (context.getPlayer() instanceof ServerPlayer serverPlayer) {
+                var nextRun = PLAYER_PACKET_COOLDOWN.getOrDefault(serverPlayer, 0);
+                if (serverPlayer.tickCount >= nextRun) {
+                    checkAndRebuildResultToSync();
+                    new PacketSyncItemAspectsS2C().opentc4$sendTo(serverPlayer);
+                    for (var splitPart : resultToSyncSplit) {
+                        new PacketAddItemAspectsS2C(splitPart).opentc4$sendTo(serverPlayer);
+                    }
+                    PLAYER_PACKET_COOLDOWN.put(serverPlayer, serverPlayer.tickCount + PACKET_COOLDOWN);
                 }
-                PLAYER_PACKET_COOLDOWN.put(serverPlayer,serverPlayer.tickCount + PACKET_COOLDOWN);
             }
         }
     }

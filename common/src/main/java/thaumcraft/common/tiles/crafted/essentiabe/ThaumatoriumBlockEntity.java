@@ -312,7 +312,7 @@ public class ThaumatoriumBlockEntity extends TileThaumcraftWithMenu<Thaumatorium
     }
     
     public boolean addRecipe(CrucibleRecipe recipe,Player player){
-        if (!recipe.research.isLivingEntityCompletedResearch(player)){
+        if (recipe.research != null && !recipe.research.isLivingEntityCompletedResearch(player)){
             return false;
         }
         if (rememberedRecipes.size() >= getRecipeSizeLimit()){

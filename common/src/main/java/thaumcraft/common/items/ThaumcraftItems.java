@@ -5,6 +5,7 @@ import dev.architectury.registry.fuel.FuelRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -21,6 +22,7 @@ import java.util.Set;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static net.minecraft.world.item.Items.RED_BANNER;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.PRIMAL_SHARDS;
 
 public class ThaumcraftItems {
 
@@ -108,7 +110,7 @@ public class ThaumcraftItems {
             }
             public static void initNuggets() {
                 NUGGET_SET.clear();
-                NUGGET_SET.addAll(platformUtils.getItemsFromTag(ItemTags.NUGGET));
+                BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(ItemTags.NUGGET)).forEach(NUGGET_SET::add);
             }
         }
     }

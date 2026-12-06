@@ -1220,14 +1220,14 @@ public class ThaumcraftBlocks {
                 RunedStoneBlock::new
         );
 
-        //        public static final RegistrySupplier<FleshBlock> SUPPLIER_FLESH = BLOCKS.register(
-//                "block_of_flesh",
-//                FleshBlock::new
-//        );//shouldn't be this.This is crafted and cant spread taint in latest 1.7.10 TC4
         public static final RegistrySupplier<CrustedTaintBlock> SUPPLIER_CRUSTED_TAINT = BLOCKS.register(
                 "crusted_taint",
                 CrustedTaintBlock::new
         );
+        public static final RegistrySupplier<Block> SUPPLIER_FLESH = BLOCKS.register(
+                "block_of_flesh",
+                () -> new Block(BlockBehaviour.Properties.copy(SUPPLIER_CRUSTED_TAINT.get()))
+        );//shouldn't be this.This is crafted and cant spread taint in latest 1.7.10 TC4
         public static final RegistrySupplier<TaintedSoilBlock> SUPPLIER_TAINTED_SOIL = BLOCKS.register(
                 "tainted_soil",
                 TaintedSoilBlock::new

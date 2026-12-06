@@ -182,17 +182,6 @@ public class PlatformUniqueUtilsFabric extends PlatformUniqueUtils {
                 ));
     }
 
-    @Override
-    public List<Item> getItemsFromTag(TagKey<Item> tagKey) {
-        RegistryAccess registryAccess = server.registryAccess();
-        List<Item> items = new ArrayList<>();
-        Registry<Item> itemRegistry = registryAccess.registryOrThrow(Registries.ITEM);
-        Optional<HolderSet.Named<Item>> optHolders = itemRegistry.getTag(tagKey);
-        optHolders.ifPresent(holders -> holders.stream().forEach(holder -> items.add(holder.value())));
-
-        return items;
-    }
-
     //    @Override
 //    public boolean isItemStackMatchTag(ItemStack stack, String tagStr) {
 //        if (stack == null || tagStr == null || server == null) return false;

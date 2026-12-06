@@ -13,3 +13,5 @@ rootProject.name = 'opentc4'
 include 'common'
 include 'fabric'
 include 'forge'
+
+include 'randomthings:recipeResolving'

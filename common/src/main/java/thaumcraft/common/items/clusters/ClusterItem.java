@@ -1,5 +1,6 @@
 package thaumcraft.common.items.clusters;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,17 +25,14 @@ public class ClusterItem extends Item {
     }
     public ClusterItem(Set<TagKey<Item>> forTags, TagKey<Item> willBurnInto) {
         this(new Properties(), forTags, () -> {
-            var foundItems = platformUtils.getItemsFromTag(willBurnInto);
-            if (foundItems.isEmpty()) {
-                return ItemStack.EMPTY;
-            }
-            return new ItemStack(foundItems.getFirst(),2).copy();
+            var foundItems = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(willBurnInto)).findFirst();
+            return foundItems.map(item -> new ItemStack(item, 2).copy()).orElse(ItemStack.EMPTY);
         });
     }
     public void registerDowsing(){
         forTags.forEach(tag -> addDowsingResultForTag(tag,this.getDefaultInstance(),1));
     }
-    public ItemStack getOutputs(){
-        return willBurnInto.get();
-    }
+//    public ItemStack getOutputs(){
+//        return willBurnInto.get();
+//    }
 }

@@ -32,7 +32,6 @@ import java.util.UUID;
 //a impl for fabric and one for forge
 public abstract class PlatformUniqueUtils {
 
-    public abstract List<Item> getItemsFromTag(TagKey<Item> key);
 
     public abstract MinecraftServer getServer();
     public abstract KeyMapping registerKeyBinding(String key, int glfwKeyCode, String categoryName);
@@ -51,6 +50,7 @@ public abstract class PlatformUniqueUtils {
     public void registerModel(ResourceLocation modelLocation){};
     public abstract BakedModel getModel(ResourceLocation modelLocation);
 
+    public abstract FluidInteractionManager getFluidInteractionManager();
     public abstract static class FluidInteractionManager {
         public abstract long/*filled*/ insertFluidToPos(Level level, BlockPos pos, Direction dir, FluidStack fluidStack/*will be modified*/,boolean doit);
         public abstract FluidStack/*extracted*/ extractFluidFromPos(Level level, BlockPos pos, Direction dir, long expectedAmount,boolean doit);
@@ -61,8 +61,6 @@ public abstract class PlatformUniqueUtils {
         public abstract FluidStack drainFluidStackFromItemStack(ItemStack itemStack,FluidStack fluidStack,boolean doit);
         public abstract long/*filled*/ insertFluidStackToItemStack(ItemStack itemStack, FluidStack fluidStack, boolean doit);
     }
-
-    public abstract FluidInteractionManager getFluidInteractionManager();
 
     //TODO:[maybe wont finished]IOwnedFakePlayer to mark owner context for fake player
     public abstract ServerPlayer getFakePlayer(ServerLevel level, @Nullable UUID playerUuid);

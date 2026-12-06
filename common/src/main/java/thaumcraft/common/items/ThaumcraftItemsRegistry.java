@@ -3,6 +3,7 @@ package thaumcraft.common.items;
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -61,6 +62,7 @@ import thaumcraft.common.items.wands.wandtypes.*;
 
 import java.util.*;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static com.linearity.opentc4.utils.RecipeManagerModifier.addRecipesServer;
@@ -1452,6 +1454,10 @@ public class ThaumcraftItemsRegistry {
             "blank_golem_core",
             () -> new Item(new Item.Properties())
     );
+    public static final RegistrySupplier<Item> SUPPLIER_BLOCK_OF_FLESH = ITEMS.register(
+            "block_of_flesh",
+            () -> new BlockItem(ThaumcraftBlocks.Registry.SUPPLIER_FLESH.get(),new Item.Properties())
+    );
     public static final Supplier<ItemStack> RANDOM_MANA_BEAN_SUPPLIER = new Supplier<>() {
         private final ThreadLocal<RandomSource> randomSourceThreadLocal = new ThreadLocal<>();
 
@@ -1493,11 +1499,10 @@ public class ThaumcraftItemsRegistry {
             ).registerToClusterItems(ITEMS);
         }
         var cinnabarRegistrySupplier = ITEMS.register(
-
                 "cinnabar_cluster",
                 () -> new ClusterItem(Set.of(
                         CINNABAR_ORES
-                ), () -> new ItemStack(SUPPLIER_CINNABAR_ORE.get()))
+                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2))
         );
         CLUSTER_ITEMS.put(CINNABAR_ORES,cinnabarRegistrySupplier);
     }
@@ -1511,7 +1516,7 @@ public class ThaumcraftItemsRegistry {
             if (!clusterResult.isEmpty()){
                 Set<Item> itemsForTags = new HashSet<>();
                 clusterItem.forTags.forEach(
-                        tag -> itemsForTags.addAll(platformUtils.getItemsFromTag(tag))
+                        tag -> itemsForTags.addAll(BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).collect(Collectors.toSet()))
                 );
 
                 recipesToAdd.add(new SmeltingRecipe(
