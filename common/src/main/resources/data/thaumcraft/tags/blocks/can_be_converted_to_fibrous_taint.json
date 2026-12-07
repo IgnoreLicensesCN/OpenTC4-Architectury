@@ -1,13 +1,34 @@
 {
   "replace": false,
   "values": [
-    "minecraft:melon",
-    "minecraft:pumpkin",
-    "minecraft:carved_pumpkin",
-    "minecraft:jack_o_lantern",
-    "minecraft:chorus_plant",
-    "minecraft:chorus_flower",
-    "minecraft:cactus",
+    {
+      "id": "minecraft:melon",
+      "required": false
+    },
+    {
+      "id": "minecraft:pumpkin",
+      "required": false
+    },
+    {
+      "id": "minecraft:carved_pumpkin",
+      "required": false
+    },
+    {
+      "id": "minecraft:jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "minecraft:chorus_plant",
+      "required": false
+    },
+    {
+      "id": "minecraft:chorus_flower",
+      "required": false
+    },
+    {
+      "id": "minecraft:cactus",
+      "required": false
+    },
     {
       "id": "#minecraft:logs",
       "required": false

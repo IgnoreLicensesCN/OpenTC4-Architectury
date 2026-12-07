@@ -13,7 +13,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -24,10 +23,10 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.CompoundAspect;
 import thaumcraft.api.aspects.PrimalAspect;
+import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
@@ -41,11 +40,11 @@ import thaumcraft.common.tiles.abstracts.SingleFluidContainerBlockEntity;
 
 import java.awt.*;
 
-import static com.linearity.opentc4.Consts.CrucibleTagAccessors.*;
+import static com.linearity.opentc4.Consts.CrucibleTagAccessors.HEAT;
+import static com.linearity.opentc4.Consts.CrucibleTagAccessors.OWNING_ASPECTS;
 import static thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator.getBonusAspects;
 
-public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
-{
+public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity {
     private long counter;
     public static final int ASPECT_CAPACITY = 100;
     public static final int BOILING_HEAT = 150;
@@ -59,20 +58,25 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
     public CrucibleBlockEntity(BlockEntityType<? extends CrucibleBlockEntity> blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
     }
+
     public CrucibleBlockEntity(BlockPos blockPos, BlockState blockState) {
         this(ThaumcraftBlockEntities.BlockEntityTypeInstances.CRUCIBLE(), blockPos, blockState);
     }
+
     protected int tempCalculatedCapacity = getInitialAspectCapacity();
+
     protected int getInitialAspectCapacity() {
         return ASPECT_CAPACITY;
     }
+
     public int getAspectCapacity() {
-        if (this.counter % 100 == 0){
+        if (this.counter % 100 == 0) {
             tempCalculatedCapacity = getInitialAspectCapacity();
             bellowOnCalculatingCrucibleCapacity();
         }
         return tempCalculatedCapacity;
     }
+
     public int getBoilingHeat() {
         return BOILING_HEAT;
     }
@@ -102,34 +106,34 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
     }
 
     public boolean isHeating() {
-        if (level == null){
+        if (level == null) {
             return false;
         }
         var blockPosBelow = getBlockPos().below();
         var blockStateBelow = level.getBlockState(blockPosBelow);
-        if (blockStateBelow.is(ThaumcraftBlocks.Tags.CRUCIBLE_HEATER) 
-            || (
-                    blockStateBelow.is(ThaumcraftBlocks.Tags.REDSTONE_CONTROLLABLE_CRUCIBLE_HEATER) 
-                            && level.hasNeighborSignal(blockPosBelow)
-                )
-        ){
+        if (blockStateBelow.is(ThaumcraftBlocks.Tags.CRUCIBLE_HEATER)
+                || (
+                blockStateBelow.is(ThaumcraftBlocks.Tags.REDSTONE_CONTROLLABLE_CRUCIBLE_HEATER)
+                        && level.hasNeighborSignal(blockPosBelow)
+        )
+        ) {
             return true;
         }
         var fluidState = blockStateBelow.getFluidState();
-        if (!fluidState.isEmpty()){
+        if (!fluidState.isEmpty()) {
             return fluidState.is(ThaumcraftFluids.Tags.CRUCIBLE_HEATER);
         }
         return false;
     }
-    
-    public void bellowOnCrucibleHeating(){
-        if (level == null){
+
+    public void bellowOnCrucibleHeating() {
+        if (level == null) {
             return;
         }
-        for (Direction dir:Direction.Plane.HORIZONTAL){
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
             var probablyAttachmentPos = getBlockPos().relative(dir);
             var probablyAttachmentState = level.getBlockState(probablyAttachmentPos);
-            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment){
+            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment) {
                 attachment.onCrucibleHeating(
                         level,
                         probablyAttachmentPos,
@@ -140,14 +144,14 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         }
     }
 
-    public void bellowOnCrucibleNotHeating(){
-        if (level == null){
+    public void bellowOnCrucibleNotHeating() {
+        if (level == null) {
             return;
         }
-        for (Direction dir:Direction.Plane.HORIZONTAL){
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
             var probablyAttachmentPos = getBlockPos().relative(dir);
             var probablyAttachmentState = level.getBlockState(probablyAttachmentPos);
-            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment){
+            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment) {
                 attachment.onCrucibleNotHeating(
                         level,
                         probablyAttachmentPos,
@@ -158,14 +162,14 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         }
     }
 
-    public void bellowOnCalculatingCrucibleCapacity(){
-        if (level == null){
+    public void bellowOnCalculatingCrucibleCapacity() {
+        if (level == null) {
             return;
         }
-        for (Direction dir:Direction.Plane.HORIZONTAL){
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
             var probablyAttachmentPos = getBlockPos().relative(dir);
             var probablyAttachmentState = level.getBlockState(probablyAttachmentPos);
-            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment){
+            if (probablyAttachmentState.getBlock() instanceof ICrucibleAttachmentBlock attachment) {
                 attachment.onCalculatingCrucibleCapacity(
                         level,
                         probablyAttachmentPos,
@@ -176,17 +180,17 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
             }
         }
     }
-    
-    public boolean boiled(){
-        return this.heat > getBoilingHeat(); 
+
+    public boolean boiled() {
+        return this.heat > getBoilingHeat();
     }
 
-    public void serverTick(){
+    public void serverTick() {
 //        if (this.bellows < 0) {
 //            this.getBellows();
 //        }
-        var random = level != null ? level.random:RandomSource.createNewThreadLocalInstance();
-        this.counter+=1;
+        var random = level != null ? level.random : RandomSource.createNewThreadLocalInstance();
+        this.counter += 1;
 
         if (this.fluidStack.getAmount() <= 0) {
             if (this.heat > 0) {
@@ -248,7 +252,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
 
 
     public void spill() {
-        if (this.level == null){
+        if (this.level == null) {
             return;
         }
         if (this.level.random.nextInt(4) == 0) {
@@ -263,10 +267,10 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
                 }
             } else {
                 if (blockAbove == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS() || blockAbove == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO()) {
-                    if (blockAbove instanceof FiniteLiquidBlock finiteLiquidBlock){
+                    if (blockAbove instanceof FiniteLiquidBlock finiteLiquidBlock) {
                         //stacking flux
                         int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.liquidLevel);
-                        if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel){
+                        if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel) {
                             this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.liquidLevel, fluidLevel + 1));
                         }
                     }
@@ -277,7 +281,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
                     var pickPos = getBlockPos().offset(xOffset, yOffset, zOffset);
                     var pickState = this.level.getBlockState(pickPos);
                     var pickBlock = pickState.getBlock();
-                    if (pickState.isAir()){
+                    if (pickState.isAir()) {
                         //TODO:[maybe wont finished]set gas or goo(or more things such as tainted junks if you like) api
                         if (this.level.random.nextBoolean()) {
                             this.level.setBlockAndUpdate(posAbove, ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS().defaultBlockState());
@@ -288,9 +292,9 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
                     //i added this part.just think it's obviously reasonable
                     else if (pickBlock == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS() || pickBlock == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO()) {
                         //also stacking flux
-                        if (pickBlock instanceof FiniteLiquidBlock finiteLiquidBlock){
+                        if (pickBlock instanceof FiniteLiquidBlock finiteLiquidBlock) {
                             int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.liquidLevel);
-                            if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel){
+                            if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel) {
                                 this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.liquidLevel, fluidLevel + 1));
                             }
                         }
@@ -306,7 +310,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         if (this.getFluidAmount() > 0 || !this.owningAspects.isEmpty()) {
             this.setFluidStack(FluidStack.create(Fluids.EMPTY, 0));
 
-            for(int a = 0; a < this.owningAspects.visSize() / 2; ++a) {
+            for (int a = 0; a < this.owningAspects.visSize() / 2; ++a) {
                 this.spill();
             }
 
@@ -320,7 +324,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
 
     @SuppressWarnings("UnusedReturnValue")
     public AspectList<Aspect> takeRandomFromSource(RandomSource random) {
-        AspectList<Aspect>output = new LinkedHashAspectList<>();
+        AspectList<Aspect> output = new LinkedHashAspectList<>();
         if (!this.owningAspects.isEmpty()) {
             Aspect tag = this.owningAspects.randomAspect(random);
             output.addAll(tag, 1);
@@ -330,15 +334,16 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         markDirtyAndUpdateSelf();
         return output;
     }
+
     public void entityInside(@NotNull Entity entity) {
         if (level == null || level.isClientSide) {
             return;
         }
-        if (entity instanceof ItemEntity itemEntity){
+        if (entity instanceof ItemEntity itemEntity) {
             attemptSmelt(itemEntity);
         } else {
             //magma block
-            if (!entity.isSteppingCarefully() && entity instanceof LivingEntity && !EnchantmentHelper.hasFrostWalker((LivingEntity)entity)) {
+            if (!entity.isSteppingCarefully() && entity instanceof LivingEntity && !EnchantmentHelper.hasFrostWalker((LivingEntity) entity)) {
                 entity.hurt(level.damageSources().hotFloor(), 1.0F);
                 level.playSound(
                         null,
@@ -356,7 +361,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
     //if it still here when i successfully compile this mod,
     // it should be removed after newer api released and some(2 or 3 or more?) versions passed
     @UnstableApi
-    public void onPlayerFinishedCrucibleRecipe(Player player,ItemEntity catalyst,CrucibleRecipe usedRecipe) {
+    public void onFinishedCrucibleRecipe(LivingEntity living, ItemEntity catalyst, CrucibleRecipe usedRecipe) {
 
     }
 
@@ -364,7 +369,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
     private boolean addedAspect = false;
 
     public void attemptSmelt(ItemEntity itemEntity) {
-        if (level == null){
+        if (level == null) {
             return;
         }
         boolean bubble = false;
@@ -373,37 +378,38 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         var thrower = itemEntity.getOwner();
         int loopCount = stack.getCount();
 
-        for(int _ignored = 0; _ignored < loopCount; ++_ignored) {
+        for (int _ignored = 0; _ignored < loopCount; ++_ignored) {
             boolean burnIntoAspect = true;
-            if (thrower instanceof Player player){
-
+            if (thrower instanceof LivingEntity || thrower == null) {
+                var living = (LivingEntity) thrower;
                 if (this.addedAspect) {
                     this.cachedRecipe = null;
                     this.addedAspect = false;
                 }
-                if (this.cachedRecipe != null){
+                if (this.cachedRecipe != null) {
                     if (!cachedRecipe.matches(
+                            living,
                             this.owningAspects,
                             stack
-                            )){
+                    )) {
                         this.cachedRecipe = null;
                     }
                 }
                 CrucibleRecipe recipeChosen = cachedRecipe;
-                if (recipeChosen == null){
-                    recipeChosen = CrucibleRecipe.findRecipeCanUse(player,stack,this.owningAspects);
+                if (recipeChosen == null) {
+                    recipeChosen = CrucibleRecipe.findRecipeCanUse(living, stack, this.owningAspects);
                     cachedRecipe = recipeChosen;
                 }
 
                 if (recipeChosen != null && this.getFluidAmount() > 0) {
                     burnIntoAspect = false;
-                    recipeChosen.removeMatching(this.owningAspects,stack);
+                    recipeChosen.removeMatching(this.owningAspects, stack);
                     this.decreaseFluid(50);
                     ItemStack out = recipeChosen.getRecipeOutput(stack);
                     this.ejectItem(out);
 
 //                TODO:better crucible crafting API
-                    this.onPlayerFinishedCrucibleRecipe(player,itemEntity,recipeChosen);
+                    this.onFinishedCrucibleRecipe(living, itemEntity, recipeChosen);
 
                     event = true;
 //                    stacksize -= 1;
@@ -412,8 +418,8 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
 
                 }
             }
-            if (burnIntoAspect){
-                var burntInto = getBonusAspects(stack,!(level.isClientSide));
+            if (burnIntoAspect) {
+                var burntInto = getBonusAspects(stack, !(level.isClientSide));
                 if (burntInto.isEmpty()) {
                     throwOutItemCantBurnIntoAspect(itemEntity);
                     return;
@@ -428,7 +434,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         }
 
         if (bubble) {
-            this.level.playSound(null,getBlockPos(), ThaumcraftSounds.BUBBLE,SoundSource.BLOCKS, 0.2F, 1.0F + this.level.random.nextFloat() * 0.4F);
+            this.level.playSound(null, getBlockPos(), ThaumcraftSounds.BUBBLE, SoundSource.BLOCKS, 0.2F, 1.0F + this.level.random.nextFloat() * 0.4F);
             markDirtyAndUpdateSelf();
             this.level.blockEvent(getBlockPos(), ThaumcraftBlocks.ThaumcraftBlockInstances.CRUCIBLE(), 2, 1);
         }
@@ -441,8 +447,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         if (stack.isEmpty()) {
             itemEntity.setItem(ItemStack.EMPTY);
             itemEntity.discard();
-        }
-        else {
+        } else {
             itemEntity.setItem(stack);
         }
         this.setChanged();
@@ -452,7 +457,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
         var level = itemEntity.level();
         itemEntity.addDeltaMovement(new Vec3(
                 (level.random.nextFloat() - level.random.nextFloat()) * 0.2F,
-                        .35F,
+                .35F,
                 (level.random.nextFloat() - level.random.nextFloat()) * 0.2F
         ));
         level.playSound(
@@ -466,7 +471,7 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
 
     public void ejectItem(ItemStack stack) {
         boolean first = true;
-        if (level == null){
+        if (level == null) {
             return;
         }
         do {
@@ -476,27 +481,26 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
             }
             stack.setCount(stack.getCount() - spitout.getCount());
 
-            //TODO:SpecialItemEntity
             var bpos = getBlockPos();
             var entityitem = new SpecialItemEntity(this.level, bpos.getX() + 0.5F, bpos.getY() + 0.71F, bpos.getZ() + 0.5F, spitout);
             var movement = new Vec3(
-                    first ? (double)0.0F : (double)((this.level.random.nextFloat()) * 0.02F - 0.01F),
+                    first ? (double) 0.0F : (double) ((this.level.random.nextFloat()) * 0.02F - 0.01F),
                     0.1F,
-                    first ? (double)0.0F : (double)((this.level.random.nextFloat()) * 0.02F - 0.01F));
+                    first ? (double) 0.0F : (double) ((this.level.random.nextFloat()) * 0.02F - 0.01F));
             entityitem.setDeltaMovement(movement);
             this.level.addFreshEntity(entityitem);
             first = false;
-        } while(!stack.isEmpty());
+        } while (!stack.isEmpty());
 
     }
-    
-    public void clientTick(){
+
+    public void clientTick() {
         ClientTickContext.tick(this);
     }
 
     @Override
     public int currentValueForComparatorSignal() {
-        return Math.min(owningAspects.visSize(),getAspectCapacity());
+        return Math.min(owningAspects.visSize(), getAspectCapacity());
     }
 
     @Override
@@ -505,12 +509,15 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
     }
 
     public static class ClientTickContext {
-//        int prevcolor;
+        //        int prevcolor;
         int prevx;
         int prevy;
-        public static void tick(CrucibleBlockEntity be){
-            if (!(be.level instanceof ClientLevel level)){return;}
-            var ctx = ((CrucibleBlockEntityClientAccessor)be).opentc4$getClientTickContext();
+
+        public static void tick(CrucibleBlockEntity be) {
+            if (!(be.level instanceof ClientLevel level)) {
+                return;
+            }
+            var ctx = ((CrucibleBlockEntityClientAccessor) be).opentc4$getClientTickContext();
             var pos = be.getBlockPos();
             var xCoord = pos.getX();
             var yCoord = pos.getY();
@@ -518,21 +525,22 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
             if (be.heat > be.getBoilingHeat()) {
                 ClientFXUtils.crucibleFroth(
                         level,
-                        (float)xCoord + 0.2F + level.random.nextFloat() * 0.6F,
-                        (float)yCoord + getFluidHeight(be),
-                        (float)zCoord + 0.2F + level.random.nextFloat() * 0.6F
+                        (float) xCoord + 0.2F + level.random.nextFloat() * 0.6F,
+                        (float) yCoord + getFluidHeight(be),
+                        (float) zCoord + 0.2F + level.random.nextFloat() * 0.6F
                 );
                 if (be.owningAspects.visSize() > be.getAspectCapacity()) {
-                    for(int a = 0; a < 2; ++a) {
-                        ClientFXUtils.crucibleFrothDown(level, (float)xCoord, (float)(yCoord + 1), (float)zCoord + level.random.nextFloat());
-                        ClientFXUtils.crucibleFrothDown(level, (float)(xCoord + 1), (float)(yCoord + 1), (float)zCoord + level.random.nextFloat());
-                        ClientFXUtils.crucibleFrothDown(level, (float)xCoord + level.random.nextFloat(), (float)(yCoord + 1), (float)zCoord);
-                        ClientFXUtils.crucibleFrothDown(level, (float)xCoord + level.random.nextFloat(), (float)(yCoord + 1), (float)(zCoord + 1));
+                    for (int a = 0; a < 2; ++a) {
+                        ClientFXUtils.crucibleFrothDown(level, (float) xCoord, (float) (yCoord + 1), (float) zCoord + level.random.nextFloat());
+                        ClientFXUtils.crucibleFrothDown(level, (float) (xCoord + 1), (float) (yCoord + 1), (float) zCoord + level.random.nextFloat());
+                        ClientFXUtils.crucibleFrothDown(level, (float) xCoord + level.random.nextFloat(), (float) (yCoord + 1), (float) zCoord);
+                        ClientFXUtils.crucibleFrothDown(level, (float) xCoord + level.random.nextFloat(), (float) (yCoord + 1), (float) (zCoord + 1));
                     }
                 }
             }
 
             if (level.random.nextInt(6) == 0 && !be.owningAspects.isEmpty()) {
+                @SuppressWarnings("ConstantConditions")
                 int color = be.owningAspects.randomAspect(level.random).getColor() - 16777216;
                 int x = 5 + level.random.nextInt(22);
                 int y = 5 + level.random.nextInt(22);
@@ -541,21 +549,22 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity
                 ctx.prevx = x;
                 ctx.prevy = y;
                 Color c = new Color(color);
-                float r = (float)c.getRed() / 255.0F;
-                float g = (float)c.getGreen() / 255.0F;
-                float b = (float)c.getBlue() / 255.0F;
+                float r = (float) c.getRed() / 255.0F;
+                float g = (float) c.getGreen() / 255.0F;
+                float b = (float) c.getBlue() / 255.0F;
                 ClientFXUtils.crucibleBubble(
                         level,
-                        (float)xCoord + (float)x / 32.0F + 0.015625F,
-                        (float)yCoord + 0.05F + getFluidHeight(be),
-                        (float)zCoord + (float)y / 32.0F + 0.015625F,
+                        (float) xCoord + (float) x / 32.0F + 0.015625F,
+                        (float) yCoord + 0.05F + getFluidHeight(be),
+                        (float) zCoord + (float) y / 32.0F + 0.015625F,
                         r, g, b
                 );
             }
         }
+
         public static float getFluidHeight(CrucibleBlockEntity be) {
-            float base = 0.3F + 0.5F * ((float) be.fluidStack.getAmount() / (float)be.getLiquidCapacity());
-            float out = base + (float)be.owningAspects.visSize() / 100.0F * (1.0F - base);
+            float base = 0.3F + 0.5F * ((float) be.fluidStack.getAmount() / (float) be.getLiquidCapacity());
+            float out = base + (float) be.owningAspects.visSize() / 100.0F * (1.0F - base);
             if (out > 1.0F) {
                 out = 1.001F;
             }

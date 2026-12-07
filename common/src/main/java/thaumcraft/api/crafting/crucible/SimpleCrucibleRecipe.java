@@ -15,25 +15,26 @@ import thaumcraft.common.lib.resourcelocations.CrucibleRecipeResourceLocation;
 
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class SimpleCrucibleRecipe extends CrucibleRecipe {
 
     public final RecipeItemMatcher catalyst;
-    public final UnmodifiableAspectList<Aspect> aspectsRequiring;
+    public final AspectList<Aspect> aspectsRequiring;
     private final RecipeItemMatcher outputMatcher;
-    private final ItemStack outStack;
+    private final Supplier<ItemStack> outStack;
 
     public SimpleCrucibleRecipe(
             @NotNull CrucibleRecipeResourceLocation recipeID,
             RecipeItemMatcher catalystMatcher,
             ItemStack out,
-            UnmodifiableAspectList<Aspect> aspectsRequiring,
+            AspectList<Aspect> aspectsRequiring,
             @Nullable ResearchItem research
     ) {
         super(recipeID,research);
         this.catalyst = catalystMatcher;
         this.aspectsRequiring = aspectsRequiring;
-        this.outStack = out.copy();
+        this.outStack = out::copy;
         this.outputMatcher = new StrictItemStackMatcher(out);
     }
 
@@ -64,7 +65,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
 
     @Override
     public ItemStack getRecipeOutput(ItemStack inStack) {
-        return outStack;
+        return outStack.get();
     }
 
     @Override
@@ -87,7 +88,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
 
     @Override
     public @NotNull ItemStack getAspectCalculationOutput() {
-        return outStack;
+        return outStack.get();
     }
 
     private List<List<Function<ItemStack, ItemStack>>> remainingsCache = null;

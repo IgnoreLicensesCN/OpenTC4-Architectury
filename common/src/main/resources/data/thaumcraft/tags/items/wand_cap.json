@@ -1,11 +1,29 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:copper_wand_cap",
-    "thaumcraft:gold_wand_cap",
-    "thaumcraft:iron_wand_cap",
-    "thaumcraft:silver_wand_cap",
-    "thaumcraft:thaumium_wand_cap",
-    "thaumcraft:void_wand_cap"
+    {
+      "id": "thaumcraft:copper_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:gold_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:iron_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:silver_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_wand_cap",
+      "required": false
+    }
   ]
 }

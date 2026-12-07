@@ -2,7 +2,9 @@ package com.linearity.opentc4.utils;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectRBTreeMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectSortedMap;
-import net.minecraft.world.entity.player.Player;
+import it.unimi.dsi.fastutil.ints.IntComparator;
+import it.unimi.dsi.fastutil.ints.IntComparators;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
@@ -10,40 +12,56 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class FastCrucibleRecipeMatcher {
     //size->visSize->recipe
-    private static final Comparator<Integer> integerComparator = (a,b) -> Integer.compare(b, a);
-    private final Int2ObjectRBTreeMap<Int2ObjectRBTreeMap<List<CrucibleRecipe>>> recipeMap = new Int2ObjectRBTreeMap<>(integerComparator);
+    private static final IntComparator INTEGER_COMPARATOR = IntComparators.NATURAL_COMPARATOR;
+    private static final Int2ObjectSortedMap<Int2ObjectSortedMap<List<CrucibleRecipe>>> recipeMap = new Int2ObjectRBTreeMap<>(INTEGER_COMPARATOR);
 
-    public void registerRecipe(CrucibleRecipe recipe) {
+    public static void onDatapackReload() {
+        recipeMap.clear();
+    }
+
+    public static void registerRecipe(CrucibleRecipe recipe) {
         recipeMap.computeIfAbsent(
-                recipe.getAspectRequirementMin().size(),
-                k -> new Int2ObjectRBTreeMap<>(integerComparator))
+                        recipe.getAspectRequirementMin().size(),
+                        FastCrucibleRecipeMatcher::getMapForMinRequiredAspectAmounts
+                )
                 .computeIfAbsent(
                         recipe.getAspectRequirementMin().visSize(),
-                        k -> new ArrayList<>())
+                        FastCrucibleRecipeMatcher::getListForRecipes
+                )
                 .add(recipe);
     }
 
+    private static Int2ObjectSortedMap<List<CrucibleRecipe>> getMapForMinRequiredAspectAmounts(int minRequiredAspectAmounts) {
+        return new Int2ObjectRBTreeMap<>(INTEGER_COMPARATOR);
+    }
+
+    private static List<CrucibleRecipe> getListForRecipes(int minVisSize) {
+        return new ArrayList<>();
+    }
+
     @Nullable
-    public CrucibleRecipe findRecipeCanUse(Player player, ItemStack stack, AspectList<Aspect> aspectList) {
+    public static CrucibleRecipe findRecipeCanUse(@Nullable LivingEntity living, ItemStack stack, AspectList<Aspect> aspectList) {
         final int currentSize = aspectList.size();
-        final int currentVisSize = aspectList.visSize();
+        final int currentEssentiaSize = aspectList.visSize();
 
         var sizeBasedMaps = recipeMap.tailMap(currentSize);
 
         for (var visSizeBasedMap : sizeBasedMaps.values()) {
 
-            Int2ObjectSortedMap<List<CrucibleRecipe>> eligibleVisRecipes = visSizeBasedMap.tailMap(currentVisSize);
+            var eligibleVisRecipes = visSizeBasedMap.tailMap(currentEssentiaSize);
 
             for (var visEntry : eligibleVisRecipes.int2ObjectEntrySet()) {
                 List<CrucibleRecipe> recipes = visEntry.getValue();
 
                 for (CrucibleRecipe recipe : recipes) {
-                    if ((recipe.research == null || recipe.research.isLivingEntityCompletedResearch(player)) && recipe.matches(aspectList, stack)) {
+                    if ((recipe.research == null
+                            || recipe.research.isLivingEntityCompletedResearch(living))
+                            && recipe.matches(living,aspectList, stack)
+                    ) {
                         return recipe;
                     }
                 }

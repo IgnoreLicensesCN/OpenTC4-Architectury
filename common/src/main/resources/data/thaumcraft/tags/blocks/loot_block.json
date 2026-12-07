@@ -1,8 +1,14 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:urn_loot",
-    "thaumcraft:crate_loot"
+    {
+      "id": "thaumcraft:urn_loot",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crate_loot",
+      "required": false
+    }
   ],
   "_comment": "digital miner time?"
 }

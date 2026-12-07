@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": [
+    {
+      "item": "thaumcraft:balance_shard"
+    }
+  ],
+  "result": "thaumcraft:salis_mundus"
+}

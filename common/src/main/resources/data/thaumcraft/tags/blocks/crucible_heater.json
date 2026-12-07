@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:nitor",
-    "minecraft:fire"
+    {
+      "id": "thaumcraft:nitor",
+      "required": false
+    },
+    {
+      "id": "minecraft:fire",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:tainted_soil",
-    "thaumcraft:fibrous_taint"
+    {
+      "id": "thaumcraft:tainted_soil",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fibrous_taint",
+      "required": false
+    }
   ]
 }

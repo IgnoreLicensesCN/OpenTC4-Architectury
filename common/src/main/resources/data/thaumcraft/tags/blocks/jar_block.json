@@ -1,9 +1,21 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:brain_jar",
-    "thaumcraft:void_jar",
-    "thaumcraft:essentia_jar",
-    "thaumcraft:node_jar"
+    {
+      "id": "thaumcraft:brain_jar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_jar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_jar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:node_jar",
+      "required": false
+    }
   ]
 }

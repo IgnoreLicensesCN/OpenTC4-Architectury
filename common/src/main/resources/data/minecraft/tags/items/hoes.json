@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:thaumium_hoe",
-    "thaumcraft:void_hoe",
-    "thaumcraft:elemental_hoe"
+    {
+      "id": "thaumcraft:thaumium_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_hoe",
+      "required": false
+    }
   ]
 }

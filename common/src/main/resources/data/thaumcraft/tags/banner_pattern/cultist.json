@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumcraft:cultist"
+    {
+      "id": "thaumcraft:cultist",
+      "required": false
+    }
   ]
 }

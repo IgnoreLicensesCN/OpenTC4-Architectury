@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:void_ingot"
+    {
+      "id": "thaumcraft:void_ingot",
+      "required": false
+    }
   ]
 }

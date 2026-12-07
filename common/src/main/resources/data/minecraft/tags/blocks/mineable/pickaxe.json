@@ -1,96 +1,369 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:eldritch_crab_spawner",
-    "thaumcraft:runed_stone",
-    "thaumcraft:glyphed_stone",
-    "thaumcraft:glowing_crusted_stone",
-    "thaumcraft:eldritch_capstone",
-    "thaumcraft:eldritch_obelisk_with_ticker",
-    "thaumcraft:eldritch_obelisk",
-    "thaumcraft:eldritch_altar",
-    "thaumcraft:infernal_furnace_z_axis",
-    "thaumcraft:infernal_furnace_y_axis",
-    "thaumcraft:infernal_furnace_x_axis",
-    "thaumcraft:infernal_furnace_corner",
-    "thaumcraft:infernal_furnace_bottom",
-    "thaumcraft:infernal_furnace_side",
-    "thaumcraft:infernal_furnace_bar",
-    "thaumcraft:amber_brick",
-    "thaumcraft:amber_block",
-    "thaumcraft:entropy_infused_stone",
-    "thaumcraft:order_infused_stone",
-    "thaumcraft:earth_infused_stone",
-    "thaumcraft:water_infused_stone",
-    "thaumcraft:fire_infused_stone",
-    "thaumcraft:air_infused_stone",
-    "thaumcraft:deepslate_entropy_infused_stone",
-    "thaumcraft:deepslate_order_infused_stone",
-    "thaumcraft:deepslate_earth_infused_stone",
-    "thaumcraft:deepslate_water_infused_stone",
-    "thaumcraft:deepslate_fire_infused_stone",
-    "thaumcraft:deepslate_air_infused_stone",
-    "thaumcraft:amber_ore",
-    "thaumcraft:deepslate_amber_ore",
-    "thaumcraft:cinnabar_ore",
-    "thaumcraft:deepslate_cinnabar_ore",
-    "thaumcraft:strange_crystals",
-    "thaumcraft:mixed_crystal_cluster",
-    "thaumcraft:entropy_crystal_cluster",
-    "thaumcraft:order_crystal_cluster",
-    "thaumcraft:earth_crystal_cluster",
-    "thaumcraft:water_crystal_cluster",
-    "thaumcraft:fire_crystal_cluster",
-    "thaumcraft:air_crystal_cluster",
-    "thaumcraft:arcane_stone_brick_slab",
-    "thaumcraft:ancient_stone_slab",
-    "thaumcraft:arcane_stone_brick_stairs",
-    "thaumcraft:ancient_stone_stairs",
-    "thaumcraft:ancient_stone_pedestal",
-    "thaumcraft:crusted_stone",
-    "thaumcraft:ancient_rock",
-    "thaumcraft:ancient_stone",
-    "thaumcraft:golem_fetter",
-    "thaumcraft:arcane_stone_bricks",
-    "thaumcraft:arcane_stone_block",
-    "thaumcraft:tallow_block",
-    "thaumcraft:thaumium_block",
-    "thaumcraft:paving_stone_warding",
-    "thaumcraft:paving_stone_travel",
-    "thaumcraft:obsidian_tile",
-    "thaumcraft:obsidian_totem_with_node",
-    "thaumcraft:obsidian_totem",
-    "thaumcraft:vis_relay",
-    "thaumcraft:alchemical_furnace",
-    "thaumcraft:advanced_alchemical_construct",
-    "thaumcraft:alchemical_construct",
-    "thaumcraft:arcane_alembic",
-    "thaumcraft:item_crate",
-    "thaumcraft:crucible",
-    "thaumcraft:arcane_lamp",
-    "thaumcraft:growth_arcane_lamp",
-    "thaumcraft:thaumatorium_bottom",
-    "thaumcraft:thaumatorium_top",
-    "thaumcraft:mnemonic_matrix",
-    "thaumcraft:essentia_reservoir",
-    "thaumcraft:essentia_tube",
-    "thaumcraft:essentia_tube_valve",
-    "thaumcraft:essentia_tube_filter",
-    "thaumcraft:essentia_tube_restrict",
-    "thaumcraft:essentia_tube_oneway",
-    "thaumcraft:essentia_buffer",
-    "thaumcraft:essentia_centrifuge",
-    "thaumcraft:essentia_crystallizer",
-    "thaumcraft:arcane_pressure_plate",
-    "thaumcraft:arcane_bore",
-    "thaumcraft:arcane_ear",
-    "thaumcraft:arcane_pedestal",
-    "thaumcraft:infusion_pillar",
-    "thaumcraft:infusion_matrix",
-    "thaumcraft:wand_recharge_pedestal",
-    "thaumcraft:compound_recharge_focus",
-    "thaumcraft:arcane_spa",
-    "thaumcraft:focal_manipulator",
-    "thaumcraft:flux_scrubber"
+    {
+      "id": "thaumcraft:eldritch_crab_spawner",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runed_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:glyphed_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:glowing_crusted_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_capstone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_obelisk_with_ticker",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_obelisk",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_altar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_z_axis",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_y_axis",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_x_axis",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_corner",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_bottom",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_side",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infernal_furnace_bar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:amber_brick",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:amber_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:entropy_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:order_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:earth_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:water_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:air_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_entropy_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_order_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_earth_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_water_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_fire_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_air_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:amber_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_amber_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cinnabar_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_cinnabar_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:strange_crystals",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mixed_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:entropy_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:order_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:earth_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:water_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:air_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_stone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ancient_stone_slab",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_stone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ancient_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ancient_stone_pedestal",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crusted_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ancient_rock",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ancient_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:golem_fetter",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_stone_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:tallow_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:paving_stone_warding",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:paving_stone_travel",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:obsidian_tile",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:obsidian_totem_with_node",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:obsidian_totem",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:vis_relay",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:alchemical_furnace",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:advanced_alchemical_construct",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:alchemical_construct",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_alembic",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:item_crate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crucible",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_lamp",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:growth_arcane_lamp",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumatorium_bottom",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumatorium_top",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mnemonic_matrix",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_reservoir",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_tube",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_tube_valve",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_tube_filter",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_tube_restrict",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_tube_oneway",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_buffer",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_centrifuge",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:essentia_crystallizer",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_bore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_ear",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_pedestal",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infusion_pillar",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:infusion_matrix",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:wand_recharge_pedestal",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:compound_recharge_focus",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:arcane_spa",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:focal_manipulator",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:flux_scrubber",
+      "required": false
+    }
   ]
 }

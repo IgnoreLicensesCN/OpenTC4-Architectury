@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "minecraft:cactus",
-    "minecraft:bamboo",
-    "minecraft:sugar_cane"
+    {
+      "id": "minecraft:cactus",
+      "required": false
+    },
+    {
+      "id": "minecraft:bamboo",
+      "required": false
+    },
+    {
+      "id": "minecraft:sugar_cane",
+      "required": false
+    }
   ]
 }

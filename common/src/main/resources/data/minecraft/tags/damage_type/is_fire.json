@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:fire_arrow_damage"
+    {
+      "id": "thaumcraft:fire_arrow_damage",
+      "required": false
+    }
   ]
 }

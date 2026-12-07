@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft:wither"
+    {
+      "id": "minecraft:wither",
+      "required": false
+    }
   ]
 }

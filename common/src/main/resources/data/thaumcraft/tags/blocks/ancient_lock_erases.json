@@ -1,12 +1,33 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:glimmer_of_light",
-    "thaumcraft:nitor",
-    "thaumcraft:aura_node",
-    "thaumcraft:energized_aura_node",
-    "thaumcraft:sapping_field",
-    "thaumcraft:static_field",
-    "thaumcraft:impassable"
+    {
+      "id": "thaumcraft:glimmer_of_light",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:nitor",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:aura_node",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:energized_aura_node",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:sapping_field",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:static_field",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:impassable",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:iron_wand_cap",
-    "thaumcraft:wood_wand_rod"
+    {
+      "id": "thaumcraft:iron_wand_cap",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:wood_wand_rod",
+      "required": false
+    }
   ]
 }

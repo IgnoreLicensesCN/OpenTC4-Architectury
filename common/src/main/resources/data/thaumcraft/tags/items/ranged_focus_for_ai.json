@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:pech_focus",
-    "thaumcraft:hell_bat_focus",
-    "thaumcraft:frost_focus",
-    "thaumcraft:shock_focus",
-    "thaumcraft:fire_focus"
+    {
+      "id": "thaumcraft:pech_focus",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:hell_bat_focus",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:frost_focus",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:shock_focus",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_focus",
+      "required": false
+    }
   ]
 }

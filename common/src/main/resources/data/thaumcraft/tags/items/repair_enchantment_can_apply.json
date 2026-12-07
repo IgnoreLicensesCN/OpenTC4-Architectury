@@ -1,60 +1,201 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:thaumium_helmet",
-    "thaumcraft:thaumium_chestplate",
-    "thaumcraft:thaumium_leggings",
-    "thaumcraft:thaumium_boots",
-    "thaumcraft:void_helmet",
-    "thaumcraft:void_chestplate",
-    "thaumcraft:void_leggings",
-    "thaumcraft:void_boots",
-    "thaumcraft:robe_helmet",
-    "thaumcraft:robe_chestplate",
-    "thaumcraft:robe_leggings",
-    "thaumcraft:robe_boots",
-
-    "thaumcraft:thaumium_fortress_helmet",
-    "thaumcraft:thaumium_fortress_chestplate",
-    "thaumcraft:thaumium_fortress_leggings",
-
-    "thaumcraft:goggles_of_revealing",
-    "thaumcraft:thaumostatic_harness",
-    "thaumcraft:traveller_boots",
-
-    "thaumcraft:cultist_boots",
-    "thaumcraft:cultist_plate_chestplate",
-    "thaumcraft:cultist_plate_helmet",
-    "thaumcraft:cultist_plate_leggings",
-    "thaumcraft:cultist_leader_plate_chestplate",
-    "thaumcraft:cultist_leader_plate_helmet",
-    "thaumcraft:cultist_leader_plate_leggings",
-    "thaumcraft:cultist_robe_chestplate",
-    "thaumcraft:cultist_robe_helmet",
-    "thaumcraft:cultist_robe_leggings",
-    "thaumcraft:void_robe_leggings",
-    "thaumcraft:void_robe_chestplate",
-    "thaumcraft:void_robe_helmet",
-
-    "thaumcraft:thaumium_sword",
-    "thaumcraft:thaumium_shovel",
-    "thaumcraft:thaumium_pickaxe",
-    "thaumcraft:thaumium_hoe",
-    "thaumcraft:thaumium_axe",
-    "thaumcraft:void_sword",
-    "thaumcraft:void_shovel",
-    "thaumcraft:void_pickaxe",
-    "thaumcraft:void_hoe",
-    "thaumcraft:void_axe",
-
-    "thaumcraft:primal_crusher",
-    "thaumcraft:crimson_sword",
-    "thaumcraft:bone_bow",
-
-    "thaumcraft:elemental_shovel",
-    "thaumcraft:elemental_pickaxe",
-    "thaumcraft:elemental_sword",
-    "thaumcraft:elemental_hoe",
-    "thaumcraft:elemental_axe"
+    {
+      "id": "thaumcraft:thaumium_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:robe_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:robe_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:robe_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:robe_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_fortress_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_fortress_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_fortress_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:goggles_of_revealing",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumostatic_harness",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:traveller_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_plate_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_plate_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_plate_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_leader_plate_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_leader_plate_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_leader_plate_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_robe_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_robe_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_robe_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_robe_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_robe_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_robe_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumium_axe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:void_axe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:primal_crusher",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:bone_bow",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:elemental_axe",
+      "required": false
+    }
   ]
 }

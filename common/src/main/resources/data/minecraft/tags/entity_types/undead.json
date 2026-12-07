@@ -1,19 +1,61 @@
 {
   "replace": false,
   "values": [
-    "minecraft:zombie",
-    "minecraft:zombie_villager",
-    "minecraft:zombie_pigman",
-    "minecraft:zombie_horse",
-    "minecraft:husk",
-    "minecraft:drowned",
-    "minecraft:zoglin",
-    "minecraft:skeleton",
-    "minecraft:stray",
-    "minecraft:wither_skeleton",
-    "minecraft:skeleton_horse",
-    "minecraft:phantom",
-    "minecraft:wither",
-    "thaumcraft:eldritch_guardian"
+    {
+      "id": "minecraft:zombie",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_villager",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_pigman",
+      "required": false
+    },
+    {
+      "id": "minecraft:zombie_horse",
+      "required": false
+    },
+    {
+      "id": "minecraft:husk",
+      "required": false
+    },
+    {
+      "id": "minecraft:drowned",
+      "required": false
+    },
+    {
+      "id": "minecraft:zoglin",
+      "required": false
+    },
+    {
+      "id": "minecraft:skeleton",
+      "required": false
+    },
+    {
+      "id": "minecraft:stray",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither_skeleton",
+      "required": false
+    },
+    {
+      "id": "minecraft:skeleton_horse",
+      "required": false
+    },
+    {
+      "id": "minecraft:phantom",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_guardian",
+      "required": false
+    }
   ]
 }

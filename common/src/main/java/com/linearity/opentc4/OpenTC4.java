@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import thaumcraft.api.crafting.ThaumcraftRecipes;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
+import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock;
 import thaumcraft.common.entities.championmod.ChampionModifierManager;
 import thaumcraft.common.entities.golems.GolemEssentiaJarSearchingHelper;
 import thaumcraft.common.entities.golems.GolemHelper;
@@ -151,5 +152,7 @@ public final class OpenTC4 {
 
         ThaumcraftRecipes.onDatapackReload();
         //TODO:Recipes init here
+
+        InfernalFurnaceLavaBlock.InfernalFurnaceSmeltingBonusManager.onDatapackReload();
     }
 }

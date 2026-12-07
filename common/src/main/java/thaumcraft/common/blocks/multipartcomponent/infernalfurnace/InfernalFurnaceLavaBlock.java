@@ -1,15 +1,15 @@
 package thaumcraft.common.blocks.multipartcomponent.infernalfurnace;
 
-import com.linearity.opentc4.recipeclean.itemmatch.ItemAndDamageMatcher;
-import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcher;
+import com.linearity.annotations.InterfaceShouldAttachTo;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
-import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
+import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -17,7 +17,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -36,27 +38,30 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.blockapi.IEntityInLavaBlock;
-import thaumcraft.common.tiles.crafted.infernalfurnace.InfernalFurnaceBlockEntity;
+import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.crafted.infernalfurnace.InfernalFurnaceBlockEntity;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.*;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 
 public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent implements IEntityInLavaBlock, EntityBlock {
 
     public static final VoxelShape STABLE_SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
-    //TODO:[maybe wont finished]turn into "item" match then "tag" match then "forRecipeItemMatcher" match
-    public static final Map<RecipeItemMatcher, ItemStack> infernalFurnaceSmeltingBonus = new ConcurrentHashMap<>();
 
     public InfernalFurnaceLavaBlock(Properties properties) {
         super(properties);
     }
+
     public InfernalFurnaceLavaBlock() {
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.FIRE)
                 .replaceable()
                 .noCollission()
-                .strength(10.0F,500.0F)
+                .strength(10.0F, 500.0F)
                 .lightLevel(blockStatex -> 13)
                 .pushReaction(PushReaction.DESTROY)
                 .noLootTable()
@@ -65,55 +70,142 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
     }
 
 
-    public static final BlockPos SELF_POS_1_1_1 = new BlockPos(1,1,1);
+    public static final BlockPos SELF_POS_1_1_1 = new BlockPos(1, 1, 1);
 
-    /**
-     * Returns the bonus item produced from a smelting operation in the infernal furnace
-     *
-     * @param in The input of the smelting operation. e.g. new ItemStack(oreGold)
-     * @return the The bonus item that can be produced
-     */
-    public static ItemStack getSmeltingBonus(ItemStack in) {
-        ItemStack out = infernalFurnaceSmeltingBonus.get(ItemAndDamageMatcher.of(in.getItem(), in.getDamageValue()));
-        if (out == null) {
-            out = infernalFurnaceSmeltingBonus.get(ItemMatcher.of(in.getItem()));
+    @InterfaceShouldAttachTo({Item.class})
+    public interface IInfernalFurnaceBonusOwnerItem {
+        @NotNull("but could be empty") ItemStack getInfernalFurnaceBonus(ItemStack stack);
+    }
+
+    //TODO:[maybe wont finished]listener api
+    public static class InfernalFurnaceSmeltingBonusManager {
+        private static final List<SimplePair<RecipeItemMatcher, Supplier<ItemStack>>> INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS = new ArrayList<>();
+        private static final Map<Item, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS = new IdentityHashMap<>();
+        private static final Map<TagKey<Item>, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS = new HashMap<>();
+
+        private static final Map<Item, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS_CACHED = new IdentityHashMap<>();
+
+        private static final List<Function<ItemStack, ItemStack>> SMELTING_BONUS_GETTERS = new ArrayList<>();
+
+        static {
+            SMELTING_BONUS_GETTERS.add(s -> {
+                if (s.getItem() instanceof IInfernalFurnaceBonusOwnerItem bonusOwner) {
+                    return bonusOwner.getInfernalFurnaceBonus(s);
+                }
+                return ItemStack.EMPTY;
+            });
+            SMELTING_BONUS_GETTERS.add(InfernalFurnaceSmeltingBonusManager::fromItemMapping);
+            SMELTING_BONUS_GETTERS.add(InfernalFurnaceSmeltingBonusManager::fromTag);
+            SMELTING_BONUS_GETTERS.add(InfernalFurnaceSmeltingBonusManager::fromItemMatcher);
         }
-        if (out == null) {
-            for (Map.Entry<RecipeItemMatcher, ItemStack> entry : infernalFurnaceSmeltingBonus.entrySet()) {
-                if (entry.getKey().matches(in)) {
-                    return entry.getValue();
+
+        /**
+         * Returns the bonus item produced from a smelting operation in the infernal furnace
+         *
+         * @param in The input of the smelting operation. e.g. new ItemStack(oreGold)
+         * @return the The bonus item that can be produced
+         */
+        public static @NotNull ItemStack getSmeltingBonus(ItemStack in) {
+            for (var getter : SMELTING_BONUS_GETTERS) {
+                var out = getter.apply(in);
+                if (out != null && !out.isEmpty()) {
+                    return out;
                 }
             }
+            return ItemStack.EMPTY;
         }
-        return out == null?ItemStack.EMPTY:out.copy();
-    }
 
-    /**
-     * This method is used to determine what bonus items are generated when the infernal furnace smelts items
-     *
-     * @param in  The input of the smelting operation. e.g. new ItemStack(Block.oreGold)
-     * @param out The bonus item that can be produced from the smelting operation e.g. new ItemStack(nuggetGold,0,0).
-     *            Stacksize should be 0 unless you want to guarantee that at least 1 item is always produced.
-     */
-    public static void addInfernalFurnaceSmeltingBonus(ItemStack in, ItemStack out) {
-        var setIn = new ItemStack(out.getItem(), 0);
-        setIn.setDamageValue(out.getDamageValue());
-        infernalFurnaceSmeltingBonus.put(
-                ItemAndDamageMatcher.of(in.getItem(), in.getDamageValue()),
-                setIn);
-    }
+        private static @Nullable ItemStack fromItemMatcher(ItemStack in) {
+            for (var pair : INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS) {
+                if (pair.a().matches(in)) {
+                    var result = pair.b().get();
+                    if (result != null && !result.isEmpty()) {
+                        return result;
+                    }
+                }
+            }
+            return null;
+        }
 
-    /**
-     * This method is used to determine what bonus items are generated when the infernal furnace smelts items
-     *
-     * @param in  The tag string input of the smelting operation. e.g. "oreGold"
-     * @param out The bonus item that can be produced from the smelting operation e.g. new ItemStack(nuggetGold,0,0).
-     *            Stacksize should be 0 unless you want to guarantee that at least 1 item is always produced.
-     */
-    public static void addInfernalFurnaceSmeltingBonus(TagItemMatcher in, ItemStack out) {
-        var setIn = new ItemStack(out.getItem(), 0);
-        setIn.setDamageValue(out.getDamageValue());
-        infernalFurnaceSmeltingBonus.put(in, setIn);
+        private static @Nullable ItemStack fromTag(ItemStack in) {
+            return INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS_CACHED.computeIfAbsent(
+                    in.getItem(), i -> {
+                        var tag = i.builtInRegistryHolder()
+                                .tags()
+                                .filter(INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS::containsKey)
+                                .findFirst()
+                                .orElse(null);
+                        if (tag == null) {
+                            return () -> ItemStack.EMPTY;
+                        }
+                        var result = INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS.get(tag);
+                        if (result == null) {
+                            return () -> ItemStack.EMPTY;
+                        }
+                        return result;
+                    }
+            ).get();
+        }
+
+        private static @Nullable ItemStack fromItemMapping(ItemStack in) {
+            var outSupplier = INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS.get(in.getItem());
+            ItemStack out = null;
+            if (outSupplier != null) {
+                out = outSupplier.get();
+                if (out != null && !out.isEmpty()) {
+                    return out;
+                }
+            }
+            return null;
+        }
+
+        public static void addInfernalFurnaceSmeltingBonus(Item in, Supplier<ItemStack> out) {
+            INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS.put(in, out);
+        }
+
+        public static void addInfernalFurnaceSmeltingBonus(TagKey<Item> in, Supplier<ItemStack> out) {
+            INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS.put(in, out);
+        }
+
+        /**
+         * This method is used to determine what bonus items are generated when the infernal furnace smelts items
+         *
+         * @param in  The tag string input of the smelting operation. e.g. "oreGold"
+         * @param out The bonus item that can be produced from the smelting operation e.g. new ItemStack(nuggetGold,0,0).
+         *            Stacksize should be 0 unless you want to guarantee that at least 1 item is always produced.
+         */
+        public static void addInfernalFurnaceSmeltingBonus(RecipeItemMatcher in, Supplier<ItemStack> out) {
+            INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS.add(new SimplePair<>(in, out));
+        }
+
+        public static void onDatapackReload() {
+            clearLoaded();
+            initBonus();
+        }
+
+        private static void clearLoaded() {
+            INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS_CACHED.clear();
+
+            INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS.clear();
+            INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS.clear();
+            INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS.clear();
+        }
+
+        private static void initBonus() {
+            for (var oreName : ORE_NAMES) {
+                var nuggetSupplier = itemStackSupplierForTags(getNuggetTags(oreName));
+                for (var tag : getRawOreTags(oreName)) {
+                    addInfernalFurnaceSmeltingBonus(tag, nuggetSupplier);
+                }
+                for (var tag : getOreTags(oreName)) {
+                    addInfernalFurnaceSmeltingBonus(tag, nuggetSupplier);
+                }
+            }
+            addInfernalFurnaceSmeltingBonus(Items.CHICKEN, ThaumcraftItemInstances.CHICKEN_NUGGET()::getDefaultInstance);
+            addInfernalFurnaceSmeltingBonus(Items.BEEF, ThaumcraftItemInstances.BEEF_NUGGET()::getDefaultInstance);
+            addInfernalFurnaceSmeltingBonus(Items.PORKCHOP, ThaumcraftItemInstances.PORK_NUGGET()::getDefaultInstance);
+            addInfernalFurnaceSmeltingBonus(Items.COD, ThaumcraftItemInstances.COD_NUGGET()::getDefaultInstance);
+        }
     }
 
     @Override
@@ -133,14 +225,14 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
 
     @Override
     public void onMultipartDestroyed(Level level, BlockState state, BlockPos pos) {
-        if (level instanceof ServerLevel serverLevel){
+        if (level instanceof ServerLevel serverLevel) {
             serverLevel.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-            Blaze blaze = new Blaze(EntityType.BLAZE,serverLevel);
+            Blaze blaze = new Blaze(EntityType.BLAZE, serverLevel);
             blaze.setYRot(0);
             blaze.setXRot(0);
             blaze.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
-            blaze.addEffect(new MobEffectInstance(MobEffects.REGENERATION,6000,2));
-            blaze.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,12000,0));
+            blaze.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 6000, 2));
+            blaze.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 12000, 0));
             serverLevel.addFreshEntity(blaze);
         }
     }
@@ -150,18 +242,19 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
         return !considerEntityAsItem(entityCollideWith);
     }
 
-    public static boolean considerEntityAsItem(@Nullable Entity entity){
+    public static boolean considerEntityAsItem(@Nullable Entity entity) {
         return entityAsItemStack(entity) != null;
     }
 
-    public static @Nullable ItemStack entityAsItemStack(Entity entity){
-        if (entity instanceof ItemEntity itemEntity){
+    public static @Nullable ItemStack entityAsItemStack(Entity entity) {
+        if (entity instanceof ItemEntity itemEntity) {
             return itemEntity.getItem();
         }
         return null;
     }
-    public static void putItemStackIntoEntity(Entity entity,ItemStack stack){
-        if (entity instanceof ItemEntity itemEntity){
+
+    public static void putItemStackIntoEntity(Entity entity, ItemStack stack) {
+        if (entity instanceof ItemEntity itemEntity) {
             itemEntity.setItem(stack);
             return;
         }
@@ -183,7 +276,7 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
             return null;
         }
         return ((level, blockPos, blockState, blockEntity) -> {
-            if (blockEntity instanceof InfernalFurnaceBlockEntity infernalFurnaceBlockEntity){
+            if (blockEntity instanceof InfernalFurnaceBlockEntity infernalFurnaceBlockEntity) {
                 infernalFurnaceBlockEntity.serverTick();
             }
         }
@@ -196,10 +289,10 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         var itemStack = entityAsItemStack(entity);
         if (itemStack != null) {
-            if (entity.onGround() && !level.isClientSide){
+            if (entity.onGround() && !level.isClientSide) {
 
                 var bEntity = LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos);
-                if (bEntity instanceof InfernalFurnaceBlockEntity infernalFurnace){
+                if (bEntity instanceof InfernalFurnaceBlockEntity infernalFurnace) {
                     itemStack = infernalFurnace.insertItemStack(itemStack);
                     if (itemStack.isEmpty()) {
                         entity.discard();
@@ -215,7 +308,7 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
                 return;
             }
             entity.makeStuckInBlock(blockState, IN_LAVA_SPEED_MULTIPLIER);
-        }else {
+        } else {
             entity.makeStuckInBlock(blockState, IN_LAVA_SPEED_MULTIPLIER);
         }
     }
@@ -260,9 +353,9 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
                         false
                 );
             }
-            for (int i=0;i<3;i++){
+            for (int i = 0; i < 3; i++) {
                 double d0 = blockPos.getX() + randomSource.nextDouble();
-                double d1 = blockPos.getY() + 1.0 + randomSource.nextDouble()*0.5;
+                double d1 = blockPos.getY() + 1.0 + randomSource.nextDouble() * 0.5;
                 double d2 = blockPos.getZ() + randomSource.nextDouble();
                 level.addParticle(ParticleTypes.LARGE_SMOKE, d0, d1, d2, 0.0, 0.0, 0.0);
             }

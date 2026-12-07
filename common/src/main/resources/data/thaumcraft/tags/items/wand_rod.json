@@ -1,14 +1,41 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:blaze_wand_rod",
-    "thaumcraft:bone_wand_rod",
-    "thaumcraft:greatwood_wand_rod",
-    "thaumcraft:ice_wand_rod",
-    "thaumcraft:obsidian_wand_rod",
-    "thaumcraft:quartz_wand_rod",
-    "thaumcraft:reed_wand_rod",
-    "thaumcraft:silverwood_wand_rod",
-    "thaumcraft:wood_wand_rod"
+    {
+      "id": "thaumcraft:blaze_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:bone_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:greatwood_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ice_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:obsidian_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:quartz_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:reed_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:silverwood_wand_rod",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:wood_wand_rod",
+      "required": false
+    }
   ]
 }

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:prime_pearl"
+    {
+      "id": "thaumcraft:prime_pearl",
+      "required": false
+    }
   ]
 }

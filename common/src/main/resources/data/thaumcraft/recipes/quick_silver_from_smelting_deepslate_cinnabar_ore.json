@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1,
+  "group": "quick_silver",
+  "ingredient": {
+    "item": "thaumcraft:deepslate_cinnabar_ore"
+  },
+  "result": "thaumcraft:quick_silver"
+}

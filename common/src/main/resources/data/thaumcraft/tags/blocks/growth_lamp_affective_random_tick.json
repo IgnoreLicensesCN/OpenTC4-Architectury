@@ -2,8 +2,17 @@
   "_comment": "if considered affective,growth lamp will call random tick for these blocks",
   "replace": false,
   "values": [
-    "minecraft:pumpkin_stem",
-    "minecraft:melon_stem",
-    "thaumcraft:mana_bean"
+    {
+      "id": "minecraft:pumpkin_stem",
+      "required": false
+    },
+    {
+      "id": "minecraft:melon_stem",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mana_bean",
+      "required": false
+    }
   ]
 }

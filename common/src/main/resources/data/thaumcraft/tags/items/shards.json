@@ -5,6 +5,9 @@
       "id": "#thaumcraft:primal_shards",
       "required": false
     },
-    "thaumcraft:balance_shard"
+    {
+      "id": "thaumcraft:balance_shard",
+      "required": false
+    }
   ]
 }

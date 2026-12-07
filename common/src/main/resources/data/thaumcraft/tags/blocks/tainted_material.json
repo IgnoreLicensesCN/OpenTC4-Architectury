@@ -1,12 +1,33 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:crusted_taint",
-    "thaumcraft:tainted_soil",
-    "thaumcraft:fibrous_taint",
-    "thaumcraft:tainted_grass",
-    "thaumcraft:tainted_plant",
-    "thaumcraft:spore_stalk",
-    "thaumcraft:mature_spore_stalk"
+    {
+      "id": "thaumcraft:crusted_taint",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:tainted_soil",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fibrous_taint",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:tainted_grass",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:tainted_plant",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:spore_stalk",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mature_spore_stalk",
+      "required": false
+    }
   ]
 }

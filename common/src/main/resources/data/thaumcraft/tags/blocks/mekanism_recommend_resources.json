@@ -2,9 +2,21 @@
   "_comment": "as you can see,you can use this to mine blocks with mekanism digital miner",
   "replace": false,
   "values": [
-    "thaumcraft:strange_crystals",
-    "thaumcraft:glyphed_stone",
-    "thaumcraft:eldritch_crab_spawner",
-    "thaumcraft:runed_stone"
+    {
+      "id": "thaumcraft:strange_crystals",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:glyphed_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eldritch_crab_spawner",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runed_stone",
+      "required": false
+    }
   ]
 }

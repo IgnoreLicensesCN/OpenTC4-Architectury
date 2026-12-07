@@ -19,10 +19,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
+import java.util.function.Supplier;
 
-import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static net.minecraft.world.item.Items.RED_BANNER;
-import static thaumcraft.common.items.ThaumcraftItems.ItemTags.PRIMAL_SHARDS;
 
 public class ThaumcraftItems {
 
@@ -39,22 +38,80 @@ public class ThaumcraftItems {
         public static final TagKey<Item> NUGGET = TagKey.create(
                 Registries.ITEM, new ResourceLocation("minecraft:nuggets")
         );
-        public static final TagKey<Item> SILVER_NUGGET_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge:nuggets/silver"));
-        public static final TagKey<Item> SILVER_NUGGET_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c:silver_nuggets"));
-        public static final TagKey<Item> COPPER_NUGGET_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge:nuggets/copper"));
-        public static final TagKey<Item> COPPER_NUGGET_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c:copper_nuggets"));
-        public static final TagKey<Item> GOLD_NUGGET_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge:nuggets/gold"));
-        public static final TagKey<Item> GOLD_NUGGET_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c:gold_nuggets"));
-        public static final TagKey<Item> IRON_NUGGET_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge:nuggets/iron"));
-        public static final TagKey<Item> IRON_NUGGET_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c:iron_nuggets"));
+
+        public static Set<TagKey<Item>> getNuggetTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge:nuggets/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c:nuggets/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c",oreName+"_nuggets"))
+            );
+        }
+        public static Set<TagKey<Item>> getIngotTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge:ingots/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c:ingots/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c",oreName+"_ingots"))
+            );
+        }
+        public static Set<TagKey<Item>> getOreTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge:ores/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c:ores/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c",oreName+"_ores"))
+            );
+        }
+        public static Set<TagKey<Item>> getRawOreTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge:raw_materials/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c:raw_materials/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c","raw_"+oreName+"_ores"))
+            );
+        }
+
+
+        public static long DATAPACK_RELOAD_TIMESTAMP = -1;
+        public static void onDatapackReload(){
+            DATAPACK_RELOAD_TIMESTAMP = System.currentTimeMillis();
+        }
+        public static Supplier<ItemStack> itemStackSupplierForTags(Set<TagKey<Item>> tags){
+            return itemStackSupplierForTags(tags,1);
+        }
+        public static Supplier<ItemStack> itemStackSupplierForTags(Set<TagKey<Item>> tags,int amount){
+            return new Supplier<>() {
+                private long lastMeetStamp = 0;
+                private ItemStack cached = ItemStack.EMPTY;
+                @Override
+                public ItemStack get() {
+                    if (lastMeetStamp != DATAPACK_RELOAD_TIMESTAMP){
+                        lastMeetStamp = DATAPACK_RELOAD_TIMESTAMP;
+                        cached = new ItemStack(
+                                BuiltInRegistries.ITEM.stream()
+                                        .filter(i -> i.builtInRegistryHolder().tags().anyMatch(tags::contains))
+                                        .findFirst()
+                                        .orElse(Items.AIR),
+                                amount
+                        );
+                    }
+                    return cached.copy();
+                }
+            };
+        }
+
+        public static final String[] ORE_NAMES = new String[]{//TODO:[maybe wont finished]More ore tags
+                "iron","gold","copper","silver","osmium","tin","lead","nickel","uranium"
+        };
         public static final TagKey<Item> PLANKS_TAG = TagKey.create(
                 Registries.ITEM, new ResourceLocation("minecraft:planks"));
         public static final TagKey<Item> BLACK_DYE_FORGE_TAG = TagKey.create(

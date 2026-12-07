@@ -64,10 +64,9 @@ import java.util.*;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
-import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static com.linearity.opentc4.utils.RecipeManagerModifier.addRecipesServer;
 import static thaumcraft.common.items.ThaumcraftItemInstances.MANA_BEAN;
-import static thaumcraft.common.items.ThaumcraftItems.ItemTags.CINNABAR_ORES;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 
 public class ThaumcraftItemsRegistry {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(OpenTC4.MOD_ID, Registries.ITEM);
@@ -116,7 +115,7 @@ public class ThaumcraftItemsRegistry {
             "thaumium_nugget", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> SUPPLIER_COPPER_NUGGET = ITEMS.register(
             "copper_nugget", () -> new Item(new Item.Properties()));
-    public static final RegistrySupplier<Item> SUPPLIER_QUICKSILVER_DROP = ITEMS.register(
+    public static final RegistrySupplier<Item> SUPPLIER_QUICK_SILVER_DROP = ITEMS.register(
             "quicksilver_drop", () -> new Item(new Item.Properties()));
 
     public static final RegistrySupplier<EldritchEyeItem> SUPPLIER_ELDRITCH_EYE = ITEMS.register(
@@ -1474,39 +1473,35 @@ public class ThaumcraftItemsRegistry {
         }
     };
     public static final Map<TagKey<Item>,RegistrySupplier<ClusterItem>> CLUSTER_ITEMS = new HashMap<>();
-    public record ClusterRegistrationArgs(String orePrefix,Set<TagKey<Item>> tagsToRegister,TagKey<Item> burnIntoTag){
+    public record ClusterRegistrationArgs(String orePrefix){
         public void registerToClusterItems(DeferredRegister<Item> items){
             var supplier = items.register(
                     orePrefix + "_cluster",
-                    () -> new ClusterItem(tagsToRegister, burnIntoTag)
+                    () -> new ClusterItem(orePrefix)
             );
-            for (var tag : tagsToRegister){
+            for (var tag : getRawOreTags(orePrefix)){
                 CLUSTER_ITEMS.put(tag,supplier);
             }
         }
     }
     static {
-        for (String prefix : new String[]{//TODO:[maybe wont finished]More ore tags
-                "iron","gold","copper","silver","osmium","tin","uranium","lead","nickel"
-        }) {
+        for (String prefix : ORE_NAMES) {
             new ClusterRegistrationArgs(
-                    prefix,
-                    Set.of(
-                            TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_"+prefix+"_ores")),
-                            TagKey.create(Registries.ITEM, new ResourceLocation("forge", "raw_materials/"+prefix))
-                    ),
-                    TagKey.create(Registries.ITEM, new ResourceLocation("c", prefix+"_ingots"))
+                    prefix
             ).registerToClusterItems(ITEMS);
         }
         var cinnabarRegistrySupplier = ITEMS.register(
                 "cinnabar_cluster",
                 () -> new ClusterItem(Set.of(
                         CINNABAR_ORES
-                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2))
+                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
+                        () -> new ItemStack(SUPPLIER_QUICK_SILVER_DROP.get(),1)
+                )
         );
         CLUSTER_ITEMS.put(CINNABAR_ORES,cinnabarRegistrySupplier);
     }
     public static void onDatapackReload(){
+        ThaumcraftItems.ItemTags.onDatapackReload();
         CLUSTER_ITEMS.values().forEach(supplier -> supplier.get().registerDowsing());
         Collection<Recipe<?>> recipesToAdd = new ArrayList<>();
         final Item[] emptyItemArr = new Item[0];

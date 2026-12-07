@@ -1,18 +1,57 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:entropy_infused_stone",
-    "thaumcraft:order_infused_stone",
-    "thaumcraft:earth_infused_stone",
-    "thaumcraft:water_infused_stone",
-    "thaumcraft:fire_infused_stone",
-    "thaumcraft:air_infused_stone",
-    "thaumcraft:deepslate_entropy_infused_stone",
-    "thaumcraft:deepslate_order_infused_stone",
-    "thaumcraft:deepslate_earth_infused_stone",
-    "thaumcraft:deepslate_water_infused_stone",
-    "thaumcraft:deepslate_fire_infused_stone",
-    "thaumcraft:deepslate_air_infused_stone",
-    "thaumcraft:amber_block"
+    {
+      "id": "thaumcraft:entropy_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:order_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:earth_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:water_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:air_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_entropy_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_order_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_earth_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_water_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_fire_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_air_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:amber_block",
+      "required": false
+    }
   ]
 }

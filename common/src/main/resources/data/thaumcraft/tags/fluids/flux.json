@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:flux_goo",
-    "thaumcraft:flux_gas"
+    {
+      "id": "thaumcraft:flux_goo",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:flux_gas",
+      "required": false
+    }
   ]
 }

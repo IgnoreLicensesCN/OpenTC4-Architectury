@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:essentia_mirror",
-    "thaumcraft:mirror"
+    {
+      "id": "thaumcraft:essentia_mirror",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mirror",
+      "required": false
+    }
   ]
 }

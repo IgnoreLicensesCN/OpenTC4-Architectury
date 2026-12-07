@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:cultist",
-    "thaumcraft:cultist_cleric",
-    "thaumcraft:cultist_knight",
-    "thaumcraft:cultist_leader",
-    "thaumcraft:cultist_portal"
+    {
+      "id": "thaumcraft:cultist",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_cleric",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_knight",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_leader",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cultist_portal",
+      "required": false
+    }
   ]
 }

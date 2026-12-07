@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:magical_forest"
+    {
+      "id": "thaumcraft:magical_forest",
+      "required": false
+    }
   ]
 }

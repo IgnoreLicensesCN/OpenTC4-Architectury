@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:taintacle"
+    {
+      "id": "thaumcraft:taintacle",
+      "required": false
+    }
   ]
 }

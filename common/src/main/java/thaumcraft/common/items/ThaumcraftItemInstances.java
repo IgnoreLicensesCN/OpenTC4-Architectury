@@ -759,7 +759,7 @@ public class ThaumcraftItemInstances {
         return ThaumcraftItemsRegistry.SUPPLIER_COPPER_NUGGET.get();
     }
     public static Item QUICKSILVER_DROP() {
-        return ThaumcraftItemsRegistry.SUPPLIER_QUICKSILVER_DROP.get();
+        return ThaumcraftItemsRegistry.SUPPLIER_QUICK_SILVER_DROP.get();
     }
     public static ElementalShovelItem ELEMENTAL_SHOVEL() {
         return ThaumcraftItemsRegistry.SUPPLIER_ELEMENTAL_SHOVEL.get();

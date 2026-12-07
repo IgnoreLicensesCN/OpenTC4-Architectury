@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "minecraft:pumpkin",
-    "minecraft:melon"
+    {
+      "id": "minecraft:pumpkin",
+      "required": false
+    },
+    {
+      "id": "minecraft:melon",
+      "required": false
+    }
   ]
 }

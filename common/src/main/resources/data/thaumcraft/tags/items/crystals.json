@@ -5,6 +5,9 @@
       "id": "#thaumcraft:primal_crystals",
       "required": false
     },
-    "thaumcraft:mixed_crystal_cluster"
+    {
+      "id":"thaumcraft:mixed_crystal_cluster",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:greatwood_sapling",
-    "thaumcraft:silverwood_sapling"
+    {
+      "id": "thaumcraft:greatwood_sapling",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:silverwood_sapling",
+      "required": false
+    }
   ]
 }

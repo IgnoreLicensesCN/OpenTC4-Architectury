@@ -15,11 +15,9 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
-import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 import thaumcraft.api.wands.WandCap;
 import thaumcraft.api.wands.WandRod;
@@ -36,170 +34,170 @@ public class ConfigRecipes {
    public static void init() {
 //      ((WandCastingItem)basicWand.getItem()).setCap(basicWand, ConfigItems.IRON_WAND_CAP);
 //      ((WandCastingItem)basicWand.getItem()).setRod(basicWand, ConfigItems.WOOD_WAND_ROD);
-      initializeSmelting();
+//      initializeSmelting();
       initializeNormalRecipes();
       initializeArcaneRecipes();
       initializeInfusionRecipes();
       initializeInfusionEnchantmentRecipes();
-      initializeAlchemyRecipes();
+//      initializeAlchemyRecipes();
 //      RecipeSorter.register("forge:shapelessorenbt", ShapelessNBTOreRecipe.class, Category.SHAPELESS, "after:forge:shapelessore");
 //      RecipeSorter.register("forge:robearmordye", RecipesRobeArmorDyes.class, Category.SHAPELESS, "after:forge:shapelessorenbt");
 //      RecipeSorter.register("forge:voidrobearmordye", RecipesVoidRobeArmorDyes.class, Category.SHAPELESS, "after:forge:robearmordye");
    }
 
-   private static void initializeAlchemyRecipes() {
-      Aspect[] aspect = new Aspect[]{Aspects.AIR, Aspects.FIRE, Aspects.WATER, Aspects.EARTH, Aspects.ORDER, Aspects.ENTROPY};
-
-      for(int a = 0; a < 6; ++a) {
-         AspectList<Aspect>al = new LinkedHashAspectList<>();
-
-         for(int b = 0; b < 6; ++b) {
-            if (b != a) {
-               al.addAll(aspect[b], 2);
-            }
-         }
-
-         ConfigResearch.recipes.put("BalancedShard_" + a, CrucibleRecipe.registerCrucibleRecipe("CRUCIBLE", new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, a), al));
-      }
-
-      ConfigResearch.recipes.put("Alumentum", CrucibleRecipe.registerCrucibleRecipe("ALUMENTUM", new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Items.coal, 1, 32767), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.ENERGY, 3).mergeWithHighest(Aspects.FIRE, 3).mergeWithHighest(Aspects.ENTROPY, 3)));
-      ConfigResearch.recipes.put("Nitor", CrucibleRecipe.registerCrucibleRecipe("NITOR", new ItemStack(ThaumcraftItemInstances.NITOR()), "dustGlowstone", (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.ENERGY, 3).mergeWithHighest(Aspects.FIRE, 3).mergeWithHighest(Aspects.LIGHT, 3)));
-      ConfigResearch.recipes.put("Thaumium", CrucibleRecipe.registerCrucibleRecipe("THAUMIUM", new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.iron_ingot), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.MAGIC, 4)));
-      ConfigResearch.recipes.put("VoidMetal", CrucibleRecipe.registerCrucibleRecipe("VOIDMETAL", new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.METAL, 8)));
-      ConfigResearch.recipes.put("VoidSeed", CrucibleRecipe.registerCrucibleRecipe("VOIDMETAL", new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), new ItemStack(Items.wheat_seeds), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.DARKNESS, 8).mergeWithHighest(Aspects.VOID, 8).mergeWithHighest(Aspects.ELDRITCH, 2)));
-      ConfigResearch.recipes.put("Tallow", CrucibleRecipe.registerCrucibleRecipe("TALLOW", new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW()), new ItemStack(Items.rotten_flesh), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.MAGIC, 2)));
-      ConfigResearch.recipes.put("AltGunpowder", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.gunpowder, 2, 0), new ItemStack(Items.gunpowder), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.FIRE, 4).mergeWithHighest(Aspects.ENTROPY, 4)));
-      ConfigResearch.recipes.put("AltSlime", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.slime_ball, 2, 0), new ItemStack(Items.slime_ball), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.WATER, 2).mergeWithHighest(Aspects.LIFE, 2)));
-      ConfigResearch.recipes.put("AltClay", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.clay_ball, 2, 0), new ItemStack(Items.clay_ball), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.WATER, 1).mergeWithHighest(Aspects.EARTH, 2)));
-      ConfigResearch.recipes.put("AltGlowstone", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.glowstone_dust, 2, 0), "dustGlowstone", (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.LIGHT, 3).mergeWithHighest(Aspects.SENSES, 1)));
-      ConfigResearch.recipes.put("AltInk", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.dye, 2, 0), new ItemStack(Items.dye, 1, 0), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.WATER, 2).mergeWithHighest(Aspects.SENSES, 2)));
-      ConfigResearch.recipes.put("AltWeb", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.web), new ItemStack(Items.string), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.TRAP, 2).mergeWithHighest(Aspects.CLOTH, 2)));
-      ConfigResearch.recipes.put("AltMossyCobble", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.mossy_cobblestone), new ItemStack(Blocks.cobblestone), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.PLANT, 2).mergeWithHighest(
-              Aspects.MAGIC, 1)));
-      ConfigResearch.recipes.put("AltIce", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.ice), new ItemStack(Blocks.snow), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.ORDER, 1).mergeWithHighest(Aspects.COLD, 1)));
-      ConfigResearch.recipes.put("AltCrackedBrick", CrucibleRecipe.registerCrucibleRecipe("ENTROPICPROCESSING", new ItemStack(Blocks.stonebrick, 1, 2), new ItemStack(Blocks.stonebrick), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.ENTROPY, 2)));
-      ConfigResearch.recipes.put("AltBonemeal", CrucibleRecipe.registerCrucibleRecipe("ENTROPICPROCESSING", new ItemStack(Items.dye, 4, 15), new ItemStack(Items.bone), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.ENTROPY, 1)));
-      ConfigResearch.recipes.put("PureIron", CrucibleRecipe.registerCrucibleRecipe("PUREIRON", new ItemStack(ConfigItems.itemNugget, 1, 16), "oreIron", (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      ConfigResearch.recipes.put("PureGold", CrucibleRecipe.registerCrucibleRecipe("PUREGOLD", new ItemStack(ConfigItems.itemNugget, 1, 31), "oreGold", (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      if (Config.foundCopperIngot) {
-         ConfigResearch.recipes.put("PureCopper", CrucibleRecipe.registerCrucibleRecipe("PURECOPPER", new ItemStack(ConfigItems.itemNugget, 1, 17), "oreCopper", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      }
-
-      if (Config.foundTinIngot) {
-         ConfigResearch.recipes.put("PureTin", CrucibleRecipe.registerCrucibleRecipe("PURETIN", new ItemStack(ConfigItems.itemNugget, 1, 18), "oreTin", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      }
-
-      if (Config.foundSilverIngot) {
-         ConfigResearch.recipes.put("PureSilver", CrucibleRecipe.registerCrucibleRecipe("PURESILVER", new ItemStack(ConfigItems.itemNugget, 1, 19), "oreSilver", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      }
-
-      if (Config.foundLeadIngot) {
-         ConfigResearch.recipes.put("PureLead", CrucibleRecipe.registerCrucibleRecipe("PURELEAD", new ItemStack(ConfigItems.itemNugget, 1, 20), "oreLead", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
-      }
-
-      ConfigResearch.recipes.put("TransIron", CrucibleRecipe.registerCrucibleRecipe("TRANSIRON", new ItemStack(ConfigItems.itemNugget, 3, 0), "nuggetIron", (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.METAL, 2)));
-      ConfigResearch.recipes.put("TransGold", CrucibleRecipe.registerCrucibleRecipe("TRANSGOLD", new ItemStack(Items.gold_nugget, 3, 0), new ItemStack(Items.gold_nugget), (new LinkedHashAspectList<>()).mergeWithHighest(
-              Aspects.METAL, 2).mergeWithHighest(Aspects.GREED, 1)));
-      if (Config.foundCopperIngot) {
-         ConfigResearch.recipes.put("TransCopper", CrucibleRecipe.registerCrucibleRecipe("TRANSCOPPER", new ItemStack(ConfigItems.itemNugget, 3, 1), "nuggetCopper", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 2).mergeWithHighest(Aspects.EXCHANGE, 1)));
-      }
-
-      if (Config.foundTinIngot) {
-         ConfigResearch.recipes.put("TransTin", CrucibleRecipe.registerCrucibleRecipe("TRANSTIN", new ItemStack(ConfigItems.itemNugget, 3, 2), "nuggetTin", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 2).mergeWithHighest(Aspects.CRYSTAL, 1)));
-      }
-
-      if (Config.foundSilverIngot) {
-         ConfigResearch.recipes.put("TransSilver", CrucibleRecipe.registerCrucibleRecipe("TRANSSILVER", new ItemStack(ConfigItems.itemNugget, 3, 3), "nuggetSilver", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 2).mergeWithHighest(Aspects.GREED, 1)));
-      }
-
-      if (Config.foundLeadIngot) {
-         ConfigResearch.recipes.put("TransLead", CrucibleRecipe.registerCrucibleRecipe("TRANSLEAD", new ItemStack(ConfigItems.itemNugget, 3, 4), "nuggetLead", (new LinkedHashAspectList<>()).mergeWithHighest(
-                 Aspects.METAL, 2).mergeWithHighest(Aspects.ORDER, 1)));
-      }
-
-      ConfigResearch.recipes.put("EtherealBloom", CrucibleRecipe.registerCrucibleRecipe("ETHEREALBLOOM", new ItemStack(ConfigBlocks.blockCustomPlant, 1, 4), new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 16).addAll(Aspects.PLANT, 16).addAll(Aspects.HEAL, 16).addAll(Aspects.TAINT, 8)));
-      ConfigResearch.recipes.put("LiquidDeath", CrucibleRecipe.registerCrucibleRecipe("LIQUIDDEATH", new ItemStack(ConfigItems.itemBucketDeath), new ItemStack(Items.bucket), (new LinkedHashAspectList<>()).addAll(
-              Aspects.DEATH, 32).addAll(Aspects.POISON, 32).addAll(Aspects.ENTROPY, 32)));
-      ItemStack bt = new ItemStack(ConfigItems.itemEssence, 1, 1);
-      ((IEssentiaContainerItem) bt.getItem()).setAspects(bt, (new LinkedHashAspectList<>()).addAll(Aspects.TAINT, 8));
-      ConfigResearch.recipes.put("BottleTaint", CrucibleRecipe.registerCrucibleRecipe("BOTTLETAINT", new ItemStack(ConfigItems.itemBottleTaint), bt, (new LinkedHashAspectList<>()).addAll(
-              Aspects.TAINT, 8).addAll(
-              Aspects.MAGIC, 8)));
-      ConfigResearch.recipes.put("GolemStraw", CrucibleRecipe.registerCrucibleRecipe("GOLEMSTRAW", new ItemStack(ConfigItems.itemGolemPlacer, 1, 0), new ItemStack(Blocks.hay_block), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 4).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
-      ConfigResearch.recipes.put("GolemWood", CrucibleRecipe.registerCrucibleRecipe("GOLEMWOOD", new ItemStack(ConfigItems.itemGolemPlacer, 1, 1), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 4).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
-      ConfigResearch.recipes.put("GolemTallow", CrucibleRecipe.registerCrucibleRecipe("GOLEMTALLOW", new ItemStack(ConfigItems.itemGolemPlacer, 1, 2), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 8).addAll(
-              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
-      ConfigResearch.recipes.put("GolemClay", CrucibleRecipe.registerCrucibleRecipe("GOLEMCLAY", new ItemStack(ConfigItems.itemGolemPlacer, 1, 3), new ItemStack(Blocks.brick_block), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 4).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
-      ConfigResearch.recipes.put("GolemFlesh", CrucibleRecipe.registerCrucibleRecipe("GOLEMFLESH", new ItemStack(ConfigItems.itemGolemPlacer, 1, 4), new ItemStack(ConfigBlocks.blockTaint, 1, 2), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 8).addAll(
-              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
-      ConfigResearch.recipes.put("GolemStone", CrucibleRecipe.registerCrucibleRecipe("GOLEMSTONE", new ItemStack(ConfigItems.itemGolemPlacer, 1, 5), new ItemStack(Blocks.stonebrick), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 4).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
-      ConfigResearch.recipes.put("GolemIron", CrucibleRecipe.registerCrucibleRecipe("GOLEMIRON", new ItemStack(ConfigItems.itemGolemPlacer, 1, 6), new ItemStack(Blocks.iron_block), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 4).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
-      ConfigResearch.recipes.put("GolemThaumium", CrucibleRecipe.registerCrucibleRecipe("GOLEMTHAUMIUM", new ItemStack(ConfigItems.itemGolemPlacer, 1, 7), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAN, 8).addAll(
-              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
-      ConfigResearch.recipes.put("CoreGather", CrucibleRecipe.registerCrucibleRecipe("COREGATHER", new ItemStack(ConfigItems.itemGolemCore, 1, 2), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.GREED, 5).addAll(
-              Aspects.EARTH, 5)));
-      ConfigResearch.recipes.put("CoreFill", CrucibleRecipe.registerCrucibleRecipe("COREFILL", new ItemStack(ConfigItems.itemGolemCore, 1, 0), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.HUNGER, 5).addAll(
-              Aspects.VOID, 5)));
-      ConfigResearch.recipes.put("CoreEmpty", CrucibleRecipe.registerCrucibleRecipe("COREEMPTY", new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.GREED, 5).addAll(
-              Aspects.VOID, 5)));
-      ConfigResearch.recipes.put("CoreHarvest", CrucibleRecipe.registerCrucibleRecipe("COREHARVEST", new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.HARVEST, 5).addAll(Aspects.CROP, 5)));
-      ConfigResearch.recipes.put("CoreGuard", CrucibleRecipe.registerCrucibleRecipe("COREGUARD", new ItemStack(ConfigItems.itemGolemCore, 1, 4), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.WEAPON, 5).addAll(Aspects.TRAP, 5)));
-      ConfigResearch.recipes.put("CoreButcher", CrucibleRecipe.registerCrucibleRecipe("COREBUTCHER", new ItemStack(ConfigItems.itemGolemCore, 1, 9), new ItemStack(ConfigItems.itemGolemCore, 1, 4), (new LinkedHashAspectList<>()).addAll(
-              Aspects.FLESH, 5).addAll(Aspects.BEAST, 5)));
-      ConfigResearch.recipes.put("CoreLiquid", CrucibleRecipe.registerCrucibleRecipe("CORELIQUID", new ItemStack(ConfigItems.itemGolemCore, 1, 5), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
-              Aspects.WATER, 5).addAll(Aspects.VOID, 5)));
-      ConfigResearch.recipes.put("BathSalts", CrucibleRecipe.registerCrucibleRecipe("BATHSALTS", new ItemStack(ConfigItems.itemBathSalts), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 6).addAll(Aspects.AURA, 6).addAll(
-              Aspects.ORDER, 6).addAll(Aspects.HEAL, 6)));
-      ConfigResearch.recipes.put("SaneSoap", CrucibleRecipe.registerCrucibleRecipe("SANESOAP", new ItemStack(ConfigItems.itemSanitySoap), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 16).addAll(
-              Aspects.ELDRITCH, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.HEAL, 16)));
-   }
+//   private static void initializeAlchemyRecipes() {
+//      Aspect[] aspect = new Aspect[]{Aspects.AIR, Aspects.FIRE, Aspects.WATER, Aspects.EARTH, Aspects.ORDER, Aspects.ENTROPY};
+//
+//      for(int a = 0; a < 6; ++a) {
+//         AspectList<Aspect>al = new LinkedHashAspectList<>();
+//
+//         for(int b = 0; b < 6; ++b) {
+//            if (b != a) {
+//               al.addAll(aspect[b], 2);
+//            }
+//         }
+//
+//         ConfigResearch.recipes.put("BalancedShard_" + a, CrucibleRecipe.registerCrucibleRecipe("CRUCIBLE", new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, a), al));
+//      }
+//
+//      ConfigResearch.recipes.put("Alumentum", CrucibleRecipe.registerCrucibleRecipe("ALUMENTUM", new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Items.coal, 1, 32767), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.ENERGY, 3).mergeWithHighest(Aspects.FIRE, 3).mergeWithHighest(Aspects.ENTROPY, 3)));
+//      ConfigResearch.recipes.put("Nitor", CrucibleRecipe.registerCrucibleRecipe("NITOR", new ItemStack(ThaumcraftItemInstances.NITOR()), "dustGlowstone", (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.ENERGY, 3).mergeWithHighest(Aspects.FIRE, 3).mergeWithHighest(Aspects.LIGHT, 3)));
+//      ConfigResearch.recipes.put("Thaumium", CrucibleRecipe.registerCrucibleRecipe("THAUMIUM", new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.iron_ingot), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.MAGIC, 4)));
+//      ConfigResearch.recipes.put("VoidMetal", CrucibleRecipe.registerCrucibleRecipe("VOIDMETAL", new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.METAL, 8)));
+//      ConfigResearch.recipes.put("VoidSeed", CrucibleRecipe.registerCrucibleRecipe("VOIDMETAL", new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), new ItemStack(Items.wheat_seeds), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.DARKNESS, 8).mergeWithHighest(Aspects.VOID, 8).mergeWithHighest(Aspects.ELDRITCH, 2)));
+//      ConfigResearch.recipes.put("Tallow", CrucibleRecipe.registerCrucibleRecipe("TALLOW", new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW()), new ItemStack(Items.rotten_flesh), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.MAGIC, 2)));
+//      ConfigResearch.recipes.put("AltGunpowder", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.gunpowder, 2, 0), new ItemStack(Items.gunpowder), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.FIRE, 4).mergeWithHighest(Aspects.ENTROPY, 4)));
+//      ConfigResearch.recipes.put("AltSlime", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.slime_ball, 2, 0), new ItemStack(Items.slime_ball), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.WATER, 2).mergeWithHighest(Aspects.LIFE, 2)));
+//      ConfigResearch.recipes.put("AltClay", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.clay_ball, 2, 0), new ItemStack(Items.clay_ball), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.WATER, 1).mergeWithHighest(Aspects.EARTH, 2)));
+//      ConfigResearch.recipes.put("AltGlowstone", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.glowstone_dust, 2, 0), "dustGlowstone", (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.LIGHT, 3).mergeWithHighest(Aspects.SENSES, 1)));
+//      ConfigResearch.recipes.put("AltInk", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALDUPLICATION", new ItemStack(Items.dye, 2, 0), new ItemStack(Items.dye, 1, 0), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.WATER, 2).mergeWithHighest(Aspects.SENSES, 2)));
+//      ConfigResearch.recipes.put("AltWeb", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.web), new ItemStack(Items.string), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.TRAP, 2).mergeWithHighest(Aspects.CLOTH, 2)));
+//      ConfigResearch.recipes.put("AltMossyCobble", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.mossy_cobblestone), new ItemStack(Blocks.cobblestone), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.PLANT, 2).mergeWithHighest(
+//              Aspects.MAGIC, 1)));
+//      ConfigResearch.recipes.put("AltIce", CrucibleRecipe.registerCrucibleRecipe("ALCHEMICALMANUFACTURE", new ItemStack(Blocks.ice), new ItemStack(Blocks.snow), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.ORDER, 1).mergeWithHighest(Aspects.COLD, 1)));
+//      ConfigResearch.recipes.put("AltCrackedBrick", CrucibleRecipe.registerCrucibleRecipe("ENTROPICPROCESSING", new ItemStack(Blocks.stonebrick, 1, 2), new ItemStack(Blocks.stonebrick), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.ENTROPY, 2)));
+//      ConfigResearch.recipes.put("AltBonemeal", CrucibleRecipe.registerCrucibleRecipe("ENTROPICPROCESSING", new ItemStack(Items.dye, 4, 15), new ItemStack(Items.bone), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.ENTROPY, 1)));
+//      ConfigResearch.recipes.put("PureIron", CrucibleRecipe.registerCrucibleRecipe("PUREIRON", new ItemStack(ConfigItems.itemNugget, 1, 16), "oreIron", (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      ConfigResearch.recipes.put("PureGold", CrucibleRecipe.registerCrucibleRecipe("PUREGOLD", new ItemStack(ConfigItems.itemNugget, 1, 31), "oreGold", (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      if (Config.foundCopperIngot) {
+//         ConfigResearch.recipes.put("PureCopper", CrucibleRecipe.registerCrucibleRecipe("PURECOPPER", new ItemStack(ConfigItems.itemNugget, 1, 17), "oreCopper", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      }
+//
+//      if (Config.foundTinIngot) {
+//         ConfigResearch.recipes.put("PureTin", CrucibleRecipe.registerCrucibleRecipe("PURETIN", new ItemStack(ConfigItems.itemNugget, 1, 18), "oreTin", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      }
+//
+//      if (Config.foundSilverIngot) {
+//         ConfigResearch.recipes.put("PureSilver", CrucibleRecipe.registerCrucibleRecipe("PURESILVER", new ItemStack(ConfigItems.itemNugget, 1, 19), "oreSilver", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      }
+//
+//      if (Config.foundLeadIngot) {
+//         ConfigResearch.recipes.put("PureLead", CrucibleRecipe.registerCrucibleRecipe("PURELEAD", new ItemStack(ConfigItems.itemNugget, 1, 20), "oreLead", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 1).mergeWithHighest(Aspects.ORDER, 1)));
+//      }
+//
+//      ConfigResearch.recipes.put("TransIron", CrucibleRecipe.registerCrucibleRecipe("TRANSIRON", new ItemStack(ConfigItems.itemNugget, 3, 0), "nuggetIron", (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.METAL, 2)));
+//      ConfigResearch.recipes.put("TransGold", CrucibleRecipe.registerCrucibleRecipe("TRANSGOLD", new ItemStack(Items.gold_nugget, 3, 0), new ItemStack(Items.gold_nugget), (new LinkedHashAspectList<>()).mergeWithHighest(
+//              Aspects.METAL, 2).mergeWithHighest(Aspects.GREED, 1)));
+//      if (Config.foundCopperIngot) {
+//         ConfigResearch.recipes.put("TransCopper", CrucibleRecipe.registerCrucibleRecipe("TRANSCOPPER", new ItemStack(ConfigItems.itemNugget, 3, 1), "nuggetCopper", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 2).mergeWithHighest(Aspects.EXCHANGE, 1)));
+//      }
+//
+//      if (Config.foundTinIngot) {
+//         ConfigResearch.recipes.put("TransTin", CrucibleRecipe.registerCrucibleRecipe("TRANSTIN", new ItemStack(ConfigItems.itemNugget, 3, 2), "nuggetTin", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 2).mergeWithHighest(Aspects.CRYSTAL, 1)));
+//      }
+//
+//      if (Config.foundSilverIngot) {
+//         ConfigResearch.recipes.put("TransSilver", CrucibleRecipe.registerCrucibleRecipe("TRANSSILVER", new ItemStack(ConfigItems.itemNugget, 3, 3), "nuggetSilver", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 2).mergeWithHighest(Aspects.GREED, 1)));
+//      }
+//
+//      if (Config.foundLeadIngot) {
+//         ConfigResearch.recipes.put("TransLead", CrucibleRecipe.registerCrucibleRecipe("TRANSLEAD", new ItemStack(ConfigItems.itemNugget, 3, 4), "nuggetLead", (new LinkedHashAspectList<>()).mergeWithHighest(
+//                 Aspects.METAL, 2).mergeWithHighest(Aspects.ORDER, 1)));
+//      }
+//
+//      ConfigResearch.recipes.put("EtherealBloom", CrucibleRecipe.registerCrucibleRecipe("ETHEREALBLOOM", new ItemStack(ConfigBlocks.blockCustomPlant, 1, 4), new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 16).addAll(Aspects.PLANT, 16).addAll(Aspects.HEAL, 16).addAll(Aspects.TAINT, 8)));
+//      ConfigResearch.recipes.put("LiquidDeath", CrucibleRecipe.registerCrucibleRecipe("LIQUIDDEATH", new ItemStack(ConfigItems.itemBucketDeath), new ItemStack(Items.bucket), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.DEATH, 32).addAll(Aspects.POISON, 32).addAll(Aspects.ENTROPY, 32)));
+//      ItemStack bt = new ItemStack(ConfigItems.itemEssence, 1, 1);
+//      ((IEssentiaContainerItem) bt.getItem()).setAspects(bt, (new LinkedHashAspectList<>()).addAll(Aspects.TAINT, 8));
+//      ConfigResearch.recipes.put("BottleTaint", CrucibleRecipe.registerCrucibleRecipe("BOTTLETAINT", new ItemStack(ConfigItems.itemBottleTaint), bt, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.TAINT, 8).addAll(
+//              Aspects.MAGIC, 8)));
+//      ConfigResearch.recipes.put("GolemStraw", CrucibleRecipe.registerCrucibleRecipe("GOLEMSTRAW", new ItemStack(ConfigItems.itemGolemPlacer, 1, 0), new ItemStack(Blocks.hay_block), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 4).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
+//      ConfigResearch.recipes.put("GolemWood", CrucibleRecipe.registerCrucibleRecipe("GOLEMWOOD", new ItemStack(ConfigItems.itemGolemPlacer, 1, 1), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 4).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
+//      ConfigResearch.recipes.put("GolemTallow", CrucibleRecipe.registerCrucibleRecipe("GOLEMTALLOW", new ItemStack(ConfigItems.itemGolemPlacer, 1, 2), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 8).addAll(
+//              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
+//      ConfigResearch.recipes.put("GolemClay", CrucibleRecipe.registerCrucibleRecipe("GOLEMCLAY", new ItemStack(ConfigItems.itemGolemPlacer, 1, 3), new ItemStack(Blocks.brick_block), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 4).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
+//      ConfigResearch.recipes.put("GolemFlesh", CrucibleRecipe.registerCrucibleRecipe("GOLEMFLESH", new ItemStack(ConfigItems.itemGolemPlacer, 1, 4), new ItemStack(ConfigBlocks.blockTaint, 1, 2), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 8).addAll(
+//              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
+//      ConfigResearch.recipes.put("GolemStone", CrucibleRecipe.registerCrucibleRecipe("GOLEMSTONE", new ItemStack(ConfigItems.itemGolemPlacer, 1, 5), new ItemStack(Blocks.stonebrick), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 4).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
+//      ConfigResearch.recipes.put("GolemIron", CrucibleRecipe.registerCrucibleRecipe("GOLEMIRON", new ItemStack(ConfigItems.itemGolemPlacer, 1, 6), new ItemStack(Blocks.iron_block), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 4).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4)));
+//      ConfigResearch.recipes.put("GolemThaumium", CrucibleRecipe.registerCrucibleRecipe("GOLEMTHAUMIUM", new ItemStack(ConfigItems.itemGolemPlacer, 1, 7), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAN, 8).addAll(
+//              Aspects.MOTION, 8).addAll(Aspects.SOUL, 8)));
+//      ConfigResearch.recipes.put("CoreGather", CrucibleRecipe.registerCrucibleRecipe("COREGATHER", new ItemStack(ConfigItems.itemGolemCore, 1, 2), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.GREED, 5).addAll(
+//              Aspects.EARTH, 5)));
+//      ConfigResearch.recipes.put("CoreFill", CrucibleRecipe.registerCrucibleRecipe("COREFILL", new ItemStack(ConfigItems.itemGolemCore, 1, 0), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.HUNGER, 5).addAll(
+//              Aspects.VOID, 5)));
+//      ConfigResearch.recipes.put("CoreEmpty", CrucibleRecipe.registerCrucibleRecipe("COREEMPTY", new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.GREED, 5).addAll(
+//              Aspects.VOID, 5)));
+//      ConfigResearch.recipes.put("CoreHarvest", CrucibleRecipe.registerCrucibleRecipe("COREHARVEST", new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.HARVEST, 5).addAll(Aspects.CROP, 5)));
+//      ConfigResearch.recipes.put("CoreGuard", CrucibleRecipe.registerCrucibleRecipe("COREGUARD", new ItemStack(ConfigItems.itemGolemCore, 1, 4), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WEAPON, 5).addAll(Aspects.TRAP, 5)));
+//      ConfigResearch.recipes.put("CoreButcher", CrucibleRecipe.registerCrucibleRecipe("COREBUTCHER", new ItemStack(ConfigItems.itemGolemCore, 1, 9), new ItemStack(ConfigItems.itemGolemCore, 1, 4), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FLESH, 5).addAll(Aspects.BEAST, 5)));
+//      ConfigResearch.recipes.put("CoreLiquid", CrucibleRecipe.registerCrucibleRecipe("CORELIQUID", new ItemStack(ConfigItems.itemGolemCore, 1, 5), new ItemStack(ConfigItems.itemGolemCore, 1, 100), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WATER, 5).addAll(Aspects.VOID, 5)));
+//      ConfigResearch.recipes.put("BathSalts", CrucibleRecipe.registerCrucibleRecipe("BATHSALTS", new ItemStack(ConfigItems.itemBathSalts), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 6).addAll(Aspects.AURA, 6).addAll(
+//              Aspects.ORDER, 6).addAll(Aspects.HEAL, 6)));
+//      ConfigResearch.recipes.put("SaneSoap", CrucibleRecipe.registerCrucibleRecipe("SANESOAP", new ItemStack(ConfigItems.itemSanitySoap), new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 16).addAll(
+//              Aspects.ELDRITCH, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.HEAL, 16)));
+//   }
 
    private static void initializeArcaneRecipes() {
       for(int a = 0; a < 16; ++a) {
@@ -742,35 +740,6 @@ public class ConfigRecipes {
       }
 
       GameRegistry.addShapelessRecipe(new ItemStack(ConfigBlocks.blockCandle, 1, 0), new ItemStack(Items.dye, 1, 15), new ItemStack(ConfigBlocks.blockCandle, 1, 32767));
-   }
-
-   private static void initializeSmelting() {
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigBlocks.blockCustomOre, 1, 0), new ItemStack(QUICK_SILVER), 1.0F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigBlocks.blockCustomOre, 1, 7), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), 1.0F);
-      GameRegistry.addSmelting(ConfigBlocks.blockMagicalLog, new ItemStack(Items.coal, 1, 1), 0.5F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigItems.itemNugget, 1, 16), new ItemStack(Items.iron_ingot, 2, 0), 1.0F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigItems.itemNugget, 1, 21), new ItemStack(ThaumcraftItemInstances.QUICK_SILVER(),2), 1.0F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigItems.itemNugget, 1, 31), new ItemStack(Items.gold_ingot, 2, 0), 1.0F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), 1.0F);
-      FurnaceRecipes.smelting().func_151394_a(new ItemStack(ThaumcraftItemInstances.GOLD_COIN()), new ItemStack(Items.gold_nugget), 0.0F);
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreGold", new ItemStack(Items.gold_nugget, 0, 0));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreIron", new ItemStack(ConfigItems.itemNugget, 0, 0));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreCinnabar", new ItemStack(ConfigItems.itemNugget, 0, 5));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreCopper", new ItemStack(ConfigItems.itemNugget, 0, 1));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreTin", new ItemStack(ConfigItems.itemNugget, 0, 2));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreSilver", new ItemStack(ConfigItems.itemNugget, 0, 3));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus("oreLead", new ItemStack(ConfigItems.itemNugget, 0, 4));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 31), new ItemStack(Items.gold_nugget, 0, 0));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 16), new ItemStack(ConfigItems.itemNugget, 0, 0));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 21), new ItemStack(ConfigItems.itemNugget, 0, 5));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 17), new ItemStack(ConfigItems.itemNugget, 0, 1));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 18), new ItemStack(ConfigItems.itemNugget, 0, 2));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 19), new ItemStack(ConfigItems.itemNugget, 0, 3));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(ConfigItems.itemNugget, 1, 20), new ItemStack(ConfigItems.itemNugget, 0, 4));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(Items.chicken), new ItemStack(ConfigItems.itemNuggetChicken));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(Items.beef), new ItemStack(ConfigItems.itemNuggetBeef));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(Items.porkchop), new ItemStack(ConfigItems.itemNuggetPork));
-      InfernalFurnaceLavaBlock.addInfernalFurnaceSmeltingBonus(new ItemStack(Items.fish, 1, 32767), new ItemStack(ConfigItems.itemNuggetFish));
    }
 
    static IRecipe oreDictRecipe(ItemStack res, Object[] params) {

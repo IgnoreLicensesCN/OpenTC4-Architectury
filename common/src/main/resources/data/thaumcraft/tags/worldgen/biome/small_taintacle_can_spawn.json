@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:eldritch",
-    "thaumcraft:taint"
+    {
+      "id": "thaumcraft:eldritch",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:taint",
+      "required": false
+    }
   ]
 }

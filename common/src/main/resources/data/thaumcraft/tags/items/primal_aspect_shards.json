@@ -1,11 +1,29 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:air_shard",
-    "thaumcraft:fire_shard",
-    "thaumcraft:water_shard",
-    "thaumcraft:earth_shard",
-    "thaumcraft:order_shard",
-    "thaumcraft:entropy_shard"
+    {
+      "id": "thaumcraft:air_shard",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_shard",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:water_shard",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:earth_shard",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:order_shard",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:entropy_shard",
+      "required": false
+    }
   ]
 }

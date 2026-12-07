@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:magical_forest",
-    "thaumcraft:eerie",
-    "thaumcraft:taint"
+    {
+      "id": "thaumcraft:magical_forest",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:eerie",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:taint",
+      "required": false
+    }
   ]
 }

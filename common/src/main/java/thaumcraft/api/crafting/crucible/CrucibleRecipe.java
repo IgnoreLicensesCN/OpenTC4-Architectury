@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
@@ -36,10 +36,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 import static thaumcraft.common.items.ThaumcraftItemInstances.ESSENTIA_PHIAL;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 import static thaumcraft.common.items.ThaumcraftItemsRegistry.CLUSTER_ITEMS;
 import static thaumcraft.common.items.ThaumcraftItemsRegistry.SUPPLIER_BLOCK_OF_FLESH;
 
-//TODO:Clean
 public abstract class CrucibleRecipe
         extends AbstractResourceLocationIdentifiedRecipe<CrucibleRecipe, CrucibleRecipeResourceLocation>
         implements
@@ -47,9 +47,11 @@ public abstract class CrucibleRecipe
         IAspectCalculableRecipe {
     public static void onDatapackReload() {
         CRUCIBLE_RECIPES.clear();
+        FastCrucibleRecipeMatcher.onDatapackReload();
         initCrucibleRecipes();
     }
 
+    public static final UnmodifiableAspectList<Aspect> ORE_PURIFICATION_COST = UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1);
     public static void initCrucibleRecipes() {
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_air"), ItemMatcher.of(ThaumcraftItemInstances.AIR_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.FIRE, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ORDER, 2, Aspects.ENTROPY, 2), null);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_fire"), ItemMatcher.of(ThaumcraftItemInstances.FIRE_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ORDER, 2, Aspects.ENTROPY, 2), null);
@@ -98,101 +100,41 @@ public abstract class CrucibleRecipe
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "nitor"), ItemMatcher.of(Items.GLOWSTONE_DUST), new ItemStack(ThaumcraftItemInstances.NITOR()), UnmodifiableAspectList.of(Aspects.ENERGY, 3, Aspects.FIRE, 3, Aspects.LIGHT, 3), ThaumcraftResearches.NITOR);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplication_glowstone_dust"), ItemMatcher.of(Items.GLOWSTONE_DUST), new ItemStack(Items.GLOWSTONE_DUST, 2), UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 1), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
 
-        {
-            var ironTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_iron_ores"));
-            var ironTagMatcher = TagItemMatcher.of(ironTag);
-            var ironCluster = CLUSTER_ITEMS.get(ironTag);
-            if (ironCluster != null && ironCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "pureiron"), ironTagMatcher, ironCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_IRON);
-            }
-        }
-        {
-            var goldTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_gold_ores"));
-            var goldTagMatcher = TagItemMatcher.of(goldTag);
-            var goldCluster = CLUSTER_ITEMS.get(goldTag);
-            if (goldCluster != null && goldCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "puregold"), goldTagMatcher, goldCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_GOLD);
-            }
-        }
-        {
-            var copperTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_copper_ores"));
-            var copperTagMatcher = TagItemMatcher.of(copperTag);
-            var copperCluster = CLUSTER_ITEMS.get(copperTag);
-            if (copperCluster != null && copperCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "purecopper"), copperTagMatcher, copperCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_COPPER);
-            }
-        }
-        {
-            var tinTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_tin_ores"));
-            var tinTagMatcher = TagItemMatcher.of(tinTag);
-            var tinCluster = CLUSTER_ITEMS.get(tinTag);
-            if (tinCluster != null && tinCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "puretin"), tinTagMatcher, tinCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_TIN);
-            }
-        }
-        {
-            var silverTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_silver_ores"));
-            var silverTagMatcher = TagItemMatcher.of(silverTag);
-            var silverCluster = CLUSTER_ITEMS.get(silverTag);
-            if (silverCluster != null && silverCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "puresilver"), silverTagMatcher, silverCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_SILVER);
-            }
-        }
-        {
-            var leadTag = TagKey.create(Registries.ITEM, new ResourceLocation("c", "raw_lead_ores"));
-            var leadTagMatcher = TagItemMatcher.of(leadTag);
-            var leadCluster = CLUSTER_ITEMS.get(leadTag);
-            if (leadCluster != null && leadCluster.get() != null) {
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "purelead"), leadTagMatcher, leadCluster.get().getDefaultInstance(), UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1), ThaumcraftResearches.PURE_LEAD);
-            }
-        }
-        {
-            var tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/iron"));
-            var nugget = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).findFirst().orElse(null);
-            if (nugget != null) {
-                var tagMatcher = TagItemMatcher.of(tag);
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "transiron"), tagMatcher, new ItemStack(nugget, 3), UnmodifiableAspectList.of(Aspects.METAL, 2), ThaumcraftResearches.TRANS_IRON);
-            }
-        }
-        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "transgold"), ItemMatcher.of(Items.GOLD_NUGGET), new ItemStack(Items.GOLD_NUGGET, 3), UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.GREED, 1), ThaumcraftResearches.TRANS_GOLD);
-        {
-            var tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/copper"));
-            var nugget = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).findFirst().orElse(null);
-            if (nugget != null) {
-                var tagMatcher = TagItemMatcher.of(tag);
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "transcopper"), tagMatcher, new ItemStack(nugget, 3), UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.EXCHANGE, 1), ThaumcraftResearches.TRANS_COPPER);
-            }
-        }
-        {
-            var tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/tin"));
-            var nugget = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).findFirst().orElse(null);
-            if (nugget != null) {
-                var tagMatcher = TagItemMatcher.of(tag);
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "transtin"), tagMatcher, new ItemStack(nugget, 3), UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.CRYSTAL, 1), ThaumcraftResearches.TRANS_TIN);
-            }
-        }
-        {
-            var tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/silver"));
-            var nugget = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).findFirst().orElse(null);
-            if (nugget != null) {
-                var tagMatcher = TagItemMatcher.of(tag);
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "transsilver"), tagMatcher, new ItemStack(nugget, 3), UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.GREED, 1), ThaumcraftResearches.TRANS_SILVER);
-            }
-        }
-        {
-            var tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/lead"));
-            var nugget = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).findFirst().orElse(null);
-            if (nugget != null) {
-                var tagMatcher = TagItemMatcher.of(tag);
-                new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "translead"), tagMatcher, new ItemStack(nugget, 3), UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.ORDER, 1), ThaumcraftResearches.TRANS_LEAD);
-            }
-        }
-
+        generatePureOreRecipe("iron",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_IRON);
+        generatePureOreRecipe("gold",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_GOLD);
+        generatePureOreRecipe("copper",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_COPPER);
+        generatePureOreRecipe("tin",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_TIN);
+        generatePureOreRecipe("silver",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_SILVER);
+        generatePureOreRecipe("lead",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_LEAD);
+        generateTransOreRecipe("iron", UnmodifiableAspectList.of(Aspects.METAL, 2), ThaumcraftResearches.TRANS_IRON);
+        generateTransOreRecipe("gold", UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.GREED, 1), ThaumcraftResearches.TRANS_GOLD);
+        generateTransOreRecipe("copper", UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.EXCHANGE, 1), ThaumcraftResearches.TRANS_COPPER);
+        generateTransOreRecipe("tin", UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.CRYSTAL, 1), ThaumcraftResearches.TRANS_TIN);
+        generateTransOreRecipe("silver", UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.GREED, 1), ThaumcraftResearches.TRANS_SILVER);
+        generateTransOreRecipe("lead", UnmodifiableAspectList.of(Aspects.METAL, 2, Aspects.ORDER, 1), ThaumcraftResearches.TRANS_LEAD);
     }
 
-    //	private static final List<CrucibleRecipe> crucibleRecipes = new CopyOnWriteArrayList<>();
-//	private static final List<CrucibleRecipe> unmodifiableCrucibleRecipes = Collections.unmodifiableList(crucibleRecipes);
-    private static final FastCrucibleRecipeMatcher fastCrucibleRecipeMatcher = new FastCrucibleRecipeMatcher();
+    private static void generateTransOreRecipe(String oreName, AspectList<Aspect> cost, ResearchItem researchItem) {
+        var tags = getNuggetTags(oreName);
+        var nuggets = itemStackSupplierForTags(tags,3).get();
+        if (nuggets != null && !nuggets.isEmpty()) {
+            var tagMatcher = TagItemMatcher.of(tags);
+            new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "trans_"+ oreName),
+                    tagMatcher, nuggets, cost,
+                    researchItem);
+        }
+    }
+
+
+    private static void generatePureOreRecipe(String oreName,AspectList<Aspect> cost,@Nullable ResearchItem research) {
+        var tags = getRawOreTags(oreName);
+        var matcher = TagItemMatcher.of(tags);
+        var cluster =  tags.stream().filter(CLUSTER_ITEMS::containsKey).findFirst().map(CLUSTER_ITEMS::get).orElse(null);
+        if (cluster != null && cluster.get() != null) {
+            new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "pure_"+oreName),
+                    matcher, cluster.get().getDefaultInstance(), cost, research);
+        }
+    }
 
     public final @Nullable ResearchItem research;
 
@@ -201,25 +143,7 @@ public abstract class CrucibleRecipe
         this.research = research;
     }
 
-//	public static @UnmodifiableView List<CrucibleRecipe> getCrucibleRecipes() {
-//		return unmodifiableCrucibleRecipes;
-//	}
-
-//	/**
-//	 * @param stack the recipe result
-//	 * @return the recipe
-//	 */
-//	public static @Nullable CrucibleRecipe getCrucibleRecipe(ItemStack stack) {
-//		for (CrucibleRecipe crucibleRecipe : getCrucibleRecipes()) {
-//			if (crucibleRecipe.matchViaOutput(stack)) {
-//				return crucibleRecipe;
-//			}
-//		}
-//		return null;
-//	}
-
-
-    public boolean matches(@NotNull AspectList<Aspect> aspectsForRecipe, ItemStack cat) {
+    public boolean matches(@Nullable LivingEntity entityUsingRecipe,@NotNull AspectList<Aspect> aspectsForRecipe, ItemStack cat) {
         if (!catalystMatches(cat)) return false;
         return aspectRequirementMatches(aspectsForRecipe, cat);
     }
@@ -276,12 +200,12 @@ public abstract class CrucibleRecipe
         }
         CRUCIBLE_RECIPES.put(recipeID, this);
 //		crucibleRecipes.add(this);
-        fastCrucibleRecipeMatcher.registerRecipe(this);
+        FastCrucibleRecipeMatcher.registerRecipe(this);
     }
 
     @Nullable
-    public static CrucibleRecipe findRecipeCanUse(Player player, ItemStack stack, AspectList<Aspect> aspectListCanUse) {
-        return fastCrucibleRecipeMatcher.findRecipeCanUse(player, stack, aspectListCanUse);
+    public static CrucibleRecipe findRecipeCanUse(@Nullable LivingEntity living, ItemStack stack, AspectList<Aspect> aspectListCanUse) {
+        return FastCrucibleRecipeMatcher.findRecipeCanUse(living, stack, aspectListCanUse);
     }
 
     public abstract ItemStack getRecipeOutput(ItemStack inStack);

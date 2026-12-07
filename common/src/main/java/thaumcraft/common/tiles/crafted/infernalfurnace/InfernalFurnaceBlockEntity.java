@@ -189,7 +189,7 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
                                 }
                                 var vanillaResult = smeltingRecipe.getResultItem(level.registryAccess());
                                 float exp = smeltingRecipe.getExperience();
-                                var thaumcraftSmeltingBonus = InfernalFurnaceLavaBlock.getSmeltingBonus(inStack);
+                                var thaumcraftSmeltingBonus = InfernalFurnaceLavaBlock.InfernalFurnaceSmeltingBonusManager.getSmeltingBonus(inStack);
                                 if (!vanillaResult.isEmpty()) {
                                     outputStacks.add(vanillaResult.copy());
                                 }

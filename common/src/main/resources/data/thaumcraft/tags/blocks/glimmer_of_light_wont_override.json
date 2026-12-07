@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:arcane_levitator_bubble"
+    {
+      "id": "thaumcraft:arcane_levitator_bubble",
+      "required": false
+    }
   ]
 }

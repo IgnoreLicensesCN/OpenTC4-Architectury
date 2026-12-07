@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:eerie"
+    {
+      "id": "thaumcraft:eerie",
+      "required": false
+    }
   ]
 }

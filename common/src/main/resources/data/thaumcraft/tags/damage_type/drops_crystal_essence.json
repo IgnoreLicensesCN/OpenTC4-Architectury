@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:dissolve"
+    {
+      "id": "thaumcraft:dissolve",
+      "required": false
+    }
   ]
 }

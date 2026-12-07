@@ -1,11 +1,29 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:air_arrow_damage",
-    "thaumcraft:fire_arrow_damage",
-    "thaumcraft:earth_arrow_damage",
-    "thaumcraft:water_arrow_damage",
-    "thaumcraft:order_arrow_damage",
-    "thaumcraft:entropy_arrow_damage"
+    {
+      "id": "thaumcraft:air_arrow_damage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:fire_arrow_damage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:earth_arrow_damage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:water_arrow_damage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:order_arrow_damage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:entropy_arrow_damage",
+      "required": false
+    }
   ]
 }

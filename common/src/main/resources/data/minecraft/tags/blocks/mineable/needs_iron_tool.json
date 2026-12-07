@@ -1,9 +1,21 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:deepslate_amber_ore",
-    "thaumcraft:deepslate_cinnabar_ore",
-    "thaumcraft:amber_ore",
-    "thaumcraft:cinnabar_ore"
+    {
+      "id": "thaumcraft:deepslate_amber_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_cinnabar_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:amber_ore",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cinnabar_ore",
+      "required": false
+    }
   ]
 }

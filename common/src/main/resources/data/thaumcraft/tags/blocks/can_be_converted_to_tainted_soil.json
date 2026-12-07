@@ -1,19 +1,58 @@
 {
   "replace": false,
   "values": [
-    "minecraft:sand",
-    "minecraft:gravel",
-    "minecraft:dirt",
-    "minecraft:dirt_path",
-    "minecraft:mycelium",
-    "minecraft:sand",
-    "minecraft:red_sand",
-    "minecraft:muddy_mangrove_roots",
-    "minecraft:mud",
-    "minecraft:suspicious_sand",
-    "minecraft:suspicious_gravel",
-    "minecraft:grass_block",
-    "minecraft:moss_block",
+    {
+      "id": "minecraft:sand",
+      "required": false
+    },
+    {
+      "id": "minecraft:gravel",
+      "required": false
+    },
+    {
+      "id": "minecraft:dirt",
+      "required": false
+    },
+    {
+      "id": "minecraft:dirt_path",
+      "required": false
+    },
+    {
+      "id": "minecraft:mycelium",
+      "required": false
+    },
+    {
+      "id": "minecraft:sand",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_sand",
+      "required": false
+    },
+    {
+      "id": "minecraft:muddy_mangrove_roots",
+      "required": false
+    },
+    {
+      "id": "minecraft:mud",
+      "required": false
+    },
+    {
+      "id": "minecraft:suspicious_sand",
+      "required": false
+    },
+    {
+      "id": "minecraft:suspicious_gravel",
+      "required": false
+    },
+    {
+      "id": "minecraft:grass_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:moss_block",
+      "required": false
+    },
     {
       "id": "#minecraft:dirt",
       "required": false

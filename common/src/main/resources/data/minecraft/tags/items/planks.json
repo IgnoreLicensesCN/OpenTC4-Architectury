@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:greatwood_planks",
-    "thaumcraft:silverwood_planks"
+    {
+      "id": "thaumcraft:greatwood_planks",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:silverwood_planks",
+      "required": false
+    }
   ]
 }
