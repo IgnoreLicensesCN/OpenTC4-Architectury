@@ -97,7 +97,7 @@ public abstract class CrucibleRecipe
 
 
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "nitor"), ItemMatcher.of(Items.GLOWSTONE_DUST), new ItemStack(ThaumcraftItemInstances.NITOR()), UnmodifiableAspectList.of(Aspects.ENERGY, 3, Aspects.FIRE, 3, Aspects.LIGHT, 3), ThaumcraftResearches.NITOR);
-        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplication_glowstone_dust"), ItemMatcher.of(Items.GLOWSTONE_DUST), new ItemStack(Items.GLOWSTONE_DUST, 2), UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 1), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
+        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_glowstone_dust"), ItemMatcher.of(Items.GLOWSTONE_DUST), 2, UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 1), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
 
         generatePureOreRecipe("iron",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_IRON);
         generatePureOreRecipe("gold",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_GOLD);

@@ -1,7 +1,6 @@
 package thaumcraft.api.crafting.crucible;
 
 import com.linearity.opentc4.recipeclean.itemmatch.ItemCountMatcher;
-import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcherSum;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -31,12 +30,7 @@ public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
         this.catalyst = catalystMatcher;
         this.aspectsRequiring = aspectsRequiring;
         this.outAmount = outAmount;
-        this.outputMatcher = new ItemMatcherSum(catalystMatcher, ItemCountMatcher.of(outAmount));
-    }
-
-    @Override
-    public boolean supportsAspectCalculation() {
-        return false;
+        this.outputMatcher = ItemCountMatcher.of(outAmount,catalystMatcher);
     }
 
     @Override
@@ -70,8 +64,16 @@ public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
     public boolean matchViaOutput(ItemStack res) {
         return outputMatcher.matches(res);
     }
+
     @Override
     public String toString() {
-        return "CrucibleRecipe{key=" + research + ",catalyst=" + catalyst + ",output=" + outputMatcher + ",aspects=" + aspectsRequiring + "}";
+        return "SimpleCrucibleDuplicationRecipe{" +
+                "catalyst=" + catalyst +
+                ", aspectsRequiring=" + aspectsRequiring +
+                ", outputMatcher=" + outputMatcher +
+                ", outAmount=" + outAmount +
+                ", research=" + research +
+                ", recipeID=" + recipeID +
+                '}';
     }
 }

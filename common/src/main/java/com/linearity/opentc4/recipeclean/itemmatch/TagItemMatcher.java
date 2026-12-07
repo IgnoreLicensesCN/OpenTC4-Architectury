@@ -61,8 +61,8 @@ public class TagItemMatcher extends RecipeItemMatcher {
     public static @NotNull TagItemMatcher of(@NotNull TagKey<Item> tag) {
         return cache.computeIfAbsent(tag, TagItemMatcher::new);
     }
-    public static @NotNull ItemMatcherSum of(@NotNull Set<TagKey<Item>> tags) {
-        return new ItemMatcherSum(tags.stream().<RecipeItemMatcher>map(TagItemMatcher::of).toList());
+    public static @NotNull ItemMatcherOr of(@NotNull Set<TagKey<Item>> tags) {
+        return new ItemMatcherOr(tags.stream().<RecipeItemMatcher>map(TagItemMatcher::of).toList());
     }
 
     @Override

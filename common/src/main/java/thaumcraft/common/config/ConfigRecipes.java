@@ -651,10 +651,10 @@ public class ConfigRecipes {
    }
 
    private static void initializeNormalRecipes() {
-      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 0), "#", '#', Items.iron_ingot);
+//      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 0), "#", '#', Items.iron_ingot);
       CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 6), "#", '#', new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()));
       CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 7), "#", '#', new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1));
-      oreDictRecipe(new ItemStack(Items.iron_ingot), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 0)});
+//      oreDictRecipe(new ItemStack(Items.iron_ingot), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 0)});
       oreDictRecipe(new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 6)});
       oreDictRecipe(new ItemStack(QUICK_SILVER), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 5)});
       CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 5), "#", '#', new ItemStack(QUICK_SILVER));

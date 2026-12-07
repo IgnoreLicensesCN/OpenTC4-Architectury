@@ -16,8 +16,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -89,7 +87,6 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c",dyeColorName+"_dyes"))
             );
         }
-
 
         public static long DATAPACK_RELOAD_TIMESTAMP = -1;
         public static void onDatapackReload(){
@@ -165,21 +162,6 @@ public class ThaumcraftItems {
                 Registries.ITEM, new ResourceLocation(OpenTC4.MOD_ID, "primal_crystals")
         );
 
-    }
-
-    public static class ItemDumps {
-        public static class Nuggets {
-
-            private static final Set<Item> NUGGET_SET = new IdentityHashMap<Item,Boolean>().keySet();
-            public static final Set<Item> NUGGET_SET_VIEW = Collections.unmodifiableSet(NUGGET_SET);
-            static {
-                initNuggets();
-            }
-            public static void initNuggets() {
-                NUGGET_SET.clear();
-                BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(ItemTags.NUGGET)).forEach(NUGGET_SET::add);
-            }
-        }
     }
 
     public static class BannerPatternTags {

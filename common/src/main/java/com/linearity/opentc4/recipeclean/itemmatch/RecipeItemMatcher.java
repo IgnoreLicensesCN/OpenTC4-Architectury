@@ -23,8 +23,10 @@ public abstract class RecipeItemMatcher implements ReturnItemStackAfterConsume{
         ID_TO_CODEC.put(EnchantableResultMatcher.TYPE,EnchantableResultMatcher.CODEC);
         ID_TO_CODEC.put(IgnoresDamageAndCountItemStackMatcher.TYPE,IgnoresDamageAndCountItemStackMatcher.CODEC);
         ID_TO_CODEC.put(ItemAndDamageMatcher.TYPE,ItemAndDamageMatcher.CODEC);
+        ID_TO_CODEC.put(ItemCountMatcher.TYPE,ItemCountMatcher.CODEC);
         ID_TO_CODEC.put(ItemMatcher.TYPE,ItemMatcher.CODEC);
-        ID_TO_CODEC.put(ItemMatcherSum.TYPE,ItemMatcherSum.CODEC);
+        ID_TO_CODEC.put(ItemMatcherAnd.TYPE, ItemMatcherAnd.CODEC);
+        ID_TO_CODEC.put(ItemMatcherOr.TYPE, ItemMatcherOr.CODEC);
         ID_TO_CODEC.put(StrictItemStackMatcher.TYPE,StrictItemStackMatcher.CODEC);
         ID_TO_CODEC.put(StrictItemStackNoCountMatcher.TYPE,StrictItemStackNoCountMatcher.CODEC);
         ID_TO_CODEC.put(TagItemMatcher.TYPE,TagItemMatcher.CODEC);

@@ -3,8 +3,6 @@ package com.linearity.opentc4.recipeclean.itemmatch;
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import lombok.Getter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -15,21 +13,28 @@ import java.util.List;
 public class ItemCountMatcher extends RecipeItemMatcher {
     public static final Codec<ItemCountMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    Codec.INT.fieldOf("count").forGetter(ItemCountMatcher::getCount)
+                    Codec.INT.fieldOf("count").forGetter(ItemCountMatcher::getCount),
+                    RecipeItemMatcher.DISPATCH_CODEC.fieldOf("another_matcher").forGetter(ItemCountMatcher::getInnerMatcher)
             ).apply(i, ItemCountMatcher::of)
     );
-    private static final Int2ObjectMap<ItemCountMatcher> cache = new Int2ObjectOpenHashMap<>();
     @Getter
     private final int count;
+    @Getter
+    public final RecipeItemMatcher innerMatcher;
     private final List<ItemStack> sample;
-    private ItemCountMatcher(final int count) {
+    private ItemCountMatcher(final int count, final RecipeItemMatcher innerMatcher) {
         this.count = count;
-        this.sample = List.of(ItemStack.EMPTY);
+        this.sample = innerMatcher.getAvailableItemStackSample().stream().map(i -> {
+            i = i.copy();
+            i.setCount(count);
+            return i;
+        }).toList();
+        this.innerMatcher = innerMatcher;
     }
 
     @Override
     public boolean matches(@NotNull ItemStack stack) {
-        return stack.getCount() == this.count;
+        return stack.getCount() == this.count && this.innerMatcher.matches(stack);
     }
 
     @Override
@@ -40,7 +45,7 @@ public class ItemCountMatcher extends RecipeItemMatcher {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof ItemCountMatcher that)) return false;
-        return this.count == that.count;
+        return this.count == that.count && this.innerMatcher.equals(that.innerMatcher);
     }
 
     @Override
@@ -48,8 +53,8 @@ public class ItemCountMatcher extends RecipeItemMatcher {
         return count;
     }
 
-    public static @NotNull ItemCountMatcher of(int count) {
-        return cache.computeIfAbsent(count, ItemCountMatcher::new);
+    public static @NotNull ItemCountMatcher of(int count, @NotNull RecipeItemMatcher matcher) {
+        return new ItemCountMatcher(count, matcher);
     }
 
     @Override
