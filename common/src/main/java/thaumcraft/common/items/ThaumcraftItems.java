@@ -79,6 +79,16 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c","raw_"+oreName+"_ores"))
             );
         }
+        public static Set<TagKey<Item>> getDyeTags(String dyeColorName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge:dyes/"+dyeColorName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c:dyes/"+dyeColorName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c",dyeColorName+"_dyes"))
+            );
+        }
 
 
         public static long DATAPACK_RELOAD_TIMESTAMP = -1;

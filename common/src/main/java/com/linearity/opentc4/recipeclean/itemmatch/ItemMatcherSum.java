@@ -21,12 +21,15 @@ public class ItemMatcherSum extends RecipeItemMatcher{
     );
     @Getter
     private final RecipeItemMatcher[] matchers;
+    private final List<RecipeItemMatcher> matchersForSample;
     public ItemMatcherSum(RecipeItemMatcher... matchers) {
         this.matchers = matchers;
+        matchersForSample = Arrays.stream(matchers).filter(m -> !(m instanceof ItemCountMatcher)).toList();
     }
 
     public ItemMatcherSum(List<RecipeItemMatcher> recipeItemMatchers) {
         this.matchers = recipeItemMatchers.toArray(new RecipeItemMatcher[0]);
+        matchersForSample = recipeItemMatchers.stream().filter(m -> !(m instanceof ItemCountMatcher)).toList();
     }
 
     @Override
@@ -41,7 +44,7 @@ public class ItemMatcherSum extends RecipeItemMatcher{
 
     @Override
     public @NotNull List<ItemStack> getAvailableItemStackSample() {
-        return pickByTime(matchers).getAvailableItemStackSample();
+        return pickByTime(matchersForSample).getAvailableItemStackSample();
     }
 
     @Override

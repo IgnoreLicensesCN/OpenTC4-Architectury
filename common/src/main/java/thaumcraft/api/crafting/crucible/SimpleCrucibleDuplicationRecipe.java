@@ -1,0 +1,77 @@
+package thaumcraft.api.crafting.crucible;
+
+import com.linearity.opentc4.recipeclean.itemmatch.ItemCountMatcher;
+import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcherSum;
+import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.research.ResearchItem;
+import thaumcraft.common.lib.resourcelocations.CrucibleRecipeResourceLocation;
+
+import java.util.List;
+
+public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
+
+    public final RecipeItemMatcher catalyst;
+    public final AspectList<Aspect> aspectsRequiring;
+    private final RecipeItemMatcher outputMatcher;
+    private final int outAmount;
+
+    public SimpleCrucibleDuplicationRecipe(
+            @NotNull CrucibleRecipeResourceLocation recipeID,
+            RecipeItemMatcher catalystMatcher,
+            int outAmount,
+            AspectList<Aspect> aspectsRequiring,
+            @Nullable ResearchItem research
+    ) {
+        super(recipeID,research);
+        this.catalyst = catalystMatcher;
+        this.aspectsRequiring = aspectsRequiring;
+        this.outAmount = outAmount;
+        this.outputMatcher = new ItemMatcherSum(catalystMatcher, ItemCountMatcher.of(outAmount));
+    }
+
+    @Override
+    public boolean supportsAspectCalculation() {
+        return false;
+    }
+
+    @Override
+    public AspectList<Aspect> getAspectRequirement(ItemStack cat) {
+        return aspectsRequiring;
+    }
+
+    @Override
+    public AspectList<Aspect> getAspectRequirementMin() {
+        return aspectsRequiring;
+    }
+
+    @Override
+    public boolean catalystMatches(ItemStack cat) {
+        return catalyst.matches(cat);
+    }
+
+    @Override
+    public List<ItemStack> getRecipeOutputExample() {
+        return outputMatcher.getAvailableItemStackSample();
+    }
+
+    @Override
+    public ItemStack getRecipeOutput(ItemStack inStack) {
+        inStack = inStack.copy();
+        inStack.setCount(outAmount);
+        return inStack;
+    }
+
+    @Override
+    public boolean matchViaOutput(ItemStack res) {
+        return outputMatcher.matches(res);
+    }
+    @Override
+    public String toString() {
+        return "CrucibleRecipe{key=" + research + ",catalyst=" + catalyst + ",output=" + outputMatcher + ",aspects=" + aspectsRequiring + "}";
+    }
+}
