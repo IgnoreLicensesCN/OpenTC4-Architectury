@@ -165,4 +165,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
         INFUSION_RECIPES_CODECS.put(SIMPLE_INFUSION_RECIPE, SimpleInfusionRecipe.CODEC);
         INFUSION_RECIPES_CODECS.put(SIMPLE_ENCHANTMENT_INFUSION_RECIPE, SimpleInfusionEnchantmentRecipe.CODEC);
     }
+	public static void onDatapackReload(){
+
+	}
 }

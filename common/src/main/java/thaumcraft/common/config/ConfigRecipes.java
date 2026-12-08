@@ -39,13 +39,6 @@ public class ConfigRecipes {
 
 
    private static void initializeArcaneRecipes() {
-      for(int a = 0; a < 16; ++a) {
-         ItemStack banner = new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 8);
-         banner.setTagCompound(new NBTTagCompound());
-         banner.stackTagCompound.setByte("color", (byte)a);
-         ConfigResearch.recipes.put("Banner_" + a, AbstractArcaneRecipe.addArcaneCraftingRecipe("BANNERS", banner, (new LinkedHashAspectList<>()).addAll(
-                 Aspects.WATER, 5).addAll(Aspects.EARTH, 5), "WS", "WS", "WB", 'W', new ItemStack(Blocks.wool, 1, a), 'S', "stickWood", 'B', "slabWood"));
-      }
 
       ConfigResearch.recipes.put("PrimalCharm", AbstractArcaneRecipe.addArcaneCraftingRecipe("BASICARTIFACE", new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), (new LinkedHashAspectList<>()).addAll(
               Aspects.EARTH, 25).addAll(Aspects.FIRE, 25).addAll(Aspects.AIR, 25).addAll(Aspects.WATER, 25).addAll(
@@ -119,44 +112,44 @@ public class ConfigRecipes {
       ThaumcraftApi.getCraftingRecipes().add(wr);
       ArcaneSceptreRecipe sr = new ArcaneSceptreRecipe();
       ThaumcraftApi.getCraftingRecipes().add(sr);
-      ConfigResearch.recipes.put("WandCapGold", AbstractArcaneRecipe.addArcaneCraftingRecipe("CAP_gold", new ItemStack(ConfigItems.itemWandCap, 1, 1), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("gold_wand_cap", AbstractArcaneRecipe.addArcaneCraftingRecipe("gold_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 1), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandCap.caps.get("gold").getCraftCost()).addAll(Aspects.FIRE, WandCap.caps.get("gold").getCraftCost()).addAll(
               Aspects.AIR, WandCap.caps.get("gold").getCraftCost()), "NNN", "N N", 'N', Items.gold_nugget));
       if (Config.foundCopperIngot) {
-         ConfigResearch.recipes.put("WandCapCopper", AbstractArcaneRecipe.addArcaneCraftingRecipe("CAP_copper", new ItemStack(ConfigItems.itemWandCap, 1, 3), (new LinkedHashAspectList<>()).addAll(
+         ConfigResearch.recipes.put("copper_wand_cap", AbstractArcaneRecipe.addArcaneCraftingRecipe("copper_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 3), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, WandCap.caps.get("copper").getCraftCost()).addAll(Aspects.FIRE, WandCap.caps.get("copper").getCraftCost()).addAll(
                  Aspects.AIR, WandCap.caps.get("copper").getCraftCost()), "NNN", "N N", 'N', "nuggetCopper"));
       }
 
       if (Config.foundSilverIngot) {
-         ConfigResearch.recipes.put("WandCapSilverInert", AbstractArcaneRecipe.addArcaneCraftingRecipe("CAP_silver", new ItemStack(ConfigItems.itemWandCap, 1, 5), (new LinkedHashAspectList<>()).addAll(
+         ConfigResearch.recipes.put("silverinert_wand_cap", AbstractArcaneRecipe.addArcaneCraftingRecipe("silver_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 5), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, WandCap.caps.get("silver").getCraftCost()).addAll(Aspects.FIRE, WandCap.caps.get("silver").getCraftCost()).addAll(
                  Aspects.AIR, WandCap.caps.get("silver").getCraftCost()), "NNN", "N N", 'N', "nuggetSilver"));
       }
 
-      ConfigResearch.recipes.put("WandCapThaumiumInert", AbstractArcaneRecipe.addArcaneCraftingRecipe("CAP_thaumium", new ItemStack(ConfigItems.itemWandCap, 1, 6), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("thaumiuminert_wand_cap", AbstractArcaneRecipe.addArcaneCraftingRecipe("thaumium_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 6), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandCap.caps.get("thaumium").getCraftCost()).addAll(Aspects.FIRE, WandCap.caps.get("thaumium").getCraftCost()).addAll(
               Aspects.AIR, WandCap.caps.get("thaumium").getCraftCost()), "NNN", "N N", 'N', "nuggetThaumium"));
-      ConfigResearch.recipes.put("WandCapVoidInert", AbstractArcaneRecipe.addArcaneCraftingRecipe("CAP_void", new ItemStack(ConfigItems.itemWandCap, 1, 8), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("voidinert_wand_cap", AbstractArcaneRecipe.addArcaneCraftingRecipe("void_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 8), (new LinkedHashAspectList<>()).addAll(
               Aspects.ENTROPY, WandCap.caps.get("void").getCraftCost() * 3).addAll(Aspects.ORDER, WandCap.caps.get("void").getCraftCost() * 3).addAll(
               Aspects.FIRE, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.AIR, WandCap.caps.get("void").getCraftCost() * 2), "NNN", "N N", 'N', "nuggetVoid"));
-      ConfigResearch.recipes.put("WandRodGreatwood", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_greatwood", new ItemStack(ConfigItems.itemWandRod, 1, 0), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("greatwood_wand_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("greatwood_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 0), (new LinkedHashAspectList<>()).addAll(
               Aspects.ENTROPY, WandRod.rods.get("greatwood").getCraftCost()), " G", "G ", 'G', new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)));
-      ConfigResearch.recipes.put("WandRodGreatwoodStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_greatwood_staff", new ItemStack(ConfigItems.itemWandRod, 1, 50), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("greatwood_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("greatwood_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 50), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("greatwood_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 0)));
-      ConfigResearch.recipes.put("WandRodObsidianStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_obsidian_staff", new ItemStack(ConfigItems.itemWandRod, 1, 51), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("obsidian_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("obsidian_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 51), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("obsidian_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 1)));
-      ConfigResearch.recipes.put("WandRodSilverwoodStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_silverwood_staff", new ItemStack(ConfigItems.itemWandRod, 1, 52), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("silverwood_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("silverwood_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 52), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("silverwood_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 2)));
-      ConfigResearch.recipes.put("WandRodIceStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_ice_staff", new ItemStack(ConfigItems.itemWandRod, 1, 53), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("ice_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("ice_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 53), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("ice_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 3)));
-      ConfigResearch.recipes.put("WandRodQuartzStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_quartz_staff", new ItemStack(ConfigItems.itemWandRod, 1, 54), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("quartz_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("quartz_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 54), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("quartz_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 4)));
-      ConfigResearch.recipes.put("WandRodReedStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_reed_staff", new ItemStack(ConfigItems.itemWandRod, 1, 55), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("reed_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("reed_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 55), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("reed_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 5)));
-      ConfigResearch.recipes.put("WandRodBlazeStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_blaze_staff", new ItemStack(ConfigItems.itemWandRod, 1, 56), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("blaze_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("blaze_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 56), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("blaze_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 6)));
-      ConfigResearch.recipes.put("WandRodBoneStaff", AbstractArcaneRecipe.addArcaneCraftingRecipe("ROD_bone_staff", new ItemStack(ConfigItems.itemWandRod, 1, 57), (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("bone_staff_rod", AbstractArcaneRecipe.addArcaneCraftingRecipe("bone_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 57), (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("bone_staff").getCraftCost()), "  S", " G ", "G  ", 'S', new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), 'G', new ItemStack(ConfigItems.itemWandRod, 1, 7)));
       ConfigResearch.recipes.put("FocusFire", AbstractArcaneRecipe.addArcaneCraftingRecipe("FOCUSFIRE", new ItemStack(ConfigItems.itemFocusFire), (new LinkedHashAspectList<>()).addAll(
               Aspects.FIRE, 20).addAll(Aspects.ENTROPY, 10), "CQC", "Q#Q", "CQC", '#', Items.fire_charge, 'Q', Items.quartz, 'C', new ItemStack(ConfigItems.itemShard, 1, 1)));
@@ -312,39 +305,39 @@ public class ConfigRecipes {
 
    private static void initializeInfusionRecipes() {
       if (Config.foundSilverIngot) {
-         ConfigResearch.recipes.put("WandCapSilver", InfusionRecipe.addInfusionCraftingRecipe("CAP_silver", new ItemStack(ConfigItems.itemWandCap, 1, 4), 4, (new LinkedHashAspectList<>()).addAll(
+         ConfigResearch.recipes.put("silver_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("silver_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 4), 4, (new LinkedHashAspectList<>()).addAll(
                  Aspects.ENERGY, WandCap.caps.get("silver").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("silver").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 5), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
       }
 
-      ConfigResearch.recipes.put("WandCapThaumium", InfusionRecipe.addInfusionCraftingRecipe("CAP_thaumium", new ItemStack(ConfigItems.itemWandCap, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("thaumium_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("thaumium_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
               Aspects.ENERGY, WandCap.caps.get("thaumium").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("thaumium").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 6), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("WandCapVoid", InfusionRecipe.addInfusionCraftingRecipe("CAP_void", new ItemStack(ConfigItems.itemWandCap, 1, 7), 8, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("void_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("void_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 7), 8, (new LinkedHashAspectList<>()).addAll(
               Aspects.ENERGY, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.VOID, WandCap.caps.get("void").getCraftCost() * 2).addAll(
               Aspects.ELDRITCH, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("void").getCraftCost() * 2), new ItemStack(ConfigItems.itemWandCap, 1, 8), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("WandRodObsidian", InfusionRecipe.addInfusionCraftingRecipe("ROD_obsidian", new ItemStack(ConfigItems.itemWandRod, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("obsidian_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("obsidian_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.EARTH, WandRod.rods.get("obsidian").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("obsidian").getCraftCost()).addAll(
               Aspects.DARKNESS, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.obsidian), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 3)}));
-      ConfigResearch.recipes.put("WandRodIce", InfusionRecipe.addInfusionCraftingRecipe("ROD_ice", new ItemStack(ConfigItems.itemWandRod, 1, 3), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("ice_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("ice_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 3), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.WATER, WandRod.rods.get("ice").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("ice").getCraftCost()).addAll(
               Aspects.COLD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.ice), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 2)}));
-      ConfigResearch.recipes.put("WandRodQuartz", InfusionRecipe.addInfusionCraftingRecipe("ROD_quartz", new ItemStack(ConfigItems.itemWandRod, 1, 4), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("quartz_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("quartz_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 4), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.ORDER, WandRod.rods.get("quartz").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("quartz").getCraftCost()).addAll(
               Aspects.CRYSTAL, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.quartz_block), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 4)}));
-      ConfigResearch.recipes.put("WandRodReed", InfusionRecipe.addInfusionCraftingRecipe("ROD_reed", new ItemStack(ConfigItems.itemWandRod, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("reed_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("reed_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.AIR, WandRod.rods.get("reed").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("reed").getCraftCost()).addAll(
               Aspects.MOTION, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.reeds), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0)}));
-      ConfigResearch.recipes.put("WandRodBlaze", InfusionRecipe.addInfusionCraftingRecipe("ROD_blaze", new ItemStack(ConfigItems.itemWandRod, 1, 6), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("blaze_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("blaze_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 6), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.FIRE, WandRod.rods.get("blaze").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("blaze").getCraftCost()).addAll(
               Aspects.BEAST, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.blaze_rod), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 1)}));
-      ConfigResearch.recipes.put("WandRodBone", InfusionRecipe.addInfusionCraftingRecipe("ROD_bone", new ItemStack(ConfigItems.itemWandRod, 1, 7), 3, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("bone_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("bone_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 7), 3, (new LinkedHashAspectList<>()).addAll(
               Aspects.ENTROPY, WandRod.rods.get("bone").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("bone").getCraftCost()).addAll(
               Aspects.UNDEAD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.bone), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("WandRodSilverwood", InfusionRecipe.addInfusionCraftingRecipe("ROD_silverwood", new ItemStack(ConfigItems.itemWandRod, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("silverwood_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("silverwood_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
               Aspects.AIR, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("silverwood").getCraftCost()).addAll(
               Aspects.WATER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("silverwood").getCraftCost()).addAll(
               Aspects.ORDER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("silverwood").getCraftCost()).addAll(
               Aspects.MAGIC, WandRod.rods.get("silverwood").getCraftCost()), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("WandRodPrimalStaff", InfusionRecipe.addInfusionCraftingRecipe("ROD_primal_staff", new ItemStack(ConfigItems.itemWandRod, 1, 100), 8, (new LinkedHashAspectList<>()).addAll(
+      ConfigResearch.recipes.put("primal_staff_rod", InfusionRecipe.addInfusionCraftingRecipe("primal_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 100), 8, (new LinkedHashAspectList<>()).addAll(
               Aspects.AIR, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
               Aspects.WATER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
               Aspects.ORDER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("primal_staff").getCraftCost()).addAll(

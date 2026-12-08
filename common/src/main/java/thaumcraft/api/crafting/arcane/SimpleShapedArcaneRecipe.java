@@ -3,6 +3,7 @@ package thaumcraft.api.crafting.arcane;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.StrictItemStackMatcher;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.calculateutils.SameValueList;
@@ -14,9 +15,25 @@ import java.util.List;
 import java.util.function.Function;
 
 public class SimpleShapedArcaneRecipe extends ShapedArcaneRecipe {
+    private static final RecipeItemMatcher[] EMPTY = new RecipeItemMatcher[0];
     public SimpleShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
+            @Nullable ResearchItem research,
+            ItemStack result,
+            CentiVisList<Aspect> centiVisCost,
+            RecipeItemMatcher[][] input,
+            int width,
+            int height
+    ){
+        this(id,
+                research,result,
+                centiVisCost,
+                Arrays.stream(input).flatMap(Arrays::stream).toList().toArray(EMPTY),
+                width,height);
+    }
+    public SimpleShapedArcaneRecipe(
+            AbstractArcaneRecipeResourceLocation id,
+            @Nullable ResearchItem research,
             ItemStack result,
             CentiVisList<Aspect> centiVisCost,
             RecipeItemMatcher[] input,

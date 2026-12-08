@@ -8,6 +8,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
 import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 import thaumcraft.api.crafting.vanillarecipes.AspectDyeableRecipe;
@@ -43,6 +44,8 @@ public class ThaumcraftRecipes {
 
         TagItemMatcher.onDatapackReload();
         CrucibleRecipe.onDatapackReload();
+        InfusionRecipe.onDatapackReload();
+        AbstractArcaneRecipe.onDatapackReload();
     }
 
 }

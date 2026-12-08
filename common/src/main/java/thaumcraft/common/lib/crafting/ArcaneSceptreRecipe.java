@@ -37,7 +37,7 @@ public class ArcaneSceptreRecipe extends AbstractArcaneRecipe {
             WAND_CAP_MATCHER, EMPTY_MATCHER, EMPTY_MATCHER
     };
 
-    private ArcaneSceptreRecipe() {
+    public ArcaneSceptreRecipe() {
         super(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_sceptre"));
     }
 

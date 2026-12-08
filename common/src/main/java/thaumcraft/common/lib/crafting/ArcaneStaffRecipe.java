@@ -37,7 +37,7 @@ public class ArcaneStaffRecipe extends AbstractArcaneRecipe {
             WAND_CAP_MATCHER, EMPTY_MATCHER, EMPTY_MATCHER
     };
 
-    private ArcaneStaffRecipe() {
+    public ArcaneStaffRecipe() {
         super(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_staff"));
     }
 

@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.*;
 import thaumcraft.api.aspects.aspectlists.*;
@@ -40,7 +41,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     //    public final AspectList<Aspect>aspects;
     public final Function<List<ItemStack>, CentiVisList<Aspect>> aspectsGenerator;
     @Getter
-    public final ResearchItem research;
+    public final @Nullable ResearchItem research;
     public final int width;
     public final int height;
     public final RecipeItemMatcher outMatcher;
@@ -54,7 +55,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     //since the original is too messy,i should do some cleaning for this.
     public ShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
+            @Nullable ResearchItem research,
             Function<List<ItemStack>, ItemStack> resultGenerator,
             AspectList<Aspect> aspects,
             RecipeItemMatcher[] input,
@@ -67,7 +68,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
     public ShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
+            @Nullable ResearchItem research,
             Function<List<ItemStack>, ItemStack> resultGenerator,
             CentiVisList<Aspect> aspects,
             RecipeItemMatcher[] input,
@@ -89,7 +90,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
     public ShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
+            @Nullable ResearchItem research,
             Function<List<ItemStack>, ItemStack> resultGenerator,
             Function<List<ItemStack>, CentiVisList<Aspect>> aspectsGenerator,
             RecipeItemMatcher[] input,
@@ -101,7 +102,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     }
     public ShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
+            @Nullable ResearchItem research,
             Function<List<ItemStack>, ItemStack> resultGenerator,
             Function<List<ItemStack>, CentiVisList<Aspect>> aspectsGenerator,
             RecipeItemMatcher[] input,
@@ -268,7 +269,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
     @Override
     public boolean matches(IArcaneWorkbenchContainer inv, Level world, LivingEntity entityExecutingRecipe) {
-        if (research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
+        if (research == null || research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
             return false;
         }
 
@@ -325,15 +326,15 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
         return this;
     }
 
-    /**
-     * Returns the input for this recipe, any mod accessing this value should never
-     * manipulate the values in this array as it will effect the recipe itself.
-     *
-     * @return The recipes input vales.
-     */
-    public List<RecipeItemMatcher> getInput() {
-        return this.input;
-    }
+//    /**
+//     * Returns the input for this recipe, any mod accessing this value should never
+//     * manipulate the values in this array as it will effect the recipe itself.
+//     *
+//     * @return The recipes input vales.
+//     */
+//    public List<RecipeItemMatcher> getInput() {
+//        return this.input;
+//    }
 
     @Override
     public CentiVisList<Aspect> getCentiVisCostExample() {

@@ -65,6 +65,8 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import static com.linearity.opentc4.utils.RecipeManagerModifier.addRecipesServer;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.HUNGRY_CHEST;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.WARDED_GLASS;
 import static thaumcraft.common.items.ThaumcraftItemInstances.MANA_BEAN;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 
@@ -1438,6 +1440,14 @@ public class ThaumcraftItemsRegistry {
     public static final RegistrySupplier<LiquidGolemCoreItem> SUPPLIER_LIQUID_GOLEM_CORE = ITEMS.register(
             "liquid_golem_core",
             LiquidGolemCoreItem::new
+    );
+    public static final RegistrySupplier<BlockItem> SUPPLIER_WARDED_GLASS = ITEMS.register(
+            "warded_glass",
+            () -> new BlockItem(WARDED_GLASS(),new Item.Properties())
+    );
+    public static final RegistrySupplier<BlockItem> SUPPLIER_HUNGRY_CHEST = ITEMS.register(
+            "hungry_chest",
+            () -> new BlockItem(HUNGRY_CHEST(),new Item.Properties())
     );
 
     public static final RegistrySupplier<SortGolemCoreItem> SUPPLIER_SORT_GOLEM_CORE = ITEMS.register(
