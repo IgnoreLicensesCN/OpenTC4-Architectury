@@ -2,12 +2,10 @@ package thaumcraft.api.crafting.arcane;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcher;
-import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcherOr;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.research.ThaumcraftResearches;
@@ -27,24 +25,6 @@ import static thaumcraft.common.items.ThaumcraftItemInstances.GREATWOOD_WAND_ROD
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.getNuggetTags;
 
 public class ShapedRecipes {
-
-        public static final @NotNull ItemMatcher REDSTONE_BLOCK_MATCHER = ItemMatcher.of(Items.REDSTONE_BLOCK);
-        public static final @NotNull ItemMatcher WATER_SHARD_MATCHER = ItemMatcher.of(WATER_SHARD());
-        public static final @NotNull ItemMatcher BALANCE_SHARD_MATCHER = ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD());
-        public static final @NotNull ItemMatcher BRICK_MATCHER = ItemMatcher.of(Items.BRICK);
-        public static final @NotNull ItemMatcher NITOR_MATCHER = ItemMatcher.of(ThaumcraftItemInstances.NITOR());
-        public static final @NotNull ItemMatcher QUARTZ_BLOCK_MATCHER = ItemMatcher.of(Items.QUARTZ_BLOCK);
-        public static final @NotNull ItemMatcher PISTON_MATCHER = ItemMatcher.of(Items.PISTON);
-        public static final @NotNull ItemMatcher DISPENSER_MATCHER = ItemMatcher.of(Items.DISPENSER);
-        public static final @NotNull ItemMatcher EARTH_SHARD_MATCHER = ItemMatcher.of(EARTH_SHARD());
-        public static final @NotNull ItemMatcher FIRE_SHARD_MATCHER = ItemMatcher.of(FIRE_SHARD());
-        public static final @NotNull ItemMatcher ORDER_SHARD_MATCHER = ItemMatcher.of(ORDER_SHARD());
-        public static final @NotNull ItemMatcher DIAMOND_MATCHER = ItemMatcher.of(Items.DIAMOND);
-        public static final @NotNull ItemMatcherOr VOID_NUGGET_MATCHER = TagItemMatcher.of(getNuggetTags("void"));
-        public static final @NotNull ItemMatcher ENDER_PEARL_MATCHER = ItemMatcher.of(Items.ENDER_PEARL);
-        public static final @NotNull ItemMatcher ENTROPY_SHARD_MATCHER = ItemMatcher.of(ENTROPY_SHARD());
-        public static final @NotNull ItemMatcher BONE_BOW_MATCHER = ItemMatcher.of(Items.BONE);
-
         public static void registerShapedRecipes() {
         new ArcaneWandRecipe();
         new ArcaneStaffRecipe();
@@ -651,7 +631,7 @@ public class ShapedRecipes {
                         Aspects.AIR, 8
                 ), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, ItemMatcher.of(ARCANE_BELLOW()), EMPTY_MATCHER},
-                {ItemMatcher.of(Items.IRON_BARS), ItemMatcher.of(ThaumcraftItemInstances.VIS_FILTER()), ItemMatcher.of(Items.IRON_BARS)},
+                {ItemMatcher.of(Items.IRON_BARS), ItemMatcher.of(ThaumcraftItemInstances.ESSENTIA_FILTER()), ItemMatcher.of(Items.IRON_BARS)},
                 {ARCANE_STONE_BRICKS_MATCHER, TUBE_MATCHER, ARCANE_STONE_BRICKS_MATCHER}
         },
                 3, 3
@@ -788,9 +768,9 @@ public class ShapedRecipes {
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
-                {ItemMatcher.of(ESSENTIA_TUBE_VALVE()), TUBE_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.VIS_FILTER())},
+                {ItemMatcher.of(ESSENTIA_TUBE_VALVE()), TUBE_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.ESSENTIA_FILTER())},
                 {TUBE_MATCHER, GREATWOOD_PLANKS_MATCHER, TUBE_MATCHER},
-                {ItemMatcher.of(ThaumcraftItemInstances.VIS_FILTER()), TUBE_MATCHER, ItemMatcher.of(ESSENTIA_TUBE_VALVE())}
+                {ItemMatcher.of(ThaumcraftItemInstances.ESSENTIA_FILTER()), TUBE_MATCHER, ItemMatcher.of(ESSENTIA_TUBE_VALVE())}
         },
                 3, 3
         );
@@ -1029,7 +1009,7 @@ public class ShapedRecipes {
                         Aspects.AIR, 5,
                         Aspects.WATER, 5
                 ), new RecipeItemMatcher[][]{
-                {ItemMatcher.of(ThaumcraftItemInstances.VIS_FILTER()), IRON_INGOT_MATCHER, GOLD_INGOT_MATCHER},
+                {ItemMatcher.of(ThaumcraftItemInstances.ESSENTIA_FILTER()), IRON_INGOT_MATCHER, GOLD_INGOT_MATCHER},
                 {IRON_INGOT_MATCHER, ItemMatcher.of(Items.BUCKET), IRON_INGOT_MATCHER},
                 {IRON_INGOT_MATCHER, EMPTY_MATCHER, IRON_INGOT_MATCHER}
         },
@@ -1116,7 +1096,7 @@ public class ShapedRecipes {
         );
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "filter"),
-                ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ThaumcraftItemInstances.VIS_FILTER(), 2),
+                ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER(), 2),
                 UnmodifiableCentiVisList.of(
                         Aspects.ORDER, 5,
                         Aspects.WATER, 5

@@ -513,7 +513,7 @@ public class Main {
 //        ConfigResearch.recipes.put("TubeValve", AbstractArcaneRecipe.addShapelessArcaneCraftingRecipe("TUBES", new ItemStack("BLOCKTube", 1, 1), (new LinkedHashAspectList<>()).addAll(
 //                Aspects.WATER, 5).addAll(Aspects.ORDER, 5), new ItemStack("BLOCKTube", 1, 0), new ItemStack("Items.LEVER")));
 //        ConfigResearch.recipes.put("TubeFilter", AbstractArcaneRecipe.addShapelessArcaneCraftingRecipe("TUBEFILTER", new ItemStack("BLOCKTube", 1, 3), (new LinkedHashAspectList<>()).addAll(
-//                Aspects.WATER, 5).addAll(Aspects.ORDER, 16), new ItemStack("BLOCKTube", 1, 0), new ItemStack("ThaumcraftItemInstances.VIS_FILTER()")));
+//                Aspects.WATER, 5).addAll(Aspects.ORDER, 16), new ItemStack("BLOCKTube", 1, 0), new ItemStack("ThaumcraftItemInstances.ESSENTIA_FILTER()")));
 //        ConfigResearch.recipes.put("TubeRestrict", AbstractArcaneRecipe.addShapelessArcaneCraftingRecipe("TUBEFILTER", new ItemStack("BLOCKTube", 1, 5), (new LinkedHashAspectList<>()).addAll(
 //                Aspects.WATER, 5).addAll(Aspects.EARTH, 16), new ItemStack("BLOCKTube", 1, 0), "stone"));
 //        ConfigResearch.recipes.put("TubeOneway", AbstractArcaneRecipe.addShapelessArcaneCraftingRecipe("TUBEFILTER", new ItemStack("BLOCKTube", 1, 6), (new LinkedHashAspectList<>()).addAll(
@@ -575,7 +575,7 @@ public class Main {
         ConfigResearch.recipes.put("IronKey", AbstractArcaneRecipe.addArcaneCraftingRecipe("WARDEDARCANA", new ItemStack("itemKey", 2, 0), (new LinkedHashAspectList<>()).addAll(
                 Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "NNI", "N  ", 'I', "Items.IRON_INGOT", 'N', "nuggetIron"));
         ConfigResearch.recipes.put("FluxScrubber", AbstractArcaneRecipe.addArcaneCraftingRecipe("FLUXSCRUB", new ItemStack("ThaumcraftItemInstances.FLUX_SCRUBBER"), (new LinkedHashAspectList<>()).addAll(
-                Aspects.WATER, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.AIR, 8), " B ", "GOG", "STS", 'B', new ItemStack("BLOCKWoodenDevice"), 'G', new ItemStack("Items.IRON_BARS"), 'T', new ItemStack("BLOCKTube"), 'O', new ItemStack("ThaumcraftItemInstances.VIS_FILTER()"), 'S', new ItemStack("BLOCKCosmeticSolid", 1, 7)));
+                Aspects.WATER, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.AIR, 8), " B ", "GOG", "STS", 'B', new ItemStack("BLOCKWoodenDevice"), 'G', new ItemStack("Items.IRON_BARS"), 'T', new ItemStack("BLOCKTube"), 'O', new ItemStack("ThaumcraftItemInstances.ESSENTIA_FILTER()"), 'S', new ItemStack("BLOCKCosmeticSolid", 1, 7)));
         if (/*Config.wardedStone*/true) {
             ConfigResearch.recipes.put("GoldKey", AbstractArcaneRecipe.addArcaneCraftingRecipe("WARDEDARCANA", new ItemStack("itemKey", 2, 1), (new LinkedHashAspectList<>()).addAll(
                     Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "NNI", "N  ", 'I', "Items.GOLD_INGOT", 'N', "Items.GOLD_NUGGET"));
@@ -694,12 +694,12 @@ public class Main {
                 Aspects.EARTH, 8), "I I", "IAI", 'I', "Items.IRON_INGOT", 'A', new ItemStack("Items.IRON_CHESTPLATE")));
         ConfigResearch.recipes.put("TinyHammer", AbstractArcaneRecipe.addArcaneCraftingRecipe("TINYHAMMER", new ItemStack("itemGolemDecoration", 1, 7), (new LinkedHashAspectList<>()).addAll(
                 Aspects.EARTH, 4).addAll(Aspects.FIRE, 4), "III", "III", " I ", 'I', "Items.IRON_INGOT"));
-        ConfigResearch.recipes.put("Filter", AbstractArcaneRecipe.addArcaneCraftingRecipe("DISTILESSENTIA", new ItemStack("ThaumcraftItemInstances.VIS_FILTER()", 2), (new LinkedHashAspectList<>()).addAll(
+        ConfigResearch.recipes.put("Filter", AbstractArcaneRecipe.addArcaneCraftingRecipe("DISTILESSENTIA", new ItemStack("ThaumcraftItemInstances.ESSENTIA_FILTER()", 2), (new LinkedHashAspectList<>()).addAll(
                 Aspects.ORDER, 5).addAll(Aspects.WATER, 5), "GWG", 'G', "Items.GOLD_INGOT", 'W', new ItemStack("BLOCKWoodenDevice", 1, 7)));
         ConfigResearch.recipes.put("AlchemyFurnace", AbstractArcaneRecipe.addArcaneCraftingRecipe("DISTILESSENTIA", new ItemStack("BLOCKStoneDevice", 1, 0), (new LinkedHashAspectList<>()).addAll(
                 Aspects.FIRE, 5).addAll(Aspects.WATER, 5), "SCS", "SFS", "SSS", 'C', new ItemStack("BLOCKMetalDevice", 1, 0), 'F', "Items.FURNACE", 'S', new ItemStack("BLOCKCosmeticSolid", 1, 6)));
         ConfigResearch.recipes.put("Alembic", AbstractArcaneRecipe.addArcaneCraftingRecipe("DISTILESSENTIA", new ItemStack("BLOCKMetalDevice", 1, 1), (new LinkedHashAspectList<>()).addAll(
-                Aspects.AIR, 5).addAll(Aspects.WATER, 5), "FIG", "IBI", "I I", 'I', "Items.IRON_INGOT", 'B', "Items.BUCKET", 'G', "Items.GOLD_INGOT", 'F', new ItemStack("ThaumcraftItemInstances.VIS_FILTER()"), 'L', new ItemStack("BLOCKMagicalLeaves", 1, 1)));
+                Aspects.AIR, 5).addAll(Aspects.WATER, 5), "FIG", "IBI", "I I", 'I', "Items.IRON_INGOT", 'B', "Items.BUCKET", 'G', "Items.GOLD_INGOT", 'F', new ItemStack("ThaumcraftItemInstances.ESSENTIA_FILTER()"), 'L', new ItemStack("BLOCKMagicalLeaves", 1, 1)));
         ConfigResearch.recipes.put("Bellows", AbstractArcaneRecipe.addArcaneCraftingRecipe("BELLOWS", new ItemStack("BLOCKWoodenDevice", 1, 0), (new LinkedHashAspectList<>()).addAll(
                 Aspects.AIR, 10).addAll(Aspects.ORDER, 5), "WW ", "LCI", "WW ", 'W', "plankWood", 'C', new ItemStack("itemShard", 1, 0), 'I', "Items.IRON_INGOT", 'L', "Items.LEATHER"));
         ConfigResearch.recipes.put("Tube", AbstractArcaneRecipe.addArcaneCraftingRecipe("TUBES", new ItemStack("BLOCKTube", 8, 0), (new LinkedHashAspectList<>()).addAll(
@@ -709,7 +709,7 @@ public class Main {
         ConfigResearch.recipes.put("TubeBuffer", AbstractArcaneRecipe.addArcaneCraftingRecipe("CENTRIFUGE", new ItemStack("BLOCKTube", 1, 4), (new LinkedHashAspectList<>()).addAll(
                 Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "PVP", "T T", "PRP", 'T', new ItemStack("BLOCKTube", 1, 0), 'V', new ItemStack("BLOCKTube", 1, 1), 'R', new ItemStack("BLOCKTube", 1, 5), 'P', new ItemStack("itemEssence", 1, 0)));
         ConfigResearch.recipes.put("AlchemicalConstruct", AbstractArcaneRecipe.addArcaneCraftingRecipe("DISTILESSENTIA", new ItemStack("BLOCKMetalDevice", 1, 9), (new LinkedHashAspectList<>()).addAll(
-                Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "VTF", "TWT", "FTV", 'W', new ItemStack("BLOCKWoodenDevice", 1, 6), 'V', new ItemStack("BLOCKTube", 1, 1), 'T', new ItemStack("BLOCKTube", 1, 0), 'F', new ItemStack("ThaumcraftItemInstances.VIS_FILTER()")));
+                Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "VTF", "TWT", "FTV", 'W', new ItemStack("BLOCKWoodenDevice", 1, 6), 'V', new ItemStack("BLOCKTube", 1, 1), 'T', new ItemStack("BLOCKTube", 1, 0), 'F', new ItemStack("ThaumcraftItemInstances.ESSENTIA_FILTER()")));
         ConfigResearch.recipes.put("AdvAlchemyConstruct", AbstractArcaneRecipe.addArcaneCraftingRecipe("ADVALCHEMYFURNACE", new ItemStack("BLOCKMetalDevice", 4, 3), (new LinkedHashAspectList<>()).addAll(
                 Aspects.WATER, 10).addAll(Aspects.ORDER, 30).addAll(Aspects.EARTH, 10), "VAV", "APA", "VAV", 'A', new ItemStack("BLOCKMetalDevice", 1, 9), 'V', new ItemStack("ThaumcraftItemInstances.VOID_INGOT()",1), 'P', new ItemStack("ThaumcraftItemInstances.PRIME_PEARL()")));
         ConfigResearch.recipes.put("Centrifuge", AbstractArcaneRecipe.addArcaneCraftingRecipe("CENTRIFUGE", new ItemStack("BLOCKTube", 1, 2), (new LinkedHashAspectList<>()).addAll(

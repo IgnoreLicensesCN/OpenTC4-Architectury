@@ -2,29 +2,35 @@ package thaumcraft.api.crafting.arcane;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.JEILikeOnly;
+import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcher;
+import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
+import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
 import com.linearity.opentc4.recipeclean.recipewrapper.CanMatchViaOutputSample;
 import com.linearity.opentc4.recipeclean.recipewrapper.IAspectCalculableRecipe;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
-import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.crafting.AbstractResourceLocationIdentifiedRecipe;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 import thaumcraft.common.tiles.abstracts.IArcaneWorkbenchContainer;
 
 import java.util.Collections;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
+import static com.linearity.opentc4.SomeRecipeItemMatchers.STONE_MATCHER;
+import static thaumcraft.common.items.ThaumcraftItemInstances.*;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.getDyeTags;
 
 /**
  * dont store crafting result or anything here,it's a singleton.
@@ -35,13 +41,6 @@ public abstract class AbstractArcaneRecipe
         implements CanMatchViaOutputSample,
         IAspectCalculableRecipe
 {
-    public static final List<AbstractArcaneRecipe> arcaneRecipes = new CopyOnWriteArrayList<>();
-    public static final List<AbstractArcaneRecipe> unmodifiableArcaneRecipes = Collections.unmodifiableList(arcaneRecipes);
-    public static final List<ShapedArcaneRecipe> shapedArcaneRecipes = new CopyOnWriteArrayList<>();
-    public static final List<ShapedArcaneRecipe> unmodifiableShapedArcaneRecipes = Collections.unmodifiableList(shapedArcaneRecipes);
-    public static final List<ShapelessArcaneRecipe> shapelessArcaneRecipes = new CopyOnWriteArrayList<>();
-    public static final List<ShapelessArcaneRecipe> unmodifiableShapelessArcaneRecipes = Collections.unmodifiableList(shapelessArcaneRecipes);
-
     public AbstractArcaneRecipe(@NotNull AbstractArcaneRecipeResourceLocation recipeID) {
         super(recipeID);
     }
@@ -50,43 +49,6 @@ public abstract class AbstractArcaneRecipe
     private static final Map<AbstractArcaneRecipeResourceLocation,AbstractArcaneRecipe> ARCANE_RECIPES = new ConcurrentHashMap<>();
     @Unmodifiable
     public static final Map<AbstractArcaneRecipeResourceLocation,AbstractArcaneRecipe> ARCANE_RECIPES_VIEW = Collections.unmodifiableMap(ARCANE_RECIPES);
-
-    @UnmodifiableView
-    public static List<AbstractArcaneRecipe> getAbstractArcaneRecipes() {
-        return unmodifiableArcaneRecipes;
-    }
-
-    @UnmodifiableView
-    public static List<ShapedArcaneRecipe> getShapedArcaneRecipes() {
-        return unmodifiableShapedArcaneRecipes;
-    }
-
-    @UnmodifiableView
-    public static List<ShapelessArcaneRecipe> getShapelessArcaneRecipes() {
-        return unmodifiableShapelessArcaneRecipes;
-    }
-
-    public static ShapedArcaneRecipe addArcaneCraftingRecipe(ShapedArcaneRecipe r) {
-        shapedArcaneRecipes.add(r);
-        arcaneRecipes.add(r);
-        return r;
-    }
-
-    public static void registerAbstractArcaneRecipe(AbstractArcaneRecipe recipe) {
-        arcaneRecipes.add(recipe);
-        if (recipe instanceof ShapedArcaneRecipe shaped) {
-            shapedArcaneRecipes.add(shaped);
-        }
-        if (recipe instanceof ShapelessArcaneRecipe shapeless) {
-            shapelessArcaneRecipes.add(shapeless);
-        }
-    }
-
-    public static ShapelessArcaneRecipe addShapelessArcaneCraftingRecipe(ShapelessArcaneRecipe r) {
-        shapelessArcaneRecipes.add(r);
-        arcaneRecipes.add(r);
-        return r;
-    }
 
     @Override
     protected void registerRecipe(AbstractArcaneRecipeResourceLocation recipeID) {
@@ -138,6 +100,42 @@ public abstract class AbstractArcaneRecipe
     public static void onDatapackReload(){
         ARCANE_RECIPES.clear();
         ShapedRecipes.registerShapedRecipes();
+
+        new ShapelessArcaneRecipe(
+                AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"glass_mirror"),
+                null,
+                MIRRORED_GLASS().getDefaultInstance(),
+                UnmodifiableCentiVisList.of(Aspects.FIRE, 10, Aspects.EARTH, 10),
+                new RecipeItemMatcher[] {ItemMatcher.of(QUICK_SILVER()),ItemMatcher.of(Items.GLASS_PANE)}
+        );
+        new ShapelessArcaneRecipe(
+                AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_valve"),
+                null,
+                ESSENTIA_TUBE_VALVE().getDefaultInstance(),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 5),
+                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(Items.LEVER)}
+        );
+        new ShapelessArcaneRecipe(
+                AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_filter"),
+                null,
+                ESSENTIA_TUBE_FILTER().getDefaultInstance(),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 16),
+                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(ESSENTIA_FILTER())}
+        );
+        new ShapelessArcaneRecipe(
+                AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_restrict"),
+                null,
+                ESSENTIA_TUBE_RESTRICT().getDefaultInstance(),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.EARTH, 16),
+                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),STONE_MATCHER}
+        );
+        new ShapelessArcaneRecipe(
+                AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_oneway"),
+                null,
+                ESSENTIA_TUBE_ONEWAY().getDefaultInstance(),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 8, Aspects.ENTROPY, 8),
+                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()), TagItemMatcher.of(getDyeTags("blue"))}
+        );
     }
 
 }

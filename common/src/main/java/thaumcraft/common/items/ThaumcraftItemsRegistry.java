@@ -88,8 +88,8 @@ public class ThaumcraftItemsRegistry {
             "amber_gem", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> SUPPLIER_ENCHANTED_FABRIC = ITEMS.register(
             "enchanted_fabric", () -> new Item(new Item.Properties()));
-    public static final RegistrySupplier<Item> SUPPLIER_VIS_FILTER = ITEMS.register(
-            "vis_filter", () -> new Item(new Item.Properties()));
+    public static final RegistrySupplier<Item> SUPPLIER_ESSENTIA_FILTER = ITEMS.register(
+            "essentia_filter", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<KnowledgeFragmentItem> SUPPLIER_KNOWLEDGE_FRAGMENT = ITEMS.register(
             "knowledge_fragment", KnowledgeFragmentItem::new);
     public static final RegistrySupplier<Item> SUPPLIER_MIRRORED_GLASS = ITEMS.register(

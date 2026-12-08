@@ -1,16 +1,19 @@
 package thaumcraft.api.crafting.arcane;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.JEILikeOnly;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
+import com.linearity.opentc4.recipeclean.itemmatch.StrictItemStackMatcher;
 import lombok.Getter;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
-import thaumcraft.api.aspects.*;
-import thaumcraft.api.aspects.aspectlists.*;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.research.ResearchItem;
@@ -29,12 +32,11 @@ import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
 
 //TODO:Clean
-public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
-{
-    private final Function<ItemStack[],ItemStack> resultGenerator;
+public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
+    private final Function<ItemStack[], ItemStack> resultGenerator;
     private final RecipeItemMatcher[] input;
     private final ItemStack[] inputSampleArr;
-    
+
     public final CentiVisList<Aspect> aspects;
     @Getter
     public final ResearchItem research;
@@ -43,23 +45,22 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
     private final boolean supportsAspectCalculation;
     private final @NotNull List<List<ItemStack>> inputForAspectCalculation;
     private final @NotNull ItemStack outputForAspectCalculation;
-    private final @NotNull List<List<Function<ItemStack,ItemStack>>> remainingForAspectCalculation;
+    private final @NotNull List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation;
     private final @NotNull CentiVisList<Aspect> centiVisListForCalculation;
 
     //do not set ItemStack.EMPTY matcher here.
     public ShapelessArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
-            Function<ItemStack[],ItemStack> resultGenerator,
-            CentiVisList<Aspect>aspects,
+            @Nullable ResearchItem research,
+            Function<ItemStack[], ItemStack> resultGenerator,
+            CentiVisList<Aspect> aspects,
             RecipeItemMatcher[] recipe,
             RecipeItemMatcher outMatcher,
             ItemStack outputForAspectCalculation,
             List<List<ItemStack>> inputForAspectCalculation,
-            List<List<Function<ItemStack,ItemStack>>> remainingForAspectCalculation,
+            List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation,
             CentiVisList<Aspect> centiVisListForCalculation
-    )
-    {
+    ) {
         super(id);
         this.resultGenerator = resultGenerator;
         this.research = research;
@@ -74,56 +75,66 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
                         && remainingForAspectCalculation != null;
         if (!this.supportsAspectCalculation
                 && !(inputForAspectCalculation == null
-                        && outputForAspectCalculation == null
-                        && remainingForAspectCalculation == null
-                )
-        ){
+                && outputForAspectCalculation == null
+                && remainingForAspectCalculation == null
+        )
+        ) {
             OpenTC4.LOGGER.warn(
                     """
                             not all aspect calculation elements are null or notnull,
                             this might be a bug or misunderstanding.
                             using researchItem:{}
-                            """,research,new Exception());
+                            """, research, new Exception()
+            );
         }
-        this.inputForAspectCalculation = inputForAspectCalculation == null?List.of():inputForAspectCalculation;
-        this.outputForAspectCalculation = outputForAspectCalculation == null?ItemStack.EMPTY:outputForAspectCalculation;
-        this.remainingForAspectCalculation = remainingForAspectCalculation == null?List.of():remainingForAspectCalculation;
-        this.centiVisListForCalculation = centiVisListForCalculation == null? UnmodifiableCentiVisList.EMPTY:centiVisListForCalculation;
+        this.inputForAspectCalculation = inputForAspectCalculation == null ? List.of() : inputForAspectCalculation;
+        this.outputForAspectCalculation = outputForAspectCalculation == null ? ItemStack.EMPTY : outputForAspectCalculation;
+        this.remainingForAspectCalculation = remainingForAspectCalculation == null ? List.of() : remainingForAspectCalculation;
+        this.centiVisListForCalculation = centiVisListForCalculation == null ? UnmodifiableCentiVisList.EMPTY : centiVisListForCalculation;
     }
 
     public ShapelessArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
-            ResearchItem research,
-            Function<ItemStack[],ItemStack> resultGenerator,
-            CentiVisList<Aspect>aspects,
+            @Nullable ResearchItem research,
+            Function<ItemStack[], ItemStack> resultGenerator,
+            CentiVisList<Aspect> aspects,
             RecipeItemMatcher[] recipe,
             RecipeItemMatcher outMatcher
-    )
-    {
-        this(id,research,resultGenerator,aspects,recipe,outMatcher,null,null,null,null);
+    ) {
+        this(id, research, resultGenerator, aspects, recipe, outMatcher, null, null, null, null);
+    }
+    public ShapelessArcaneRecipe(
+            AbstractArcaneRecipeResourceLocation id,
+            @Nullable ResearchItem research,
+            ItemStack result,
+            CentiVisList<Aspect> aspects,
+            RecipeItemMatcher[] recipe
+    ){
+        this(id,research,_ignored -> result.copy(),aspects,recipe, new StrictItemStackMatcher(result));
     }
 
     @Override
-    public int getRecipeSize(){ return input.length; }
+    public int getRecipeSize() {
+        return input.length;
+    }
 
     @Override
-    public ItemStack getRecipeOutputExample(){
+    public ItemStack getRecipeOutputExample() {
         return getOutputSample(getInputSample())[0];
     }
 
     @Override
-    public ItemStack getCraftingResult(IArcaneWorkbenchContainer var1){
+    public ItemStack getCraftingResult(IArcaneWorkbenchContainer var1) {
         List<ItemStack> inStacks = new ArrayList<>(9);
         int inCounter = 0;
-        for (int x = 0; x < 9; x++)
-        {
+        for (int x = 0; x < 9; x++) {
             ItemStack slot = var1.getItem(x);
-            if (!slot.isEmpty()){
+            if (!slot.isEmpty()) {
                 inStacks.add(slot);
                 inCounter += 1;
             }
         }
-        if (input.length != inCounter){
+        if (input.length != inCounter) {
             return ItemStack.EMPTY;
         }
         boolean[] used = new boolean[inCounter];
@@ -156,14 +167,13 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
     }
 
     @Override
-    public boolean matches(IArcaneWorkbenchContainer var1, Level world, LivingEntity entityExecutingRecipe)
-    {
-    	if (!research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
-    		return false;
-    	}
+    public boolean matches(IArcaneWorkbenchContainer var1, Level world, LivingEntity entityExecutingRecipe) {
+        if (!research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
+            return false;
+        }
 
         return getCraftingResult(var1).isEmpty();
-    	
+
 //        ArrayList required = new ArrayList(input);
 //
 //        for (int x = 0; x < 9; x++)
@@ -200,7 +210,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 //                }
 //            }
 //        }
-        
+
 //        return required.isEmpty();
     }
 
@@ -224,21 +234,21 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 //    {
 //        return this.input;
 //    }
-    
+
     @Override
     @JEILikeOnly
-	public CentiVisList<Aspect> getCentiVisCostExample() {
-		return aspects;
-	}
-    
-    @Override		
-	public CentiVisList<Aspect> getCentiVisCost(IArcaneWorkbenchContainer inv) {
-		return aspects;
-	}
+    public CentiVisList<Aspect> getCentiVisCostExample() {
+        return aspects;
+    }
+
+    @Override
+    public CentiVisList<Aspect> getCentiVisCost(IArcaneWorkbenchContainer inv) {
+        return aspects;
+    }
 
     @JEILikeOnly
     public ItemStack[] getInputSample() {
-        for (int i=0;i<input.length;i++){
+        for (int i = 0; i < input.length; i++) {
             inputSampleArr[i] = pickByTime(input[i].getAvailableItemStackSample());
         }
         return inputSampleArr;
@@ -251,6 +261,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
         outputSampleArr[0] = resultGenerator.apply(inputSample);
         return outputSampleArr;
     }
+
     @Override
     public boolean matchViaOutput(ItemStack res) {
         return outMatcher.matches(res);
@@ -263,7 +274,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 
     @Override
     public @NotNull List<List<ItemStack>> getAspectCalculationInputs() {
-        if (!supportsAspectCalculation){
+        if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
         return inputForAspectCalculation;
@@ -271,15 +282,15 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 
     @Override
     public @NotNull ItemStack getAspectCalculationOutput() {
-        if (!supportsAspectCalculation){
+        if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
         return outputForAspectCalculation;
     }
 
     @Override
-    public @NotNull List<List<Function<ItemStack,ItemStack>>> getAspectCalculationRemaining() {
-        if (!supportsAspectCalculation){
+    public @NotNull List<List<Function<ItemStack, ItemStack>>> getAspectCalculationRemaining() {
+        if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
         return remainingForAspectCalculation;
@@ -287,7 +298,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 
     @Override
     public @NotNull AspectList<Aspect> getAspectCalculationAspectsList() {
-        if (!supportsAspectCalculation){
+        if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
         return UnmodifiableAspectList.EMPTY;
@@ -295,25 +306,26 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe
 
     @Override
     public @NotNull CentiVisList<Aspect> getAspectCalculationCentiVisList() {
-        if (!supportsAspectCalculation){
+        if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
         return centiVisListForCalculation;
     }
 
 
-    private static final Map<AbstractArcaneRecipeResourceLocation,ShapelessArcaneRecipe> SHAPELESS_ARCANE_RECIPES = new ConcurrentHashMap<>();
+    private static final Map<AbstractArcaneRecipeResourceLocation, ShapelessArcaneRecipe> SHAPELESS_ARCANE_RECIPES = new ConcurrentHashMap<>();
     @Unmodifiable
-    public static final Map<AbstractArcaneRecipeResourceLocation,ShapelessArcaneRecipe> SHAPELESS_ARCANE_RECIPES_VIEW = Collections.unmodifiableMap(SHAPELESS_ARCANE_RECIPES);
+    public static final Map<AbstractArcaneRecipeResourceLocation, ShapelessArcaneRecipe> SHAPELESS_ARCANE_RECIPES_VIEW = Collections.unmodifiableMap(SHAPELESS_ARCANE_RECIPES);
+
     @Override
     protected void registerRecipe(AbstractArcaneRecipeResourceLocation recipeID) {
         super.registerRecipe(recipeID);
         var got = SHAPELESS_ARCANE_RECIPES.get(recipeID);
         if (got != null) {
             var exception = new RuntimeException("duplicate recipe ID: " + recipeID + " for " + got + " and " + this);
-            if (throwDuplicate){
+            if (throwDuplicate) {
                 throw exception;
-            }else if (logDuplicate){
+            } else if (logDuplicate) {
                 OpenTC4.LOGGER.error(exception);
             }
         }

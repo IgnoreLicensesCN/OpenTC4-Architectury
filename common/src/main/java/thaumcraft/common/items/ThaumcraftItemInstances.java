@@ -101,8 +101,8 @@ public class ThaumcraftItemInstances {
         return SUPPLIER_ENCHANTED_FABRIC.get();
     }//itemResource:7
 
-    public static Item VIS_FILTER() {
-        return SUPPLIER_VIS_FILTER.get();
+    public static Item ESSENTIA_FILTER() {
+        return SUPPLIER_ESSENTIA_FILTER.get();
     }//itemResource:8
 
     public static KnowledgeFragmentItem KNOWLEDGE_FRAGMENT() {
