@@ -144,7 +144,7 @@ public class ArcaneSceptreRecipe extends AbstractArcaneRecipe {
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return res.getItem() == getItemOfResult();
+        return SCEPTRE_MATCHER.matches(res);
     }
 
     protected Item getItemOfResult(){
