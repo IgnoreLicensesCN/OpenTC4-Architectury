@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "thaumcraft:magic_tallow"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "S",
+    "H",
+    "H"
+  ],
+  "result": {
+    "item": "thaumcraft:white_tallow_candle",
+    "count": 3
+  },
+  "show_notification": true
+}

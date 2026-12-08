@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "tag": "thaumcraft:shards"
+    },
+    "G":{
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "pattern": [
+    " S ",
+    "GLG",
+    " S "
+  ],
+  "result": {
+    "item": "thaumcraft:thaumometer"
+  },
+  "show_notification": true
+}

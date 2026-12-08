@@ -19,7 +19,10 @@ import java.util.Map;
 
 public class ConfigAspects {
    private static final int[] ALLMETA = new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
-   public static String[] dyes = new String[]{"dyeBlack", "dyeRed", "dyeGreen", "dyeBrown", "dyeBlue", "dyePurple", "dyeCyan", "dyeLightGray", "dyeGray", "dyePink", "dyeLime", "dyeYellow", "dyeLightBlue", "dyeMagenta", "dyeOrange", "dyeWhite"};
+   public static String[] dyes = new String[]{"dyeBlack", "dyeRed", "dyeGreen", "dyeBrown",
+           "dyeBlue", "dyePurple", "dyeCyan", "dyeLightGray",
+           "dyeGray", "dyePink", "dyeLime", "dyeYellow",
+           "dyeLightBlue", "dyeMagenta", "dyeOrange", "dyeWhite"};
 
    public static void init() {
       registerItemAspects();

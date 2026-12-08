@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_candle",
+  "ingredients": [
+    {
+      "tag": "thaumcraft:tallow_candles"
+    },
+{"tag":"c:pink_dyes"}
+  ],
+  "result": {
+    "item": "thaumcraft:pink_tallow_candle"
+  }
+}
