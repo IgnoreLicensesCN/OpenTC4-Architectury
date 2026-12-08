@@ -1389,7 +1389,7 @@ public class ThaumcraftBlocks {
                 );
         public static final RegistrySupplier<ItemCrateBlock> SUPPLIER_ITEM_CRATE =
                 BLOCKS.register(
-                        "item_crate",
+                        "item_grate",
                         ItemCrateBlock::new
                 );
         public static final RegistrySupplier<CrucibleBlock> SUPPLIER_CRUCIBLE =

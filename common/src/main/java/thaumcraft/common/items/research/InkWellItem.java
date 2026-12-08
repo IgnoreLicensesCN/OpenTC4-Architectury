@@ -2,6 +2,7 @@ package thaumcraft.common.items.research;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -14,14 +15,16 @@ import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchNoteCreatableResearch;
 import thaumcraft.api.researchtable.IResearchTableAspectEditToolItem;
 import thaumcraft.api.researchtable.ResearchCreateReason;
+import thaumcraft.common.items.abstracts.IItemStackRepairableItem;
 import thaumcraft.common.lib.research.ResearchNoteData;
 import thaumcraft.common.lib.utils.HexCoord;
 
 import java.util.Set;
 
 import static thaumcraft.api.researchtable.ResearchCreateReasons.*;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.getDyeTags;
 
-public class InkWellItem extends Item implements IResearchTableAspectEditToolItem {
+public class InkWellItem extends Item implements IResearchTableAspectEditToolItem, IItemStackRepairableItem {
     public static final int INK_WELL_MAX_DURABILITY = 100;
     public InkWellItem(Properties properties) {
         super(properties);
@@ -108,5 +111,20 @@ public class InkWellItem extends Item implements IResearchTableAspectEditToolIte
         }else {
             player.drop(noteStack, false);
         }
+    }
+
+    private static final Set<TagKey<Item>> BLACK_DYES = getDyeTags("black");
+    @Override
+    public ItemStack getRepairedResult(ItemStack original, ItemStack repairWith) {
+        for (var tag:BLACK_DYES){
+            if (repairWith.is(tag)){
+                var result = original.copy();
+                result.setDamageValue(0);
+                result.setCount(1);
+                return result;
+            }
+        }
+
+        return ItemStack.EMPTY;
     }
 }

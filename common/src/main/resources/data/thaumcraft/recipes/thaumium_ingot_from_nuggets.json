@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "thaumium_ingot",
+  "key": {
+    "#": {
+      "item": "thaumcraft:thaumium_nugget"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "item": "thaumcraft:thaumium_ingot"
+  },
+  "show_notification": true
+}

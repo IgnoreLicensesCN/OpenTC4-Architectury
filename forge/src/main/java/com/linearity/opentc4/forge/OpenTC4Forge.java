@@ -2,6 +2,7 @@ package com.linearity.opentc4.forge;
 
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.platform.forge.EventBuses;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -19,12 +20,15 @@ public final class OpenTC4Forge {
     @SuppressWarnings("for removal")//fk u forge
     public OpenTC4Forge() {
         // Submit our event bus to let Architectury API register our content on the right time.
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
         EventBuses.registerModEventBus(
                 OpenTC4.MOD_ID,
-                FMLJavaModLoadingContext.get().getModEventBus()
+                bus
         );
 //        MinecraftForge.EVENT_BUS.register(ForgeCapabilityEvents.class);
-
+        bus.addListener(OpenTC4Forge::onCommonSetup);
+        bus.addListener(OpenTC4Forge::onSetupClient);
+        MinecraftForge.EVENT_BUS.addListener(OpenTC4Forge::onDataPackReload);
         // Run our common setup.
         OpenTC4.init(platformUniqueUtilsForge);
         OpenTC4.onInitialize();

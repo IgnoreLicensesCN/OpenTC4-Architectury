@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumcraft:shimmer_leaf"
+    }
+  ],
+  "result": {
+    "item": "thaumcraft:quick_silver",
+    "count": 1
+  }
+}

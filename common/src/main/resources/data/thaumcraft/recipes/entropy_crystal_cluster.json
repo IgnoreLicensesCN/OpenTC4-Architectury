@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "thaumcraft_clusters",
+  "category": "building",
+  "ingredients": [
+    { "item": "thaumcraft:entropy_shard" },
+    { "item": "thaumcraft:entropy_shard" },
+    { "item": "thaumcraft:entropy_shard" },
+    { "item": "thaumcraft:entropy_shard" },
+    { "item": "thaumcraft:entropy_shard" },
+    { "item": "thaumcraft:entropy_shard" }
+  ],
+  "result": {
+    "item": "thaumcraft:entropy_crystal_cluster",
+    "count": 1
+  }
+}

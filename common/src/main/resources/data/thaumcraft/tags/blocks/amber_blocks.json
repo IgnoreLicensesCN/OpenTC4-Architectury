@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "required": false,
+      "id": "thaumcraft:amber_block"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:amber_brick"
+    }
+  ]
+}

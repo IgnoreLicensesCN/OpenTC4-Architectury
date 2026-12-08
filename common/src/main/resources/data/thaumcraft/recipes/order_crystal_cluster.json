@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "thaumcraft_clusters",
+  "category": "building",
+  "ingredients": [
+    { "item": "thaumcraft:order_shard" },
+    { "item": "thaumcraft:order_shard" },
+    { "item": "thaumcraft:order_shard" },
+    { "item": "thaumcraft:order_shard" },
+    { "item": "thaumcraft:order_shard" },
+    { "item": "thaumcraft:order_shard" }
+  ],
+  "result": {
+    "item": "thaumcraft:order_crystal_cluster",
+    "count": 1
+  }
+}

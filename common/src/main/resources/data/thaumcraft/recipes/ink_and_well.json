@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:feather" },
+    { "item": "minecraft:glass_bottle" },
+    [
+      { "tag": "forge:dyes/black" },
+      { "tag": "c:dyes/black" },
+      { "tag": "c:black_dyes" }
+    ]
+  ],
+  "result": {
+    "item": "thaumcraft:ink_well",
+    "count": 1
+  }
+}

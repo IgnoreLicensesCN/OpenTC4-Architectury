@@ -6,11 +6,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
+import thaumcraft.api.aspects.IAspectDyeableItem;
 import thaumcraft.common.blocks.abstracts.IAspectLabelAttachableBlock;
 
 import static com.linearity.opentc4.Consts.JarLabelTagAccessors.LABEL_ASPECT;
 
-public class JarLabelItem extends Item {
+public class JarLabelItem extends Item implements IAspectDyeableItem {
     public JarLabelItem(Properties properties) {
         super(properties);
     }
@@ -53,5 +55,18 @@ public class JarLabelItem extends Item {
             return Aspect.EMPTY;
         }
         return LABEL_ASPECT.readFromCompoundTag(stackTag);
+    }
+
+    @Override
+    public @NotNull("could be empty") ItemStack getAspectDyedResult(ItemStack original, Aspect dyeWith) {
+        if (dyeWith == Aspects.WATER){
+            var ownedAspect = getLabelAspect(original);
+            if (!ownedAspect.isEmpty()){
+                return new ItemStack(original.getItem(), original.getCount());
+            }
+        }
+        var result = original.copy();
+        setLabelAspect(result,dyeWith);
+        return result;
     }
 }

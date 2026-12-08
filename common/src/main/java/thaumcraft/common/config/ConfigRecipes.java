@@ -652,68 +652,68 @@ public class ConfigRecipes {
 
    private static void initializeNormalRecipes() {
 //      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 0), "#", '#', Items.iron_ingot);
-      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 6), "#", '#', new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()));
-      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 7), "#", '#', new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1));
 //      oreDictRecipe(new ItemStack(Items.iron_ingot), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 0)});
-      oreDictRecipe(new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 6)});
-      oreDictRecipe(new ItemStack(QUICK_SILVER), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 5)});
-      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 5), "#", '#', new ItemStack(QUICK_SILVER));
-      oreDictRecipe(new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 7)});
-      ConfigResearch.recipes.put("MundaneAmulet", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new Object[]{" S ", "S S", " I ", 'S', new ItemStack(Items.string), 'I', new ItemStack(Items.gold_ingot)}));
-      ConfigResearch.recipes.put("MundaneRing", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 1), new Object[]{" N ", "N N", " N ", 'N', new ItemStack(Items.gold_nugget)}));
-      ConfigResearch.recipes.put("MundaneBelt", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new Object[]{" L ", "L L", " I ", 'L', new ItemStack(Items.leather), 'I', new ItemStack(Items.gold_ingot)}));
-      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetPork});
-      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetFish});
-      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetFish, ConfigItems.itemNuggetPork});
-      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetFish, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetPork});
-      CraftingManager.getInstance().addRecipe(new ItemStack(QUICK_SILVER), "#", '#', new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2));
-      CraftingManager.getInstance().addRecipe(new ItemStack(Items.blaze_powder), "#", '#', new ItemStack(ConfigBlocks.blockCustomPlant, 1, 3));
-      ConfigResearch.recipes.put("JarLabel", shapelessOreDictRecipe(new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 4), new Object[]{"dyeBlack", Items.slime_ball, Items.paper, Items.paper, Items.paper, Items.paper}));
-      int count = 0;
+//      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 6), "#", '#', new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()));
+//      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 7), "#", '#', new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1));
+//      oreDictRecipe(new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 7)});
+//      oreDictRecipe(new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 6)});
+//      oreDictRecipe(new ItemStack(QUICK_SILVER), new Object[]{"###", "###", "###", '#', new ItemStack(ConfigItems.itemNugget, 1, 5)});
+//      CraftingManager.getInstance().addRecipe(new ItemStack(ConfigItems.itemNugget, 9, 5), "#", '#', new ItemStack(QUICK_SILVER));
+//      ConfigResearch.recipes.put("MundaneAmulet", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new Object[]{" S ", "S S", " I ", 'S', new ItemStack(Items.string), 'I', new ItemStack(Items.gold_ingot)}));
+//      ConfigResearch.recipes.put("MundaneRing", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 1), new Object[]{" N ", "N N", " N ", 'N', new ItemStack(Items.gold_nugget)}));
+//      ConfigResearch.recipes.put("MundaneBelt", oreDictRecipe(new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new Object[]{" L ", "L L", " I ", 'L', new ItemStack(Items.leather), 'I', new ItemStack(Items.gold_ingot)}));
+//      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetPork});
+//      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetFish});
+//      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetBeef, ConfigItems.itemNuggetFish, ConfigItems.itemNuggetPork});
+//      shapelessOreDictRecipe(new ItemStack(ConfigItems.itemTripleMeatTreat), new Object[]{Items.sugar, ConfigItems.itemNuggetFish, ConfigItems.itemNuggetChicken, ConfigItems.itemNuggetPork});
+//      CraftingManager.getInstance().addRecipe(new ItemStack(QUICK_SILVER), "#", '#', new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2));
+//      CraftingManager.getInstance().addRecipe(new ItemStack(Items.blaze_powder), "#", '#', new ItemStack(ConfigBlocks.blockCustomPlant, 1, 3));
+//      ConfigResearch.recipes.put("JarLabel", shapelessOreDictRecipe(new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 4), new Object[]{"dyeBlack", Items.slime_ball, Items.paper, Items.paper, Items.paper, Items.paper}));
+//      int count = 0;
+//
+//      for(Aspect aspect : Aspects.ALL_ASPECTS.values()) {
+//         ItemStack essence = new ItemStack(ConfigItems.itemEssence, 1, 1);
+//         ((IEssentiaContainerItem) essence.getItem()).setAspects(essence, (new LinkedHashAspectList<>()).addAll(aspect, 8));
+//         ItemStack output = new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1);
+//         ((IEssentiaContainerItem) output.getItem()).setAspects(output, (new LinkedHashAspectList<>()).addAll(aspect, 0));
+//         ConfigResearch.recipes.put("JarLabel" + count, shapelessNBTOreRecipe(output, new Object[]{new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1), essence}));
+//         ++count;
+//      }
 
-      for(Aspect aspect : Aspects.ALL_ASPECTS.values()) {
-         ItemStack essence = new ItemStack(ConfigItems.itemEssence, 1, 1);
-         ((IEssentiaContainerItem) essence.getItem()).setAspects(essence, (new LinkedHashAspectList<>()).addAll(aspect, 8));
-         ItemStack output = new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1);
-         ((IEssentiaContainerItem) output.getItem()).setAspects(output, (new LinkedHashAspectList<>()).addAll(aspect, 0));
-         ConfigResearch.recipes.put("JarLabel" + count, shapelessNBTOreRecipe(output, new Object[]{new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1), essence}));
-         ++count;
-      }
+//      ItemStack input = new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1);
+//      ((IEssentiaContainerItem) input.getItem()).setAspects(input, (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 1));
+//      ConfigResearch.recipes.put("JarLabelNull", shapelessOreDictRecipe(new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1), new Object[]{input}));
+//      ConfigResearch.recipes.put("WandBasic", oreDictRecipe(basicWand, new Object[]{"  I", " S ", "I  ", 'I', new ItemStack(ConfigItems.itemWandCap, 1, 0), 'S', "stickWood"}));
+//      ConfigResearch.recipes.put("WandCapIron", oreDictRecipe(new ItemStack(ConfigItems.itemWandCap, 1, 0), new Object[]{"NNN", "N N", 'N', "nuggetIron"}));
 
-      ItemStack input = new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1);
-      ((IEssentiaContainerItem) input.getItem()).setAspects(input, (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 1));
-      ConfigResearch.recipes.put("JarLabelNull", shapelessOreDictRecipe(new ItemStack(ThaumcraftItemInstances.JAR_LABEL(), 1), new Object[]{input}));
-      ConfigResearch.recipes.put("WandBasic", oreDictRecipe(basicWand, new Object[]{"  I", " S ", "I  ", 'I', new ItemStack(ConfigItems.itemWandCap, 1, 0), 'S', "stickWood"}));
-      ConfigResearch.recipes.put("WandCapIron", oreDictRecipe(new ItemStack(ConfigItems.itemWandCap, 1, 0), new Object[]{"NNN", "N N", 'N', "nuggetIron"}));
-      ConfigResearch.recipes.put("KnowFrag", GameRegistry.addShapedRecipe(new ItemStack(ConfigItems.itemResearchNotes, 1, 42), "KKK", "KKK", "KKK", 'K', new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT())));
-      ConfigResearch.recipes.put("PlankGreatwood", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockWoodenDevice, 4, 6), "W", 'W', new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)));
-      ConfigResearch.recipes.put("PlankSilverwood", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockWoodenDevice, 4, 7), "W", 'W', new ItemStack(ConfigBlocks.blockMagicalLog, 1, 1)));
-      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockStairsGreatwood, 4, 0), "K  ", "KK ", "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6));
-      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockStairsSilverwood, 4, 0), "K  ", "KK ", "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7));
-      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockSlabWood, 6, 0), "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6));
-      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockSlabWood, 6, 1), "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7));
-      ConfigResearch.recipes.put("BlockFlesh", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockTaint, 1, 2), "KKK", "KKK", "KKK", 'K', Items.rotten_flesh));
-      ConfigResearch.recipes.put("BlockThaumium", oreDictRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4), new Object[]{"KKK", "KKK", "KKK", 'K', "ingotThaumium"}));
-      GameRegistry.addShapedRecipe(new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT(), 9), "K", 'K', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4));
-      ConfigResearch.recipes.put("BlockTallow", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), "KKK", "KKK", "KKK", 'K', new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW())));
-      GameRegistry.addShapedRecipe(new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW(), 9), "K", 'K', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5));
+//      ConfigResearch.recipes.put("PlankGreatwood", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockWoodenDevice, 4, 6), "W", 'W', new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)));
+//      ConfigResearch.recipes.put("PlankSilverwood", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockWoodenDevice, 4, 7), "W", 'W', new ItemStack(ConfigBlocks.blockMagicalLog, 1, 1)));
+//      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockStairsGreatwood, 4, 0), "K  ", "KK ", "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6));
+//      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockStairsSilverwood, 4, 0), "K  ", "KK ", "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7));
+//      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockSlabWood, 6, 0), "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6));
+//      GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockSlabWood, 6, 1), "KKK", 'K', new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 7));
+//      ConfigResearch.recipes.put("BlockFlesh", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockTaint, 1, 2), "KKK", "KKK", "KKK", 'K', Items.rotten_flesh));
+//      ConfigResearch.recipes.put("BlockThaumium", oreDictRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4), new Object[]{"KKK", "KKK", "KKK", 'K', "ingotThaumium"}));
+//      GameRegistry.addShapedRecipe(new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT(), 9), "K", 'K', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 4));
+//      ConfigResearch.recipes.put("BlockTallow", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5), "KKK", "KKK", "KKK", 'K', new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW())));
+//      GameRegistry.addShapedRecipe(new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW(), 9), "K", 'K', new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 5));
 
-      for(int a = 0; a < 6; ++a) {
-         ConfigResearch.recipes.put("Clusters" + a, shapelessOreDictRecipe(new ItemStack(ConfigBlocks.blockCrystal, 1, a), new Object[]{new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a)}));
-      }
+//      for(int a = 0; a < 6; ++a) {
+//         ConfigResearch.recipes.put("Clusters" + a, shapelessOreDictRecipe(new ItemStack(ConfigBlocks.blockCrystal, 1, a), new Object[]{new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a), new ItemStack(ConfigItems.itemShard, 1, a)}));
+//      }
 
-      ConfigResearch.recipes.put("Clusters6", shapelessOreDictRecipe(new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new Object[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0), "##", "##", '#', new ItemStack(ThaumcraftItemInstances.AMBER_GEM()));
-      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticOpaque, 4, 1), "##", "##", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0));
-      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 4, 1), "##", "##", '#', Blocks.obsidian);
-      GameRegistry.addRecipe(new ItemStack(ThaumcraftItemInstances.AMBER_GEM(),4), "#", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0));
-      GameRegistry.addRecipe(new ItemStack(ThaumcraftItemInstances.AMBER_GEM(),4), "#", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 1));
-      ConfigResearch.recipes.put("Grate", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockMetalDevice, 1, 5), "#", "T", '#', new ItemStack(Blocks.iron_bars), 'T', new ItemStack(Blocks.trapdoor)));
-      ConfigResearch.recipes.put("Phial", GameRegistry.addShapedRecipe(new ItemStack(ConfigItems.itemEssence, 8, 0), " C ", "G G", " G ", 'G', Blocks.glass, 'C', Items.clay_ball));
-      ConfigResearch.recipes.put("Table", oreDictRecipe(new ItemStack(ConfigBlocks.blockTable, 1, 0), new Object[]{"SSS", "W W", 'S', "slabWood", 'W', "plankWood"}));
-      ConfigResearch.recipes.put("Scribe1", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{new ItemStack(ConfigItems.itemEssence, 1, 0), Items.feather, "dyeBlack"}));
-      ConfigResearch.recipes.put("Scribe2", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{Items.glass_bottle, Items.feather, "dyeBlack"}));
-      ConfigResearch.recipes.put("Scribe3", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{new ItemStack(ConfigItems.itemInkwell, 1, 32767), "dyeBlack"}));
+//      ConfigResearch.recipes.put("Clusters6", shapelessOreDictRecipe(new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new Object[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0), "##", "##", '#', new ItemStack(ThaumcraftItemInstances.AMBER_GEM()));
+//      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticOpaque, 4, 1), "##", "##", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0));
+//      GameRegistry.addRecipe(new ItemStack(ConfigBlocks.blockCosmeticSolid, 4, 1), "##", "##", '#', Blocks.obsidian);
+//      GameRegistry.addRecipe(new ItemStack(ThaumcraftItemInstances.AMBER_GEM(),4), "#", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 0));
+//      GameRegistry.addRecipe(new ItemStack(ThaumcraftItemInstances.AMBER_GEM(),4), "#", '#', new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 1));
+//      ConfigResearch.recipes.put("Grate", GameRegistry.addShapedRecipe(new ItemStack(ConfigBlocks.blockMetalDevice, 1, 5), "#", "T", '#', new ItemStack(Blocks.iron_bars), 'T', new ItemStack(Blocks.trapdoor)));
+//      ConfigResearch.recipes.put("Phial", GameRegistry.addShapedRecipe(new ItemStack(ConfigItems.itemEssence, 8, 0), " C ", "G G", " G ", 'G', Blocks.glass, 'C', Items.clay_ball));
+//      ConfigResearch.recipes.put("Table", oreDictRecipe(new ItemStack(ConfigBlocks.blockTable, 1, 0), new Object[]{"SSS", "W W", 'S', "slabWood", 'W', "plankWood"}));
+//      ConfigResearch.recipes.put("Scribe1", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{new ItemStack(ConfigItems.itemEssence, 1, 0), Items.feather, "dyeBlack"}));
+//      ConfigResearch.recipes.put("Scribe2", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{Items.glass_bottle, Items.feather, "dyeBlack"}));
+//      ConfigResearch.recipes.put("Scribe3", shapelessOreDictRecipe(new ItemStack(ConfigItems.itemInkwell), new Object[]{new ItemStack(ConfigItems.itemInkwell, 1, 32767), "dyeBlack"}));
       ConfigResearch.recipes.put("Thaumometer", oreDictRecipe(new ItemStack(ThaumcraftItemInstances.THAUMOMETER()), new Object[]{" 1 ", "IGI", " 1 ", 'I', Items.gold_ingot, 'G', Blocks.glass, '1', new ItemStack(ConfigItems.itemShard, 1, 32767)}));
       ConfigResearch.recipes.put("ThaumiumHelm", oreDictRecipe(new ItemStack(ConfigItems.itemHelmetThaumium, 1), new Object[]{"III", "I I", 'I', "ingotThaumium"}));
       ConfigResearch.recipes.put("ThaumiumChest", oreDictRecipe(new ItemStack(ConfigItems.itemChestThaumium, 1), new Object[]{"I I", "III", "III", 'I', "ingotThaumium"}));

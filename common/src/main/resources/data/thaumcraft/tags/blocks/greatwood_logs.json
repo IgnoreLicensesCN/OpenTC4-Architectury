@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "required": false,
+      "id": "thaumcraft:greatwood_log"
+    }
+  ]
+}

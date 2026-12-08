@@ -11,11 +11,11 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "thaumcraft:item_crate"
+                    "name": "thaumcraft:block_of_flesh"
                 }
             ],
             "rolls": 1.0
         }
     ],
-    "random_sequence": "thaumcraft:blocks/item_crate"
+    "random_sequence": "thaumcraft:blocks/block_of_flesh"
 }

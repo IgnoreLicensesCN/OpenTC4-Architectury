@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:sugar" },
+    { "item": "thaumcraft:beef_nugget" },
+    { "item": "thaumcraft:cod_nugget" },
+    { "item": "thaumcraft:pork_nugget" }
+  ],
+  "result": {
+    "item": "thaumcraft:triple_meat",
+    "count": 1
+  }
+}

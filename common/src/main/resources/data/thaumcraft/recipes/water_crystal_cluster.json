@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "thaumcraft_clusters",
+  "category": "building",
+  "ingredients": [
+    { "item": "thaumcraft:water_shard" },
+    { "item": "thaumcraft:water_shard" },
+    { "item": "thaumcraft:water_shard" },
+    { "item": "thaumcraft:water_shard" },
+    { "item": "thaumcraft:water_shard" },
+    { "item": "thaumcraft:water_shard" }
+  ],
+  "result": {
+    "item": "thaumcraft:water_crystal_cluster",
+    "count": 1
+  }
+}

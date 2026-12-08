@@ -65,7 +65,7 @@ drop_self_block_names = [
     'alchemical_construct',
     'arcane_alembic',
     'brain_jar',
-    'item_crate',
+    'item_grate',
     'crucible',
     'arcane_lamp',
     'growth_arcane_lamp',

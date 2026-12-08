@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "thaumcraft:obsidian_tile"
+    }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "item": "thaumcraft:obsidian_totem",
+    "count": 4
+  },
+  "show_notification": true,
+  "_comment": "yeah this is on demand--you might play ThaumicTinker easier?"
+}

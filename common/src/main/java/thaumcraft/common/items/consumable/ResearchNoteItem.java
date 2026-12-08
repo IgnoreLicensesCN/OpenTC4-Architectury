@@ -21,7 +21,6 @@ import thaumcraft.api.research.interfaces.IResearchNoteCopyable;
 import thaumcraft.api.research.interfaces.IResearchableResearch;
 import thaumcraft.api.researchtable.IResearchNoteDataOwnerItem;
 import thaumcraft.common.ThaumcraftSounds;
-import thaumcraft.common.items.ThaumcraftItems;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketResearchCompleteS2C;
 import thaumcraft.common.lib.research.HexEntry;
 import thaumcraft.common.lib.research.HexType;
@@ -30,6 +29,8 @@ import thaumcraft.common.lib.utils.HexCoord;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.function.Predicate;
+
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.BLACK_DYE_TAGS;
 
 public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem {
     public ResearchNoteItem(Properties props) {
@@ -85,9 +86,8 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
         return ResearchNoteData.readFrom(researchNoteStack);
     }
 
-    public static final Predicate<ItemStack> blackDyePredication = stack -> stack.is(Items.BLACK_DYE)
-            || stack.is(ThaumcraftItems.ItemTags.BLACK_DYE_FORGE_TAG)
-            || stack.is(ThaumcraftItems.ItemTags.BLACK_DYE_FABRIC_TAG);
+
+    public static final Predicate<ItemStack> blackDyePredication = stack -> BLACK_DYE_TAGS.stream().anyMatch(stack::is);
     public static final Predicate<ItemStack> paperPredication = stack -> stack.is(Items.PAPER);//TODO:[maybe wont finished]Tag it?
 
     @Override
@@ -247,7 +247,8 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
                     player.displayClientMessage(Component.translatable("tc.researcherror"),true);
                 }
             }
-            //TODO:[maybe wont finished]RandomHiddenResearchNoteItem if someone likes,but "hidden" is a client side logic now
+            //TO<del>DO</del>:[maybe wont finished]RandomHiddenResearchNoteItem if someone likes,but "hidden" is a client side logic now
+            //      ConfigResearch.recipes.put("KnowFrag", GameRegistry.addShapedRecipe(new ItemStack(ConfigItems.itemResearchNotes, 1, 42), "KKK", "KKK", "KKK", 'K', new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT())));
         }
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide());
     }

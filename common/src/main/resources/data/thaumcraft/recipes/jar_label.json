@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      { "tag": "forge:dyes/black" },
+      { "tag": "c:dyes/black" },
+      { "tag": "c:black_dyes" }
+    ],
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:paper" },
+    { "item": "minecraft:paper" },
+    { "item": "minecraft:paper" },
+    { "item": "minecraft:paper" }
+  ],
+  "result": {
+    "item": "thaumcraft:jar_label",
+    "count": 4
+  }
+}

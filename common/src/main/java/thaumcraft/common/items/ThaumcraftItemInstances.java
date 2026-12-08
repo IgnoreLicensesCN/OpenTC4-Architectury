@@ -590,8 +590,8 @@ public class ThaumcraftItemInstances {
     public static NodeJarBlockItem NODE_JAR() {
         return ThaumcraftItemsRegistry.SUPPLIER_NODE_JAR.get();
     }
-    public static BlockItem ITEM_CRATE() {
-        return ThaumcraftItemsRegistry.SUPPLIER_ITEM_CRATE.get();
+    public static BlockItem ITEM_GRATE() {
+        return ThaumcraftItemsRegistry.SUPPLIER_ITEM_GRATE.get();
     }
     public static BlockItem CRUCIBLE() {
         return ThaumcraftItemsRegistry.SUPPLIER_CRUCIBLE.get();
@@ -759,7 +759,7 @@ public class ThaumcraftItemInstances {
         return ThaumcraftItemsRegistry.SUPPLIER_COPPER_NUGGET.get();
     }
     public static Item QUICKSILVER_DROP() {
-        return ThaumcraftItemsRegistry.SUPPLIER_QUICK_SILVER_DROP.get();
+        return ThaumcraftItemsRegistry.SUPPLIER_QUICKSILVER_DROP.get();
     }
     public static ElementalShovelItem ELEMENTAL_SHOVEL() {
         return ThaumcraftItemsRegistry.SUPPLIER_ELEMENTAL_SHOVEL.get();

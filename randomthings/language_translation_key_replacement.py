@@ -51,7 +51,7 @@ block_with_item_names = [
     ['tile.blockMetalDevice.9.name', 'alchemical_construct'],
     ['tile.blockMetalDevice.0.name', 'crucible'],
     ['tile.blockMetalDevice.1.name', 'arcane_alembic'],
-    ['tile.blockMetalDevice.5.name', 'item_crate'],
+    ['tile.blockMetalDevice.5.name', 'item_grate'],
     ['tile.blockMetalDevice.7.name', 'arcane_lamp'],
     ['tile.blockMetalDevice.8.name', 'growth_arcane_lamp'],
     ['tile.blockMetalDevice.11.name', ['thaumatorium_bottom', 'thaumatorium_top', 'thaumatorium']],

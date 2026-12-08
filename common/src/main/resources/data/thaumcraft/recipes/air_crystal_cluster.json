@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "thaumcraft_clusters",
+  "category": "building",
+  "ingredients": [
+    { "item": "thaumcraft:air_shard" },
+    { "item": "thaumcraft:air_shard" },
+    { "item": "thaumcraft:air_shard" },
+    { "item": "thaumcraft:air_shard" },
+    { "item": "thaumcraft:air_shard" },
+    { "item": "thaumcraft:air_shard" }
+  ],
+  "result": {
+    "item": "thaumcraft:air_crystal_cluster",
+    "count": 1
+  }
+}

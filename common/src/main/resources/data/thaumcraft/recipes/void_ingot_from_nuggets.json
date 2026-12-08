@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "void_ingot",
+  "key": {
+    "#": {
+      "item": "thaumcraft:void_nugget"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "item": "thaumcraft:void_ingot"
+  },
+  "show_notification": true
+}

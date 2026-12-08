@@ -78,21 +78,11 @@ public final class OpenTC4 {
 
     public static void onInitialize() {
         platformUtils.init();
-    }
-    public static void onInitializeClient() {
-        Particles.init();
-        OpenTC4CommonProxy.INSTANCE = new OpenTC4ClientProxy();
-        RenderUtils.init();
-        ThaumcraftBlockAndItemColors.init();
-        ThaumcraftRenderers.init();
-        ComponentRendering.init();
-    }
 
-    public static void onCommonSetup(){
 
         Aspects.init();//not related to any item/block/entity or anything else.it's suitable
         //oh i can see someone want it "Da---ta---Dri---ven" cause of lazy to write researchItem in java
-        //but i wont provide a Json2ResearchItem parser,you have to make it yourself
+        //but i wont provide all Json2ResearchItem parser,you have to make it yourself
         //and i dont recommend json loads aspect since there could be typo easily
         ThaumcraftResearches.init();
         ThaumcraftWandConsumptionTypes.init();
@@ -130,6 +120,18 @@ public final class OpenTC4 {
             new PacketSyncPaletteS2C().opentc4$sendTo(player);
             new PacketSyncRecipesS2C().sendTo(player);
         });
+    }
+    public static void onInitializeClient() {
+        Particles.init();
+        OpenTC4CommonProxy.INSTANCE = new OpenTC4ClientProxy();
+        RenderUtils.init();
+        ThaumcraftBlockAndItemColors.init();
+        ThaumcraftRenderers.init();
+        ComponentRendering.init();
+    }
+
+    public static void onCommonSetup(){
+
     }
 
     public static void onClientStarted() {

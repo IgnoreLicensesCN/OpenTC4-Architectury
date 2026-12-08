@@ -115,7 +115,7 @@ public class ThaumcraftItemsRegistry {
             "thaumium_nugget", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> SUPPLIER_COPPER_NUGGET = ITEMS.register(
             "copper_nugget", () -> new Item(new Item.Properties()));
-    public static final RegistrySupplier<Item> SUPPLIER_QUICK_SILVER_DROP = ITEMS.register(
+    public static final RegistrySupplier<Item> SUPPLIER_QUICKSILVER_DROP = ITEMS.register(
             "quicksilver_drop", () -> new Item(new Item.Properties()));
 
     public static final RegistrySupplier<EldritchEyeItem> SUPPLIER_ELDRITCH_EYE = ITEMS.register(
@@ -653,8 +653,8 @@ public class ThaumcraftItemsRegistry {
             "node_jar",
             NodeJarBlockItem::new
     );
-    public static final RegistrySupplier<BlockItem> SUPPLIER_ITEM_CRATE = ITEMS.register(
-            "item_crate",
+    public static final RegistrySupplier<BlockItem> SUPPLIER_ITEM_GRATE = ITEMS.register(
+            "item_grate",
             () -> new BlockItem(ThaumcraftBlocks.ThaumcraftBlockInstances.ITEM_CRATE(), new Item.Properties())
     );
     public static final RegistrySupplier<BlockItem> SUPPLIER_CRUCIBLE = ITEMS.register(
@@ -1484,22 +1484,6 @@ public class ThaumcraftItemsRegistry {
             }
         }
     }
-    static {
-        for (String prefix : ORE_NAMES) {
-            new ClusterRegistrationArgs(
-                    prefix
-            ).registerToClusterItems(ITEMS);
-        }
-        var cinnabarRegistrySupplier = ITEMS.register(
-                "cinnabar_cluster",
-                () -> new ClusterItem(Set.of(
-                        CINNABAR_ORES
-                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
-                        () -> new ItemStack(SUPPLIER_QUICK_SILVER_DROP.get(),1)
-                )
-        );
-        CLUSTER_ITEMS.put(CINNABAR_ORES,cinnabarRegistrySupplier);
-    }
     public static void onDatapackReload(){
         ThaumcraftItems.ItemTags.onDatapackReload();
         CLUSTER_ITEMS.values().forEach(supplier -> supplier.get().registerDowsing());
@@ -1533,5 +1517,26 @@ public class ThaumcraftItemsRegistry {
             }
         }
         addRecipesServer(recipesToAdd);
+    }
+
+    public static void initClusterItems() {
+        for (String prefix : ORE_NAMES) {
+            new ThaumcraftItemsRegistry.ClusterRegistrationArgs(
+                    prefix
+            ).registerToClusterItems(ITEMS);
+        }
+        var cinnabarRegistrySupplier = ITEMS.register(
+                "cinnabar_cluster",
+                () -> new ClusterItem(Set.of(
+                        CINNABAR_ORES
+                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
+                        () -> new ItemStack(SUPPLIER_QUICKSILVER_DROP.get(),1)
+                )
+        );
+        CLUSTER_ITEMS.put(CINNABAR_ORES,cinnabarRegistrySupplier);
+    }
+    public static void init(){
+        initClusterItems();
+        ITEMS.register();
     }
 }

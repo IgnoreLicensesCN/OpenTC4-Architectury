@@ -61,6 +61,7 @@
     "accessors.ProjectileAccessor",
     "accessors.RangedAttackGoalAccessor",
     "accessors.ServerGamePacketListenerImplAccessor",
+    "accessors.ShapedRecipeAccessor",
     "block.BambooSaplingBlockMixin",
     "block.BlockMixin",
     "block.BlockStateBaseMixin",

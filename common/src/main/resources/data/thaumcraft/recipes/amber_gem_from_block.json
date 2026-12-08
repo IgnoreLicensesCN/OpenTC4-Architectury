@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "thaumcraft:amber_blocks"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "thaumcraft:amber_gem"
+  }
+}

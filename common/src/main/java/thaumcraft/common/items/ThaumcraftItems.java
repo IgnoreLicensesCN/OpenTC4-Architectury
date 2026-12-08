@@ -87,6 +87,7 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c",dyeColorName+"_dyes"))
             );
         }
+        public static final Set<TagKey<Item>> BLACK_DYE_TAGS = getDyeTags("black");
 
         public static long DATAPACK_RELOAD_TIMESTAMP = -1;
         public static void onDatapackReload(){
@@ -176,9 +177,9 @@ public class ThaumcraftItems {
                 = BANNER_PATTERNS.register("cultist", () -> new BannerPattern("cultist"));
     }
 
-
     public static void init() {
-        ThaumcraftItemsRegistry.ITEMS.register();
+        ThaumcraftItemsRegistry.init();
+
         FuelRegistry.register(6400, ThaumcraftItemInstances.ALUMENTUM());
         FuelRegistry.register(400, ThaumcraftItemInstances.GREATWOOD_LOG(), ThaumcraftItemInstances.SILVERWOOD_LOG());//azanor's idea
         FuelRegistry.register(300, ThaumcraftItemInstances.GREATWOOD_PLANKS(), ThaumcraftItemInstances.SILVERWOOD_PLANKS());

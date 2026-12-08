@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumcraft:quick_silver"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "thaumcraft:quicksilver_drop"
+  }
+}
