@@ -295,7 +295,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
 
     //so i've thrown item check job to RecipeItemMatcher.
-    private boolean checkMatch(IArcaneWorkbenchContainer inv, int startX, int startY, boolean mirror) {
+    protected boolean checkMatch(IArcaneWorkbenchContainer inv, int startX, int startY, boolean mirror) {
         for (int x = 0; x < MAX_CRAFT_GRID_WIDTH; x++) {
             for (int y = 0; y < MAX_CRAFT_GRID_HEIGHT; y++) {
                 int subX = x - startX;

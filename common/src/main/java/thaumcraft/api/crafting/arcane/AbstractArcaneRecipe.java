@@ -19,6 +19,7 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.crafting.AbstractResourceLocationIdentifiedRecipe;
+import thaumcraft.api.research.ThaumcraftResearches;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 import thaumcraft.common.tiles.abstracts.IArcaneWorkbenchContainer;
 
@@ -110,28 +111,28 @@ public abstract class AbstractArcaneRecipe
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_valve"),
-                null,
+                ThaumcraftResearches.TUBES,
                 ESSENTIA_TUBE_VALVE().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 5),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(Items.LEVER)}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_filter"),
-                null,
+                ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_FILTER().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 16),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(ESSENTIA_FILTER())}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_restrict"),
-                null,
+                ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_RESTRICT().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.EARTH, 16),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),STONE_MATCHER}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_oneway"),
-                null,
+                ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_ONEWAY().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 8, Aspects.ENTROPY, 8),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()), TagItemMatcher.of(getDyeTags("blue"))}
