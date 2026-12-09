@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
-public class IgnoresDamageAndCountItemStackMatcher extends RecipeItemMatcher {
+public class IgnoresDamageAndCountItemStackMatcher implements RecipeItemMatcher {
     public static final Codec<IgnoresDamageAndCountItemStackMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     ItemStack.CODEC.fieldOf("item_stack").forGetter(IgnoresDamageAndCountItemStackMatcher::getStack)
@@ -42,7 +42,7 @@ public class IgnoresDamageAndCountItemStackMatcher extends RecipeItemMatcher {
     private final List<ItemStack> availableItemStackSample = new ArrayList<>(1);
     private final List<ItemStack> availableItemStackSampleView = Collections.unmodifiableList(availableItemStackSample);
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         int dmg = damageSample.incrementAndGet();
         dmg = dmg%this.stack.getMaxDamage();
         if (dmg < 0){

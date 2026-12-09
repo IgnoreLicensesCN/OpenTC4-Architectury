@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.items.ThaumcraftItemsRegistry;
 
@@ -31,7 +32,7 @@ public class SomeRecipeItemMatchers {
     public static final RecipeItemMatcher ALCHEMICAL_CONSTRUCT_MATCHER = ItemMatcher.of(ALCHEMICAL_CONSTRUCT());
     public static final RecipeItemMatcher GREATWOOD_PLANKS_MATCHER = ItemMatcher.of(GREATWOOD_PLANKS());
     public static final RecipeItemMatcher TUBE_MATCHER = ItemMatcher.of(ESSENTIA_TUBE());
-    public static final RecipeItemMatcher GREATWOOD_LOG = ItemMatcher.of(GREATWOOD_LOG());
+    public static final RecipeItemMatcher GREATWOOD_LOG_MATCHER = ItemMatcher.of(GREATWOOD_LOG());
     public static final RecipeItemMatcher TABLE_MATCHER = ItemMatcher.of(TABLE());
     public static final RecipeItemMatcher QUARTZ_MATCHER = ItemMatcher.of(Items.QUARTZ);
     public static final RecipeItemMatcher ESSENTIA_JAR_MATCHER = ItemMatcher.of(ESSENTIA_JAR());
@@ -52,7 +53,6 @@ public class SomeRecipeItemMatchers {
     public static final RecipeItemMatcher GOLD_INGOT_MATCHER = ItemMatcher.of(Items.GOLD_INGOT);
     public static final RecipeItemMatcher RED_WOOL_MATCHER = ItemMatcher.of(Items.RED_WOOL);
     public static final RecipeItemMatcher BLACK_WOOL_MATCHER = ItemMatcher.of(Items.BLACK_WOOL);
-
     public static final RecipeItemMatcher REDSTONE_BLOCK_MATCHER = ItemMatcher.of(Items.REDSTONE_BLOCK);
     public static final RecipeItemMatcher WATER_SHARD_MATCHER = ItemMatcher.of(WATER_SHARD());
     public static final RecipeItemMatcher BALANCE_SHARD_MATCHER = ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD());
@@ -68,6 +68,20 @@ public class SomeRecipeItemMatchers {
     public static final RecipeItemMatcher VOID_NUGGET_MATCHER = TagItemMatcher.of(getNuggetTags("void"));
     public static final RecipeItemMatcher ENDER_PEARL_MATCHER = ItemMatcher.of(Items.ENDER_PEARL);
     public static final RecipeItemMatcher ENTROPY_SHARD_MATCHER = ItemMatcher.of(ENTROPY_SHARD());
-    public static final RecipeItemMatcher BONE_BOW_MATCHER = ItemMatcher.of(Items.BONE);
+    public static final RecipeItemMatcher BONE_MATCHER = ItemMatcher.of(Items.BONE);
+    public static final RecipeItemMatcher AMBER_GEM_MATCHER = ItemMatcher.of(AMBER_GEM());
+    public static final RecipeItemMatcher MIXED_CRYSTAL_MATCHER = ItemMatcher.of(MIXED_CRYSTAL());
+    public static final RecipeItemMatcher SALIS_MUNDUS_MATCHER = ItemMatcher.of(SALIS_MUNDUS());
+    public static final RecipeItemMatcher ESSENTIA_FILTER_MATCHER = ItemMatcher.of(ESSENTIA_FILTER());
+    public static final RecipeItemMatcher VOID_INGOT_MATCHER = ItemMatcher.of(VOID_INGOT());
+    public static final RecipeItemMatcher GLOWSTONE_DUST_MATCHER = ItemMatcher.of(Items.GLOWSTONE_DUST);
+    public static final RecipeItemMatcher GUNPOWDER_MATCHER = ItemMatcher.of(Items.GUNPOWDER);
+    public static final RecipeItemMatcher REDSTONE_MATCHER = ItemMatcher.of(Items.REDSTONE);
+    public static final RecipeItemMatcher ZOMBIE_BRAIN_MATCHER = ItemMatcher.of(ZOMBIE_BRAIN());
+    public static final RecipeItemMatcher ALUMENTUM_MATCHER = ItemMatcher.of(ALUMENTUM());
+    public static final RecipeItemMatcher LEATHER_MATCHER = ItemMatcher.of(Items.LEATHER);
 
+    public static final RecipeItemMatcher BLACK_DYE_MATCHER = TagItemMatcher.of(getDyeTags("black"));
+    public static final RecipeItemMatcher WHITE_DYE_MATCHER = TagItemMatcher.of(getDyeTags("white"));
+    public static final RecipeItemMatcher RED_DYE_MATCHER = TagItemMatcher.of(getDyeTags("red"));
 }

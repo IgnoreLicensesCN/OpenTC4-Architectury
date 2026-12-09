@@ -26,23 +26,26 @@ public class ThaumcraftItems {
     public static class ItemTags {
         //TODO:Tag for forge and fabric,im lazy to write tag json :(
         // maybe i need even several issue/PR to realize where(recipe or st.) i didn't notice this part.
+        public static final TagKey<Item> FORTRESS_HELMET_MASK_TAG = TagKey.create(
+                Registries.ITEM, new ResourceLocation("thaumcraft","fortress_helmet_mask")
+        )
         public static final TagKey<Item> VOID_INGOT_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("thaumcraft:void_ingot"));
+                Registries.ITEM, new ResourceLocation("thaumcraft","void_ingot"));
         public static final TagKey<Item> THAUMIUM_INGOT_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("thaumcraft:thaumium_ingot"));
+                Registries.ITEM, new ResourceLocation("thaumcraft","thaumium_ingot"));
         public static final TagKey<Item> PRIME_PEARL_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("thaumcraft:prime_pearl"));
+                Registries.ITEM, new ResourceLocation("thaumcraft","prime_pearl"));
 
         public static final TagKey<Item> NUGGET = TagKey.create(
-                Registries.ITEM, new ResourceLocation("minecraft:nuggets")
+                Registries.ITEM, new ResourceLocation("minecraft","nuggets")
         );
 
         public static Set<TagKey<Item>> getNuggetTags(String oreName){
             return Set.of(
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("forge:nuggets/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("forge","nuggets/"+oreName)),
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("c:nuggets/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("c","nuggets/"+oreName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c",oreName+"_nuggets"))
             );
@@ -50,9 +53,9 @@ public class ThaumcraftItems {
         public static Set<TagKey<Item>> getIngotTags(String oreName){
             return Set.of(
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("forge:ingots/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("forge","ingots/"+oreName)),
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("c:ingots/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("c","ingots/"+oreName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c",oreName+"_ingots"))
             );
@@ -60,9 +63,9 @@ public class ThaumcraftItems {
         public static Set<TagKey<Item>> getOreTags(String oreName){
             return Set.of(
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("forge:ores/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("forge","ores/"+oreName)),
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("c:ores/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("c","ores/"+oreName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c",oreName+"_ores"))
             );
@@ -70,9 +73,9 @@ public class ThaumcraftItems {
         public static Set<TagKey<Item>> getRawOreTags(String oreName){
             return Set.of(
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("forge:raw_materials/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("forge","raw_materials/"+oreName)),
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("c:raw_materials/"+oreName)),
+                            Registries.ITEM, new ResourceLocation("c","raw_materials/"+oreName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c","raw_"+oreName+"_ores"))
             );
@@ -80,9 +83,9 @@ public class ThaumcraftItems {
         public static Set<TagKey<Item>> getDyeTags(String dyeColorName){
             return Set.of(
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("forge:dyes/"+dyeColorName)),
+                            Registries.ITEM, new ResourceLocation("forge","dyes/"+dyeColorName)),
                     TagKey.create(
-                            Registries.ITEM, new ResourceLocation("c:dyes/"+dyeColorName)),
+                            Registries.ITEM, new ResourceLocation("c","dyes/"+dyeColorName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c",dyeColorName+"_dyes"))
             );
@@ -121,11 +124,11 @@ public class ThaumcraftItems {
                 "iron","gold","copper","silver","osmium","tin","lead","nickel","uranium"
         };
         public static final TagKey<Item> PLANKS_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("minecraft:planks"));
+                Registries.ITEM, new ResourceLocation("minecraft","planks"));
         public static final TagKey<Item> BLACK_DYE_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge:dyes/black"));
+                Registries.ITEM, new ResourceLocation("forge","dyes/black"));
         public static final TagKey<Item> BLACK_DYE_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c:black_dyes"));
+                Registries.ITEM, new ResourceLocation("c","black_dyes"));
         public static final TagKey<Item> REPAIR_ENCHANTMENT_CAN_APPLY = TagKey.create(
                 Registries.ITEM, new ResourceLocation(OpenTC4.MOD_ID, "repair_enchantment_can_apply")
         );

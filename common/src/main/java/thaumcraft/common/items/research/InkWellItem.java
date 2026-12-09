@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.listeners.researchtable.RemoveAspectContext;
 import thaumcraft.api.listeners.researchtable.WriteAspectContext;
@@ -115,7 +116,7 @@ public class InkWellItem extends Item implements IResearchTableAspectEditToolIte
 
     private static final Set<TagKey<Item>> BLACK_DYES = getDyeTags("black");
     @Override
-    public ItemStack getRepairedResult(ItemStack original, ItemStack repairWith) {
+    public @NotNull ItemStack getRepairedResult(ItemStack original, ItemStack repairWith) {
         for (var tag:BLACK_DYES){
             if (repairWith.is(tag)){
                 var result = original.copy();

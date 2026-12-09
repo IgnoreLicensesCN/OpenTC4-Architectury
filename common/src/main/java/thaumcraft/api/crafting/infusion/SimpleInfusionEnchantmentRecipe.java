@@ -7,6 +7,8 @@ import com.linearity.opentc4.recipeclean.itemmatch.EnchantableResultMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -88,7 +90,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
 
     @Override
     public List<ItemStack> getExampleRecipeInput() {
-        return matcher.getAvailableItemStackSample();
+        return matcher.opentc4$getAvailableItemStackSample();
     }
 
     @Override
@@ -263,7 +265,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         int i = 0;
         Map<Enchantment, Integer> map1 = EnchantmentHelper.getEnchantments(recipeInput);
         for (Map.Entry<Enchantment, Integer> entry : map1.entrySet()) {
-            Enchantment ench = entry.getKey();
+//            Enchantment ench = entry.getKey();
             int lvl = entry.getValue();
             i += lvl;
         }
@@ -274,19 +276,27 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         return recipeXP * (1 + EnchantmentHelper.getEnchantments(recipeInput).get(enchantment));
     }
 
+    protected final Int2ObjectMap<AspectList<Aspect>> cachedResultMap = new Int2ObjectOpenHashMap<>();
     protected AspectList<Aspect> getAspectsModified(ItemStack recipeInput, AspectList<Aspect> basicCostAspects) {
         float mod = EnchantmentHelper.getEnchantments(recipeInput).get(enchantment);
         Map<Enchantment, Integer> map1 = EnchantmentHelper.getEnchantments(recipeInput);
         for (Map.Entry<Enchantment, Integer> entry : map1.entrySet()) {
             Enchantment ench = entry.getKey();
             int lvl = entry.getValue();
-            if (ench != enchantment)
-                mod += lvl * .1f;
+            if (ench != enchantment) {
+                mod += lvl * 0.1f;
+            }
         }
-        AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size(), 1);
-        final float finalMod = mod;
-        basicCostAspects.forEach((asp, amount) -> aspsResult.put(asp, (int) (amount * finalMod)));
-        return new UnmodifiableAspectView<>(aspsResult);
+        int index = (int) (mod * 10);
+        var cached = this.cachedResultMap.get(index);
+        if (cached == null) {
+            AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size(), 1);
+            final float finalMod = mod;
+            basicCostAspects.forEach((asp, amount) -> aspsResult.put(asp, (int) (amount * finalMod)));
+            cached = new UnmodifiableAspectView<>(aspsResult);
+            cachedResultMap.put(index, cached);
+        }
+        return cached;
     }
 
     @Override
@@ -310,14 +320,13 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     @Override
     public List<ItemStack> getRemainingStacks(List<ItemStack> inputsNotCenter) {
         List<ItemStack> outStacks = new LinkedList<>();
-        int counter = 0;
-        for (var in : inputsNotCenter) {
+        for (int counter = 0; counter < inputsNotCenter.size(); counter++) {
+            var in = inputsNotCenter.get(counter);
             var matcher = components.get(counter);
             if (!matcher.matches(in)) {
                 throw new IllegalArgumentException("should match recipe before getRemainingStacks!");
             }
             outStacks.add(matcher.getRemainingStack(in));
-            counter += 1;
         }
         return outStacks;
     }

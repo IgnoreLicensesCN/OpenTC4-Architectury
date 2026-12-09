@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ItemClassInstanceOfMatcher extends RecipeItemMatcher{
+public class ItemClassInstanceOfMatcher implements RecipeItemMatcher{
 
     private final Class<?> clazz;
     private final List<ItemStack> examples;
@@ -24,7 +24,7 @@ public class ItemClassInstanceOfMatcher extends RecipeItemMatcher{
     }
 
     @Override
-    public @JEILikeOnly @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @JEILikeOnly @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return examples;
     }
     private static final Map<Class<?>, ItemClassInstanceOfMatcher> CACHE = new HashMap<>();

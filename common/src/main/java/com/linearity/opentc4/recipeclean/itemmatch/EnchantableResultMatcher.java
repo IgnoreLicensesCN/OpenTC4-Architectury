@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 //for matching result
-public class EnchantableResultMatcher extends RecipeItemMatcher{
+public class EnchantableResultMatcher implements RecipeItemMatcher{
     public static final Codec<EnchantableResultMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     BuiltInRegistries.ENCHANTMENT.byNameCodec().fieldOf("enchantment").forGetter(EnchantableResultMatcher::getEnchantment)
@@ -36,7 +36,7 @@ public class EnchantableResultMatcher extends RecipeItemMatcher{
 
     private static final List<ItemStack> enchantedBookSample = List.of(Items.ENCHANTED_BOOK.getDefaultInstance());
     @Override
-    public @JEILikeOnly @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @JEILikeOnly @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return enchantedBookSample;
     }
     private static final Map<Enchantment, EnchantableResultMatcher> enchantableMatcherMap = new ConcurrentHashMap<>();

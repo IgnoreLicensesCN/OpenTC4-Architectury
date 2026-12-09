@@ -15,7 +15,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class TagItemMatcher extends RecipeItemMatcher {
+//TODO:Faster tag match(hook tag reload)
+public class TagItemMatcher implements RecipeItemMatcher {
     public static final Codec<TagItemMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     TagKey.codec(Registries.ITEM).fieldOf("item_tag").forGetter(TagItemMatcher::getTag)
@@ -40,7 +41,7 @@ public class TagItemMatcher extends RecipeItemMatcher {
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return sampleView;
     }
 
@@ -61,8 +62,8 @@ public class TagItemMatcher extends RecipeItemMatcher {
     public static @NotNull TagItemMatcher of(@NotNull TagKey<Item> tag) {
         return cache.computeIfAbsent(tag, TagItemMatcher::new);
     }
-    public static @NotNull ItemMatcherOr of(@NotNull Set<TagKey<Item>> tags) {
-        return new ItemMatcherOr(tags.stream().<RecipeItemMatcher>map(TagItemMatcher::of).toList());
+    public static @NotNull MatcherOr of(@NotNull Set<TagKey<Item>> tags) {
+        return new MatcherOr(tags.stream().<RecipeItemMatcher>map(TagItemMatcher::of).toList());
     }
 
     @Override

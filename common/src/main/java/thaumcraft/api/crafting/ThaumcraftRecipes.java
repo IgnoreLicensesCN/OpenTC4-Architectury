@@ -17,6 +17,10 @@ import thaumcraft.common.lib.network.gamedata.PacketSyncRecipesS2C;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.RecipeSerializers.RECIPE_SERIALIZERS;
+import static thaumcraft.api.crafting.arcane.AbstractArcaneRecipe.registerArcaneRecipes;
+import static thaumcraft.api.crafting.crucible.CrucibleRecipe.registerCrucibleRecipes;
+import static thaumcraft.api.crafting.infusion.InfusionRecipes.registerInfusionRecipes;
+import static thaumcraft.api.crafting.infusion.InfusionRecipes.registerSimpleInfusionRecipes;
 
 public class ThaumcraftRecipes {
     public static class RecipeSerializers {
@@ -46,6 +50,11 @@ public class ThaumcraftRecipes {
         CrucibleRecipe.onDatapackReload();
         InfusionRecipe.onDatapackReload();
         AbstractArcaneRecipe.onDatapackReload();
+    }
+    public static void registerRecipesClient(){
+        registerCrucibleRecipes();
+        registerInfusionRecipes();
+        registerArcaneRecipes();
     }
 
 }

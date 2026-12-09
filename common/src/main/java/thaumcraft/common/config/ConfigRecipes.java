@@ -1,39 +1,21 @@
 package thaumcraft.common.config;
 
-import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingManager;
-import net.minecraft.world.item.crafting.FurnaceRecipes;
-import net.minecraft.world.item.crafting.IRecipe;
-import net.minecraft.nbt.NBTTagByte;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagInt;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 import thaumcraft.api.ThaumcraftApi;
-import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
-import thaumcraft.api.wands.WandCap;
-import thaumcraft.api.wands.WandRod;
-import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock;
 import thaumcraft.common.items.ThaumcraftItemInstances;
-import thaumcraft.common.lib.crafting.ArcaneSceptreRecipe;
-import thaumcraft.common.lib.crafting.ArcaneWandRecipe;
-import thaumcraft.common.lib.crafting.InfusionRunicAugmentRecipe;
-import thaumcraft.common.lib.crafting.ShapelessNBTOreRecipe;
 
 public class ConfigRecipes {
    static ItemStack basicWand;
 
    public static void init() {
-      initializeArcaneRecipes();
-      initializeInfusionRecipes();
+//      initializeArcaneRecipes();
+//      initializeInfusionRecipes();
       initializeInfusionEnchantmentRecipes();
    }
 
@@ -303,184 +285,184 @@ public class ConfigRecipes {
               Aspects.MAGIC, 8).addAll(Aspects.WEAPON, 16).addAll(Aspects.VOID, 16).addAll(Aspects.EXCHANGE, 16), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(Items.arrow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
    }
 
-   private static void initializeInfusionRecipes() {
-      if (Config.foundSilverIngot) {
-         ConfigResearch.recipes.put("silver_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("silver_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 4), 4, (new LinkedHashAspectList<>()).addAll(
-                 Aspects.ENERGY, WandCap.caps.get("silver").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("silver").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 5), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      }
-
-      ConfigResearch.recipes.put("thaumium_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("thaumium_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ENERGY, WandCap.caps.get("thaumium").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("thaumium").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 6), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("void_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("void_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 7), 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ENERGY, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.VOID, WandCap.caps.get("void").getCraftCost() * 2).addAll(
-              Aspects.ELDRITCH, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("void").getCraftCost() * 2), new ItemStack(ConfigItems.itemWandCap, 1, 8), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("obsidian_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("obsidian_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, WandRod.rods.get("obsidian").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("obsidian").getCraftCost()).addAll(
-              Aspects.DARKNESS, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.obsidian), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 3)}));
-      ConfigResearch.recipes.put("ice_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("ice_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 3), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.WATER, WandRod.rods.get("ice").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("ice").getCraftCost()).addAll(
-              Aspects.COLD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.ice), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 2)}));
-      ConfigResearch.recipes.put("quartz_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("quartz_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 4), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ORDER, WandRod.rods.get("quartz").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("quartz").getCraftCost()).addAll(
-              Aspects.CRYSTAL, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.quartz_block), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 4)}));
-      ConfigResearch.recipes.put("reed_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("reed_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AIR, WandRod.rods.get("reed").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("reed").getCraftCost()).addAll(
-              Aspects.MOTION, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.reeds), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0)}));
-      ConfigResearch.recipes.put("blaze_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("blaze_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 6), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FIRE, WandRod.rods.get("blaze").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("blaze").getCraftCost()).addAll(
-              Aspects.BEAST, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.blaze_rod), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 1)}));
-      ConfigResearch.recipes.put("bone_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("bone_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 7), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ENTROPY, WandRod.rods.get("bone").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("bone").getCraftCost()).addAll(
-              Aspects.UNDEAD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.bone), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("silverwood_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("silverwood_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AIR, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("silverwood").getCraftCost()).addAll(
-              Aspects.WATER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("silverwood").getCraftCost()).addAll(
-              Aspects.ORDER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("silverwood").getCraftCost()).addAll(
-              Aspects.MAGIC, WandRod.rods.get("silverwood").getCraftCost()), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("primal_staff_rod", InfusionRecipe.addInfusionCraftingRecipe("primal_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 100), 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AIR, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
-              Aspects.WATER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
-              Aspects.ORDER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
-              Aspects.MAGIC, WandRod.rods.get("primal_staff").getCraftCost() * 2), new ItemStack(ConfigItems.itemWandRod, 1, 2), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemWandRod, 1, 1), new ItemStack(ConfigItems.itemWandRod, 1, 3), new ItemStack(ConfigItems.itemWandRod, 1, 4), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemWandRod, 1, 5), new ItemStack(ConfigItems.itemWandRod, 1, 6), new ItemStack(ConfigItems.itemWandRod, 1, 7)}));
-      ConfigResearch.recipes.put("FocusHellbat", InfusionRecipe.addInfusionCraftingRecipe("FOCUSHELLBAT", new ItemStack(ConfigItems.itemFocusHellbat), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FIRE, 25).addAll(Aspects.AIR, 15).addAll(Aspects.BEAST, 15).addAll(Aspects.ENTROPY, 25), new ItemStack(Items.magma_cream), new ItemStack[]{new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("FocusPortableHole", InfusionRecipe.addInfusionCraftingRecipe("FOCUSPORTABLEHOLE", new ItemStack(ConfigItems.itemFocusPortableHole), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.TRAVEL, 25).addAll(Aspects.ELDRITCH, 10).addAll(Aspects.EXCHANGE, 10).addAll(Aspects.ENTROPY, 25), new ItemStack(Items.ender_pearl), new ItemStack[]{new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("FocusWarding", InfusionRecipe.addInfusionCraftingRecipe("FOCUSWARDING", new ItemStack(ConfigItems.itemFocusWarding), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, 25).addAll(Aspects.ARMOR, 25).addAll(Aspects.ORDER, 25).addAll(Aspects.MIND, 10), new ItemStack(Items.nether_star), new ItemStack[]{new ItemStack(QUICK_SILVER), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(QUICK_SILVER), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 4)}));
-      ConfigResearch.recipes.put("WandPed", InfusionRecipe.addInfusionCraftingRecipe("WANDPED", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AURA, 10).addAll(
-              Aspects.MAGIC, 15).addAll(Aspects.EXCHANGE, 15), new ItemStack(ConfigBlocks.blockStoneDevice, 1, 1), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(Items.diamond)}));
-      ConfigResearch.recipes.put("WandPedFocus", InfusionRecipe.addInfusionCraftingRecipe("WANDPEDFOC", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 8), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ORDER, 10).addAll(Aspects.MAGIC, 15).addAll(Aspects.EXCHANGE, 10), new ItemStack(Items.comparator), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER())}));
-      ConfigResearch.recipes.put("NodeStabilizerAdv", InfusionRecipe.addInfusionCraftingRecipe("NODESTABILIZERADV", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 10), 10, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AURA, 32).addAll(Aspects.MAGIC, 16).addAll(
-              Aspects.ORDER, 16).addAll(Aspects.ENERGY, 16), new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Blocks.redstone_block)}));
-      ConfigResearch.recipes.put("JarBrain", InfusionRecipe.addInfusionCraftingRecipe("JARBRAIN", new ItemStack(ConfigBlocks.blockJar, 1, 1), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 10).addAll(Aspects.SENSES, 10).addAll(Aspects.UNDEAD, 20), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.spider_eye), new ItemStack(Items.water_bucket), new ItemStack(Items.spider_eye)}));
-      ConfigResearch.recipes.put("AdvancedGolem", InfusionRecipe.addInfusionCraftingRecipe("ADVANCEDGOLEM", new Object[]{"advanced", new NBTTagByte((byte)1)}, 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 8).addAll(Aspects.SENSES, 8).addAll(
-              Aspects.LIFE, 8), new ItemStack(ConfigItems.itemGolemPlacer, 1, 32767), new ItemStack[]{new ItemStack(Items.redstone), new ItemStack(Items.glowstone_dust), new ItemStack(Items.gunpowder), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigItems.itemZombieBrain)}));
-      ConfigResearch.recipes.put("HoverHarness", InfusionRecipe.addInfusionCraftingRecipe("HOVERHARNESS", new ItemStack(ConfigItems.itemHoverHarness), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FLIGHT, 32).addAll(Aspects.ENERGY, 32).addAll(Aspects.MECHANISM, 32).addAll(Aspects.TRAVEL, 16), new ItemStack(Items.leather_chestplate), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(Items.comparator), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot)}));
-      ConfigResearch.recipes.put("HoverGirdle", InfusionRecipe.addInfusionCraftingRecipe("HOVERGIRDLE", new ItemStack(ConfigItems.itemGirdleHover), 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FLIGHT, 16).addAll(Aspects.ENERGY, 32).addAll(Aspects.AIR, 32).addAll(Aspects.TRAVEL, 16), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.feather), new ItemStack(Items.gold_ingot), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.feather), new ItemStack(Items.gold_ingot)}));
-      ConfigResearch.recipes.put("VisAmulet", InfusionRecipe.addInfusionCraftingRecipe("VISAMULET", new ItemStack(ConfigItems.itemAmuletVis, 1, 1), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AURA, 24).addAll(
-              Aspects.ENERGY, 64).addAll(Aspects.MAGIC, 64).addAll(Aspects.VOID, 24), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ConfigBlocks.blockCrystal, 1, 6)}));
-      ConfigResearch.recipes.put("RunicAmulet", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemAmuletRunic, 1, 0), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 35).addAll(
-              Aspects.ENERGY, 35), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
-      ConfigResearch.recipes.put("RunicAmuletEmergency", InfusionRecipe.addInfusionCraftingRecipe("RUNICEMERGENCY", new ItemStack(ConfigItems.itemAmuletRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 35).addAll(
-              Aspects.EARTH, 32).addAll(Aspects.VOID, 32), new ItemStack(ConfigItems.itemAmuletRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.potionitem, 1, 8233), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3)}));
-      ConfigResearch.recipes.put("RunicRing", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemRingRunic, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 10).addAll(Aspects.MAGIC, 25).addAll(
-              Aspects.ENERGY, 25), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 1), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
-      ConfigResearch.recipes.put("RunicRingCharged", InfusionRecipe.addInfusionCraftingRecipe("RUNICCHARGED", new ItemStack(ConfigItems.itemRingRunic, 1, 2), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16).addAll(
-              Aspects.ENERGY, 64), new ItemStack(ConfigItems.itemRingRunic, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.potionitem, 1, 8226), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1)}));
-      ConfigResearch.recipes.put("RunicRingHealing", InfusionRecipe.addInfusionCraftingRecipe("RUNICHEALING", new ItemStack(ConfigItems.itemRingRunic, 1, 3), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16).addAll(
-              Aspects.WATER, 32).addAll(Aspects.HEAL, 32), new ItemStack(ConfigItems.itemRingRunic, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(Items.potionitem, 1, 8257), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2)}));
-      ConfigResearch.recipes.put("RunicGirdle", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 30).addAll(Aspects.MAGIC, 50).addAll(
-              Aspects.ENERGY, 50), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
-      ConfigResearch.recipes.put("RunicGirdleKinetic", InfusionRecipe.addInfusionCraftingRecipe("RUNICKINETIC", new ItemStack(ConfigItems.itemGirdleRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 33).addAll(Aspects.MAGIC, 55).addAll(
-              Aspects.AIR, 64), new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.potionitem, 1, 16428), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0)}));
-      ConfigResearch.recipes.put("RunicGirdleKinetic_2", InfusionRecipe.addInfusionCraftingRecipe("RUNICKINETIC", new ItemStack(ConfigItems.itemGirdleRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ARMOR, 33).addAll(Aspects.MAGIC, 55).addAll(
-              Aspects.AIR, 64), new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.potionitem, 1, 24620), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0)}));
-      InfusionRunicAugmentRecipe ra = new InfusionRunicAugmentRecipe();
-      ThaumcraftApi.getCraftingRecipes().add(ra);
-      if (Config.allowMirrors) {
-         ConfigResearch.recipes.put("Mirror", InfusionRecipe.addInfusionCraftingRecipe("MIRROR", new ItemStack(ConfigBlocks.blockMirror, 1, 0), 1, (new LinkedHashAspectList<>()).addAll(
-                 Aspects.TRAVEL, 8).addAll(Aspects.DARKNESS, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.ender_pearl)}));
-         ConfigResearch.recipes.put("MirrorHand", InfusionRecipe.addInfusionCraftingRecipe("MIRRORHAND", new ItemStack(ConfigItems.itemHandMirror), 5, (new LinkedHashAspectList<>()).addAll(
-                 Aspects.TOOL, 16).addAll(
-                 Aspects.TRAVEL, 16), new ItemStack(ConfigBlocks.blockMirror, 1, 0), new ItemStack[]{new ItemStack(Items.stick), new ItemStack(Items.compass), new ItemStack(Items.map)}));
-         ConfigResearch.recipes.put("MirrorEssentia", InfusionRecipe.addInfusionCraftingRecipe("MIRRORESSENTIA", new ItemStack(ConfigBlocks.blockMirror, 1, 6), 2, (new LinkedHashAspectList<>()).addAll(
-                 Aspects.TRAVEL, 8).addAll(Aspects.WATER, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.ender_pearl)}));
-      }
-
-      ConfigResearch.recipes.put("ElementalAxe", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALAXE", new ItemStack(ConfigItems.itemAxeElemental), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.WATER, 16).addAll(Aspects.TREE, 8), new ItemStack(ConfigItems.itemAxeThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
-      ConfigResearch.recipes.put("ElementalPick", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALPICK", new ItemStack(ConfigItems.itemPickElemental), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FIRE, 8).addAll(Aspects.MINE, 8).addAll(Aspects.SENSES, 8), new ItemStack(ConfigItems.itemPickThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
-      ConfigResearch.recipes.put("ElementalSword", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALSWORD", new ItemStack(ConfigItems.itemSwordElemental), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.AIR, 8).addAll(Aspects.MOTION, 8).addAll(Aspects.ENERGY, 8), new ItemStack(ConfigItems.itemSwordThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
-      ConfigResearch.recipes.put("ElementalShovel", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALSHOVEL", new ItemStack(ConfigItems.itemShovelElemental), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, 16).addAll(Aspects.CRAFT, 8), new ItemStack(ConfigItems.itemShovelThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
-      ConfigResearch.recipes.put("ElementalHoe", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALHOE", new ItemStack(ConfigItems.itemHoeElemental), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.HARVEST, 8).addAll(Aspects.PLANT, 8).addAll(
-              Aspects.EARTH, 8), new ItemStack(ConfigItems.itemHoeThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
-      ConfigResearch.recipes.put("BootsTraveller", InfusionRecipe.addInfusionCraftingRecipe("BOOTSTRAVELLER", new ItemStack(ConfigItems.itemBootsTraveller), 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.FLIGHT, 25).addAll(Aspects.TRAVEL, 25), new ItemStack(Items.leather_boots), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.feather), new ItemStack(Items.fish, 1, 32767)}));
-      ConfigResearch.recipes.put("CoreAlchemy", InfusionRecipe.addInfusionCraftingRecipe("COREALCHEMY", new ItemStack(ConfigItems.itemGolemCore, 1, 6), 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 15).addAll(
-              Aspects.WATER, 15).addAll(Aspects.MOTION, 15), new ItemStack(ConfigItems.itemGolemCore, 1, 5), new ItemStack[]{new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(Items.potionitem), new ItemStack(Items.potionitem), new ItemStack(Items.potionitem)}));
-      ConfigResearch.recipes.put("CoreSorting", InfusionRecipe.addInfusionCraftingRecipe("CORESORTING", new ItemStack(ConfigItems.itemGolemCore, 1, 10), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.VOID, 16).addAll(Aspects.EXCHANGE, 16).addAll(Aspects.HUNGER, 16).addAll(Aspects.GREED, 16), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack[]{new ItemStack(ConfigItems.itemGolemCore, 1, 0), new ItemStack(Items.comparator), new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack(Items.paper)}));
-      ConfigResearch.recipes.put("CoreLumber", InfusionRecipe.addInfusionCraftingRecipe("CORELUMBER", new ItemStack(ConfigItems.itemGolemCore, 1, 7), 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.TOOL, 16).addAll(Aspects.TREE, 16).addAll(Aspects.HARVEST, 16), new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack[]{new ItemStack(ConfigItems.itemAxeElemental), new ItemStack(Items.iron_axe), new ItemStack(Items.iron_axe), new ItemStack(Items.iron_axe)}));
-      ConfigResearch.recipes.put("CoreFishing", InfusionRecipe.addInfusionCraftingRecipe("COREFISHING", new ItemStack(ConfigItems.itemGolemCore, 1, 11), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.WATER, 16).addAll(Aspects.HARVEST, 16).addAll(Aspects.BEAST, 16), new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack[]{new ItemStack(Items.fishing_rod), new ItemStack(Items.fish, 1, 0), new ItemStack(Items.fish, 1, 3), new ItemStack(Items.fish, 1, 1)}));
-      ConfigResearch.recipes.put("CoreUse", InfusionRecipe.addInfusionCraftingRecipe("COREUSE", new ItemStack(ConfigItems.itemGolemCore, 1, 8), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.TOOL, 20).addAll(Aspects.MECHANISM, 20).addAll(Aspects.MAN, 20), new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack[]{new ItemStack(Items.comparator), new ItemStack(Items.flint_and_steel), new ItemStack(Items.shears), new ItemStack(Blocks.lever)}));
-      ConfigResearch.recipes.put("ArcaneBore", InfusionRecipe.addInfusionCraftingRecipe("ARCANEBORE", new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 5), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ENERGY, 16).addAll(Aspects.MINE, 32).addAll(Aspects.MECHANISM, 32).addAll(Aspects.VOID, 16).addAll(
-              Aspects.MOTION, 16), new ItemStack(Blocks.piston), new ItemStack[]{new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.diamond_pickaxe), new ItemStack(Items.diamond_shovel), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 3)}));
-      ConfigResearch.recipes.put("TravelTrunk", InfusionRecipe.addInfusionCraftingRecipe("TRAVELTRUNK", new ItemStack(ConfigItems.itemTrunkSpawner), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4).addAll(Aspects.TRAVEL, 4).addAll(Aspects.VOID, 16), new ItemStack(ConfigBlocks.blockChestHungry), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigItems.itemGolemPlacer, 1, 1), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6)}));
-      ConfigResearch.recipes.put("LampGrowth", InfusionRecipe.addInfusionCraftingRecipe("LAMPGROWTH", new ItemStack(ConfigBlocks.blockMetalDevice, 1, 8), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.PLANT, 16).addAll(
-              Aspects.LIGHT, 8).addAll(Aspects.LIFE, 16), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.dye, 1, 15), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.gold_ingot), new ItemStack(Items.dye, 1, 15), new ItemStack(ConfigItems.itemShard, 1, 3)}));
-      ConfigResearch.recipes.put("LampFertility", InfusionRecipe.addInfusionCraftingRecipe("LAMPFERTILITY", new ItemStack(ConfigBlocks.blockMetalDevice, 1, 13), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.BEAST, 16).addAll(
-              Aspects.LIFE, 16).addAll(Aspects.LIGHT, 8), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.wheat), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.gold_ingot), new ItemStack(Items.carrot), new ItemStack(ConfigItems.itemShard, 1, 1)}));
-      ConfigResearch.recipes.put("ThaumiumFortressHelm", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemHelmetFortress), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 24).addAll(Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemHelmetThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.emerald)}));
-      ConfigResearch.recipes.put("ThaumiumFortressChest", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemChestFortress), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 24).addAll(Aspects.ARMOR, 24).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemChestThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.leather)}));
-      ConfigResearch.recipes.put("ThaumiumFortressLegs", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemLegsFortress), 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 24).addAll(Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemLegsThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.leather)}));
-      ConfigResearch.recipes.put("VoidRobeHelm", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemHelmetVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 16).addAll(Aspects.SENSES, 16).addAll(Aspects.ARMOR, 16).addAll(Aspects.CLOTH, 16).addAll(
-              Aspects.MAGIC, 16).addAll(
-              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 16), new ItemStack(ConfigItems.itemHelmetVoid), new ItemStack[]{new ItemStack(ConfigItems.itemGoggles), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC())}));
-      ConfigResearch.recipes.put("VoidRobeChest", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemChestVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 24).addAll(Aspects.ARMOR, 24).addAll(Aspects.CLOTH, 24).addAll(Aspects.MAGIC, 16).addAll(
-              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 24), new ItemStack(ConfigItems.itemChestVoid), new ItemStack[]{new ItemStack(ConfigItems.itemChestRobe), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.leather)}));
-      ConfigResearch.recipes.put("VoidRobeLegs", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemLegsVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.METAL, 20).addAll(Aspects.ARMOR, 20).addAll(Aspects.CLOTH, 20).addAll(Aspects.MAGIC, 16).addAll(
-              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 20), new ItemStack(ConfigItems.itemLegsVoid), new ItemStack[]{new ItemStack(ConfigItems.itemLegsRobe), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.leather)}));
-      GameRegistry.addRecipe(new RecipesVoidRobeArmorDyes());
-      ConfigResearch.recipes.put("HelmGoggles", InfusionRecipe.addInfusionCraftingRecipe("HELMGOGGLES", new Object[]{"goggles", new NBTTagByte((byte)1)}, 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.SENSES, 32).addAll(Aspects.AURA, 16).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.slime_ball), new ItemStack(ConfigItems.itemGoggles, 1, 32767)}));
-      ConfigResearch.recipes.put("MaskGrinningDevil", InfusionRecipe.addInfusionCraftingRecipe("MASKGRINNINGDEVIL", new Object[]{"mask", new NBTTagInt(0)}, 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 64).addAll(
-              Aspects.HEAL, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 0), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.iron_ingot)}));
-      ConfigResearch.recipes.put("MaskAngryGhost", InfusionRecipe.addInfusionCraftingRecipe("MASKANGRYGHOST", new Object[]{"mask", new NBTTagInt(1)}, 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ENTROPY, 64).addAll(Aspects.DEATH, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 15), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(Items.poisonous_potato), new ItemStack(Items.skull, 1, 1), new ItemStack(Items.iron_ingot)}));
-      ConfigResearch.recipes.put("MaskSippingFiend", InfusionRecipe.addInfusionCraftingRecipe("MASKSIPPINGFIEND", new Object[]{"mask", new NBTTagInt(2)}, 8, (new LinkedHashAspectList<>()).addAll(
-              Aspects.UNDEAD, 64).addAll(
-              Aspects.LIFE, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 1), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(Items.ghast_tear), new ItemStack(Items.milk_bucket), new ItemStack(Items.iron_ingot)}));
-      ConfigResearch.recipes.put("SanityCheck", InfusionRecipe.addInfusionCraftingRecipe("SANITYCHECK", new ItemStack(ConfigItems.itemSanityChecker), 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MIND, 24).addAll(Aspects.SENSES, 24).addAll(
-              Aspects.ELDRITCH, 8), new ItemStack(ThaumcraftItemInstances.THAUMOMETER()), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.diamond)}));
-      ConfigResearch.recipes.put("EssentiaReservoir", InfusionRecipe.addInfusionCraftingRecipe("ESSENTIARESERVOIR", new ItemStack(ConfigBlocks.blockEssentiaReservoir), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.WATER, 8).addAll(Aspects.VOID, 8).addAll(Aspects.MAGIC, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ConfigBlocks.blockTube, 1, 4), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigBlocks.blockJar, 1, 0)}));
-      ConfigResearch.recipes.put("SinStone", InfusionRecipe.addInfusionCraftingRecipe("SINSTONE", new ItemStack(ConfigItems.itemCompassStone), 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.SENSES, 8).addAll(
-              Aspects.DARKNESS, 8).addAll(Aspects.ELDRITCH, 8).addAll(Aspects.AURA, 8), new ItemStack(Items.flint), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT()), new ItemStack(ConfigItems.itemShard, 1, 5)}));
-      ConfigResearch.recipes.put("PrimalCrusher", InfusionRecipe.addInfusionCraftingRecipe("PRIMALCRUSHER", new ItemStack(ConfigItems.itemPrimalCrusher), 6, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MINE, 24).addAll(Aspects.TOOL, 24).addAll(
-              Aspects.ENTROPY, 16).addAll(Aspects.VOID, 16).addAll(Aspects.WEAPON, 16).addAll(Aspects.ELDRITCH, 16).addAll(
-              Aspects.GREED, 16), new ItemStack(ThaumcraftItemInstances.PRIME_PEARL()), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemPickVoid, 1, 32767), new ItemStack(ConfigItems.itemShovelVoid, 1, 32767), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemPickElemental, 1, 32767), new ItemStack(ConfigItems.itemShovelElemental, 1, 32767)}));
-      ConfigResearch.recipes.put("EldritchEye", InfusionRecipe.addInfusionCraftingRecipe("OCULUS", new ItemStack(ThaumcraftItemInstances.ELDRITCH_EYE()), 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.ELDRITCH, 64).addAll(Aspects.VOID, 16).addAll(Aspects.DARKNESS, 16).addAll(Aspects.TRAVEL, 16), new ItemStack(Items.ender_eye), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), new ItemStack(Items.gold_ingot)}));
-   }
+//   private static void initializeInfusionRecipes() {
+//      if (Config.foundSilverIngot) {
+//         ConfigResearch.recipes.put("silver_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("silver_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 4), 4, (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.ENERGY, WandCap.caps.get("silver").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("silver").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 5), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      }
+//
+//      ConfigResearch.recipes.put("thaumium_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("thaumium_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ENERGY, WandCap.caps.get("thaumium").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("thaumium").getCraftCost()), new ItemStack(ConfigItems.itemWandCap, 1, 6), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("void_wand_cap", InfusionRecipe.addInfusionCraftingRecipe("void_wand_cap", new ItemStack(ConfigItems.itemWandCap, 1, 7), 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ENERGY, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.VOID, WandCap.caps.get("void").getCraftCost() * 2).addAll(
+//              Aspects.ELDRITCH, WandCap.caps.get("void").getCraftCost() * 2).addAll(Aspects.AURA, WandCap.caps.get("void").getCraftCost() * 2), new ItemStack(ConfigItems.itemWandCap, 1, 8), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("obsidian_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("obsidian_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, WandRod.rods.get("obsidian").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("obsidian").getCraftCost()).addAll(
+//              Aspects.DARKNESS, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.obsidian), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 3)}));
+//      ConfigResearch.recipes.put("ice_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("ice_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 3), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WATER, WandRod.rods.get("ice").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("ice").getCraftCost()).addAll(
+//              Aspects.COLD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.ice), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 2)}));
+//      ConfigResearch.recipes.put("quartz_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("quartz_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 4), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ORDER, WandRod.rods.get("quartz").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("quartz").getCraftCost()).addAll(
+//              Aspects.CRYSTAL, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Blocks.quartz_block), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 4)}));
+//      ConfigResearch.recipes.put("reed_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("reed_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AIR, WandRod.rods.get("reed").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("reed").getCraftCost()).addAll(
+//              Aspects.MOTION, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.reeds), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0)}));
+//      ConfigResearch.recipes.put("blaze_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("blaze_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 6), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FIRE, WandRod.rods.get("blaze").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("blaze").getCraftCost()).addAll(
+//              Aspects.BEAST, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.blaze_rod), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 1)}));
+//      ConfigResearch.recipes.put("bone_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("bone_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 7), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ENTROPY, WandRod.rods.get("bone").getCraftCost() * 2).addAll(Aspects.MAGIC, WandRod.rods.get("bone").getCraftCost()).addAll(
+//              Aspects.UNDEAD, WandRod.rods.get("blaze").getCraftCost()), new ItemStack(Items.bone), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      ConfigResearch.recipes.put("silverwood_wand_rod", InfusionRecipe.addInfusionCraftingRecipe("silverwood_wand_rod", new ItemStack(ConfigItems.itemWandRod, 1, 2), 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AIR, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("silverwood").getCraftCost()).addAll(
+//              Aspects.WATER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("silverwood").getCraftCost()).addAll(
+//              Aspects.ORDER, WandRod.rods.get("silverwood").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("silverwood").getCraftCost()).addAll(
+//              Aspects.MAGIC, WandRod.rods.get("silverwood").getCraftCost()), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      ConfigResearch.recipes.put("primal_staff_rod", InfusionRecipe.addInfusionCraftingRecipe("primal_staff_rod", new ItemStack(ConfigItems.itemWandRod, 1, 100), 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AIR, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.FIRE, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
+//              Aspects.WATER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.EARTH, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
+//              Aspects.ORDER, WandRod.rods.get("primal_staff").getCraftCost()).addAll(Aspects.ENTROPY, WandRod.rods.get("primal_staff").getCraftCost()).addAll(
+//              Aspects.MAGIC, WandRod.rods.get("primal_staff").getCraftCost() * 2), new ItemStack(ConfigItems.itemWandRod, 1, 2), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemWandRod, 1, 1), new ItemStack(ConfigItems.itemWandRod, 1, 3), new ItemStack(ConfigItems.itemWandRod, 1, 4), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemWandRod, 1, 5), new ItemStack(ConfigItems.itemWandRod, 1, 6), new ItemStack(ConfigItems.itemWandRod, 1, 7)}));
+//      ConfigResearch.recipes.put("FocusHellbat", InfusionRecipe.addInfusionCraftingRecipe("FOCUSHELLBAT", new ItemStack(ConfigItems.itemFocusHellbat), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FIRE, 25).addAll(Aspects.AIR, 15).addAll(Aspects.BEAST, 15).addAll(Aspects.ENTROPY, 25), new ItemStack(Items.magma_cream), new ItemStack[]{new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      ConfigResearch.recipes.put("FocusPortableHole", InfusionRecipe.addInfusionCraftingRecipe("FOCUSPORTABLEHOLE", new ItemStack(ConfigItems.itemFocusPortableHole), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.TRAVEL, 25).addAll(Aspects.ELDRITCH, 10).addAll(Aspects.EXCHANGE, 10).addAll(Aspects.ENTROPY, 25), new ItemStack(Items.ender_pearl), new ItemStack[]{new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      ConfigResearch.recipes.put("FocusWarding", InfusionRecipe.addInfusionCraftingRecipe("FOCUSWARDING", new ItemStack(ConfigItems.itemFocusWarding), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, 25).addAll(Aspects.ARMOR, 25).addAll(Aspects.ORDER, 25).addAll(Aspects.MIND, 10), new ItemStack(Items.nether_star), new ItemStack[]{new ItemStack(QUICK_SILVER), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(QUICK_SILVER), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.quartz), new ItemStack(ConfigItems.itemShard, 1, 4)}));
+//      ConfigResearch.recipes.put("WandPed", InfusionRecipe.addInfusionCraftingRecipe("WANDPED", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 5), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AURA, 10).addAll(
+//              Aspects.MAGIC, 15).addAll(Aspects.EXCHANGE, 15), new ItemStack(ConfigBlocks.blockStoneDevice, 1, 1), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(Items.diamond)}));
+//      ConfigResearch.recipes.put("WandPedFocus", InfusionRecipe.addInfusionCraftingRecipe("WANDPEDFOC", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 8), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ORDER, 10).addAll(Aspects.MAGIC, 15).addAll(Aspects.EXCHANGE, 10), new ItemStack(Items.comparator), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER()), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER())}));
+//      ConfigResearch.recipes.put("NodeStabilizerAdv", InfusionRecipe.addInfusionCraftingRecipe("NODESTABILIZERADV", new ItemStack(ConfigBlocks.blockStoneDevice, 1, 10), 10, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AURA, 32).addAll(Aspects.MAGIC, 16).addAll(
+//              Aspects.ORDER, 16).addAll(Aspects.ENERGY, 16), new ItemStack(ConfigBlocks.blockStoneDevice, 1, 9), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(Blocks.redstone_block), new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), new ItemStack(Blocks.redstone_block)}));
+//      ConfigResearch.recipes.put("JarBrain", InfusionRecipe.addInfusionCraftingRecipe("JARBRAIN", new ItemStack(ConfigBlocks.blockJar, 1, 1), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 10).addAll(Aspects.SENSES, 10).addAll(Aspects.UNDEAD, 20), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.spider_eye), new ItemStack(Items.water_bucket), new ItemStack(Items.spider_eye)}));
+//      ConfigResearch.recipes.put("AdvancedGolem", InfusionRecipe.addInfusionCraftingRecipe("ADVANCEDGOLEM", new Object[]{"advanced", new NBTTagByte((byte)1)}, 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 8).addAll(Aspects.SENSES, 8).addAll(
+//              Aspects.LIFE, 8), new ItemStack(ConfigItems.itemGolemPlacer, 1, 32767), new ItemStack[]{new ItemStack(Items.redstone), new ItemStack(Items.glowstone_dust), new ItemStack(Items.gunpowder), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigItems.itemZombieBrain)}));
+//      ConfigResearch.recipes.put("HoverHarness", InfusionRecipe.addInfusionCraftingRecipe("HOVERHARNESS", new ItemStack(ConfigItems.itemHoverHarness), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FLIGHT, 32).addAll(Aspects.ENERGY, 32).addAll(Aspects.MECHANISM, 32).addAll(Aspects.TRAVEL, 16), new ItemStack(Items.leather_chestplate), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(Items.comparator), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot)}));
+//      ConfigResearch.recipes.put("HoverGirdle", InfusionRecipe.addInfusionCraftingRecipe("HOVERGIRDLE", new ItemStack(ConfigItems.itemGirdleHover), 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FLIGHT, 16).addAll(Aspects.ENERGY, 32).addAll(Aspects.AIR, 32).addAll(Aspects.TRAVEL, 16), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.feather), new ItemStack(Items.gold_ingot), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.feather), new ItemStack(Items.gold_ingot)}));
+//      ConfigResearch.recipes.put("VisAmulet", InfusionRecipe.addInfusionCraftingRecipe("VISAMULET", new ItemStack(ConfigItems.itemAmuletVis, 1, 1), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AURA, 24).addAll(
+//              Aspects.ENERGY, 64).addAll(Aspects.MAGIC, 64).addAll(Aspects.VOID, 24), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigBlocks.blockCrystal, 1, 6), new ItemStack(ConfigBlocks.blockCrystal, 1, 6)}));
+//      ConfigResearch.recipes.put("RunicAmulet", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemAmuletRunic, 1, 0), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 35).addAll(
+//              Aspects.ENERGY, 35), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 0), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
+//      ConfigResearch.recipes.put("RunicAmuletEmergency", InfusionRecipe.addInfusionCraftingRecipe("RUNICEMERGENCY", new ItemStack(ConfigItems.itemAmuletRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 35).addAll(
+//              Aspects.EARTH, 32).addAll(Aspects.VOID, 32), new ItemStack(ConfigItems.itemAmuletRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.potionitem, 1, 8233), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3)}));
+//      ConfigResearch.recipes.put("RunicRing", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemRingRunic, 1, 1), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 10).addAll(Aspects.MAGIC, 25).addAll(
+//              Aspects.ENERGY, 25), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 1), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
+//      ConfigResearch.recipes.put("RunicRingCharged", InfusionRecipe.addInfusionCraftingRecipe("RUNICCHARGED", new ItemStack(ConfigItems.itemRingRunic, 1, 2), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16).addAll(
+//              Aspects.ENERGY, 64), new ItemStack(ConfigItems.itemRingRunic, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.potionitem, 1, 8226), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1)}));
+//      ConfigResearch.recipes.put("RunicRingHealing", InfusionRecipe.addInfusionCraftingRecipe("RUNICHEALING", new ItemStack(ConfigItems.itemRingRunic, 1, 3), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16).addAll(
+//              Aspects.WATER, 32).addAll(Aspects.HEAL, 32), new ItemStack(ConfigItems.itemRingRunic, 1, 1), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(Items.potionitem, 1, 8257), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2)}));
+//      ConfigResearch.recipes.put("RunicGirdle", InfusionRecipe.addInfusionCraftingRecipe("RUNICARMOR", new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 30).addAll(Aspects.MAGIC, 50).addAll(
+//              Aspects.ENERGY, 50), new ItemStack(ConfigItems.itemBaubleBlanks, 1, 2), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemInkwell)}));
+//      ConfigResearch.recipes.put("RunicGirdleKinetic", InfusionRecipe.addInfusionCraftingRecipe("RUNICKINETIC", new ItemStack(ConfigItems.itemGirdleRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 33).addAll(Aspects.MAGIC, 55).addAll(
+//              Aspects.AIR, 64), new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.potionitem, 1, 16428), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0)}));
+//      ConfigResearch.recipes.put("RunicGirdleKinetic_2", InfusionRecipe.addInfusionCraftingRecipe("RUNICKINETIC", new ItemStack(ConfigItems.itemGirdleRunic, 1, 1), 7, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ARMOR, 33).addAll(Aspects.MAGIC, 55).addAll(
+//              Aspects.AIR, 64), new ItemStack(ConfigItems.itemGirdleRunic, 1, 0), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 6), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.potionitem, 1, 24620), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0)}));
+//      InfusionRunicAugmentRecipe ra = new InfusionRunicAugmentRecipe();
+//      ThaumcraftApi.getCraftingRecipes().add(ra);
+//      if (Config.allowMirrors) {
+//         ConfigResearch.recipes.put("Mirror", InfusionRecipe.addInfusionCraftingRecipe("MIRROR", new ItemStack(ConfigBlocks.blockMirror, 1, 0), 1, (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.TRAVEL, 8).addAll(Aspects.DARKNESS, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.ender_pearl)}));
+//         ConfigResearch.recipes.put("MirrorHand", InfusionRecipe.addInfusionCraftingRecipe("MIRRORHAND", new ItemStack(ConfigItems.itemHandMirror), 5, (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.TOOL, 16).addAll(
+//                 Aspects.TRAVEL, 16), new ItemStack(ConfigBlocks.blockMirror, 1, 0), new ItemStack[]{new ItemStack(Items.stick), new ItemStack(Items.compass), new ItemStack(Items.map)}));
+//         ConfigResearch.recipes.put("MirrorEssentia", InfusionRecipe.addInfusionCraftingRecipe("MIRRORESSENTIA", new ItemStack(ConfigBlocks.blockMirror, 1, 6), 2, (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.TRAVEL, 8).addAll(Aspects.WATER, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.iron_ingot), new ItemStack(Items.ender_pearl)}));
+//      }
+//
+//      ConfigResearch.recipes.put("ElementalAxe", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALAXE", new ItemStack(ConfigItems.itemAxeElemental), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WATER, 16).addAll(Aspects.TREE, 8), new ItemStack(ConfigItems.itemAxeThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(ConfigItems.itemShard, 1, 2), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
+//      ConfigResearch.recipes.put("ElementalPick", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALPICK", new ItemStack(ConfigItems.itemPickElemental), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FIRE, 8).addAll(Aspects.MINE, 8).addAll(Aspects.SENSES, 8), new ItemStack(ConfigItems.itemPickThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
+//      ConfigResearch.recipes.put("ElementalSword", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALSWORD", new ItemStack(ConfigItems.itemSwordElemental), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.AIR, 8).addAll(Aspects.MOTION, 8).addAll(Aspects.ENERGY, 8), new ItemStack(ConfigItems.itemSwordThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
+//      ConfigResearch.recipes.put("ElementalShovel", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALSHOVEL", new ItemStack(ConfigItems.itemShovelElemental), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, 16).addAll(Aspects.CRAFT, 8), new ItemStack(ConfigItems.itemShovelThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
+//      ConfigResearch.recipes.put("ElementalHoe", InfusionRecipe.addInfusionCraftingRecipe("ELEMENTALHOE", new ItemStack(ConfigItems.itemHoeElemental), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.HARVEST, 8).addAll(Aspects.PLANT, 8).addAll(
+//              Aspects.EARTH, 8), new ItemStack(ConfigItems.itemHoeThaumium), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ConfigItems.itemShard, 1, 5), new ItemStack(Items.diamond), new ItemStack(ConfigBlocks.blockMagicalLog, 1, 0)}));
+//      ConfigResearch.recipes.put("BootsTraveller", InfusionRecipe.addInfusionCraftingRecipe("BOOTSTRAVELLER", new ItemStack(ConfigItems.itemBootsTraveller), 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.FLIGHT, 25).addAll(Aspects.TRAVEL, 25), new ItemStack(Items.leather_boots), new ItemStack[]{new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.feather), new ItemStack(Items.fish, 1, 32767)}));
+//      ConfigResearch.recipes.put("CoreAlchemy", InfusionRecipe.addInfusionCraftingRecipe("COREALCHEMY", new ItemStack(ConfigItems.itemGolemCore, 1, 6), 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 15).addAll(
+//              Aspects.WATER, 15).addAll(Aspects.MOTION, 15), new ItemStack(ConfigItems.itemGolemCore, 1, 5), new ItemStack[]{new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(Items.potionitem), new ItemStack(Items.potionitem), new ItemStack(Items.potionitem)}));
+//      ConfigResearch.recipes.put("CoreSorting", InfusionRecipe.addInfusionCraftingRecipe("CORESORTING", new ItemStack(ConfigItems.itemGolemCore, 1, 10), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.VOID, 16).addAll(Aspects.EXCHANGE, 16).addAll(Aspects.HUNGER, 16).addAll(Aspects.GREED, 16), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack[]{new ItemStack(ConfigItems.itemGolemCore, 1, 0), new ItemStack(Items.comparator), new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack(Items.paper)}));
+//      ConfigResearch.recipes.put("CoreLumber", InfusionRecipe.addInfusionCraftingRecipe("CORELUMBER", new ItemStack(ConfigItems.itemGolemCore, 1, 7), 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.TOOL, 16).addAll(Aspects.TREE, 16).addAll(Aspects.HARVEST, 16), new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack[]{new ItemStack(ConfigItems.itemAxeElemental), new ItemStack(Items.iron_axe), new ItemStack(Items.iron_axe), new ItemStack(Items.iron_axe)}));
+//      ConfigResearch.recipes.put("CoreFishing", InfusionRecipe.addInfusionCraftingRecipe("COREFISHING", new ItemStack(ConfigItems.itemGolemCore, 1, 11), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WATER, 16).addAll(Aspects.HARVEST, 16).addAll(Aspects.BEAST, 16), new ItemStack(ConfigItems.itemGolemCore, 1, 3), new ItemStack[]{new ItemStack(Items.fishing_rod), new ItemStack(Items.fish, 1, 0), new ItemStack(Items.fish, 1, 3), new ItemStack(Items.fish, 1, 1)}));
+//      ConfigResearch.recipes.put("CoreUse", InfusionRecipe.addInfusionCraftingRecipe("COREUSE", new ItemStack(ConfigItems.itemGolemCore, 1, 8), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.TOOL, 20).addAll(Aspects.MECHANISM, 20).addAll(Aspects.MAN, 20), new ItemStack(ConfigItems.itemGolemCore, 1, 1), new ItemStack[]{new ItemStack(Items.comparator), new ItemStack(Items.flint_and_steel), new ItemStack(Items.shears), new ItemStack(Blocks.lever)}));
+//      ConfigResearch.recipes.put("ArcaneBore", InfusionRecipe.addInfusionCraftingRecipe("ARCANEBORE", new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 5), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ENERGY, 16).addAll(Aspects.MINE, 32).addAll(Aspects.MECHANISM, 32).addAll(Aspects.VOID, 16).addAll(
+//              Aspects.MOTION, 16), new ItemStack(Blocks.piston), new ItemStack[]{new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.diamond_pickaxe), new ItemStack(Items.diamond_shovel), new ItemStack(ConfigItems.itemShard, 1, 0), new ItemStack(ConfigItems.itemShard, 1, 3)}));
+//      ConfigResearch.recipes.put("TravelTrunk", InfusionRecipe.addInfusionCraftingRecipe("TRAVELTRUNK", new ItemStack(ConfigItems.itemTrunkSpawner), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MOTION, 4).addAll(Aspects.SOUL, 4).addAll(Aspects.TRAVEL, 4).addAll(Aspects.VOID, 16), new ItemStack(ConfigBlocks.blockChestHungry), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6), new ItemStack(ConfigItems.itemGolemPlacer, 1, 1), new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 6)}));
+//      ConfigResearch.recipes.put("LampGrowth", InfusionRecipe.addInfusionCraftingRecipe("LAMPGROWTH", new ItemStack(ConfigBlocks.blockMetalDevice, 1, 8), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.PLANT, 16).addAll(
+//              Aspects.LIGHT, 8).addAll(Aspects.LIFE, 16), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.dye, 1, 15), new ItemStack(ConfigItems.itemShard, 1, 3), new ItemStack(Items.gold_ingot), new ItemStack(Items.dye, 1, 15), new ItemStack(ConfigItems.itemShard, 1, 3)}));
+//      ConfigResearch.recipes.put("LampFertility", InfusionRecipe.addInfusionCraftingRecipe("LAMPFERTILITY", new ItemStack(ConfigBlocks.blockMetalDevice, 1, 13), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.BEAST, 16).addAll(
+//              Aspects.LIFE, 16).addAll(Aspects.LIGHT, 8), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 7), new ItemStack[]{new ItemStack(Items.gold_ingot), new ItemStack(Items.wheat), new ItemStack(ConfigItems.itemShard, 1, 1), new ItemStack(Items.gold_ingot), new ItemStack(Items.carrot), new ItemStack(ConfigItems.itemShard, 1, 1)}));
+//      ConfigResearch.recipes.put("ThaumiumFortressHelm", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemHelmetFortress), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 24).addAll(Aspects.ARMOR, 16).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemHelmetThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot), new ItemStack(Items.emerald)}));
+//      ConfigResearch.recipes.put("ThaumiumFortressChest", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemChestFortress), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 24).addAll(Aspects.ARMOR, 24).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemChestThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.leather)}));
+//      ConfigResearch.recipes.put("ThaumiumFortressLegs", InfusionRecipe.addInfusionCraftingRecipe("ARMORFORTRESS", new ItemStack(ConfigItems.itemLegsFortress), 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 24).addAll(Aspects.ARMOR, 20).addAll(Aspects.MAGIC, 16), new ItemStack(ConfigItems.itemLegsThaumium), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(Items.gold_ingot), new ItemStack(Items.leather)}));
+//      ConfigResearch.recipes.put("VoidRobeHelm", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemHelmetVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 16).addAll(Aspects.SENSES, 16).addAll(Aspects.ARMOR, 16).addAll(Aspects.CLOTH, 16).addAll(
+//              Aspects.MAGIC, 16).addAll(
+//              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 16), new ItemStack(ConfigItems.itemHelmetVoid), new ItemStack[]{new ItemStack(ConfigItems.itemGoggles), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC())}));
+//      ConfigResearch.recipes.put("VoidRobeChest", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemChestVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 24).addAll(Aspects.ARMOR, 24).addAll(Aspects.CLOTH, 24).addAll(Aspects.MAGIC, 16).addAll(
+//              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 24), new ItemStack(ConfigItems.itemChestVoid), new ItemStack[]{new ItemStack(ConfigItems.itemChestRobe), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.leather)}));
+//      ConfigResearch.recipes.put("VoidRobeLegs", InfusionRecipe.addInfusionCraftingRecipe("ARMORVOIDFORTRESS", new ItemStack(ConfigItems.itemLegsVoidRobe), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.METAL, 20).addAll(Aspects.ARMOR, 20).addAll(Aspects.CLOTH, 20).addAll(Aspects.MAGIC, 16).addAll(
+//              Aspects.ELDRITCH, 16).addAll(Aspects.VOID, 20), new ItemStack(ConfigItems.itemLegsVoid), new ItemStack[]{new ItemStack(ConfigItems.itemLegsRobe), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1), new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()), new ItemStack(Items.leather)}));
+//      GameRegistry.addRecipe(new RecipesVoidRobeArmorDyes());
+//      ConfigResearch.recipes.put("HelmGoggles", InfusionRecipe.addInfusionCraftingRecipe("HELMGOGGLES", new Object[]{"goggles", new NBTTagByte((byte)1)}, 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.SENSES, 32).addAll(Aspects.AURA, 16).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.slime_ball), new ItemStack(ConfigItems.itemGoggles, 1, 32767)}));
+//      ConfigResearch.recipes.put("MaskGrinningDevil", InfusionRecipe.addInfusionCraftingRecipe("MASKGRINNINGDEVIL", new Object[]{"mask", new NBTTagInt(0)}, 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 64).addAll(
+//              Aspects.HEAL, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 0), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(ConfigBlocks.blockCustomPlant, 1, 2), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.iron_ingot)}));
+//      ConfigResearch.recipes.put("MaskAngryGhost", InfusionRecipe.addInfusionCraftingRecipe("MASKANGRYGHOST", new Object[]{"mask", new NBTTagInt(1)}, 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ENTROPY, 64).addAll(Aspects.DEATH, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 15), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(Items.poisonous_potato), new ItemStack(Items.skull, 1, 1), new ItemStack(Items.iron_ingot)}));
+//      ConfigResearch.recipes.put("MaskSippingFiend", InfusionRecipe.addInfusionCraftingRecipe("MASKSIPPINGFIEND", new Object[]{"mask", new NBTTagInt(2)}, 8, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.UNDEAD, 64).addAll(
+//              Aspects.LIFE, 64).addAll(Aspects.ARMOR, 16), new ItemStack(ConfigItems.itemHelmetFortress, 1, 32767), new ItemStack[]{new ItemStack(Items.dye, 1, 1), new ItemStack(Items.iron_ingot), new ItemStack(Items.leather), new ItemStack(Items.ghast_tear), new ItemStack(Items.milk_bucket), new ItemStack(Items.iron_ingot)}));
+//      ConfigResearch.recipes.put("SanityCheck", InfusionRecipe.addInfusionCraftingRecipe("SANITYCHECK", new ItemStack(ConfigItems.itemSanityChecker), 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MIND, 24).addAll(Aspects.SENSES, 24).addAll(
+//              Aspects.ELDRITCH, 8), new ItemStack(ThaumcraftItemInstances.THAUMOMETER()), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.MIRRORED_GLASS(), 1), new ItemStack(ConfigItems.itemZombieBrain), new ItemStack(Items.diamond)}));
+//      ConfigResearch.recipes.put("EssentiaReservoir", InfusionRecipe.addInfusionCraftingRecipe("ESSENTIARESERVOIR", new ItemStack(ConfigBlocks.blockEssentiaReservoir), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.WATER, 8).addAll(Aspects.VOID, 8).addAll(Aspects.MAGIC, 8).addAll(Aspects.EXCHANGE, 8), new ItemStack(ConfigBlocks.blockTube, 1, 4), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ThaumcraftItemInstances.VOID_INGOT(),1), new ItemStack(ConfigBlocks.blockJar, 1, 0), new ItemStack(ConfigBlocks.blockJar, 1, 0)}));
+//      ConfigResearch.recipes.put("SinStone", InfusionRecipe.addInfusionCraftingRecipe("SINSTONE", new ItemStack(ConfigItems.itemCompassStone), 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.SENSES, 8).addAll(
+//              Aspects.DARKNESS, 8).addAll(Aspects.ELDRITCH, 8).addAll(Aspects.AURA, 8), new ItemStack(Items.flint), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ConfigItems.itemShard, 1, 4), new ItemStack(ThaumcraftItemInstances.KNOWLEDGE_FRAGMENT()), new ItemStack(ConfigItems.itemShard, 1, 5)}));
+//      ConfigResearch.recipes.put("PrimalCrusher", InfusionRecipe.addInfusionCraftingRecipe("PRIMALCRUSHER", new ItemStack(ConfigItems.itemPrimalCrusher), 6, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MINE, 24).addAll(Aspects.TOOL, 24).addAll(
+//              Aspects.ENTROPY, 16).addAll(Aspects.VOID, 16).addAll(Aspects.WEAPON, 16).addAll(Aspects.ELDRITCH, 16).addAll(
+//              Aspects.GREED, 16), new ItemStack(ThaumcraftItemInstances.PRIME_PEARL()), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemPickVoid, 1, 32767), new ItemStack(ConfigItems.itemShovelVoid, 1, 32767), new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM(), 1), new ItemStack(ConfigItems.itemPickElemental, 1, 32767), new ItemStack(ConfigItems.itemShovelElemental, 1, 32767)}));
+//      ConfigResearch.recipes.put("EldritchEye", InfusionRecipe.addInfusionCraftingRecipe("OCULUS", new ItemStack(ThaumcraftItemInstances.ELDRITCH_EYE()), 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.ELDRITCH, 64).addAll(Aspects.VOID, 16).addAll(Aspects.DARKNESS, 16).addAll(Aspects.TRAVEL, 16), new ItemStack(Items.ender_eye), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.VOID_SEED(), 1), new ItemStack(Items.gold_ingot)}));
+//   }
 
 
    static {

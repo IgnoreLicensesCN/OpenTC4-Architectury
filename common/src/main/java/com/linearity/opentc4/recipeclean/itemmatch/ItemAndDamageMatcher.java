@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class ItemAndDamageMatcher extends RecipeItemMatcher{
+public class ItemAndDamageMatcher implements RecipeItemMatcher{
     public static final Codec<ItemAndDamageMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(ItemAndDamageMatcher::getItem),
@@ -64,7 +64,7 @@ public class ItemAndDamageMatcher extends RecipeItemMatcher{
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return sample;
     }
 

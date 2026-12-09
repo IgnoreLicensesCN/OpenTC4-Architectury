@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 //oh i mean using List<Object> to make this is terrible.
-public abstract class RecipeItemMatcher implements ReturnItemStackAfterConsume{
+public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
     public static final Map<ResourceLocation,Codec<? extends RecipeItemMatcher>> ID_TO_CODEC = new HashMap<>();
     public static final Codec<RecipeItemMatcher> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
             RecipeItemMatcher::type,
@@ -25,8 +25,8 @@ public abstract class RecipeItemMatcher implements ReturnItemStackAfterConsume{
         ID_TO_CODEC.put(ItemAndDamageMatcher.TYPE,ItemAndDamageMatcher.CODEC);
         ID_TO_CODEC.put(ItemCountMatcher.TYPE,ItemCountMatcher.CODEC);
         ID_TO_CODEC.put(ItemMatcher.TYPE,ItemMatcher.CODEC);
-        ID_TO_CODEC.put(ItemMatcherAnd.TYPE, ItemMatcherAnd.CODEC);
-        ID_TO_CODEC.put(ItemMatcherOr.TYPE, ItemMatcherOr.CODEC);
+        ID_TO_CODEC.put(MatcherAnd.TYPE, MatcherAnd.CODEC);
+        ID_TO_CODEC.put(MatcherOr.TYPE, MatcherOr.CODEC);
         ID_TO_CODEC.put(StrictItemStackMatcher.TYPE,StrictItemStackMatcher.CODEC);
         ID_TO_CODEC.put(StrictItemStackNoCountMatcher.TYPE,StrictItemStackNoCountMatcher.CODEC);
         ID_TO_CODEC.put(TagItemMatcher.TYPE,TagItemMatcher.CODEC);
@@ -36,8 +36,8 @@ public abstract class RecipeItemMatcher implements ReturnItemStackAfterConsume{
 
     //fill as many as possible,except tool with different durability.
     @JEILikeOnly
-    public abstract @NotNull List<ItemStack> getAvailableItemStackSample();
-    public ItemStack getRemainingStack(ItemStack stack) {
+    public abstract @NotNull("empty -> not supported") List<ItemStack> opentc4$getAvailableItemStackSample();
+    default ItemStack getRemainingStack(ItemStack stack) {
         var remaining = stack.getItem().getCraftingRemainingItem();
         if (remaining == null) {
             return ItemStack.EMPTY;

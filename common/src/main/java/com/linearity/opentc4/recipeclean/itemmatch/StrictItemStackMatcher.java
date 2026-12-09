@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Objects;
 
-public class StrictItemStackMatcher extends RecipeItemMatcher {
+public class StrictItemStackMatcher implements RecipeItemMatcher {
     public static final Codec<StrictItemStackMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     ItemStack.CODEC.fieldOf("item_stack").forGetter(StrictItemStackMatcher::getStack)
@@ -32,7 +32,7 @@ public class StrictItemStackMatcher extends RecipeItemMatcher {
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return this.sample;
     }
 

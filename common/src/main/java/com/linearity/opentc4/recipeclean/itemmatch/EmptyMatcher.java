@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 //obviously,we need only one
-public class EmptyMatcher extends RecipeItemMatcher {
+public class EmptyMatcher implements RecipeItemMatcher {
     public static final EmptyMatcher EMPTY_MATCHER = new EmptyMatcher();
     public static final Codec<EmptyMatcher> CODEC = Codec.unit(EMPTY_MATCHER);
 
@@ -21,7 +21,7 @@ public class EmptyMatcher extends RecipeItemMatcher {
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return EMPTY_SINGLE;
     }
 

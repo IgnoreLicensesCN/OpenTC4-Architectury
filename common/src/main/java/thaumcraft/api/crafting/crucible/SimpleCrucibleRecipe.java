@@ -59,7 +59,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
 
     @Override
     public List<ItemStack> getRecipeOutputExample() {
-        return outputMatcher.getAvailableItemStackSample();
+        return outputMatcher.opentc4$getAvailableItemStackSample();
     }
 
     @Override
@@ -80,7 +80,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
     @Override
     public @NotNull List<List<ItemStack>> getAspectCalculationInputs() {
         if (inputsCache == null) {
-            inputsCache = List.of(catalyst.getAvailableItemStackSample());
+            inputsCache = List.of(catalyst.opentc4$getAvailableItemStackSample());
         }
         return inputsCache;
     }

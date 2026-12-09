@@ -349,7 +349,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     @JEILikeOnly
     public ItemStack[] getInputSample() {
         for (int i = 0; i < input.size(); i++) {
-            sampleArr[i] = pickByTime(input.get(i).getAvailableItemStackSample());
+            sampleArr[i] = pickByTime(input.get(i).opentc4$getAvailableItemStackSample());
         }
         return sampleArr;
     }

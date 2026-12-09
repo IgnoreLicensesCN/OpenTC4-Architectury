@@ -36,8 +36,8 @@ import java.util.function.Function;
 public class SimpleInfusionRecipe extends InfusionRecipe {
     public static final Codec<SimpleInfusionRecipe> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     InfusionRecipeResourceLocation.CODEC.fieldOf("id").forGetter(AbstractResourceLocationIdentifiedRecipe::getRecipeID),
+            RecipeItemMatcher.DISPATCH_CODEC.fieldOf("central_input_matcher").forGetter(SimpleInfusionRecipe::getCentralInput),
                     RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("components_matchers").forGetter(SimpleInfusionRecipe::getComponents),
-                    RecipeItemMatcher.DISPATCH_CODEC.fieldOf("central_input_matcher").forGetter(SimpleInfusionRecipe::getCentralInput),
                     ItemStack.CODEC.fieldOf("output").forGetter(SimpleInfusionRecipe::getOutput),
                     UnmodifiableAspectList.CODEC.fieldOf("essentia_required").forGetter(SimpleInfusionRecipe::getAspectsRequiring),
                     ResearchItem.CODEC.fieldOf("required_research").orElse(null).forGetter(SimpleInfusionRecipe::getResearch),
@@ -55,8 +55,8 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
 
     public SimpleInfusionRecipe(
             InfusionRecipeResourceLocation id,
-            List<RecipeItemMatcher> components,
             RecipeItemMatcher centralInput,
+            List<RecipeItemMatcher> components,
             ItemStack output,
             AspectList<Aspect> aspectsRequiring,
             @Nullable ResearchItem research,
@@ -73,11 +73,11 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         List<List<ItemStack>> inputsForAspectCalc = new ArrayList<>(components.size() + 1);
         List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation = new ArrayList<>(components.size() + 1);
         for (var component : components) {
-            var inSample = component.getAvailableItemStackSample();
+            var inSample = component.opentc4$getAvailableItemStackSample();
             inputsForAspectCalc.add(inSample);
             remainingForAspectCalculation.add(new SameValueList<>(inSample.size(), component::getRemainingStack));
         }
-        var centralSample = centralInput.getAvailableItemStackSample();
+        var centralSample = centralInput.opentc4$getAvailableItemStackSample();
         inputsForAspectCalc.add(centralSample);
         remainingForAspectCalculation.add(new SameValueList<>(centralSample.size(), centralInput::getRemainingStack));
         this.inputForAspectCalculation = inputsForAspectCalc;
@@ -87,7 +87,7 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
 
     @Override
     public List<ItemStack> getExampleRecipeInput() {
-        return centralInput.getAvailableItemStackSample();
+        return centralInput.opentc4$getAvailableItemStackSample();
     }
 
     public ItemStack getRecipeOutput(ItemStack input) {

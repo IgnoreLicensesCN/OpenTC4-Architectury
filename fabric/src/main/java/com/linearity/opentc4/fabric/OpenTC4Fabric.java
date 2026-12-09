@@ -12,9 +12,6 @@ public final class OpenTC4Fabric implements ModInitializer {
         OpenTC4.onInitialize();
         OpenTC4.onCommonSetup();
         ServerLifecycleEvents.SERVER_STARTING.register(server -> platformUniqueUtilsFabric.server = server);
-        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((minecraftServer, closeableResourceManager, b) -> {
-            OpenTC4.onDatapackReload();
-        });
         // This code runs as soon as Minecraft is in a mod-load-ready state.
         // However, some things (like resources) may still be uninitialized.
         // Proceed with mild caution.

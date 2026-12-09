@@ -16,19 +16,19 @@ import java.util.List;
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
 
 @UnstableApi//i dont suggest...how do you sample it?
-public class ItemMatcherAnd extends RecipeItemMatcher{
-    public static final Codec<ItemMatcherAnd> CODEC = RecordCodecBuilder.create(
+public class MatcherAnd implements RecipeItemMatcher{
+    public static final Codec<MatcherAnd> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("matchers").forGetter(a -> Arrays.asList(a.getMatchers()))
-            ).apply(i, ItemMatcherAnd::new)
+            ).apply(i, MatcherAnd::new)
     );
     @Getter
     private final RecipeItemMatcher[] matchers;
-    public ItemMatcherAnd(RecipeItemMatcher... matchers) {
+    public MatcherAnd(RecipeItemMatcher... matchers) {
         this.matchers = matchers;
     }
 
-    public ItemMatcherAnd(List<RecipeItemMatcher> recipeItemMatchers) {
+    public MatcherAnd(List<RecipeItemMatcher> recipeItemMatchers) {
         this.matchers = recipeItemMatchers.toArray(new RecipeItemMatcher[0]);
     }
 
@@ -43,8 +43,8 @@ public class ItemMatcherAnd extends RecipeItemMatcher{
     }
     @ApiStatus.Experimental
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
-        return pickByTime(matchers).getAvailableItemStackSample();
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
+        return pickByTime(matchers).opentc4$getAvailableItemStackSample();
     }
 
     @Override

@@ -38,6 +38,8 @@
     "DamageSourcesMixin",
     "EnchantmentCategoryWeaponMixin",
     "LevelMixin",
+    "MinecraftServerMixin",
+    "MinecraftServerMixinAfter",
     "MobSpawnSettingsBuilderMixin",
     "PlayerListMixin",
     "RecipeManagerMixin",

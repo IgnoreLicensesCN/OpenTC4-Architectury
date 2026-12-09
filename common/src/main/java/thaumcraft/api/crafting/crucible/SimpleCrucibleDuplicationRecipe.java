@@ -50,7 +50,7 @@ public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
 
     @Override
     public List<ItemStack> getRecipeOutputExample() {
-        return outputMatcher.getAvailableItemStackSample();
+        return outputMatcher.opentc4$getAvailableItemStackSample();
     }
 
     @Override

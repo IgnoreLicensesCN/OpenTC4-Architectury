@@ -1,6 +1,7 @@
 package com.linearity.opentc4;
 
 import com.linearity.opentc4.chatcomponent.ComponentRendering;
+import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -48,6 +49,7 @@ import thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
+import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
 
 public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
@@ -128,6 +130,7 @@ public final class OpenTC4 {
         ThaumcraftBlockAndItemColors.init();
         ThaumcraftRenderers.init();
         ComponentRendering.init();
+        registerRecipesClient();
     }
 
     public static void onCommonSetup(){
@@ -140,9 +143,6 @@ public final class OpenTC4 {
     public static void onDatapackReload(){
         //caches
         {
-            PacketRequestSyncItemAspectsC2S.resultToSync.clear();
-            ItemBasicAspectCalculator.onDatapackReload();
-            ItemBasicAspectGetter.onDatapackReload();
             HolderCache.onDatapackReload();
             IRepairableItem.onDatapackReload();
         }
@@ -153,8 +153,13 @@ public final class OpenTC4 {
         GolemHelper.onDatapackReload();
 
         ThaumcraftRecipes.onDatapackReload();
-        //TODO:Recipes init here
-
         InfernalFurnaceLavaBlock.InfernalFurnaceSmeltingBonusManager.onDatapackReload();
+
+    }
+
+    public static void afterOnDatapackReload() {
+        PacketRequestSyncItemAspectsC2S.resultToSync.clear();
+        ItemBasicAspectCalculator.onDatapackReload();
+        ItemBasicAspectGetter.onDatapackReload();
     }
 }

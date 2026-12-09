@@ -67,7 +67,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 			LivingEntity entityExecutingRecipe,
 			@Nullable ResearchItem research,
 			@Unmodifiable List<RecipeItemMatcher> componentMatchers,
-			RecipeItemMatcher centralMatcher
+			@Nullable RecipeItemMatcher centralMatcher
 	) {
 		//infusionEnchantment check XP here
 		if (research != null && !research.isLivingEntityCompletedResearch(entityExecutingRecipe)) {
@@ -78,7 +78,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 			return false;
 		}
 
-		if (!centralMatcher.matches(central)) {
+		if (centralMatcher != null && !centralMatcher.matches(central)) {
 			return false;
 		}
 
@@ -166,6 +166,6 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
         INFUSION_RECIPES_CODECS.put(SIMPLE_ENCHANTMENT_INFUSION_RECIPE, SimpleInfusionEnchantmentRecipe.CODEC);
     }
 	public static void onDatapackReload(){
-
+		InfusionRecipes.onDatapackReload();
 	}
 }

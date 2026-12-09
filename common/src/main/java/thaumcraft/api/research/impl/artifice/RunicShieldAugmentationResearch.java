@@ -15,9 +15,9 @@ import java.util.List;
 
 import static thaumcraft.api.research.ThaumcraftResearches.*;
 
-public final class AugmentationRunicShieldResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"augmentation_runic_shield");
-    public AugmentationRunicShieldResearch() {
+public final class RunicShieldAugmentationResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"runic_shield_augmentation");
+    public RunicShieldAugmentationResearch() {
         super(ID,1, List.of(RUNIC_ARMOR.id));
     }
 

@@ -34,6 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
+import static com.linearity.opentc4.SomeRecipeItemMatchers.*;
 import static thaumcraft.common.items.ThaumcraftItemInstances.ESSENTIA_PHIAL;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 import static thaumcraft.common.items.ThaumcraftItemsRegistry.CLUSTER_ITEMS;
@@ -47,11 +48,11 @@ public abstract class CrucibleRecipe
     public static void onDatapackReload() {
         CRUCIBLE_RECIPES.clear();
         FastCrucibleRecipeMatcher.onDatapackReload();
-        initCrucibleRecipes();
+        registerCrucibleRecipes();
     }
 
     public static final UnmodifiableAspectList<Aspect> ORE_PURIFICATION_COST = UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1);
-    public static void initCrucibleRecipes() {
+    public static void registerCrucibleRecipes() {
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_air"), ItemMatcher.of(ThaumcraftItemInstances.AIR_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.FIRE, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ORDER, 2, Aspects.ENTROPY, 2), null);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_fire"), ItemMatcher.of(ThaumcraftItemInstances.FIRE_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ORDER, 2, Aspects.ENTROPY, 2), null);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_water"), ItemMatcher.of(ThaumcraftItemInstances.WATER_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.FIRE, 2, Aspects.EARTH, 2, Aspects.ORDER, 2, Aspects.ENTROPY, 2), null);
@@ -59,19 +60,19 @@ public abstract class CrucibleRecipe
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_order"), ItemMatcher.of(ThaumcraftItemInstances.ORDER_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.FIRE, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ENTROPY, 2), null);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "shard_balance_from_entropy"), ItemMatcher.of(ThaumcraftItemInstances.ENTROPY_SHARD()), new ItemStack(ThaumcraftItemInstances.BALANCE_SHARD()), UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.FIRE, 2, Aspects.WATER, 2, Aspects.EARTH, 2, Aspects.ORDER, 2), null);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "alumentum"), TagItemMatcher.of(TagKey.create(Registries.ITEM, new ResourceLocation("c", "coal"))), new ItemStack(ThaumcraftItemInstances.ALUMENTUM()), UnmodifiableAspectList.of(Aspects.ENERGY, 3, Aspects.FIRE, 3, Aspects.ENTROPY, 3), ThaumcraftResearches.ALUMENTUM);
-        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "thaumium"), ItemMatcher.of(Items.IRON_INGOT), new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), UnmodifiableAspectList.of(Aspects.MAGIC, 4), ThaumcraftResearches.THAUMIUM);
+        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "thaumium"), IRON_INGOT_MATCHER, new ItemStack(ThaumcraftItemInstances.THAUMIUM_INGOT()), UnmodifiableAspectList.of(Aspects.MAGIC, 4), ThaumcraftResearches.THAUMIUM);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "void_metal"), ItemMatcher.of(ThaumcraftItemInstances.VOID_SEED()), new ItemStack(ThaumcraftItemInstances.VOID_INGOT()), UnmodifiableAspectList.of(Aspects.METAL, 8), ThaumcraftResearches.VOID_METAL);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "void_seed"), ItemMatcher.of(Items.WHEAT_SEEDS), new ItemStack(ThaumcraftItemInstances.VOID_SEED()), UnmodifiableAspectList.of(Aspects.DARKNESS, 8, Aspects.VOID, 8, Aspects.ELDRITCH, 2), ThaumcraftResearches.VOID_METAL);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "tallow"), ItemMatcher.of(Items.ROTTEN_FLESH), new ItemStack(ThaumcraftItemInstances.MAGIC_TALLOW()), UnmodifiableAspectList.of(Aspects.MAGIC, 2), ThaumcraftResearches.TALLOW);
-        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_gunpowder"), ItemMatcher.of(Items.GUNPOWDER), 2, UnmodifiableAspectList.of(Aspects.FIRE, 4, Aspects.ENTROPY, 4), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
+        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_gunpowder"), GUNPOWDER_MATCHER, 2, UnmodifiableAspectList.of(Aspects.FIRE, 4, Aspects.ENTROPY, 4), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
         new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_slime_ball"), ItemMatcher.of(Items.SLIME_BALL), 2, UnmodifiableAspectList.of(Aspects.WATER, 2, Aspects.LIFE, 2), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
         new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_clay_ball"), ItemMatcher.of(Items.CLAY_BALL), 2, UnmodifiableAspectList.of(Aspects.WATER, 1, Aspects.EARTH, 2), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
-        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_ink_sac"), TagItemMatcher.of(getDyeTags("black")), 2, UnmodifiableAspectList.of(Aspects.WATER, 2, Aspects.SENSES, 2), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
+        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_ink_sac"), BLACK_DYE_MATCHER, 2, UnmodifiableAspectList.of(Aspects.WATER, 2, Aspects.SENSES, 2), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
         new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_string"), ItemMatcher.of(Items.STRING), 2, UnmodifiableAspectList.of(Aspects.TRAP, 2, Aspects.CLOTH, 2), ThaumcraftResearches.ALCHEMICAL_MANUFACTURE);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "manufacture_cobblestone"), ItemMatcher.of(Items.COBBLESTONE), new ItemStack(Items.MOSSY_COBBLESTONE), UnmodifiableAspectList.of(Aspects.PLANT, 2, Aspects.MAGIC, 1), ThaumcraftResearches.ALCHEMICAL_MANUFACTURE);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "manufacture_snow"), ItemMatcher.of(Items.SNOW), new ItemStack(Items.ICE), UnmodifiableAspectList.of(Aspects.ORDER, 1, Aspects.COLD, 1), ThaumcraftResearches.ALCHEMICAL_MANUFACTURE);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "entropic_processing_stone_bricks"), ItemMatcher.of(Items.STONE_BRICKS), new ItemStack(Items.CRACKED_STONE_BRICKS, 1), UnmodifiableAspectList.of(Aspects.ENTROPY, 2), ThaumcraftResearches.ENTROPIC_PROCESSING);
-        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "entropic_processing_bone"), ItemMatcher.of(Items.BONE), new ItemStack(Items.BONE_MEAL, 4), UnmodifiableAspectList.of(Aspects.ENTROPY, 1), ThaumcraftResearches.ENTROPIC_PROCESSING);
+        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "entropic_processing_bone"), BONE_MATCHER, new ItemStack(Items.BONE_MEAL, 4), UnmodifiableAspectList.of(Aspects.ENTROPY, 1), ThaumcraftResearches.ENTROPIC_PROCESSING);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "ethereal_bloom"), ItemMatcher.of(ThaumcraftItemInstances.SHIMMER_LEAF()), new ItemStack(ThaumcraftItemInstances.ETHEREAL_BLOOM()), UnmodifiableAspectList.of(Aspects.MAGIC, 16, Aspects.PLANT, 16, Aspects.HEAL, 16, Aspects.TAINT, 8), ThaumcraftResearches.ETHEREAL_BLOOM);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "death_liquid"), ItemMatcher.of(Items.BUCKET), new ItemStack(ThaumcraftItemInstances.DEATH_FLUID_BUCKET()), UnmodifiableAspectList.of(Aspects.DEATH, 32, Aspects.POISON, 32, Aspects.ENTROPY, 32), ThaumcraftResearches.DEATH_LIQUID);
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "straw_golem"), ItemMatcher.of(Items.HAY_BLOCK), new ItemStack(ThaumcraftItemInstances.STRAW_GOLEM()), UnmodifiableAspectList.of(Aspects.MAN, 4, Aspects.MOTION, 4, Aspects.SOUL, 4), ThaumcraftResearches.STRAW_GOLEM);
@@ -96,8 +97,8 @@ public abstract class CrucibleRecipe
         new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "tainted_bottle"), new StrictItemStackMatcher(taintedBottleStack), new ItemStack(ThaumcraftItemInstances.TAINT_BOTTLE()), UnmodifiableAspectList.of(Aspects.TAINT, 8, Aspects.MAGIC, 8), ThaumcraftResearches.SANITY_SOAP);
 
 
-        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "nitor"), ItemMatcher.of(Items.GLOWSTONE_DUST), new ItemStack(ThaumcraftItemInstances.NITOR()), UnmodifiableAspectList.of(Aspects.ENERGY, 3, Aspects.FIRE, 3, Aspects.LIGHT, 3), ThaumcraftResearches.NITOR);
-        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_glowstone_dust"), ItemMatcher.of(Items.GLOWSTONE_DUST), 2, UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 1), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
+        new SimpleCrucibleRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "nitor"), GLOWSTONE_DUST_MATCHER, new ItemStack(ThaumcraftItemInstances.NITOR()), UnmodifiableAspectList.of(Aspects.ENERGY, 3, Aspects.FIRE, 3, Aspects.LIGHT, 3), ThaumcraftResearches.NITOR);
+        new SimpleCrucibleDuplicationRecipe(CrucibleRecipeResourceLocation.of(OpenTC4.MOD_ID, "duplicate_glowstone_dust"), GLOWSTONE_DUST_MATCHER, 2, UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 1), ThaumcraftResearches.ALCHEMICAL_DUPLICATION);
 
         generatePureOreRecipe("iron",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_IRON);
         generatePureOreRecipe("gold",ORE_PURIFICATION_COST,ThaumcraftResearches.PURE_GOLD);

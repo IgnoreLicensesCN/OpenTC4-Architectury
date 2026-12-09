@@ -107,7 +107,7 @@ public class ThaumcraftResearches {
     public static @NotNull KineticRunicShieldResearch KINETIC_RUNIC_SHIELD = new KineticRunicShieldResearch();
     public static @NotNull EmergencyRunicShieldResearch EMERGENCY_RUNIC_SHIELD = new EmergencyRunicShieldResearch();
 //    public static @NotNull BANNERSResearch BANNERS = new BANNERSResearch();
-    public static @NotNull AugmentationRunicShieldResearch AUGMENTATION_RUNIC_SHIELD = new AugmentationRunicShieldResearch();
+    public static @NotNull RunicShieldAugmentationResearch RUNIC_SHIELD_AUGMENTATION = new RunicShieldAugmentationResearch();
     public static @NotNull TravellerBootsResearch TRAVELLER_BOOTS = new TravellerBootsResearch();
     public static @NotNull HoverHarnessResearch HOVER_HARNESS = new HoverHarnessResearch();
     public static @NotNull HoverGirdleResearch HOVER_GIRDLE = new HoverGirdleResearch();

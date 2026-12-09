@@ -13,19 +13,19 @@ import java.util.List;
 
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
 
-public class ItemMatcherOr extends RecipeItemMatcher{
-    public static final Codec<ItemMatcherOr> CODEC = RecordCodecBuilder.create(
+public class MatcherOr implements RecipeItemMatcher{
+    public static final Codec<MatcherOr> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("matchers").forGetter(a -> Arrays.asList(a.getMatchers()))
-            ).apply(i, ItemMatcherOr::new)
+            ).apply(i, MatcherOr::new)
     );
     @Getter
     private final RecipeItemMatcher[] matchers;
-    public ItemMatcherOr(RecipeItemMatcher... matchers) {
+    public MatcherOr(RecipeItemMatcher... matchers) {
         this.matchers = matchers;
     }
 
-    public ItemMatcherOr(List<RecipeItemMatcher> recipeItemMatchers) {
+    public MatcherOr(List<RecipeItemMatcher> recipeItemMatchers) {
         this.matchers = recipeItemMatchers.toArray(new RecipeItemMatcher[0]);
     }
 
@@ -40,8 +40,8 @@ public class ItemMatcherOr extends RecipeItemMatcher{
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
-        return pickByTime(matchers).getAvailableItemStackSample();
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
+        return pickByTime(matchers).opentc4$getAvailableItemStackSample();
     }
 
     @Override

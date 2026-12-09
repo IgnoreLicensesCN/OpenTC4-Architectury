@@ -2,17 +2,22 @@ package thaumcraft.common.items.equipment.armor.thaumaturge;
 
 import com.linearity.opentc4.utils.collectionlike.obj2intcalc.CalcCacheableObject2IntMap;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.common.items.abstracts.IGoggles;
+import thaumcraft.common.items.abstracts.IItemStackRepairableItem;
 import thaumcraft.common.items.abstracts.IVisDiscountGearItem;
 import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;
@@ -27,6 +32,7 @@ import java.util.List;
 
 import static com.linearity.opentc4.Consts.ThaumiumFortressHelmetItemTagAccessors.GOGGLES;
 import static com.linearity.opentc4.Consts.ThaumiumFortressHelmetItemTagAccessors.MASK;
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.FORTRESS_HELMET_MASK_TAG;
 
 public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
         implements
@@ -35,7 +41,8 @@ public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
         IGoggles,
         IAttackOthersListenerArmor,
         IBeingAttackedListenerArmor,
-        IWarpingGear
+        IWarpingGear,
+        IItemStackRepairableItem
 {
     public ThaumiumFortressHelmetItem(ArmorMaterial armorMaterial, Type type, Properties properties) {
         super(armorMaterial, type, properties);
@@ -104,6 +111,21 @@ public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
     }
 
     @Override
+    public @NotNull ItemStack getRepairedResult(ItemStack helmetStack, ItemStack repairWith) {
+        helmetStack = helmetStack.copy();
+        var tag = helmetStack.getOrCreateTag();
+        var maskStack = MASK.readFromCompoundTag(tag);
+        if (!maskStack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        if (!repairWith.is(FORTRESS_HELMET_MASK_TAG)){
+            return ItemStack.EMPTY;
+        }
+        MASK.writeToCompoundTag(tag, repairWith);
+        return helmetStack;
+    }
+
+    @Override
     public boolean showAsWearingGogglesOfRevealing(ItemStack itemstack, LivingEntity player) {
         for (var stack:getArmorComponents(itemstack)) {
             if (stack.getItem() instanceof IGoggles gogglesItem) {
@@ -156,5 +178,23 @@ public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
             }
         }
         return totalWarps;
+    }
+
+    @Override
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+        //remove mask
+        if (player != null && player.isShiftKeyDown()){
+            var stackInHand = player.getItemInHand(interactionHand);
+            var tag = stackInHand.getTag();
+            if (tag != null) {
+                var mask = MASK.readFromCompoundTag(tag);
+                if (!mask.isEmpty()) {
+                    player.drop(mask, false);
+                    MASK.removeFromCompoundTag(tag);
+                    return InteractionResultHolder.sidedSuccess(stackInHand,level.isClientSide());
+                }
+            }
+        }
+        return super.use(level, player, interactionHand);
     }
 }

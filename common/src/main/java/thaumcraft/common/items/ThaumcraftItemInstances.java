@@ -951,13 +951,13 @@ public class ThaumcraftItemInstances {
     public static ProtectionRingItem PROTECTION_RING() {
         return SUPPLIER_PROTECTION_RING.get();
     }
-    public static RunicShieldRingItem RUNE_SHIELD_RING() {
+    public static RunicShieldRingItem RUNIC_SHIELD_RING() {
         return SUPPLIER_RUNIC_SHIELD_RING.get();
     }
-    public static ChargedRunicShieldRingItem CHARGED_RUNE_SHIELD_RING() {
+    public static ChargedRunicShieldRingItem CHARGED_RUNIC_SHIELD_RING() {
         return SUPPLIER_CHARGED_RUNIC_SHIELD_RING.get();
     }
-    public static RevitalizingRunicShieldRingItem REVITALIZING_RUNE_SHIELD_RING() {
+    public static RevitalizingRunicShieldRingItem REVITALIZING_RUNIC_SHIELD_RING() {
         return SUPPLIER_REVITALIZING_RUNIC_SHIELD_RING.get();
     }
     public static CommonLootBagItem COMMON_LOOT_BAG() {

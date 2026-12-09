@@ -16,7 +16,7 @@ import thaumcraft.common.lib.crafting.ArcaneWandRecipe;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 
 import static com.linearity.opentc4.SomeRecipeItemMatchers.*;
-import static com.linearity.opentc4.SomeRecipeItemMatchers.GREATWOOD_LOG;
+import static com.linearity.opentc4.SomeRecipeItemMatchers.GREATWOOD_LOG_MATCHER;
 import static com.linearity.opentc4.SomeRecipeItemMatchers.GREATWOOD_WAND_ROD;
 import static com.linearity.opentc4.recipeclean.itemmatch.EmptyMatcher.EMPTY_MATCHER;
 import static net.minecraft.tags.ItemTags.WOODEN_TRAPDOORS;
@@ -95,9 +95,9 @@ public class ShapedRecipes {
                         Aspects.ORDER, 10,
                         Aspects.ENTROPY, 10
                 ), new RecipeItemMatcher[][]{
-                {ItemMatcher.of(Items.LEATHER), GOLD_INGOT_MATCHER, ItemMatcher.of(Items.LEATHER)},
-                {ItemMatcher.of(Items.LEATHER), ItemMatcher.of(MUNDANE_BELT()), ItemMatcher.of(Items.LEATHER)},
-                {ItemMatcher.of(Items.LEATHER), ItemMatcher.of(Items.LEATHER), ItemMatcher.of(Items.LEATHER)}
+                {LEATHER_MATCHER, GOLD_INGOT_MATCHER, LEATHER_MATCHER},
+                {LEATHER_MATCHER, ItemMatcher.of(MUNDANE_BELT()), LEATHER_MATCHER},
+                {LEATHER_MATCHER, LEATHER_MATCHER, LEATHER_MATCHER}
         },
                 3, 3
         );
@@ -194,7 +194,7 @@ public class ShapedRecipes {
                         Aspects.FIRE, 5
                 ), new RecipeItemMatcher[][]{
                 {GLASS_MATCHER, GLASS_MATCHER, GLASS_MATCHER},
-                {GREATWOOD_PLANKS_MATCHER, ItemMatcher.of(ZOMBIE_BRAIN()), GREATWOOD_PLANKS_MATCHER},
+                {GREATWOOD_PLANKS_MATCHER, ZOMBIE_BRAIN_MATCHER, GREATWOOD_PLANKS_MATCHER},
                 {GLASS_MATCHER, GLASS_MATCHER, GLASS_MATCHER}
         },
                 3, 3
@@ -205,8 +205,8 @@ public class ShapedRecipes {
                 ThaumcraftResearches.GREATWOOD_WAND_ROD, new ItemStack(GREATWOOD_WAND_ROD()),
                 UnmodifiableCentiVisList.of(
                         Aspects.ENTROPY, 3), new RecipeItemMatcher[][]{
-                {EMPTY_MATCHER, GREATWOOD_LOG},
-                {GREATWOOD_LOG, EMPTY_MATCHER}
+                {EMPTY_MATCHER, GREATWOOD_LOG_MATCHER},
+                {GREATWOOD_LOG_MATCHER, EMPTY_MATCHER}
         },
                 2, 2
         );
@@ -221,8 +221,8 @@ public class ShapedRecipes {
                         Aspects.ENTROPY, 3,
                         Aspects.ORDER, 3
                 ), new RecipeItemMatcher[][]{
-                {ItemMatcher.of(Items.LEATHER), GOLD_INGOT_MATCHER, ItemMatcher.of(Items.LEATHER)},
-                {ItemMatcher.of(Items.LEATHER), EMPTY_MATCHER, ItemMatcher.of(Items.LEATHER)},
+                {LEATHER_MATCHER, GOLD_INGOT_MATCHER, LEATHER_MATCHER},
+                {LEATHER_MATCHER, EMPTY_MATCHER, LEATHER_MATCHER},
                 {ItemMatcher.of(ThaumcraftItemInstances.THAUMOMETER()), GOLD_INGOT_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.THAUMOMETER())}
         },
                 3, 3
@@ -591,9 +591,9 @@ public class ShapedRecipes {
                         Aspects.AIR, 16,
                         Aspects.ENTROPY, 32
                 ), new RecipeItemMatcher[][]{
-                {STRING_MATCHER, BONE_BOW_MATCHER, EMPTY_MATCHER},
-                {STRING_MATCHER, ENTROPY_SHARD_MATCHER, BONE_BOW_MATCHER},
-                {STRING_MATCHER, BONE_BOW_MATCHER, EMPTY_MATCHER}
+                {STRING_MATCHER, BONE_MATCHER, EMPTY_MATCHER},
+                {STRING_MATCHER, ENTROPY_SHARD_MATCHER, BONE_MATCHER},
+                {STRING_MATCHER, BONE_MATCHER, EMPTY_MATCHER}
         },
                 3, 3
         );
@@ -645,7 +645,7 @@ public class ShapedRecipes {
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
                 {IRON_INGOT_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM()), IRON_INGOT_MATCHER},
-                {ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM()), ItemMatcher.of(ZOMBIE_BRAIN()), ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM())},
+                {ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM()), ZOMBIE_BRAIN_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM())},
                 {IRON_INGOT_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.AMBER_GEM()), IRON_INGOT_MATCHER}
         },
                 3, 3
@@ -684,7 +684,7 @@ public class ShapedRecipes {
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
                 {WOOD_PLANK_MATCHER, WOOD_PLANK_MATCHER, EMPTY_MATCHER},
-                {ItemMatcher.of(Items.LEATHER), AIR_SHARD_MATCHER, IRON_INGOT_MATCHER},
+                {LEATHER_MATCHER, AIR_SHARD_MATCHER, IRON_INGOT_MATCHER},
                 {WOOD_PLANK_MATCHER, WOOD_PLANK_MATCHER, EMPTY_MATCHER}
         },
                 3, 3
@@ -709,7 +709,7 @@ public class ShapedRecipes {
                         Aspects.FIRE, 5,
                         Aspects.EARTH, 10
                 ), new RecipeItemMatcher[][]{
-                {EMPTY_MATCHER, ItemMatcher.of(ZOMBIE_BRAIN()), EMPTY_MATCHER},
+                {EMPTY_MATCHER, ZOMBIE_BRAIN_MATCHER, EMPTY_MATCHER},
                 {ItemMatcher.of(ThaumcraftItemInstances.THAUMIUM_INGOT()), GREATWOOD_PLANKS_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.THAUMIUM_INGOT())}
         },
                 3, 2
@@ -849,7 +849,7 @@ public class ShapedRecipes {
                         Aspects.FIRE, 5
                 ), new RecipeItemMatcher[][]{
                 {THAUMIUM_INGOT_MATCHER, GREATWOOD_PLANKS_MATCHER, THAUMIUM_INGOT_MATCHER},
-                {GREATWOOD_PLANKS_MATCHER, ItemMatcher.of(ZOMBIE_BRAIN()), GREATWOOD_PLANKS_MATCHER},
+                {GREATWOOD_PLANKS_MATCHER, ZOMBIE_BRAIN_MATCHER, GREATWOOD_PLANKS_MATCHER},
                 {THAUMIUM_INGOT_MATCHER, GREATWOOD_PLANKS_MATCHER, THAUMIUM_INGOT_MATCHER}
         },
                 3, 3
@@ -904,8 +904,8 @@ public class ShapedRecipes {
                         Aspects.ORDER, 10
                 ), new RecipeItemMatcher[][]{
                 {GOLD_INGOT_MATCHER, IRON_INGOT_MATCHER, GOLD_INGOT_MATCHER},
-                {GOLD_INGOT_MATCHER, ItemMatcher.of(ZOMBIE_BRAIN()), GOLD_INGOT_MATCHER},
-                {GREATWOOD_PLANKS_MATCHER, ItemMatcher.of(Items.REDSTONE), GREATWOOD_PLANKS_MATCHER}
+                {GOLD_INGOT_MATCHER, ZOMBIE_BRAIN_MATCHER, GOLD_INGOT_MATCHER},
+                {GREATWOOD_PLANKS_MATCHER, REDSTONE_MATCHER, GREATWOOD_PLANKS_MATCHER}
         },
                 3, 3
         );

@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 //i dont usually use this until issued?like "oh there's compatibility issue that i made an item bomb with nbt and it should blow up if ticking in inv for seconds!"
-public class ItemStrictsNoTagMatcher extends RecipeItemMatcher {
+public class ItemStrictsNoTagMatcher implements RecipeItemMatcher {
     public static final Codec<ItemStrictsNoTagMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(ItemStrictsNoTagMatcher::getItem)
@@ -37,7 +37,7 @@ public class ItemStrictsNoTagMatcher extends RecipeItemMatcher {
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return this.sample;
     }
 

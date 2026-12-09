@@ -28,27 +28,9 @@ public final class OpenTC4Forge {
 //        MinecraftForge.EVENT_BUS.register(ForgeCapabilityEvents.class);
         bus.addListener(OpenTC4Forge::onCommonSetup);
         bus.addListener(OpenTC4Forge::onSetupClient);
-        MinecraftForge.EVENT_BUS.addListener(OpenTC4Forge::onDataPackReload);
         // Run our common setup.
         OpenTC4.init(platformUniqueUtilsForge);
         OpenTC4.onInitialize();
-    }
-
-    @SubscribeEvent
-    public static void onDataPackReload(AddReloadListenerEvent event){
-        event.addListener(
-                (
-                        barrier,
-                        resourceManager,
-                        prepareProfiler,
-                        applyProfiler,
-                        prepareExecutor,
-                        applyExecutor
-                ) -> CompletableFuture.runAsync(
-                        OpenTC4::onDatapackReload, applyExecutor
-                )
-        );
-        ;
     }
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {

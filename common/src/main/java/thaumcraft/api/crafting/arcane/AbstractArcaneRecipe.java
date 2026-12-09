@@ -29,6 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
+import static com.linearity.opentc4.SomeRecipeItemMatchers.ESSENTIA_FILTER_MATCHER;
 import static com.linearity.opentc4.SomeRecipeItemMatchers.STONE_MATCHER;
 import static thaumcraft.common.items.ThaumcraftItemInstances.*;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.getDyeTags;
@@ -100,6 +101,9 @@ public abstract class AbstractArcaneRecipe
 
     public static void onDatapackReload(){
         ARCANE_RECIPES.clear();
+        registerArcaneRecipes();
+    }
+    public static void registerArcaneRecipes(){
         ShapedRecipes.registerShapedRecipes();
 
         new ShapelessArcaneRecipe(
@@ -121,7 +125,7 @@ public abstract class AbstractArcaneRecipe
                 ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_FILTER().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 16),
-                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(ESSENTIA_FILTER())}
+                new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ESSENTIA_FILTER_MATCHER}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_restrict"),

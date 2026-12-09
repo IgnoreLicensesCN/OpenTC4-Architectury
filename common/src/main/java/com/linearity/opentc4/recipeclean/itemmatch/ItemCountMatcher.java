@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class ItemCountMatcher extends RecipeItemMatcher {
+public class ItemCountMatcher implements RecipeItemMatcher {
     public static final Codec<ItemCountMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     Codec.INT.fieldOf("count").forGetter(ItemCountMatcher::getCount),
@@ -24,7 +24,7 @@ public class ItemCountMatcher extends RecipeItemMatcher {
     private final List<ItemStack> sample;
     private ItemCountMatcher(final int count, final RecipeItemMatcher innerMatcher) {
         this.count = count;
-        this.sample = innerMatcher.getAvailableItemStackSample().stream().map(i -> {
+        this.sample = innerMatcher.opentc4$getAvailableItemStackSample().stream().map(i -> {
             i = i.copy();
             i.setCount(count);
             return i;
@@ -38,7 +38,7 @@ public class ItemCountMatcher extends RecipeItemMatcher {
     }
 
     @Override
-    public @NotNull List<ItemStack> getAvailableItemStackSample() {
+    public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
         return this.sample;
     }
 
