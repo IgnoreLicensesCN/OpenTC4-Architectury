@@ -1,6 +1,7 @@
 package thaumcraft.api.listeners.aspects.item.basic;
 
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
+import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -20,7 +21,7 @@ public class ItemBasicAspectRegistration {
     static {
         REGISTERED_BASIC_ASPECTS_FOR_ITEMS.put(Items.AIR, UnmodifiableAspectList.EMPTY);
     }
-    private static final Map</*TagKey<Item>*/RecipeItemMatcher, UnmodifiableAspectList<Aspect>> REGISTERED_BASIC_ASPECTS_FOR_MATCHERS/*TAGS*/ = new HashMap<>();
+    private static final List<SimplePair</*TagKey<Item>*/RecipeItemMatcher, UnmodifiableAspectList<Aspect>>> REGISTERED_BASIC_ASPECTS_FOR_MATCHERS/*TAGS*/ = new ArrayList<>();
 
     private static final Map<Item, UnmodifiableAspectList<Aspect>> BASIC_ASPECTS_CALCULATED_WITH_ADDITIONAL_COMPLETELY_FROM_REGISTERED_CACHE = new HashMap<>();
     private static final Set<Item> ITEMS_WITH_REGISTERED_BASIC_ASPECT_INTERNAL = new HashSet<>(BuiltInRegistries.ITEM.keySet().size()) {
@@ -36,14 +37,16 @@ public class ItemBasicAspectRegistration {
                             REGISTERED_BASIC_ASPECTS_FOR_ITEMS.getOrDefault(item, UnmodifiableAspectList.EMPTY)
                     );
                     if (basic.get().isEmpty()) {
-                        for (var entry : REGISTERED_BASIC_ASPECTS_FOR_MATCHERS.entrySet()) {
-                            var matcher = entry.getKey();
-                            var basicForTag = entry.getValue();
+                        for (var entry : REGISTERED_BASIC_ASPECTS_FOR_MATCHERS) {
+                            var matcher = entry.a();
+                            var basicForTag = entry.b();
                             if (matcher.opentc4$matches(i.getDefaultInstance())) {
                                 if (basic.get().isEmpty()) {
                                     basic.set(basicForTag);
                                 } else if (!basicForTag.isEmpty()) {
-                                    if (basic.get().visSize() > basicForTag.visSize()) {
+                                    if (basic.get().visSize() > basicForTag.visSize()
+                                            || (basic.get().visSize() == basicForTag.visSize() && basicForTag.size() > basic.get().size())//so it may supports varies
+                                    ) {
                                         basic.set(basicForTag);
                                     }
                                 }
@@ -55,8 +58,11 @@ public class ItemBasicAspectRegistration {
         );
     }
 
-    public static void registerItemBasicAspects(Item item, @NotNull AspectList<Aspect> aspects) {
-        if (REGISTERED_BASIC_ASPECTS_FOR_ITEMS.containsKey(item)) {
+    public static void registerItemBasicAspects(Item item, @NotNull AspectList<Aspect> aspects){
+        registerItemBasicAspects(item,aspects,false);
+    }
+    public static void registerItemBasicAspects(Item item, @NotNull AspectList<Aspect> aspects,boolean doOverride) {
+        if (REGISTERED_BASIC_ASPECTS_FOR_ITEMS.containsKey(item) && !doOverride) {
             if (throwDuplicate || logDuplicate) {
                 var exception = new IllegalArgumentException("Item " + item + " is already registered");
                 if (throwDuplicate) {
@@ -81,20 +87,21 @@ public class ItemBasicAspectRegistration {
                                 @NotNull AspectList<Aspect> aspects,
                                 Collection<Item> itemsMeetsMatcher
     ) {
-        if (REGISTERED_BASIC_ASPECTS_FOR_MATCHERS.containsKey(matcher)) {
-            if (throwDuplicate || logDuplicate) {
-                var exception = new RuntimeException(String.format("Tag %s already registered", matcher));
-                if (throwDuplicate) {
-                    throw exception;
-                } else {
-                    LOGGER.error(exception);
-                }
-            }
-        }
-        REGISTERED_BASIC_ASPECTS_FOR_MATCHERS.put(matcher,
+//        if (REGISTERED_BASIC_ASPECTS_FOR_MATCHERS.containsKey(matcher)) {
+//            if (throwDuplicate || logDuplicate) {
+//                var exception = new RuntimeException(String.format("Tag %s already registered", matcher));
+//                if (throwDuplicate) {
+//                    throw exception;
+//                } else {
+//                    LOGGER.error(exception);
+//                }
+//            }
+//        }
+        REGISTERED_BASIC_ASPECTS_FOR_MATCHERS.add(new SimplePair<>(matcher,
                 aspects instanceof UnmodifiableAspectList<?> unmodifiableAspectList
-                ? (UnmodifiableAspectList<Aspect>)unmodifiableAspectList
-                : UnmodifiableAspectList.of(aspects));
+                        ? (UnmodifiableAspectList<Aspect>)unmodifiableAspectList
+                        : UnmodifiableAspectList.of(aspects)
+        ));
         itemsMeetsMatcher.forEach(
                 i -> {
                     BASIC_ASPECTS_CALCULATED_WITH_ADDITIONAL_COMPLETELY_FROM_REGISTERED_CACHE.remove(i);

@@ -61,6 +61,12 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c",oreName+"_ingots"))
             );
         }
+        public static Set<TagKey<Item>> getClusterTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("thaumcraft","clusters/"+oreName))
+            );
+        }
         public static Set<TagKey<Block>> getOreBlockTags(String oreName){
             return Set.of(
                     TagKey.create(

@@ -118,10 +118,10 @@ public class IAspectCalculableRecipeResolver extends AbstractRecipeResolver {
                 return iAspectCalculableRecipe.getAspectCalculationRemaining();
             }
 
-            @Override
-            public void addResolvedItem(Item item) {
-                context.addResolvedItem(item);
-            }
+//            @Override
+//            public void addResolvedItem(Item item) {
+//                context.addResolvedItem(item);
+//            }
 
             @Override
             public void addResolvedAspectForItem(Item item, UnmodifiableAspectList<Aspect> aspects) {

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:cinnabar_cluster",
+      "required": false
+    }
+  ]
+}

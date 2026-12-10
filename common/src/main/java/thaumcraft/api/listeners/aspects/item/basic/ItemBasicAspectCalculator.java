@@ -1,6 +1,8 @@
 package thaumcraft.api.listeners.aspects.item.basic;
 
+import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
+import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
@@ -9,19 +11,27 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.AbstractRecipe
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.RecipeCalculateStage;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.calcstage.RecipeResolveContext;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.calcstage.SimpleCalculateStageImpl;
+import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.AdditionalAspectDirectApplier;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.ITEMS_WITH_REGISTERED_BASIC_ASPECTS;
 import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.getCalculatedRegisteredBasicEssentia;
 
 public class ItemBasicAspectCalculator {
     private static final Map<Item, UnmodifiableAspectList<Aspect>> ITEM_BASIC_ASPECTS_CALCULATED = new HashMap<>();
+    private static final List<SimplePair<RecipeItemMatcher, UnmodifiableAspectList<Aspect>>> CALCULATED_ASPECT_ADDITIONS = new ArrayList<>();
+    public static final List<SimplePair<RecipeItemMatcher, UnmodifiableAspectList<Aspect>>> CALCULATED_ASPECT_ADDITIONS_VIEW = Collections.unmodifiableList(CALCULATED_ASPECT_ADDITIONS);
+    public static void registerCalculatedAspectAdditions(RecipeItemMatcher matcher,UnmodifiableAspectList<Aspect> aspects) {
+        CALCULATED_ASPECT_ADDITIONS.add(new SimplePair<>(matcher, aspects));
+    }
 
     private static final RecipeResolveContext.ResolvedAspectAdder adder = (item, aspects) -> {
+        for (var entry:CALCULATED_ASPECT_ADDITIONS_VIEW) {
+            if (entry.a().opentc4$matches(item.getDefaultInstance())){
+                aspects = aspects.addAllAsNew(entry.b());
+            }
+        }
         var current = ITEM_BASIC_ASPECTS_CALCULATED.getOrDefault(item,UnmodifiableAspectList.EMPTY);
         if (current.isEmpty()) {
             ITEM_BASIC_ASPECTS_CALCULATED.put(item,aspects);
@@ -44,6 +54,7 @@ public class ItemBasicAspectCalculator {
     public static final ListenerManager<AbstractRecipeResolver> VANILLA_CRAFTING_RESOLVER = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> VANILLA_SMITHING_RESOLVER = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> ALL_RESOLVERS = new ListenerManager<>();
+    public static final ListenerManager<AbstractRecipeResolver> TRY_DIRECTLY_APPLY_ADDITION = new ListenerManager<>();
     static {
         STONE_CUTTER_RESOLVERS.registerListener(RecipeAspectResolvers.VANILLA_STONE_CUTTER.resolver);
         VANILLA_SMITHING_RESOLVER.registerListener(RecipeAspectResolvers.VANILLA_SMITHING.resolver);
@@ -51,6 +62,7 @@ public class ItemBasicAspectCalculator {
         for (var vanillaResolver:RecipeAspectResolvers.values()) {
             ALL_RESOLVERS.registerListener(vanillaResolver.resolver);
         }
+        TRY_DIRECTLY_APPLY_ADDITION.registerListener(new AdditionalAspectDirectApplier());
     }
     public static final ListenerManager<RecipeCalculateStage> calculateStages = new ListenerManager<>();
 
@@ -66,13 +78,20 @@ public class ItemBasicAspectCalculator {
     public static final RecipeCalculateStage STAGE_ALL_RESOLVERS = new SimpleCalculateStageImpl(
             1000, ALL_RESOLVERS
     );
+    public static final RecipeCalculateStage STAGE_TRY_DIRECTLY_APPLY_ADDITION = new SimpleCalculateStageImpl(
+            1500, TRY_DIRECTLY_APPLY_ADDITION
+    );
+    public static final RecipeCalculateStage STAGE_ALL_RESOLVERS_AGAIN = new SimpleCalculateStageImpl(
+            2000, ALL_RESOLVERS
+    );
 
     static {
         calculateStages.registerListener(STAGE_STONE_CUTTER);
         calculateStages.registerListener(STAGE_VANILLA_SMITHING);
         calculateStages.registerListener(STAGE_VANILLA_CRAFTING);
-
         calculateStages.registerListener(STAGE_ALL_RESOLVERS);
+        calculateStages.registerListener(STAGE_TRY_DIRECTLY_APPLY_ADDITION);
+        calculateStages.registerListener(STAGE_ALL_RESOLVERS_AGAIN);
     }
 
 

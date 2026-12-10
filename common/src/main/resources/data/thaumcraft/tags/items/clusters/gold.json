@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:gold_cluster",
+      "required": false
+    }
+  ]
+}

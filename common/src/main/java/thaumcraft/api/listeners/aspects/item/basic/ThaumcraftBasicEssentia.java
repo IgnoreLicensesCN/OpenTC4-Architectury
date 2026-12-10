@@ -1,5 +1,6 @@
 package thaumcraft.api.listeners.aspects.item.basic;
 
+import com.linearity.opentc4.recipeclean.itemmatch.ItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.ItemSetMatcher;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,9 +18,11 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 
 import java.util.*;
-import java.util.stream.Stream;
 
+import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectCalculator.registerCalculatedAspectAdditions;
 import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.registerBasicAspectsForSomeItems;
+import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.registerItemBasicAspects;
+import static thaumcraft.common.items.ThaumcraftItemInstances.*;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 
 public class ThaumcraftBasicEssentia {
@@ -27,6 +30,8 @@ public class ThaumcraftBasicEssentia {
         registerBasicEssentiaForItem();
     }
 
+    //note that i didnt read TC5 and TC6 source so i may forget some aspects?just filled some as my wish
+    //TODO:[maybe wont finished]fill aspects for new vanilla items
     private static void registerBasicEssentiaForItem(){
         registerEssentiaForBlockTags(
                 UnmodifiableAspectList.of(Aspects.EARTH,2),
@@ -90,7 +95,196 @@ public class ThaumcraftBasicEssentia {
         registerEssentiaForGems();
         registerEssentiaForNuggets();
         registerEssentiaForDusts();
+        registerEssentiaForIngots();
+        registerEssentiaForClusters();
+        registerEssentiaForPlants();
 
+        registerItemBasicAspects(Items.GLOWSTONE,
+                UnmodifiableAspectList.of(Aspects.SENSES,3,Aspects.LIGHT,10)
+        );
+        registerItemBasicAspects(QUICKSILVER_DROP(), UnmodifiableAspectList.of(Aspects.METAL,1));
+        registerItemBasicAspects(Items.BEDROCK, UnmodifiableAspectList.of(Aspects.VOID, 16, Aspects.ENTROPY, 16,Aspects.EARTH, 16,Aspects.DARKNESS, 16));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2),
+                List.of(BlockTags.DIRT),
+                List.of(ItemTags.DIRT),
+                List.of(Items.DIRT,Items.DIRT_PATH)
+        );
+        registerItemBasicAspects(Items.GRASS_BLOCK, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.PLANT,1));
+        registerItemBasicAspects(Items.PODZOL, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.PLANT,1));
+        registerItemBasicAspects(Items.MYCELIUM, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.PLANT,1));
+        registerItemBasicAspects(Items.FARMLAND, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.HARVEST,2));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.ENTROPY,1),
+                List.of(BlockTags.SAND),
+                List.of(ItemTags.SAND)
+        );
+        registerItemBasicAspects(Items.CLAY_BALL, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.WATER,1));
+        registerItemBasicAspects(Items.CLAY, UnmodifiableAspectList.of(Aspects.EARTH,3,Aspects.WATER,3));
+        registerItemBasicAspects(Items.END_STONE, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.DARKNESS,1));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2),
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("c","gravels"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("c","gravels"))),
+                List.of(Items.GRAVEL,Items.SUSPICIOUS_GRAVEL)
+        );
+        registerItemBasicAspects(Items.TERRACOTTA, UnmodifiableAspectList.of(Aspects.EARTH,3,Aspects.FIRE,1));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,3,Aspects.FIRE,1,Aspects.SENSES,1),
+                List.of(BlockTags.TERRACOTTA),
+                List.of(ItemTags.TERRACOTTA)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.FIRE,2,Aspects.SENSES,1),
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("minecraft","glazed_terracotta"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","glazed_terracotta")))
+        );
+        registerItemBasicAspects(Items.SOUL_SAND, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.SOUL,1,Aspects.TRAP,1));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.SOUL,1),
+                List.of(BlockTags.SOUL_SPEED_BLOCKS,BlockTags.WITHER_SUMMON_BASE_BLOCKS,BlockTags.SOUL_FIRE_BASE_BLOCKS),
+                List.of(ItemTags.SOUL_FIRE_BASE_BLOCKS)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.FIRE,1),
+                List.of(BlockTags.BASE_STONE_NETHER,BlockTags.INFINIBURN_OVERWORLD),
+                List.of()
+        );
+        registerItemBasicAspects(Items.NETHER_BRICKS, UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.FIRE,1));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.CRYSTAL,1),
+                List.of(),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("c","glass_blocks")))
+        );
+        registerItemBasicAspects(Items.MOSSY_COBBLESTONE, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.PLANT,1,Aspects.MAGIC,1));
+        registerItemBasicAspects(Items.ANCIENT_DEBRIS, UnmodifiableAspectList.of(Aspects.FIRE,4,Aspects.METAL,4,Aspects.EARTH,2));/*we need forbidden magic?*/
+
+        registerItemBasicAspects(Items.OBSIDIAN, UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.FIRE,2,Aspects.DARKNESS,1));
+        registerItemBasicAspects(Items.CRYING_OBSIDIAN, UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.FIRE,2,Aspects.DARKNESS,1,Aspects.MAGIC,1));
+
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.BEAST,1,Aspects.TRAP,1),
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("minecraft","infested_stones"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","infested_stones")))
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2),
+                List.of(BlockTags.STONE_BRICKS),
+                List.of(ItemTags.STONE_BRICKS)
+        );
+        registerItemBasicAspects(Items.MOSSY_STONE_BRICKS, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.PLANT,1));
+        registerItemBasicAspects(Items.CRACKED_STONE_BRICKS, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.ENTROPY,1));
+        registerItemBasicAspects(Items.CHISELED_STONE_BRICKS, UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.ORDER,1));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,3),
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("minecraft","sandstones"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","sandstones")))
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.MAGIC,1),/*but wait we have stone cutter now...almost free magic essentia?*/
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("minecraft","chiseled_sandstones"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","chiseled_sandstones")))
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,2,Aspects.ORDER,1),
+                List.of(TagKey.create(Registries.BLOCK,new ResourceLocation("minecraft","cut_sandstones"))),
+                List.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","cut_sandstones")))
+        );
+        for (var i:BuiltInRegistries.ITEM){
+            var foodProp = i.getFoodProperties();
+            if (foodProp != null && foodProp.getNutrition() > 0){
+                registerCalculatedAspectAdditions(ItemMatcher.of(i),UnmodifiableAspectList.of(Aspects.HUNGER,foodProp.getNutrition()));
+            }
+        }
+        registerItemBasicAspects(Items.NAME_TAG, UnmodifiableAspectList.of(Aspects.MIND,2,Aspects.BEAST,2));
+
+    }
+
+    private static void registerEssentiaForClusters(){
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 5,Aspects.EARTH, 1,Aspects.EXCHANGE, 2),
+                List.of(),
+                getClusterTags("copper")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 5,Aspects.EARTH, 1,Aspects.CRYSTAL, 2),
+                List.of(),
+                getClusterTags("tin")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 5,Aspects.EARTH, 1,Aspects.GREED, 2),
+                List.of(),
+                getClusterTags("silver")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 3/*1+2*/,Aspects.METAL, 5,Aspects.EARTH, 1),
+                List.of(),
+                getClusterTags("lead")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 4,Aspects.EARTH, 1,Aspects.EXCHANGE, 4,Aspects.POISON, 2),
+                List.of(),
+                getClusterTags("cinnabar")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 4,Aspects.EARTH, 1,Aspects.GREED, 2/*even less than silver...*/),
+                List.of(),
+                getClusterTags("gold")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ORDER, 1,Aspects.METAL, 6,Aspects.EARTH, 1),
+                List.of(),
+                getClusterTags("iron")
+        );
+
+    }
+    private static void registerEssentiaForIngots(){
+
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,4),
+                List.of(),
+                getIngotTags("iron"),
+                List.of(Items.IRON_INGOT)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,3,Aspects.GREED,2),
+                List.of(),
+                getIngotTags("gold"),
+                List.of(Items.GOLD_INGOT)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,3,Aspects.EXCHANGE,1),
+                List.of(),
+                getIngotTags("copper"),
+                List.of(Items.COPPER_INGOT)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,3,Aspects.CRYSTAL,1),
+                List.of(),
+                getIngotTags("tin")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,3,Aspects.GREED,1),
+                List.of(),
+                getIngotTags("silver")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,3,Aspects.ORDER,1),
+                List.of(),
+                getIngotTags("lead")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.FIRE,1),
+                List.of(),
+                getIngotTags("brick"),
+                List.of(Items.BRICK)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.FIRE,1),
+                List.of(),
+                getIngotTags("nether_brick"),
+                List.of(Items.NETHER_BRICK)
+        );
     }
     private static void registerEssentiaForDusts(){
         registerEssentiaForBlockAndItemTags(
@@ -136,7 +330,6 @@ public class ThaumcraftBasicEssentia {
                 getDustTags("lead")
         );
     }
-
     private static void registerEssentiaForNuggets() {
         registerEssentiaForBlockAndItemTags(
                 UnmodifiableAspectList.of(Aspects.METAL,1),
@@ -150,8 +343,40 @@ public class ThaumcraftBasicEssentia {
                 getNuggetTags("iron"),
                 List.of(Items.IRON_NUGGET)
         );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("copper"),
+                List.of(COPPER_NUGGET())
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("tin")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("silver")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("lead")
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("thaumium"),
+                List.of(THAUMIUM_NUGGET())
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.METAL,1),
+                List.of(),
+                getNuggetTags("void"),
+                List.of(VOID_NUGGET())
+        );
     }
-
     private static void registerEssentiaForGems() {
         registerEssentiaForBlockAndItemTags(
                 UnmodifiableAspectList.of(Aspects.GREED,4,Aspects.CRYSTAL,4),
@@ -180,9 +405,22 @@ public class ThaumcraftBasicEssentia {
                 ),
                 List.of(Items.QUARTZ)
         );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.ENERGY,2,Aspects.FIRE,2),
+                List.of(),
+                combineCollections(
+                        getGemTags("coal"),
+                        List.of(TagKey.create(Registries.ITEM,new ResourceLocation("c","coal")),ItemTags.COALS)
+                ),
+                List.of(Items.COAL)
+        );
     }
-
     private static void registerEssentiaForOres() {
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.ENERGY,2,Aspects.FIRE,1),
+                combineCollections(getOreBlockTags("coal"), List.of(BlockTags.COAL_ORES)),
+                combineCollections(getOreTags("coal"), List.of(ItemTags.COAL_ORES))
+        );
         registerEssentiaForBlockAndItemTags(
                 UnmodifiableAspectList.of(Aspects.EARTH,1,Aspects.SENSES,3),
                 combineCollections(getOreBlockTags("lapis"), List.of(BlockTags.LAPIS_ORES)),
@@ -240,6 +478,53 @@ public class ThaumcraftBasicEssentia {
                 combineCollections(getOreTags("lead"))
         );
     }
+    private static void registerEssentiaForPlants(){
+        registerItemBasicAspects(Items.TALL_GRASS, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.AIR,1));
+        registerItemBasicAspects(Items.WHEAT_SEEDS, UnmodifiableAspectList.of(Aspects.PLANT,1));
+        registerItemBasicAspects(Items.MELON_SEEDS, UnmodifiableAspectList.of(Aspects.PLANT,1));
+        registerItemBasicAspects(Items.PUMPKIN_SEEDS, UnmodifiableAspectList.of(Aspects.PLANT,1));
+        registerItemBasicAspects(Items.BEETROOT_SEEDS, UnmodifiableAspectList.of(Aspects.PLANT,1));
+        registerItemBasicAspects(Items.CACTUS, UnmodifiableAspectList.of(Aspects.PLANT,3,Aspects.WATER,1,Aspects.ENTROPY,1));
+        registerItemBasicAspects(Items.NETHER_WART, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.MAGIC,1));
+        registerItemBasicAspects(Items.MELON, UnmodifiableAspectList.of(Aspects.HUNGER,1));
+        registerItemBasicAspects(Items.TORCHFLOWER_SEEDS, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.ELDRITCH,1));
+        registerItemBasicAspects(Items.TORCHFLOWER, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.ELDRITCH,1,Aspects.CROP,2));
+        registerItemBasicAspects(Items.PITCHER_POD, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.ELDRITCH,1));
+        registerItemBasicAspects(Items.PITCHER_PLANT, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.ELDRITCH,1,Aspects.CROP,2));
+        registerItemBasicAspects(Items.VINE, UnmodifiableAspectList.of(Aspects.PLANT,1));
+        registerItemBasicAspects(Items.DEAD_BUSH, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.ENTROPY,1));
+        registerItemBasicAspects(Items.LILY_PAD, UnmodifiableAspectList.of(Aspects.PLANT,2,Aspects.WATER,1));
+        registerItemBasicAspects(Items.SEAGRASS, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.WATER,1));
+        registerItemBasicAspects(Items.KELP, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.WATER,1));
+        registerItemBasicAspects(Items.DRIED_KELP, UnmodifiableAspectList.of(Aspects.HUNGER,1,Aspects.PLANT,1));
+        registerItemBasicAspects(Items.SEA_PICKLE, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.WATER,1,Aspects.LIFE,1));
+        registerItemBasicAspects(Items.SUGAR_CANE, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.WATER,1,Aspects.AIR,1));
+        registerItemBasicAspects(Items.BROWN_MUSHROOM, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.DARKNESS,1,Aspects.EARTH,1));
+        registerItemBasicAspects(Items.RED_MUSHROOM, UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.DARKNESS,1,Aspects.FIRE,1));
+        registerItemBasicAspects(Items.BROWN_MUSHROOM_BLOCK, UnmodifiableAspectList.of(Aspects.PLANT,2,Aspects.DARKNESS,1,Aspects.EARTH,1));
+        registerItemBasicAspects(Items.RED_MUSHROOM_BLOCK, UnmodifiableAspectList.of(Aspects.PLANT,2,Aspects.DARKNESS,1,Aspects.FIRE,1));
+        registerItemBasicAspects(Items.MUSHROOM_STEM, UnmodifiableAspectList.of(Aspects.PLANT,2,Aspects.DARKNESS,1));
+        registerItemBasicAspects(Items.MUSHROOM_STEW, UnmodifiableAspectList.of(Aspects.PLANT,2,Aspects.DARKNESS,1));
+        registerItemBasicAspects(Items.WHEAT, UnmodifiableAspectList.of(Aspects.CROP,2,Aspects.HUNGER,1));
+        registerItemBasicAspects(Items.APPLE, UnmodifiableAspectList.of(Aspects.CROP,2,Aspects.HUNGER,1));
+        registerItemBasicAspects(Items.CARROT, UnmodifiableAspectList.of(Aspects.CROP,1,Aspects.HUNGER,1,Aspects.SENSES,1));/*well it may good for your eyes...night vision?*/
+        registerItemBasicAspects(Items.POTATO, UnmodifiableAspectList.of(Aspects.CROP,1,Aspects.HUNGER,1,Aspects.EARTH,1));
+        registerItemBasicAspects(Items.BAKED_POTATO, UnmodifiableAspectList.of(Aspects.CROP,1,Aspects.HUNGER,2));
+        registerItemBasicAspects(Items.POISONOUS_POTATO, UnmodifiableAspectList.of(Aspects.CROP,1,Aspects.POISON,2));
+        registerItemBasicAspects(Items.PUMPKIN, UnmodifiableAspectList.of(Aspects.CROP,2));
+        registerItemBasicAspects(Items.CARVED_PUMPKIN, UnmodifiableAspectList.of(Aspects.CROP,2));
+        registerItemBasicAspects(Items.MELON, UnmodifiableAspectList.of(Aspects.CROP,2,Aspects.HUNGER,4));
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.LIFE,1,Aspects.SENSES,1),
+                List.of(BlockTags.TALL_FLOWERS,BlockTags.SMALL_FLOWERS,BlockTags.FLOWERS),
+                List.of(ItemTags.TALL_FLOWERS,ItemTags.SMALL_FLOWERS,ItemTags.FLOWERS)
+        );
+        registerEssentiaForBlockAndItemTags(
+                UnmodifiableAspectList.of(Aspects.PLANT,1,Aspects.LIFE,1,Aspects.SENSES,1),
+                List.of(BlockTags.TALL_FLOWERS,BlockTags.SMALL_FLOWERS,BlockTags.FLOWERS),
+                List.of(ItemTags.TALL_FLOWERS,ItemTags.SMALL_FLOWERS,ItemTags.FLOWERS)
+        );
+    }
     
     @SafeVarargs
     private static <T> Collection<T> combineCollections(Collection<T>... collections){
@@ -247,7 +532,7 @@ public class ThaumcraftBasicEssentia {
         for (var c: collections){
             totalLength += c.size();
         }
-        Collection<T> result = new ArrayList<>(totalLength);
+        Collection<T> result = new HashSet<>(totalLength);
         for (var c: collections){
             result.addAll(c);
         }

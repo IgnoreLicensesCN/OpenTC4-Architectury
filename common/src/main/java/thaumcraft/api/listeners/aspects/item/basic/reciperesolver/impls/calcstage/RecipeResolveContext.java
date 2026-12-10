@@ -27,9 +27,9 @@ public class RecipeResolveContext {
         this.itemsNewlyResolvedView = Collections.unmodifiableSet(this.itemsNewlyResolved);
     }
 
-    public void addResolvedItem(Item item) {
-        itemsNewlyResolved.add(item);
-    }
+//    public void addResolvedItem(Item item) {
+//        itemsNewlyResolved.add(item);
+//    }
 
     boolean prepareForNextRun(){
         if (itemsNewlyResolved.isEmpty()) {
@@ -49,9 +49,9 @@ public class RecipeResolveContext {
     public void addResolvedAspectForItem(Item item, UnmodifiableAspectList<Aspect> aspects){
         var current = adderCache.getOrDefault(item,UnmodifiableAspectList.EMPTY);
         if (current.isEmpty()) {
+            itemsNewlyResolved.add(item);
             adderCache.put(item,aspects);
-        }
-        else if (!aspects.isEmpty()) {
+        } else if (!aspects.isEmpty()) {
             if (current.visSize() > aspects.visSize()) {
                 adderCache.put(item,aspects);
             }

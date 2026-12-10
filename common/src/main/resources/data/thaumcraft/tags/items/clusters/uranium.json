@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:uranium_cluster",
+      "required": false
+    }
+  ]
+}

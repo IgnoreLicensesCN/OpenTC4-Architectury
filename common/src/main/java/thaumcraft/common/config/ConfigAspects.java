@@ -206,7 +206,8 @@ public class ConfigAspects {
 //      ThaumcraftApi.registerObjectTag("dustIron",
 //              (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
 //              .addAll(Aspects.ENTROPY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.iron_ingot), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 4));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.iron_ingot),
+//              (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 4));
 //      ThaumcraftApi.registerObjectTag(
 //              "oreGold",
 //              (new LinkedHashAspectList<>())
@@ -217,19 +218,19 @@ public class ConfigAspects {
 //      ThaumcraftApi.registerObjectTag("dustGold",
 //              (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
 //              Aspects.GREED, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.gold_ingot), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(
-              Aspects.GREED, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.coal_ore), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.ENERGY, 2).addAll(Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.coal, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.ENERGY, 2).addAll(
-              Aspects.FIRE, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.gold_ingot), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(
+//              Aspects.GREED, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.coal_ore), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.ENERGY, 2).addAll(Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.coal, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.ENERGY, 2).addAll(
+//              Aspects.FIRE, 2));
 //      ThaumcraftApi.registerObjectTag("dustRedstone", (new LinkedHashAspectList<>())
 //              .addAll(Aspects.ENERGY, 2).addAll(Aspects.MECHANISM, 1));
 //      ThaumcraftApi.registerObjectTag("dustGlowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1).addAll(Aspects.LIGHT, 2));
-      ThaumcraftApi.registerObjectTag("glowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.LIGHT, 10));
+//      ThaumcraftApi.registerObjectTag("glowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.LIGHT, 10));
 //      if (Config.foundCopperIngot) {
-         ThaumcraftApi.registerObjectTag("nuggetCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-         ThaumcraftApi.registerObjectTag("ingotCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.EXCHANGE, 1));
+//         ThaumcraftApi.registerObjectTag("nuggetCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//         ThaumcraftApi.registerObjectTag("ingotCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.EXCHANGE, 1));
 //         ThaumcraftApi.registerObjectTag("dustCopper",
 //                 (new LinkedHashAspectList<>())
 //                         .addAll(Aspects.METAL, 2)
@@ -240,13 +241,13 @@ public class ConfigAspects {
 //                 (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2)
 //                         .addAll(Aspects.EARTH, 1).addAll(
 //                 Aspects.EXCHANGE, 1));
-         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 17), (new LinkedHashAspectList<>()).addAll(
-                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.EXCHANGE, 2));
+//         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 17), (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.EXCHANGE, 2));
 //      }
 
 //      if (Config.foundTinIngot) {
-         ThaumcraftApi.registerObjectTag("nuggetTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-         ThaumcraftApi.registerObjectTag("ingotTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.CRYSTAL, 1));
+//         ThaumcraftApi.registerObjectTag("nuggetTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//         ThaumcraftApi.registerObjectTag("ingotTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.CRYSTAL, 1));
 //         ThaumcraftApi.registerObjectTag("dustTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2)
 //                 .addAll(Aspects.ENTROPY, 1).addAll(
 //                 Aspects.CRYSTAL, 1));
@@ -254,13 +255,13 @@ public class ConfigAspects {
 //                 .addAll(Aspects.METAL, 3)
 //                 .addAll(Aspects.ENTROPY, 1).addAll(
 //                 Aspects.CRYSTAL, 1));
-         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 18), (new LinkedHashAspectList<>()).addAll(
-                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.CRYSTAL, 2));
+//         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 18), (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.CRYSTAL, 2));
 //      }
 
 //      if (Config.foundSilverIngot) {
-         ThaumcraftApi.registerObjectTag("nuggetSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-         ThaumcraftApi.registerObjectTag("ingotSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.GREED, 1));
+//         ThaumcraftApi.registerObjectTag("nuggetSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//         ThaumcraftApi.registerObjectTag("ingotSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.GREED, 1));
 //         ThaumcraftApi.registerObjectTag("dustSilver",
 //                 (new LinkedHashAspectList<>())
 //                         .addAll(Aspects.METAL, 2)
@@ -270,13 +271,13 @@ public class ConfigAspects {
 //         ThaumcraftApi.registerObjectTag("oreSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
 //                 .addAll(Aspects.ENTROPY, 1).addAll(
 //                 Aspects.GREED, 1));
-         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 19), (new LinkedHashAspectList<>()).addAll(
-                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 2));
+//         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 19), (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 2));
 //      }
 
 //      if (Config.foundLeadIngot) {
-         ThaumcraftApi.registerObjectTag("nuggetLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-         ThaumcraftApi.registerObjectTag("ingotLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ORDER, 1));
+//         ThaumcraftApi.registerObjectTag("nuggetLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//         ThaumcraftApi.registerObjectTag("ingotLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ORDER, 1));
 //         ThaumcraftApi.registerObjectTag("dustLead", (new LinkedHashAspectList<>())
 //                 .addAll(Aspects.METAL, 2)
 //                 .addAll(Aspects.ENTROPY, 1).addAll(
@@ -284,117 +285,124 @@ public class ConfigAspects {
 //         ThaumcraftApi.registerObjectTag("oreLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
 //                 .addAll(Aspects.ENTROPY, 1).addAll(
 //                 Aspects.ORDER, 1));
-         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 20), (new LinkedHashAspectList<>()).addAll(
-                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.ORDER, 2));
+//         ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 20), (new LinkedHashAspectList<>()).addAll(
+//                 Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.ORDER, 2));
 //      }
 
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.bedrock), (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 16).addAll(
-              Aspects.ENTROPY, 16).addAll(Aspects.EARTH, 16).addAll(Aspects.DARKNESS, 16));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.dirt, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.dirt, 1, 2), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.farmland, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.HARVEST, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sand, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.ENTROPY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.grass), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.clay_ball, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 1).addAll(
-              Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.end_stone), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.DARKNESS, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.gravel), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.mycelium), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 3).addAll(
-              Aspects.WATER, 3));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.hardened_clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 4).addAll(
-              Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stained_hardened_clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, 3).addAll(Aspects.FIRE, 1).addAll(Aspects.SENSES, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.brick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.netherbrick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.soul_sand, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.TRAP, 1).addAll(
-              Aspects.SOUL, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.netherrack, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.EARTH, 1).addAll(Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.nether_brick), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
-              Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.glass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stained_glass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.mossy_cobblestone, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, 1).addAll(Aspects.PLANT, 1).addAll(Aspects.MAGIC, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.obsidian, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
-              Aspects.FIRE, 2).addAll(Aspects.DARKNESS, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.monster_egg, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
-              Aspects.BEAST, 1).addAll(Aspects.TRAP, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 1), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
-              Aspects.EARTH, 1).addAll(Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 2), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
-              Aspects.EARTH, 1).addAll(Aspects.ENTROPY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 3), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
-              Aspects.EARTH, 1).addAll(Aspects.ORDER, 1));
-      ThaumcraftApi.registerComplexObjectTag(new ItemStack(Blocks.sandstone, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.EARTH, 1).reduceAndRemoveIfNotPositive(Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sandstone, 1, 1), (new AspectList(new ItemStack(Blocks.sandstone))).reduceAndRemoveIfNotPositive(
-              Aspects.EARTH, 1).addAll(Aspects.MAGIC, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sandstone, 1, 2), (new AspectList(new ItemStack(Blocks.sandstone))).reduceAndRemoveIfNotPositive(
-              Aspects.EARTH, 1).addAll(Aspects.ORDER, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.tallgrass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.AIR, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.double_plant, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.AIR, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.waterlily, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 2).addAll(
-              Aspects.WATER, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.deadbush, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.ENTROPY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.vine, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.wheat_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.melon_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.pumpkin_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.melon, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.nether_wart), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.MAGIC, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_flower, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.LIFE, 1).addAll(Aspects.SENSES, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.yellow_flower, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.LIFE, 1).addAll(Aspects.SENSES, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.cactus), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 3).addAll(
-              Aspects.WATER, 1).addAll(Aspects.ENTROPY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.brown_mushroom), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.DARKNESS, 1).addAll(Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_mushroom), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.DARKNESS, 1).addAll(Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.brown_mushroom_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.PLANT, 2).addAll(
-              Aspects.DARKNESS, 1).addAll(Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_mushroom_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.PLANT, 2).addAll(
-              Aspects.DARKNESS, 1).addAll(Aspects.FIRE, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.reeds), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
-              Aspects.WATER, 1).addAll(Aspects.AIR, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.wheat), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2).addAll(
-              Aspects.HUNGER, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.apple), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2).addAll(
-              Aspects.HUNGER, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.carrot), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
-              Aspects.HUNGER, 1).addAll(Aspects.SENSES, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
-              Aspects.HUNGER, 1).addAll(
-              Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.baked_potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
-              Aspects.HUNGER, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.poisonous_potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
-              Aspects.POISON, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.pumpkin, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2));
-      ThaumcraftApi.registerComplexObjectTag(new ItemStack(Blocks.melon_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
-              Aspects.CROP, 2).reduceAndRemoveIfNotPositive(Aspects.HUNGER, 4));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.name_tag, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 2).addAll(
-              Aspects.BEAST, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.bedrock), (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 16).addAll(
+//              Aspects.ENTROPY, 16).addAll(Aspects.EARTH, 16).addAll(Aspects.DARKNESS, 16));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.dirt, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.dirt, 1, 2/*podzol*/), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.farmland, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.HARVEST, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sand, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.ENTROPY, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.grass), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.clay_ball, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.WATER, 1).addAll(
+//              Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.end_stone), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.DARKNESS, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.gravel), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.mycelium), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 3).addAll(
+//              Aspects.WATER, 3));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.hardened_clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 4).addAll(
+//              Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stained_hardened_clay, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, 3).addAll(Aspects.FIRE, 1).addAll(Aspects.SENSES, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.brick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.netherbrick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.soul_sand, 1, 32767),
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.TRAP, 1).addAll(
+//              Aspects.SOUL, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.netherrack, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.EARTH, 1).addAll(Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.nether_brick), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
+//              Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.glass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stained_glass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.mossy_cobblestone, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, 1).addAll(Aspects.PLANT, 1).addAll(Aspects.MAGIC, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.obsidian, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
+//              Aspects.FIRE, 2).addAll(Aspects.DARKNESS, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.monster_egg, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2).addAll(
+//              Aspects.BEAST, 1).addAll(Aspects.TRAP, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 1), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
+//              Aspects.EARTH, 1).addAll(Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 2), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
+//              Aspects.EARTH, 1).addAll(Aspects.ENTROPY, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.stonebrick, 1, 3), (new AspectList(new ItemStack(Blocks.stonebrick))).reduceAndRemoveIfNotPositive(
+//              Aspects.EARTH, 1).addAll(Aspects.ORDER, 1));
+//      ThaumcraftApi.registerComplexObjectTag(new ItemStack(Blocks.sandstone, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.EARTH, 1).reduceAndRemoveIfNotPositive(Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sandstone, 1, 1), (new AspectList(new ItemStack(Blocks.sandstone))).reduceAndRemoveIfNotPositive(
+//              Aspects.EARTH, 1).addAll(Aspects.MAGIC, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.sandstone, 1, 2), (new AspectList(new ItemStack(Blocks.sandstone))).reduceAndRemoveIfNotPositive(
+//              Aspects.EARTH, 1).addAll(Aspects.ORDER, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.tallgrass, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.AIR, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.double_plant, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.AIR, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.waterlily, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 2).addAll(
+//              Aspects.WATER, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.deadbush, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.ENTROPY, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.vine, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.wheat_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.melon_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.pumpkin_seeds, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.melon, 1, 32767),
+//              (new LinkedHashAspectList<>()).addAll(Aspects.HUNGER, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.nether_wart), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.MAGIC, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_flower, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.LIFE, 1).addAll(Aspects.SENSES, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.yellow_flower, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.LIFE, 1).addAll(Aspects.SENSES, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.cactus), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 3).addAll(
+//              Aspects.WATER, 1).addAll(Aspects.ENTROPY, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.brown_mushroom), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.DARKNESS, 1).addAll(Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_mushroom), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.DARKNESS, 1).addAll(Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.brown_mushroom_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.PLANT, 2).addAll(
+//              Aspects.DARKNESS, 1).addAll(Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.red_mushroom_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.PLANT, 2).addAll(
+//              Aspects.DARKNESS, 1).addAll(Aspects.FIRE, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.reeds), (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1).addAll(
+//              Aspects.WATER, 1).addAll(Aspects.AIR, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.wheat), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2).addAll(
+//              Aspects.HUNGER, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.apple), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2).addAll(
+//              Aspects.HUNGER, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.carrot), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
+//              Aspects.HUNGER, 1).addAll(Aspects.SENSES, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
+//              Aspects.HUNGER, 1).addAll(
+//              Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.baked_potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
+//              Aspects.HUNGER, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.poisonous_potato), (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 1).addAll(
+//              Aspects.POISON, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(
+//              new ItemStack(Blocks.pumpkin, 1, 32767),
+//              (new LinkedHashAspectList<>()).addAll(Aspects.CROP, 2));
+//      ThaumcraftApi.registerComplexObjectTag(
+//              new ItemStack(Blocks.melon_block, 1, 32767), (new LinkedHashAspectList<>()).addAll(
+//              Aspects.CROP, 2).reduceAndRemoveIfNotPositive(Aspects.HUNGER, 4)
+//      );
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.name_tag, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.MIND, 2).addAll(
+//              Aspects.BEAST, 2));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.iron_horse_armor, 1, 32767), (new LinkedHashAspectList<>()).addAll(
               Aspects.ARMOR, 2).addAll(Aspects.BEAST, 2));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.golden_horse_armor, 1, 32767), (new LinkedHashAspectList<>()).addAll(
@@ -646,14 +654,14 @@ public class ConfigAspects {
               Aspects.CRAFT, 4));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigBlocks.blockTable, 1, 2), (new AspectList(new ItemStack(ConfigBlocks.blockTable))).addAll(
               Aspects.MIND, 4));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 16), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
-              Aspects.METAL, 6).addAll(Aspects.EARTH, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 31), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
-              Aspects.METAL, 4).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 21), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
-              Aspects.METAL, 4).addAll(Aspects.EARTH, 1).addAll(Aspects.EXCHANGE, 4).addAll(Aspects.POISON, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 5), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 6), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 16), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
+//              Aspects.METAL, 6).addAll(Aspects.EARTH, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 31), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
+//              Aspects.METAL, 4).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 21), (new LinkedHashAspectList<>()).addAll(Aspects.ORDER, 1).addAll(
+//              Aspects.METAL, 4).addAll(Aspects.EARTH, 1).addAll(Aspects.EXCHANGE, 4).addAll(Aspects.POISON, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 5), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 6), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigBlocks.blockCustomOre, 1, 0), (new LinkedHashAspectList<>()).addAll(
               Aspects.EARTH, 1).addAll(Aspects.METAL, 2).addAll(Aspects.EXCHANGE, 2).addAll(Aspects.POISON, 1));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigBlocks.blockCustomOre, 1, 7), (new LinkedHashAspectList<>()).addAll(
