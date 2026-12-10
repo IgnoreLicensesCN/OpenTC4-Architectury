@@ -45,7 +45,7 @@ public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
 
     @Override
     public boolean catalystMatches(ItemStack cat) {
-        return catalyst.matches(cat);
+        return catalyst.opentc4$matches(cat);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SimpleCrucibleDuplicationRecipe extends CrucibleRecipe {
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return outputMatcher.matches(res);
+        return outputMatcher.opentc4$matches(res);
     }
 
     @Override

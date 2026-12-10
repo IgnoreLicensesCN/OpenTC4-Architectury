@@ -9,10 +9,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.enchantment.Enchantments;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.ThaumcraftResearches;
+import thaumcraft.common.lib.enchantment.ThaumcraftEnchantments.ThaumcraftEnchantmentInstances;
 import thaumcraft.common.lib.resourcelocations.InfusionRecipeResourceLocation;
 
 import java.util.List;
@@ -32,7 +34,180 @@ public class InfusionRecipes {
     }
     public static void registerInfusionRecipes(){
         registerSimpleInfusionRecipes();
+        registerInfusionEnchantmentRecipes();
         new RunicAugmentationRecipe();
+    }
+
+    //TODO:[maybe wont finished]new enchantment recipes for new enchantments.(we lost too much progress)
+    public static void registerInfusionEnchantmentRecipes(){
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_repair"),
+                List.of(ItemMatcher.of(Items.ANVIL), SALIS_MUNDUS_MATCHER),
+                ThaumcraftEnchantmentInstances.REPAIR(),
+                UnmodifiableAspectList.of( Aspects.MAGIC,8,Aspects.CRAFT,10,Aspects.ORDER,10 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                4);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_haste"),
+                List.of(NITOR_MATCHER, SALIS_MUNDUS_MATCHER),
+                ThaumcraftEnchantmentInstances.HASTE(),
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.TRAVEL,8,Aspects.FLIGHT,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                3);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_protection"),
+                List.of(IRON_INGOT_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.ALL_DAMAGE_PROTECTION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.ARMOR,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_fire_protection"),
+                List.of(IRON_INGOT_MATCHER, ItemMatcher.of(Items.MAGMA_CREAM), SALIS_MUNDUS_MATCHER),
+                Enchantments.FIRE_PROTECTION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.ARMOR,4,Aspects.FIRE,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_blast_protection"),
+                List.of(IRON_INGOT_MATCHER, GUNPOWDER_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.BLAST_PROTECTION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.ARMOR,4,Aspects.ENTROPY,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_projectile_protection"),
+                List.of(IRON_INGOT_MATCHER, ARROW_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.PROJECTILE_PROTECTION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.ARMOR,4,Aspects.FLIGHT,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_feather_falling"),
+                List.of(FEATHER_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.FALL_PROTECTION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.AIR,4,Aspects.FLIGHT,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_respiration"),
+                List.of(ItemMatcher.of(Items.SUGAR_CANE), SALIS_MUNDUS_MATCHER),
+                Enchantments.RESPIRATION,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.AIR,8,Aspects.WATER,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_aqua_affinity"),
+                List.of(ItemMatcher.of(Items.SUGAR_CANE), ItemMatcher.of(Items.SLIME_BALL), SALIS_MUNDUS_MATCHER),
+                Enchantments.AQUA_AFFINITY,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.MOTION,8,Aspects.WATER,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_thorns"),
+                List.of(ItemMatcher.of(Items.DEAD_BUSH), ItemMatcher.of(Items.QUARTZ), SALIS_MUNDUS_MATCHER),
+                Enchantments.THORNS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,8,Aspects.PLANT,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_sharpness"),
+                List.of(ItemMatcher.of(Items.IRON_SWORD), SALIS_MUNDUS_MATCHER),
+                Enchantments.SHARPNESS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_smite"),
+                List.of(ItemMatcher.of(Items.IRON_SWORD), GLOWSTONE_DUST_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.SMITE,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,4,Aspects.UNDEAD,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_bane_of_arthropods"),
+                List.of(ItemMatcher.of(Items.IRON_SWORD), AMBER_GEM_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.BANE_OF_ARTHROPODS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,4,Aspects.BEAST,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_knockback"),
+                List.of(ItemMatcher.of(Items.PISTON), SALIS_MUNDUS_MATCHER),
+                Enchantments.KNOCKBACK,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,3,Aspects.MOTION,3 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                1);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_fire_aspect"),
+                List.of(ItemMatcher.of(Items.IRON_SWORD), ItemMatcher.of(Items.BLAZE_POWDER), SALIS_MUNDUS_MATCHER),
+                Enchantments.FIRE_ASPECT,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,4,Aspects.FIRE,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                3);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_looting"),
+                List.of(ItemMatcher.of(Items.IRON_SWORD), DIAMOND_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.MOB_LOOTING,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,4,Aspects.GREED,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                3);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_efficiency"),
+                List.of(ItemMatcher.of(Items.IRON_PICKAXE), SALIS_MUNDUS_MATCHER),
+                Enchantments.BLOCK_EFFICIENCY,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.TOOL,4,Aspects.ORDER,4 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_silk_touch"),
+                List.of(ItemMatcher.of(Items.IRON_PICKAXE), ItemMatcher.of(Items.COBWEB), SALIS_MUNDUS_MATCHER),
+                Enchantments.SILK_TOUCH,
+                UnmodifiableAspectList.of( Aspects.MAGIC,16,Aspects.TOOL,16,Aspects.ORDER,16,Aspects.HARVEST,16,Aspects.MINE,16 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                5);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_unbreaking"),
+                List.of(ItemMatcher.of(Items.IRON_PICKAXE), OBSIDIAN_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.UNBREAKING,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.TOOL,4,Aspects.ORDER,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_fortune"),
+                List.of(ItemMatcher.of(Items.IRON_PICKAXE), DIAMOND_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.BLOCK_FORTUNE,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.TOOL,4,Aspects.GREED,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                3);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_power"),
+                List.of(BOW_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.POWER_ARROWS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_punch"),
+                List.of(ItemMatcher.of(Items.PISTON), SALIS_MUNDUS_MATCHER),
+                Enchantments.PUNCH_ARROWS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,3,Aspects.MOTION,3 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                2);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_flame"),
+                List.of(BOW_MATCHER, ItemMatcher.of(Items.BLAZE_POWDER), SALIS_MUNDUS_MATCHER),
+                Enchantments.FLAMING_ARROWS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,4,Aspects.WEAPON,4,Aspects.FIRE,8 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                3);
+        new SimpleInfusionEnchantmentRecipe(
+                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment_infinity"),
+                List.of(BOW_MATCHER, ARROW_MATCHER, SALIS_MUNDUS_MATCHER),
+                Enchantments.INFINITY_ARROWS,
+                UnmodifiableAspectList.of( Aspects.MAGIC,8,Aspects.WEAPON,16,Aspects.VOID,16,Aspects.EXCHANGE,16 ),
+                ThaumcraftResearches.INFUSION_ENCHANTMENT,
+                5);
     }
     public static void registerSimpleInfusionRecipes(){
         advancedGolemRecipe("advanced_clay_golem", ItemMatcher.of(CLAY_GOLEM()), new ItemStack(ADVANCED_CLAY_GOLEM()));
@@ -201,7 +376,7 @@ public class InfusionRecipes {
         new SimpleInfusionRecipe(
                 InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"hover_girdle"),
                 ItemMatcher.of(MUNDANE_BELT()),
-                List.of(AIR_SHARD_MATCHER, ItemMatcher.of(Items.FEATHER), GOLD_INGOT_MATCHER, EARTH_SHARD_MATCHER, ItemMatcher.of(Items.FEATHER), GOLD_INGOT_MATCHER),
+                List.of(AIR_SHARD_MATCHER, FEATHER_MATCHER, GOLD_INGOT_MATCHER, EARTH_SHARD_MATCHER, FEATHER_MATCHER, GOLD_INGOT_MATCHER),
                 new ItemStack(HOVER_GIRDLE()),
                 UnmodifiableAspectList.of( Aspects.FLIGHT,16,Aspects.ENERGY,32,Aspects.AIR,32,Aspects.TRAVEL,16 ),
                 ThaumcraftResearches.HOVER_GIRDLE,
@@ -346,7 +521,7 @@ public class InfusionRecipes {
         new SimpleInfusionRecipe(
                 InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"boots_traveller"),
                 ItemMatcher.of(Items.LEATHER_BOOTS),
-                List.of(AIR_SHARD_MATCHER, AIR_SHARD_MATCHER, ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER, ItemMatcher.of(Items.FEATHER), TagItemMatcher.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","fishes")))),
+                List.of(AIR_SHARD_MATCHER, AIR_SHARD_MATCHER, ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER, FEATHER_MATCHER, TagItemMatcher.of(TagKey.create(Registries.ITEM,new ResourceLocation("minecraft","fishes")))),
                 new ItemStack(TRAVELLER_BOOTS()),
                 UnmodifiableAspectList.of( Aspects.FLIGHT,25,Aspects.TRAVEL,25 ),
                 ThaumcraftResearches.TRAVELLER_BOOTS,

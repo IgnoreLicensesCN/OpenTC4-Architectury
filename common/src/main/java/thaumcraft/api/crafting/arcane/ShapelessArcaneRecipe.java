@@ -154,7 +154,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
         }
 
         for (int i = 0; i < inStacks.size(); i++) {
-            if (!used[i] && input[index].matches(inStacks.get(i))) {
+            if (!used[i] && input[index].opentc4$matches(inStacks.get(i))) {
                 used[i] = true;
                 if (matchPermutation(index + 1, inStacks, used)) {
                     return true;
@@ -264,7 +264,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return outMatcher.matches(res);
+        return outMatcher.opentc4$matches(res);
     }
 
     @Override

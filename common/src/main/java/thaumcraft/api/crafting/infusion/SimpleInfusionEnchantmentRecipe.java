@@ -74,6 +74,16 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
             Enchantment toEnchant,
             AspectList<Aspect> basicCostAspects,
             @Nullable ResearchItem research,
+            int instability
+    ){
+        this(id,components,toEnchant,basicCostAspects,research,instability,Math.max(1, toEnchant.getMinCost(1)/3));
+    }
+    public SimpleInfusionEnchantmentRecipe(
+            InfusionRecipeResourceLocation id,
+            List<RecipeItemMatcher> components,
+            Enchantment toEnchant,
+            AspectList<Aspect> basicCostAspects,
+            @Nullable ResearchItem research,
             int instability,
             int recipeXP
     ) {
@@ -323,17 +333,17 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         for (int counter = 0; counter < inputsNotCenter.size(); counter++) {
             var in = inputsNotCenter.get(counter);
             var matcher = components.get(counter);
-            if (!matcher.matches(in)) {
+            if (!matcher.opentc4$matches(in)) {
                 throw new IllegalArgumentException("should match recipe before getRemainingStacks!");
             }
-            outStacks.add(matcher.getRemainingStack(in));
+            outStacks.add(matcher.opentc4$getRemainingStack(in));
         }
         return outStacks;
     }
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return resultMatcher.matches(res);
+        return resultMatcher.opentc4$matches(res);
     }
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "simple_infusion_enchantment_recipe");

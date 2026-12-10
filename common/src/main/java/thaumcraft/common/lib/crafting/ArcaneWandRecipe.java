@@ -58,7 +58,7 @@ public class ArcaneWandRecipe extends AbstractArcaneRecipe {
         for (int i = 0; i < 9; i++){
             var currentStack = stacks.get(i);
             var currentMatcher = inMatchers[i];
-            if (!currentMatcher.matches(currentStack)){
+            if (!currentMatcher.opentc4$matches(currentStack)){
                 return null;
             }
             if (currentMatcher == WAND_CAP_MATCHER){

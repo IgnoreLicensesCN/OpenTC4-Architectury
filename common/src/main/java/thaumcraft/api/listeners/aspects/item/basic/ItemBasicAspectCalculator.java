@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.ITEMS_WITH_REGISTERED_BASIC_ASPECTS;
-import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.getCalculatedRegisteredBasicAspect;
+import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.getCalculatedRegisteredBasicEssentia;
 
 public class ItemBasicAspectCalculator {
     private static final Map<Item, UnmodifiableAspectList<Aspect>> ITEM_BASIC_ASPECTS_CALCULATED = new HashMap<>();
@@ -33,7 +33,7 @@ public class ItemBasicAspectCalculator {
         }
     };
     private static final RecipeResolveContext.ResolvedAspectGetter getter = item -> {
-        var fromRegistered = getCalculatedRegisteredBasicAspect(item);
+        var fromRegistered = getCalculatedRegisteredBasicEssentia(item);
         if (!fromRegistered.isEmpty()){
             return fromRegistered;
         }

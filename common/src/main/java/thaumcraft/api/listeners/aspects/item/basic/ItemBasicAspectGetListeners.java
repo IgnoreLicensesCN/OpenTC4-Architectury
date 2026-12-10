@@ -5,7 +5,7 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetContext;
 import thaumcraft.api.listeners.aspects.item.basic.getters.listeners.ItemBasicAspectGetListener;
 
-import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.getCalculatedRegisteredBasicAspect;
+import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectRegistration.getCalculatedRegisteredBasicEssentia;
 
 public enum ItemBasicAspectGetListeners {
     REGISTERED_BASIC(
@@ -36,7 +36,7 @@ public enum ItemBasicAspectGetListeners {
     }
 
     public static void pickRegisteredBasic(ItemBasicAspectGetContext context) {
-        var registeredResult = getCalculatedRegisteredBasicAspect(context.itemToGet);
+        var registeredResult = getCalculatedRegisteredBasicEssentia(context.itemToGet);
         pickAndTryFinish(context, registeredResult);
     }
 

@@ -13,6 +13,8 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 import java.util.List;
 
+import static thaumcraft.api.research.ThaumcraftResearches.SILVERWOOD_WAND_ROD;
+
 public final class GreatwoodStaffRodResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"greatwood_staff_rod");
     public GreatwoodStaffRodResearch() {

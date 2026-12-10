@@ -75,11 +75,11 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         for (var component : components) {
             var inSample = component.opentc4$getAvailableItemStackSample();
             inputsForAspectCalc.add(inSample);
-            remainingForAspectCalculation.add(new SameValueList<>(inSample.size(), component::getRemainingStack));
+            remainingForAspectCalculation.add(new SameValueList<>(inSample.size(), component::opentc4$getRemainingStack));
         }
         var centralSample = centralInput.opentc4$getAvailableItemStackSample();
         inputsForAspectCalc.add(centralSample);
-        remainingForAspectCalculation.add(new SameValueList<>(centralSample.size(), centralInput::getRemainingStack));
+        remainingForAspectCalculation.add(new SameValueList<>(centralSample.size(), centralInput::opentc4$getRemainingStack));
         this.inputForAspectCalculation = inputsForAspectCalc;
         this.remainingForAspectCalculation = remainingForAspectCalculation;
     }
@@ -112,7 +112,7 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return recipeOutputMatcher.matches(res);
+        return recipeOutputMatcher.opentc4$matches(res);
     }
 
 
@@ -156,10 +156,10 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         for (int counter = 0; counter < inputsNotCenter.size(); counter++) {
             var in = inputsNotCenter.get(counter);
             var matcher = components.get(counter);
-            if (!matcher.matches(in)) {
+            if (!matcher.opentc4$matches(in)) {
                 throw new IllegalArgumentException("should match recipe before getRemainingStacks!");
             }
-            outStacks.add(matcher.getRemainingStack(in));
+            outStacks.add(matcher.opentc4$getRemainingStack(in));
         }
         return outStacks;
     }

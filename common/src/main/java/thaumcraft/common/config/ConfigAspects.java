@@ -157,95 +157,136 @@ public class ConfigAspects {
    }
 
    private static void registerItemAspects() {
-      ThaumcraftApi.registerObjectTag("stone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
-      ThaumcraftApi.registerObjectTag("cobblestone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.ENTROPY, 1));
-      ThaumcraftApi.registerObjectTag("logWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 4));
-      ThaumcraftApi.registerObjectTag("plankWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
-      ThaumcraftApi.registerObjectTag("slabWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
-      ThaumcraftApi.registerObjectTag("stairWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
-      ThaumcraftApi.registerObjectTag("stickWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
-      ThaumcraftApi.registerObjectTag("treeSapling", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1).addAll(Aspects.PLANT, 2));
-      ThaumcraftApi.registerObjectTag("treeLeaves", (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
+//      ThaumcraftApi.registerObjectTag("stone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 2));
+//      ThaumcraftApi.registerObjectTag("cobblestone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.ENTROPY, 1));
+//      ThaumcraftApi.registerObjectTag("logWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 4));
+//      ThaumcraftApi.registerObjectTag("plankWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
+//      ThaumcraftApi.registerObjectTag("slabWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
+//      ThaumcraftApi.registerObjectTag("stairWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
+//      ThaumcraftApi.registerObjectTag("stickWood", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1));
+//      ThaumcraftApi.registerObjectTag("treeSapling", (new LinkedHashAspectList<>()).addAll(Aspects.TREE, 1).addAll(Aspects.PLANT, 2));
+//      ThaumcraftApi.registerObjectTag("treeLeaves", (new LinkedHashAspectList<>()).addAll(Aspects.PLANT, 1));
 
-      for(int i = 0; i < 16; ++i) {
-         ThaumcraftApi.registerObjectTag(dyes[i], (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1));
-      }
+//      for(int i = 0; i < 16; ++i) {
+//         ThaumcraftApi.registerObjectTag(dyes[i], (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1));
+//      }
 
-      ThaumcraftApi.registerObjectTag("oreLapis", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.SENSES, 3));
-      ThaumcraftApi.registerObjectTag("oreDiamond", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 3).addAll(
-              Aspects.CRYSTAL, 3));
-      ThaumcraftApi.registerObjectTag("gemDiamond", (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 4).addAll(Aspects.GREED, 4));
-      ThaumcraftApi.registerObjectTag("oreRedstone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.ENERGY, 2).addAll(
-              Aspects.MECHANISM, 2));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.lit_redstone_ore), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
-              Aspects.ENERGY, 3).addAll(Aspects.MECHANISM, 2));
-      ThaumcraftApi.registerObjectTag("oreEmerald", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 4).addAll(
-              Aspects.CRYSTAL, 3));
-      ThaumcraftApi.registerObjectTag("gemEmerald", (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 4).addAll(Aspects.GREED, 5));
-      ThaumcraftApi.registerObjectTag("oreQuartz", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.CRYSTAL, 3));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.quartz), (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1).addAll(
-              Aspects.ENERGY, 1));
-      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.gold_nugget), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-      ThaumcraftApi.registerObjectTag("nuggetIron", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
-      ThaumcraftApi.registerObjectTag("oreIron", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.METAL, 3));
-      ThaumcraftApi.registerObjectTag("dustIron", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ENTROPY, 1));
+//      ThaumcraftApi.registerObjectTag("oreLapis", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.SENSES, 3));
+//      ThaumcraftApi.registerObjectTag("oreDiamond", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.EARTH, 1)
+//              .addAll(Aspects.GREED, 3)
+//              .addAll(Aspects.CRYSTAL, 3));
+//      ThaumcraftApi.registerObjectTag("gemDiamond", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.CRYSTAL, 4)
+//              .addAll(Aspects.GREED, 4));
+//      ThaumcraftApi.registerObjectTag("oreRedstone", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1)
+//              .addAll(Aspects.ENERGY, 2).addAll(
+//              Aspects.MECHANISM, 2));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.lit_redstone_ore), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
+//              Aspects.ENERGY, 3).addAll(Aspects.MECHANISM, 2));
+//      ThaumcraftApi.registerObjectTag("oreEmerald",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.EARTH, 1)
+//                      .addAll(Aspects.GREED, 4)
+//                      .addAll(Aspects.CRYSTAL, 3)
+//      );
+//      ThaumcraftApi.registerObjectTag("gemEmerald", (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 4)
+//              .addAll(Aspects.GREED, 5));
+//      ThaumcraftApi.registerObjectTag("oreQuartz", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1)
+//              .addAll(Aspects.CRYSTAL, 3));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.quartz),
+//              (new LinkedHashAspectList<>()).addAll(Aspects.CRYSTAL, 1).addAll(
+//              Aspects.ENERGY, 1));
+//      ItemBasicAspectRegistration.registerItemBasicAspects(
+//              new ItemStack(Items.gold_nugget), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1)
+//      );
+//      ThaumcraftApi.registerObjectTag("nuggetIron", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
+//      ThaumcraftApi.registerObjectTag("oreIron", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1)
+//              .addAll(Aspects.METAL, 3));
+//      ThaumcraftApi.registerObjectTag("dustIron",
+//              (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
+//              .addAll(Aspects.ENTROPY, 1));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.iron_ingot), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 4));
-      ThaumcraftApi.registerObjectTag("oreGold", (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(Aspects.METAL, 2).addAll(
-              Aspects.GREED, 1));
-      ThaumcraftApi.registerObjectTag("dustGold", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
-              Aspects.GREED, 1));
+//      ThaumcraftApi.registerObjectTag(
+//              "oreGold",
+//              (new LinkedHashAspectList<>())
+//                      .addAll(Aspects.EARTH, 1)
+//                      .addAll(Aspects.METAL, 2)
+//                      .addAll(Aspects.GREED, 1)
+//      );
+//      ThaumcraftApi.registerObjectTag("dustGold",
+//              (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
+//              Aspects.GREED, 1));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.gold_ingot), (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(
               Aspects.GREED, 2));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.coal_ore), (new LinkedHashAspectList<>()).addAll(Aspects.EARTH, 1).addAll(
               Aspects.ENERGY, 2).addAll(Aspects.FIRE, 1));
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Items.coal, 1, 32767), (new LinkedHashAspectList<>()).addAll(Aspects.ENERGY, 2).addAll(
               Aspects.FIRE, 2));
-      ThaumcraftApi.registerObjectTag("dustRedstone", (new LinkedHashAspectList<>()).addAll(Aspects.ENERGY, 2).addAll(Aspects.MECHANISM, 1));
-      ThaumcraftApi.registerObjectTag("dustGlowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1).addAll(Aspects.LIGHT, 2));
+//      ThaumcraftApi.registerObjectTag("dustRedstone", (new LinkedHashAspectList<>())
+//              .addAll(Aspects.ENERGY, 2).addAll(Aspects.MECHANISM, 1));
+//      ThaumcraftApi.registerObjectTag("dustGlowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 1).addAll(Aspects.LIGHT, 2));
       ThaumcraftApi.registerObjectTag("glowstone", (new LinkedHashAspectList<>()).addAll(Aspects.SENSES, 3).addAll(Aspects.LIGHT, 10));
-      if (Config.foundCopperIngot) {
+//      if (Config.foundCopperIngot) {
          ThaumcraftApi.registerObjectTag("nuggetCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
          ThaumcraftApi.registerObjectTag("ingotCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.EXCHANGE, 1));
-         ThaumcraftApi.registerObjectTag("dustCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.EXCHANGE, 1));
-         ThaumcraftApi.registerObjectTag("oreCopper", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.EARTH, 1).addAll(
-                 Aspects.EXCHANGE, 1));
+//         ThaumcraftApi.registerObjectTag("dustCopper",
+//                 (new LinkedHashAspectList<>())
+//                         .addAll(Aspects.METAL, 2)
+//                         .addAll(Aspects.ENTROPY, 1)
+//                         .addAll(Aspects.EXCHANGE, 1)
+//         );
+//         ThaumcraftApi.registerObjectTag("oreCopper",
+//                 (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2)
+//                         .addAll(Aspects.EARTH, 1).addAll(
+//                 Aspects.EXCHANGE, 1));
          ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 17), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.EXCHANGE, 2));
-      }
+//      }
 
-      if (Config.foundTinIngot) {
+//      if (Config.foundTinIngot) {
          ThaumcraftApi.registerObjectTag("nuggetTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
          ThaumcraftApi.registerObjectTag("ingotTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.CRYSTAL, 1));
-         ThaumcraftApi.registerObjectTag("dustTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.CRYSTAL, 1));
-         ThaumcraftApi.registerObjectTag("oreTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.CRYSTAL, 1));
+//         ThaumcraftApi.registerObjectTag("dustTin", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2)
+//                 .addAll(Aspects.ENTROPY, 1).addAll(
+//                 Aspects.CRYSTAL, 1));
+//         ThaumcraftApi.registerObjectTag("oreTin", (new LinkedHashAspectList<>())
+//                 .addAll(Aspects.METAL, 3)
+//                 .addAll(Aspects.ENTROPY, 1).addAll(
+//                 Aspects.CRYSTAL, 1));
          ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 18), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.CRYSTAL, 2));
-      }
+//      }
 
-      if (Config.foundSilverIngot) {
+//      if (Config.foundSilverIngot) {
          ThaumcraftApi.registerObjectTag("nuggetSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
          ThaumcraftApi.registerObjectTag("ingotSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.GREED, 1));
-         ThaumcraftApi.registerObjectTag("dustSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.GREED, 1));
-         ThaumcraftApi.registerObjectTag("oreSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.GREED, 1));
+//         ThaumcraftApi.registerObjectTag("dustSilver",
+//                 (new LinkedHashAspectList<>())
+//                         .addAll(Aspects.METAL, 2)
+//                         .addAll(Aspects.ENTROPY, 1)
+//                         .addAll(Aspects.GREED, 1)
+//         );
+//         ThaumcraftApi.registerObjectTag("oreSilver", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
+//                 .addAll(Aspects.ENTROPY, 1).addAll(
+//                 Aspects.GREED, 1));
          ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 19), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.GREED, 2));
-      }
+//      }
 
-      if (Config.foundLeadIngot) {
+//      if (Config.foundLeadIngot) {
          ThaumcraftApi.registerObjectTag("nuggetLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 1));
          ThaumcraftApi.registerObjectTag("ingotLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ORDER, 1));
-         ThaumcraftApi.registerObjectTag("dustLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 2).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.ORDER, 1));
-         ThaumcraftApi.registerObjectTag("oreLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3).addAll(Aspects.ENTROPY, 1).addAll(
-                 Aspects.ORDER, 1));
+//         ThaumcraftApi.registerObjectTag("dustLead", (new LinkedHashAspectList<>())
+//                 .addAll(Aspects.METAL, 2)
+//                 .addAll(Aspects.ENTROPY, 1).addAll(
+//                 Aspects.ORDER, 1));
+//         ThaumcraftApi.registerObjectTag("oreLead", (new LinkedHashAspectList<>()).addAll(Aspects.METAL, 3)
+//                 .addAll(Aspects.ENTROPY, 1).addAll(
+//                 Aspects.ORDER, 1));
          ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(ConfigItems.itemNugget, 1, 20), (new LinkedHashAspectList<>()).addAll(
                  Aspects.ORDER, 1).addAll(Aspects.METAL, 5).addAll(Aspects.EARTH, 1).addAll(Aspects.ORDER, 2));
-      }
+//      }
 
       ItemBasicAspectRegistration.registerItemBasicAspects(new ItemStack(Blocks.bedrock), (new LinkedHashAspectList<>()).addAll(Aspects.VOID, 16).addAll(
               Aspects.ENTROPY, 16).addAll(Aspects.EARTH, 16).addAll(Aspects.DARKNESS, 16));

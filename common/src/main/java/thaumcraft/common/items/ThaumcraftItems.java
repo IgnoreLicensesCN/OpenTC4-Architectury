@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -28,7 +29,7 @@ public class ThaumcraftItems {
         // maybe i need even several issue/PR to realize where(recipe or st.) i didn't notice this part.
         public static final TagKey<Item> FORTRESS_HELMET_MASK_TAG = TagKey.create(
                 Registries.ITEM, new ResourceLocation("thaumcraft","fortress_helmet_mask")
-        )
+        );
         public static final TagKey<Item> VOID_INGOT_TAG = TagKey.create(
                 Registries.ITEM, new ResourceLocation("thaumcraft","void_ingot"));
         public static final TagKey<Item> THAUMIUM_INGOT_TAG = TagKey.create(
@@ -60,6 +61,16 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c",oreName+"_ingots"))
             );
         }
+        public static Set<TagKey<Block>> getOreBlockTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.BLOCK, new ResourceLocation("forge","ores/"+oreName)),
+                    TagKey.create(
+                            Registries.BLOCK, new ResourceLocation("c","ores/"+oreName)),
+                    TagKey.create(
+                            Registries.BLOCK, new ResourceLocation("c",oreName+"_ores"))
+            );
+        }
         public static Set<TagKey<Item>> getOreTags(String oreName){
             return Set.of(
                     TagKey.create(
@@ -68,6 +79,24 @@ public class ThaumcraftItems {
                             Registries.ITEM, new ResourceLocation("c","ores/"+oreName)),
                     TagKey.create(
                             Registries.ITEM, new ResourceLocation("c",oreName+"_ores"))
+            );
+        }
+        public static Set<TagKey<Item>> getGemTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge","gems/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c","gems/"+oreName))
+            );
+        }
+        public static Set<TagKey<Item>> getDustTags(String oreName){
+            return Set.of(
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("forge","dusts/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c","dusts/"+oreName)),
+                    TagKey.create(
+                            Registries.ITEM, new ResourceLocation("c",oreName+"_dusts"))
             );
         }
         public static Set<TagKey<Item>> getRawOreTags(String oreName){
@@ -123,12 +152,6 @@ public class ThaumcraftItems {
         public static final String[] ORE_NAMES = new String[]{//TODO:[maybe wont finished]More ore tags
                 "iron","gold","copper","silver","osmium","tin","lead","nickel","uranium"
         };
-        public static final TagKey<Item> PLANKS_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("minecraft","planks"));
-        public static final TagKey<Item> BLACK_DYE_FORGE_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("forge","dyes/black"));
-        public static final TagKey<Item> BLACK_DYE_FABRIC_TAG = TagKey.create(
-                Registries.ITEM, new ResourceLocation("c","black_dyes"));
         public static final TagKey<Item> REPAIR_ENCHANTMENT_CAN_APPLY = TagKey.create(
                 Registries.ITEM, new ResourceLocation(OpenTC4.MOD_ID, "repair_enchantment_can_apply")
         );

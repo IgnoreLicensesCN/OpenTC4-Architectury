@@ -78,7 +78,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 			return false;
 		}
 
-		if (centralMatcher != null && !centralMatcher.matches(central)) {
+		if (centralMatcher != null && !centralMatcher.opentc4$matches(central)) {
 			return false;
 		}
 
@@ -89,7 +89,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 			boolean matcherMatched=false;
 			for (int a=0;a<stacksToMatch.size();a++) {
 				i2 = stacksToMatch.get(a).copy();
-				if (matcher.matches(i2)) {
+				if (matcher.opentc4$matches(i2)) {
 					stacksToMatch.remove(a);
 					matcherMatched=true;
 					break;

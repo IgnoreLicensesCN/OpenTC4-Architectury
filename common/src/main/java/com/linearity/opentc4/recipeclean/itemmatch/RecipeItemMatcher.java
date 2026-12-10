@@ -12,12 +12,12 @@ import java.util.Map;
 
 //oh i mean using List<Object> to make this is terrible.
 public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
-    public static final Map<ResourceLocation,Codec<? extends RecipeItemMatcher>> ID_TO_CODEC = new HashMap<>();
-    public static final Codec<RecipeItemMatcher> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            RecipeItemMatcher::type,
+    Map<ResourceLocation,Codec<? extends RecipeItemMatcher>> ID_TO_CODEC = new HashMap<>();
+    Codec<RecipeItemMatcher> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
+            RecipeItemMatcher::opentc4$type,
             ID_TO_CODEC::get
     );
-    public static void init(){
+    static void init(){
         ID_TO_CODEC.put(EmptyMatcher.TYPE,EmptyMatcher.CODEC);
         ID_TO_CODEC.put(EnchantableMatcher.TYPE,EnchantableMatcher.CODEC);
         ID_TO_CODEC.put(EnchantableResultMatcher.TYPE,EnchantableResultMatcher.CODEC);
@@ -25,6 +25,7 @@ public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
         ID_TO_CODEC.put(ItemAndDamageMatcher.TYPE,ItemAndDamageMatcher.CODEC);
         ID_TO_CODEC.put(ItemCountMatcher.TYPE,ItemCountMatcher.CODEC);
         ID_TO_CODEC.put(ItemMatcher.TYPE,ItemMatcher.CODEC);
+        ID_TO_CODEC.put(ItemSetMatcher.TYPE,ItemSetMatcher.CODEC);
         ID_TO_CODEC.put(MatcherAnd.TYPE, MatcherAnd.CODEC);
         ID_TO_CODEC.put(MatcherOr.TYPE, MatcherOr.CODEC);
         ID_TO_CODEC.put(StrictItemStackMatcher.TYPE,StrictItemStackMatcher.CODEC);
@@ -32,17 +33,17 @@ public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
         ID_TO_CODEC.put(TagItemMatcher.TYPE,TagItemMatcher.CODEC);
     }
     //should not modify stack
-    public abstract boolean matches(@NotNull ItemStack stack);
+    boolean opentc4$matches(@NotNull ItemStack stack);
 
     //fill as many as possible,except tool with different durability.
     @JEILikeOnly
-    public abstract @NotNull("empty -> not supported") List<ItemStack> opentc4$getAvailableItemStackSample();
-    default ItemStack getRemainingStack(ItemStack stack) {
+    @NotNull("empty -> not supported") List<ItemStack> opentc4$getAvailableItemStackSample();
+    default ItemStack opentc4$getRemainingStack(ItemStack stack) {
         var remaining = stack.getItem().getCraftingRemainingItem();
         if (remaining == null) {
             return ItemStack.EMPTY;
         }
         return new ItemStack(remaining,stack.getCount());
     }
-    public abstract @NotNull ResourceLocation type();
+    @NotNull ResourceLocation opentc4$type();
 }

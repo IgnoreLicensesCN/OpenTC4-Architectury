@@ -233,57 +233,57 @@ public class ConfigRecipes {
 //              Aspects.FIRE, 5).addAll(Aspects.WATER, 5).addAll(Aspects.ORDER, 5), "IAI", "ABA", "IAI", 'B', new ItemStack(ConfigItems.itemZombieBrain), 'A', new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), 'I', new ItemStack(Items.iron_ingot)));
 //   }
 
-   private static void initializeInfusionEnchantmentRecipes() {
-      ConfigResearch.recipes.put("InfEnchRepair", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.enchantmentsList[ThaumcraftApi.enchantRepair], 4, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 8).addAll(Aspects.CRAFT, 10).addAll(Aspects.ORDER, 10), new ItemStack[]{new ItemStack(Blocks.anvil), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnchHaste", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.enchantmentsList[ThaumcraftApi.enchantHaste], 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.TRAVEL, 8).addAll(Aspects.FLIGHT, 8), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch0", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.protection, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 8), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch1", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fireProtection, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.FIRE, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.magma_cream), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch2", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.blastProtection, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.ENTROPY, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.gunpowder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch3", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.projectileProtection, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.FLIGHT, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.arrow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch4", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.featherFalling, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.AIR, 4).addAll(Aspects.FLIGHT, 4), new ItemStack[]{new ItemStack(Items.feather), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch5", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.respiration, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.AIR, 8).addAll(Aspects.WATER, 8), new ItemStack[]{new ItemStack(Items.reeds), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch6", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.aquaAffinity, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.MOTION, 8).addAll(Aspects.WATER, 8), new ItemStack[]{new ItemStack(Items.reeds), new ItemStack(Items.slime_ball), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch7", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.thorns, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8).addAll(Aspects.PLANT, 8), new ItemStack[]{new ItemStack(Blocks.deadbush), new ItemStack(Items.quartz), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch8", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.sharpness, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch9", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.smite, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.UNDEAD, 4), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.glowstone_dust), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch10", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.baneOfArthropods, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.BEAST, 4), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch11", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.knockback, 1, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 3).addAll(Aspects.MOTION, 3), new ItemStack[]{new ItemStack(Blocks.piston), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch12", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fireAspect, 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.FIRE, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.blaze_powder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch13", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.looting, 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.GREED, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch14", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.efficiency, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.ORDER, 4), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch15", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.silkTouch, 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 16).addAll(Aspects.TOOL, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.HARVEST, 16).addAll(
-              Aspects.MINE, 16), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Blocks.web), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch16", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.unbreaking, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.ORDER, 8), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Blocks.obsidian), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch17", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fortune, 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.GREED, 8), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch18", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.power, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch19", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.punch, 2, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 3).addAll(Aspects.MOTION, 3), new ItemStack[]{new ItemStack(Blocks.piston), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch20", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.flame, 3, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.FIRE, 8), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(Items.blaze_powder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-      ConfigResearch.recipes.put("InfEnch21", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.infinity, 5, (new LinkedHashAspectList<>()).addAll(
-              Aspects.MAGIC, 8).addAll(Aspects.WEAPON, 16).addAll(Aspects.VOID, 16).addAll(Aspects.EXCHANGE, 16), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(Items.arrow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
-   }
+//   private static void initializeInfusionEnchantmentRecipes() {
+//      ConfigResearch.recipes.put("InfEnchRepair", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.enchantmentsList[ThaumcraftApi.enchantRepair], 4, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 8).addAll(Aspects.CRAFT, 10).addAll(Aspects.ORDER, 10), new ItemStack[]{new ItemStack(Blocks.anvil), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnchHaste", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.enchantmentsList[ThaumcraftApi.enchantHaste], 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.TRAVEL, 8).addAll(Aspects.FLIGHT, 8), new ItemStack[]{new ItemStack(ThaumcraftItemInstances.NITOR()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch0", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.protection, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 8), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch1", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fireProtection, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.FIRE, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.magma_cream), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch2", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.blastProtection, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.ENTROPY, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.gunpowder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch3", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.projectileProtection, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.ARMOR, 4).addAll(Aspects.FLIGHT, 4), new ItemStack[]{new ItemStack(Items.iron_ingot), new ItemStack(Items.arrow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch4", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.featherFalling, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.AIR, 4).addAll(Aspects.FLIGHT, 4), new ItemStack[]{new ItemStack(Items.feather), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch5", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.respiration, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.AIR, 8).addAll(Aspects.WATER, 8), new ItemStack[]{new ItemStack(Items.reeds), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch6", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.aquaAffinity, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.MOTION, 8).addAll(Aspects.WATER, 8), new ItemStack[]{new ItemStack(Items.reeds), new ItemStack(Items.slime_ball), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch7", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.thorns, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8).addAll(Aspects.PLANT, 8), new ItemStack[]{new ItemStack(Blocks.deadbush), new ItemStack(Items.quartz), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch8", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.sharpness, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch9", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.smite, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.UNDEAD, 4), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.glowstone_dust), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch10", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.baneOfArthropods, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.BEAST, 4), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(ThaumcraftItemInstances.AMBER_GEM()), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch11", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.knockback, 1, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 3).addAll(Aspects.MOTION, 3), new ItemStack[]{new ItemStack(Blocks.piston), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch12", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fireAspect, 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.FIRE, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.blaze_powder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch13", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.looting, 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.GREED, 8), new ItemStack[]{new ItemStack(Items.iron_sword), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch14", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.efficiency, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.ORDER, 4), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch15", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.silkTouch, 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 16).addAll(Aspects.TOOL, 16).addAll(Aspects.ORDER, 16).addAll(Aspects.HARVEST, 16).addAll(
+//              Aspects.MINE, 16), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Blocks.web), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch16", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.unbreaking, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.ORDER, 8), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Blocks.obsidian), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch17", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.fortune, 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.TOOL, 4).addAll(Aspects.GREED, 8), new ItemStack[]{new ItemStack(Items.iron_pickaxe), new ItemStack(Items.diamond), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch18", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.power, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 8), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch19", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.punch, 2, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 3).addAll(Aspects.MOTION, 3), new ItemStack[]{new ItemStack(Blocks.piston), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch20", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.flame, 3, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 4).addAll(Aspects.WEAPON, 4).addAll(Aspects.FIRE, 8), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(Items.blaze_powder), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//      ConfigResearch.recipes.put("InfEnch21", InfusionRecipe.addInfusionEnchantmentRecipe("INFUSIONENCHANTMENT", Enchantment.infinity, 5, (new LinkedHashAspectList<>()).addAll(
+//              Aspects.MAGIC, 8).addAll(Aspects.WEAPON, 16).addAll(Aspects.VOID, 16).addAll(Aspects.EXCHANGE, 16), new ItemStack[]{new ItemStack(Items.bow), new ItemStack(Items.arrow), new ItemStack(ThaumcraftItemInstances.SALIS_MUNDUS(), 1)}));
+//   }
 
 //   private static void initializeInfusionRecipes() {
 //      if (Config.foundSilverIngot) {

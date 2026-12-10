@@ -30,7 +30,7 @@ public class EnchantableMatcher implements RecipeItemMatcher {
         this.enchantment = enchantment;
     }
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return enchantment.canEnchant(stack)
                 && enchantment.getMaxLevel() > EnchantmentHelper.getItemEnchantmentLevel(enchantment,stack);
     }
@@ -52,7 +52,7 @@ public class EnchantableMatcher implements RecipeItemMatcher {
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"enchantable");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

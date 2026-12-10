@@ -32,7 +32,7 @@ public class ItemStrictsNoTagMatcher implements RecipeItemMatcher {
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return Objects.equals(this.item, stack.getItem()) && (stack.getTag() == null || stack.getTag().isEmpty());
     }
 
@@ -66,7 +66,7 @@ public class ItemStrictsNoTagMatcher implements RecipeItemMatcher {
     }
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"item_without_tag");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

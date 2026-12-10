@@ -16,7 +16,7 @@ public class EmptyMatcher implements RecipeItemMatcher {
     private static final List<ItemStack> EMPTY_SINGLE = List.of(ItemStack.EMPTY);
     private EmptyMatcher() {}
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return stack.isEmpty();
     }
 
@@ -27,7 +27,7 @@ public class EmptyMatcher implements RecipeItemMatcher {
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"empty");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

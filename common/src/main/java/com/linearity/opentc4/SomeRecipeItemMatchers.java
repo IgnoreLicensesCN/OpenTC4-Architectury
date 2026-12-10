@@ -80,6 +80,9 @@ public class SomeRecipeItemMatchers {
     public static final RecipeItemMatcher ZOMBIE_BRAIN_MATCHER = ItemMatcher.of(ZOMBIE_BRAIN());
     public static final RecipeItemMatcher ALUMENTUM_MATCHER = ItemMatcher.of(ALUMENTUM());
     public static final RecipeItemMatcher LEATHER_MATCHER = ItemMatcher.of(Items.LEATHER);
+    public static final RecipeItemMatcher FEATHER_MATCHER = ItemMatcher.of(Items.FEATHER);
+    public static final RecipeItemMatcher BOW_MATCHER = ItemMatcher.of(Items.BOW);
+    public static final RecipeItemMatcher OBSIDIAN_MATCHER = ItemMatcher.of(Items.OBSIDIAN);
 
     public static final RecipeItemMatcher BLACK_DYE_MATCHER = TagItemMatcher.of(getDyeTags("black"));
     public static final RecipeItemMatcher WHITE_DYE_MATCHER = TagItemMatcher.of(getDyeTags("white"));

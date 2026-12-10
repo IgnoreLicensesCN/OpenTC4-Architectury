@@ -4,6 +4,7 @@ import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +16,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-//TODO:Faster tag match(hook tag reload)
 public class TagItemMatcher implements RecipeItemMatcher {
     public static final Codec<TagItemMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
@@ -32,11 +32,13 @@ public class TagItemMatcher implements RecipeItemMatcher {
     }
 
     protected void refreshSampleView() {
-        sampleView = BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).map(Item::getDefaultInstance).toList();
+        sampleView = BuiltInRegistries.ITEM.getTag(tag)
+                .map(n -> n.stream().map(h -> h.value().getDefaultInstance()).toList())
+                .orElse(List.of());
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return stack.is(tag);
     }
 
@@ -72,7 +74,7 @@ public class TagItemMatcher implements RecipeItemMatcher {
     }
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"tag");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
     public static void onDatapackReload(){

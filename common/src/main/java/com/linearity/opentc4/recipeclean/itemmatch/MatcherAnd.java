@@ -33,9 +33,9 @@ public class MatcherAnd implements RecipeItemMatcher{
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         for (RecipeItemMatcher matcher : matchers) {
-            if (!matcher.matches(stack)){
+            if (!matcher.opentc4$matches(stack)){
                 return false;
             }
         }
@@ -53,7 +53,7 @@ public class MatcherAnd implements RecipeItemMatcher{
     }
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"matcher_and");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

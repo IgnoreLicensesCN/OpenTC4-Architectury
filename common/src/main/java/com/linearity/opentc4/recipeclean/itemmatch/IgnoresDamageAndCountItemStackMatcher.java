@@ -30,7 +30,7 @@ public class IgnoresDamageAndCountItemStackMatcher implements RecipeItemMatcher 
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack b) {
+    public boolean opentc4$matches(@NotNull ItemStack b) {
         if (this.stack.isEmpty() && b.isEmpty()) return true;
         if (this.stack.isEmpty() || b.isEmpty()) return false;
 
@@ -56,7 +56,7 @@ public class IgnoresDamageAndCountItemStackMatcher implements RecipeItemMatcher 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof IgnoresDamageAndCountItemStackMatcher that)) return false;
-        return matches(that.stack) && that.matches(stack);
+        return opentc4$matches(that.stack) && that.opentc4$matches(stack);
     }
 
     @Override
@@ -78,7 +78,7 @@ public class IgnoresDamageAndCountItemStackMatcher implements RecipeItemMatcher 
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"ignores_damage_and_count_itemstack");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

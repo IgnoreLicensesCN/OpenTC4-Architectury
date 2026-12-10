@@ -312,7 +312,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
                 ItemStack slot = inv.getStackInRowAndColumn(x,y);
 
-                if (!target.matches(slot)) {
+                if (!target.opentc4$matches(slot)) {
                     return false;
                 }
             }
@@ -364,7 +364,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
     @Override
     public boolean matchViaOutput(ItemStack res) {
-        return outMatcher.matches(res);
+        return outMatcher.opentc4$matches(res);
     }
 
     @Override

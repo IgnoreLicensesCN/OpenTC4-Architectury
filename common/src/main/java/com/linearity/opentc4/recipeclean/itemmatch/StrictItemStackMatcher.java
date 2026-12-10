@@ -27,7 +27,7 @@ public class StrictItemStackMatcher implements RecipeItemMatcher {
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return ItemStack.matches(this.stack,stack);
     }
 
@@ -53,7 +53,7 @@ public class StrictItemStackMatcher implements RecipeItemMatcher {
     }
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"strict_stack");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

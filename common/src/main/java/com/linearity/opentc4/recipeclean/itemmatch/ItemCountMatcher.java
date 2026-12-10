@@ -33,8 +33,8 @@ public class ItemCountMatcher implements RecipeItemMatcher {
     }
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
-        return stack.getCount() == this.count && this.innerMatcher.matches(stack);
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
+        return stack.getCount() == this.count && this.innerMatcher.opentc4$matches(stack);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class ItemCountMatcher implements RecipeItemMatcher {
     }
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"count");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

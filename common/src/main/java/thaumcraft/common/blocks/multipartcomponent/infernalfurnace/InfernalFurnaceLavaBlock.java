@@ -117,7 +117,7 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
 
         private static @Nullable ItemStack fromItemMatcher(ItemStack in) {
             for (var pair : INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS) {
-                if (pair.a().matches(in)) {
+                if (pair.a().opentc4$matches(in)) {
                     var result = pair.b().get();
                     if (result != null && !result.isEmpty()) {
                         return result;

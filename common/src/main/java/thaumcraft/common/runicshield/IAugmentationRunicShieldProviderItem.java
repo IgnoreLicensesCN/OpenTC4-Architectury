@@ -54,7 +54,6 @@ public interface IAugmentationRunicShieldProviderItem extends IRunicShieldProvid
     }
 
 
-
     default int getAugmentationForStack(ItemStack stack){
         var tag = stack.getTag();
         if(tag == null){

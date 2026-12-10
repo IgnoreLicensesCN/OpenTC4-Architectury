@@ -59,7 +59,7 @@ public class ItemAndDamageMatcher implements RecipeItemMatcher{
     private final List<ItemStack> sample;
 
     @Override
-    public boolean matches(@NotNull ItemStack stack) {
+    public boolean opentc4$matches(@NotNull ItemStack stack) {
         return stack.getItem() == item && stack.getDamageValue() == damage;
     }
 
@@ -83,7 +83,7 @@ public class ItemAndDamageMatcher implements RecipeItemMatcher{
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"item_and_damage");
     @Override
-    public @NotNull ResourceLocation type() {
+    public @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 }
