@@ -87,7 +87,7 @@ public class PrimalCrusherItem extends SwordItem implements IWarpingGear, IDowsi
                 new BlockPos(0,0,1),                            new BlockPos(0,0,-1),
                 new BlockPos(0,-1,1),new BlockPos(0,-1,0),new BlockPos(0,-1,-1),
         };
-        blockPosOffsetsOfDirection[Direction.WEST.ordinal()] = blockPosOffsetsOfDirection[Direction.EAST.ordinal()];
+        blockPosOffsetsOfDirection[Direction.EAST.ordinal()] = blockPosOffsetsOfDirection[Direction.WEST.ordinal()];
     }
 
 

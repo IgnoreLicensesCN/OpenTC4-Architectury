@@ -88,7 +88,7 @@ public abstract class PlayerMixin
     }
 
     @Override
-    public void opentc4$setRunicShieldInfo(RunicShieldInfo opentc4$playerRunicShieldInfo) {
+    public void opentc4$setRunicShieldInfo(@NotNull RunicShieldInfo opentc4$playerRunicShieldInfo) {
         this.opentc4$playerRunicShieldInfo = opentc4$playerRunicShieldInfo;
     }
 

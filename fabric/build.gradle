@@ -79,10 +79,10 @@ dependencies {
 
 def pVer = project.version
 processResources {
-    inputs.property 'version', pVer
+    inputs.property 'version', project.version
 
     filesMatching('fabric.mod.json') {
-        expand version: pVer
+        expand version: project.version
     }
 }
 

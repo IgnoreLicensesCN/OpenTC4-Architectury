@@ -43,11 +43,11 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
     private static final double branchSlope = 0.38;
     private static final double leafDensity = 0.9;
     private static final int trunkSize = 2;
-    private static final int heightLimit = 11;
+    private static final int HEIGHT_LIMIT = 11;
     private static final int leafDistanceLimit = 4;
     static class PlaceContext {
 
-        int heightLimit = 0;
+        int heightLimit = HEIGHT_LIMIT;
         int height;// 实际计算的主干高度
         double scaleWidth = 1.2;// 树冠扩散系数
         int[][] leafNodes;// 每个叶节点[x, y, z, yBase]的坐标
@@ -415,7 +415,7 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
         boolean spiders = generateSpawner && (random.nextInt(8) == 0);
 
         if (placeContext.heightLimit == 0) {
-            placeContext.heightLimit = placeContext.heightLimit + random.nextInt(placeContext.heightLimit);
+            placeContext.heightLimit = random.nextInt(HEIGHT_LIMIT);
         }
 
         int x = 0;

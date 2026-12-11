@@ -48,33 +48,35 @@ for situation in all_situations:
     counter += 1
 
 
-gen_json = json.loads(
-    str(
+model_data = {
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "thaumcraft:item/sanity_checker"
+    },
+    "overrides": [
         {
-            "parent": "item/generated",
-            "textures": {
-                "layer0": "item/sanity_checker"
+            "predicate": {
+                "warp_index": warp_index  # 保持 int/float 类型，不要加引号
             },
-            "overrides": [
-                {
-                    "predicate": {
-                        "warp_index": f"{warp_index}"
-                    },
-                    "model": f"item/sanity_checker_states/sanity_checker_{warp_index}"
-                } for warp_index in range(165)
-            ]
+            "model": f"thaumcraft:item/sanity_checker_states/sanity_checker_{warp_index}"
         }
-    ).replace('\'','"')
-)
+        for warp_index in range(165)
+    ]
+}
+
+# 直接序列化为合法 JSON 字符串（或直接 json.dump 写入文件）
+gen_json = json.dumps(model_data, indent=2)
+
 with open("sanity_checker/jsons/sanity_checker.json", "w+") as outfile:
-    json.dump(gen_json, outfile)
+    # json.dump(gen_json, outfile)
+    outfile.write(gen_json)
 
 for i in range(165):
     with open(f"sanity_checker/jsons/sanity_checker_states/sanity_checker_{i}.json", "w+") as outFile:
         outFile.write(f"""{{
-    "parent": "item/sanity_checker",
+    "parent": "thaumcraft:item/sanity_checker",
     "textures": {{
-        "layer0": "item/sanity_checker_states/sanity_checker_{i}"
+        "layer0": "thaumcraft:item/sanity_checker_states/sanity_checker_{i}"
     }}
 }}
 """)

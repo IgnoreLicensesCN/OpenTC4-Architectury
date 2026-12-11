@@ -5,8 +5,7 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.SlimeRenderer;
+import net.minecraft.client.renderer.entity.*;
 import net.minecraft.world.entity.EntityType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,7 +56,7 @@ import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
-import static thaumcraft.common.entities.ThaumcraftEntities.Registry.SUPPLIER_THAUMIC_SLIME;
+import static thaumcraft.common.entities.ThaumcraftEntities.Registry.*;
 
 public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
@@ -144,6 +143,18 @@ public final class OpenTC4 {
         registerRecipesClient();
         EntityRendererRegistry.register(
                 SUPPLIER_THAUMIC_SLIME, SlimeRenderer::new
+        );
+        EntityRendererRegistry.register(
+                SUPPLIER_SPECIAL_ITEM, ItemEntityRenderer::new
+        );
+        EntityRendererRegistry.register(
+                SUPPLIER_FOLLOWING_ITEM, ItemEntityRenderer::new
+        );
+        EntityRendererRegistry.register(
+                SUPPLIER_BRAINY_ZOMBIE, ZombieRenderer::new
+        );
+        EntityRendererRegistry.register(
+                SUPPLIER_GIANT_BRAINY_ZOMBIE, ZombieRenderer::new
         );
     }
 

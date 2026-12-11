@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface ProjectileAccessor {
 
     @Invoker("updateRotation")
-    void updateRotation();
+    void opentc4$updateRotation();
 }

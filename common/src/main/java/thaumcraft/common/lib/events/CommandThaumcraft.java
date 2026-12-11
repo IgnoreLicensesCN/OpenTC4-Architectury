@@ -11,13 +11,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketClueCompleteS2C;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.Objects;
 
@@ -115,25 +115,27 @@ public class CommandThaumcraft {
                         .then(Commands.literal("warp")
                                 .then(Commands.argument("player", StringArgumentType.word())
                                         .then(Commands.argument("mode", StringArgumentType.word()) // add / set
-                                                .then(Commands.argument("amount", IntegerArgumentType.integer())
-                                                        .executes(ctx -> {
-                                                            ServerPlayer player = getPlayer(ctx.getSource(), StringArgumentType.getString(ctx, "player"));
-                                                            if (player == null) {
-                                                                ctx.getSource().sendFailure(Component.literal("Player not found"));
-                                                                return 0;
-                                                            }
-                                                            String mode = StringArgumentType.getString(ctx, "mode");
+                                                .then(Commands.argument("type", StringArgumentType.word())
+                                                        .then(Commands.argument("amount", IntegerArgumentType.integer())
+                                                                .executes(ctx -> {
+                                                                    ServerPlayer player = getPlayer(ctx.getSource(), StringArgumentType.getString(ctx, "player"));
+                                                                    if (player == null) {
+                                                                        ctx.getSource().sendFailure(Component.literal("Player not found"));
+                                                                        return 0;
+                                                                    }
+                                                                    String mode = StringArgumentType.getString(ctx, "mode");
 
-                                                            int amount = IntegerArgumentType.getInteger(ctx, "amount");
+                                                                    int amount = IntegerArgumentType.getInteger(ctx, "amount");
 
-                                                            String type = StringArgumentType.getString(ctx, "type");
-                                                            if (Objects.equals(mode, "add")) {
-                                                                addWarp(ctx.getSource(), player, amount, type);
-                                                            } else if (Objects.equals(mode, "set")) {
-                                                                setWarp(ctx.getSource(), player, amount, type);
-                                                            }
-                                                            return 1;
-                                                        })
+                                                                    String type = StringArgumentType.getString(ctx, "type");
+                                                                    if (Objects.equals(mode, "add")) {
+                                                                        addWarp(ctx.getSource(), player, amount, type);
+                                                                    } else if (Objects.equals(mode, "set")) {
+                                                                        setWarp(ctx.getSource(), player, amount, type);
+                                                                    }
+                                                                    return 1;
+                                                                })
+                                                        )
                                                 )
                                         )
                                 )
@@ -307,7 +309,7 @@ public class CommandThaumcraft {
         }
 
         if (aspect != null) {
-            info.addResearchAspectAndTrySyncToPlayer(aspect, i,player);
+            info.addResearchAspectAndTrySyncToPlayer(aspect, i, player);
             player.displayClientMessage(Component.literal("§5" + icommandsender.getTextName() + " gave you " + i + " " + aspect.getName()), false);
             icommandsender.sendSuccess(() -> Component.literal("§5Success!"), false);
         } else {
@@ -356,7 +358,7 @@ public class CommandThaumcraft {
     }
 
     public static void listResearch(CommandSourceStack icommandsender) {
-        for (var ri:RESEARCH_ITEMS_VIEW.values()){
+        for (var ri : RESEARCH_ITEMS_VIEW.values()) {
             icommandsender.sendSuccess(() -> Component.literal("§5" + ri.id), false);
         }
     }
@@ -402,7 +404,7 @@ public class CommandThaumcraft {
 //    }
 
     static void giveAllResearch(CommandSourceStack icommandsender, ServerPlayer player) {
-        for (var research:RESEARCH_ITEMS_VIEW.values()){
+        for (var research : RESEARCH_ITEMS_VIEW.values()) {
 
             if (!research.isLivingEntityCompletedResearch(player)) {
                 research.completeResearchFor(player);

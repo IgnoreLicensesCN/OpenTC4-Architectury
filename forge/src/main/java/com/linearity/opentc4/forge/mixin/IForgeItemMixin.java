@@ -11,15 +11,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import thaumcraft.common.items.abstracts.ISwordLikeItem;
 
 @Mixin(IForgeItem.class)
-public class IForgeItemMixin {
-    @Inject(
-            method = "canPerformAction",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    public void opentc4$canPerformAction(ItemStack stack, ToolAction toolAction, CallbackInfoReturnable<Boolean> cir) {
-        if (toolAction.equals(ToolActions.SWORD_SWEEP) && this instanceof ISwordLikeItem){
-            cir.setReturnValue(true);
-        }
-    }
+public interface IForgeItemMixin {
+//    @Inject(
+//            method = "canPerformAction",
+//            at = @At("HEAD"),
+//            cancellable = true,
+//            remap = false
+//    )
+//    public default void opentc4$canPerformAction(ItemStack stack, ToolAction toolAction, CallbackInfoReturnable<Boolean> cir) {
+//        if (toolAction.equals(ToolActions.SWORD_SWEEP) && this instanceof ISwordLikeItem){
+//            cir.setReturnValue(true);
+//        }
+//    }
 }

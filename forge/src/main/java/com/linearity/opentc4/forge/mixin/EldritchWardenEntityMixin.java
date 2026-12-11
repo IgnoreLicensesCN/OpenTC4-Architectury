@@ -12,22 +12,22 @@ import thaumcraft.common.entities.monster.boss.EldritchWardenEntity;
 
 @Mixin(EldritchWardenEntity.class)
 public abstract class EldritchWardenEntityMixin {
-    @Shadow
-    public abstract BlockPos getRestrictCenter();
-    @ModifyArgs(
-            method = "teleportHome",
-            at = @At("HEAD"),
-            remap = false
-    )
-    private Vec3 opentc4$teleportWithEvent(Vec3 teleportToPos) {
-        var entity = (EldritchWardenEntity)(Object)this;
-        var homePos = getRestrictCenter();
-        var event = new EntityTeleportEvent.EnderEntity(entity,homePos.getX(), homePos.getY(), homePos.getZ());
-        MinecraftForge.EVENT_BUS.post(event);
-        if (event.isCanceled()){
-            return null;
-        }
-        return event.getTarget();
-    }
+//    @Shadow
+//    public abstract BlockPos getRestrictCenter();
+//    @ModifyArgs(
+//            method = "teleportHome",
+//            at = @At("HEAD"),
+//            remap = false
+//    )
+//    private Vec3 opentc4$teleportWithEvent(Vec3 teleportToPos) {
+//        var entity = (EldritchWardenEntity)(Object)this;
+//        var homePos = getRestrictCenter();
+//        var event = new EntityTeleportEvent.EnderEntity(entity,homePos.getX(), homePos.getY(), homePos.getZ());
+//        MinecraftForge.EVENT_BUS.post(event);
+//        if (event.isCanceled()){
+//            return null;
+//        }
+//        return event.getTarget();
+//    }
 
 }

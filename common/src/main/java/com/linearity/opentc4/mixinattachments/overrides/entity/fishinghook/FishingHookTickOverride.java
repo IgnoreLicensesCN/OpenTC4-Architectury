@@ -124,7 +124,7 @@ public interface FishingHookTickOverride {
             }
 
             thiz.move(MoverType.SELF, thiz.getDeltaMovement());
-            ((ProjectileAccessor)thiz).updateRotation();
+            ((ProjectileAccessor)thiz).opentc4$updateRotation();
             if (thiz.currentState == FishingHook.FishHookState.FLYING && (thiz.onGround() || thiz.horizontalCollision)) {
                 thiz.setDeltaMovement(Vec3.ZERO);
             }

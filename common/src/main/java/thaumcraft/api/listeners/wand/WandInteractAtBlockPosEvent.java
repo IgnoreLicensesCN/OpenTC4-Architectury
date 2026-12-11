@@ -106,7 +106,7 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 return false;
             }
 
-            if (!level.isClientSide) {
+            if (!level.isClientSide && level.getBlockState(pos).getBlock() == Blocks.BOOKSHELF) {
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 var entityItem = new SpecialItemEntity(level, pos.getX() + 0.5F,pos.getY() + 0.5F,pos.getZ() + 0.5F, THAUMONOMICON().getDefaultInstance());
                 entityItem.setDeltaMovement(Vec3.ZERO);

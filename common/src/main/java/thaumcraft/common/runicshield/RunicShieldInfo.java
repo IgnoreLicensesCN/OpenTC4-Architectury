@@ -129,10 +129,8 @@ public class RunicShieldInfo {
         return null;
     }
     public static @NotNull RunicShieldInfo getFromLiving(Player player) {
-        if (player instanceof IRunicShieldInfoOwnerLivingEntity owner) {
-            return Objects.requireNonNull(owner.opentc4$getRunicShieldInfo());
-        }
-        throw new IllegalArgumentException("player should have runic shield info");
+        if (player == null){return null;}
+        return ((IRunicShieldInfoOwnerLivingEntity)player).opentc4$getRunicShieldInfo();
     }
 
     public static void setForLiving(LivingEntity living, RunicShieldInfo info) {

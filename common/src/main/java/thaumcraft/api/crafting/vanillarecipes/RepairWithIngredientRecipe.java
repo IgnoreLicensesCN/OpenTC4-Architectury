@@ -21,7 +21,7 @@ public class RepairWithIngredientRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingContainer container, Level level) {
-        return getResult(container).isEmpty();
+        return !getResult(container).isEmpty();
     }
 
     private static ItemStack getResult(CraftingContainer container) {

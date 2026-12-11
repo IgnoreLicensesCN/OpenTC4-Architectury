@@ -2,9 +2,8 @@ package thaumcraft.common.items.wands.wandtypes;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.common.items.abstracts.ISwordLikeItem;
 
-public class StaffCastingItem extends WandCastingItem implements ISwordLikeItem {
+public class StaffCastingItem extends WandCastingItem  {
     public StaffCastingItem() {
         super();
     }

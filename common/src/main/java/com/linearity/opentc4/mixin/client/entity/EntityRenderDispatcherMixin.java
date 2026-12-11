@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.entity;
 
+import com.linearity.opentc4.OpenTC4;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -22,5 +23,16 @@ public abstract class EntityRenderDispatcherMixin {
             return false;
         }
         return original.call(entity,frustum,d,e,f);
+    }
+
+    @WrapMethod(
+            method = "getPackedLightCoords"
+    )
+    private <E extends Entity> int getPackedLightCoords(E entity, float f, Operation<Integer> original){
+        if (this.getRenderer(entity) == null){
+            OpenTC4.LOGGER.error("entity {} {} has no renderer",entity,entity.getType());
+            return 0;
+        }
+        return original.call(entity,f);
     }
 }

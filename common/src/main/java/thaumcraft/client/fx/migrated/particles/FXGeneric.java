@@ -3,6 +3,7 @@ package thaumcraft.client.fx.migrated.particles;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LightTexture;
 import thaumcraft.client.fx.migrated.Particles;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
@@ -105,18 +106,22 @@ public class FXGeneric extends ThaumcraftParticle {
             consumer.vertex(px - half, py - half, pz)
                     .uv(u0, v1)
                     .color(1f, 1f, 1f, this.alpha)
+                    .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
             consumer.vertex(px - half, py + half, pz)
                     .uv(u0, v0)
                     .color(1f, 1f, 1f, this.alpha)
+                    .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
             consumer.vertex(px + half, py + half, pz)
                     .uv(u1, v0)
                     .color(1f, 1f, 1f, this.alpha)
+                    .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
             consumer.vertex(px + half, py - half, pz)
                     .uv(u1, v1)
                     .color(1f, 1f, 1f, this.alpha)
+                    .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
 
 

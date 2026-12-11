@@ -74,12 +74,12 @@ dependencies {
     modImplementation("io.wispforest:accessories-neoforge:${rootProject.accessories_version}")//will i survive when running forge?
     modImplementation "com.github.glitchfiend:TerraBlender-forge:1.20.1-${rootProject.terrablender_version}"
 }
-def pVer = project.version
+
 processResources {
-    inputs.property 'version', pVer
+    inputs.property 'version',  project.version
 
     filesMatching('META-INF/mods.toml') {
-        expand version: pVer
+        expand version:  project.version
     }
 }
 

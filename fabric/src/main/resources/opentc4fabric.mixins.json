@@ -7,8 +7,7 @@
   ],
   "mixins": [
     "AttributeSupplierMixin",
-    "EnchantmentMenuFabricMixin",
-    "PlayerMixin"
+    "EnchantmentMenuFabricMixin"
   ],
   "injectors": {
     "defaultRequire": 1

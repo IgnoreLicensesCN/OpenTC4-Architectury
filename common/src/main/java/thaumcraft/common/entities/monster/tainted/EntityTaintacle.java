@@ -208,10 +208,10 @@ public class EntityTaintacle /*extends EntityMob implements ITaintedMob*/ {
 //      double d0 = par1Entity.posX - this.posX;
 //      double d1 = par1Entity.posZ - this.posZ;
 //      float f2 = (float)(Math.atan2(d1, d0) * (double)180.0F / Math.PI) - 90.0F;
-//      this.rotationYaw = this.updateRotation(this.rotationYaw, f2, par2);
+//      this.rotationYaw = this.opentc4$updateRotation(this.rotationYaw, f2, par2);
 //   }
 
-//   protected float updateRotation(float par1, float par2, float par3) {
+//   protected float opentc4$updateRotation(float par1, float par2, float par3) {
 //      float f3 = MathHelper.wrapAngleTo180_float(par2 - par1);
 //      if (f3 > par3) {
 //         f3 = par3;

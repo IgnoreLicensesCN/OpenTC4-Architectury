@@ -269,15 +269,13 @@ public class WandCastingItem extends Item
         appendWandHoverText(this, stack, level, list, tooltipFlag, null);
     }
 
-
     @Override
     public @NotNull Component getName(ItemStack itemStack) {
         var wandComponentNames = Component.empty();
         var components = getWandComponents(itemStack);
         for (var component : components) {
             if (component.getItem() instanceof IWandComponentNameOwnerComponentItem owner) {
-                wandComponentNames = wandComponentNames.append(owner.getComponentName()
-                        .getString());
+                wandComponentNames = wandComponentNames.append(owner.getComponentName());
             }
         }
         wandComponentNames = wandComponentNames.append(this.getComponentName());

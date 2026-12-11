@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "opentc4",
+  "id": "thaumcraft",
   "version": "${version}",
   "name": "opentc4-architectury",
   "description": "",
@@ -11,7 +11,7 @@
     "homepage": ""
   },
   "license": "MIT",
-  "icon": "assets/opentc4/icon.png",
+  "icon": "assets/thaumcraft/icon.png",
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [

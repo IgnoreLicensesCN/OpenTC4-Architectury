@@ -4,6 +4,7 @@ import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
@@ -42,8 +43,7 @@ public class PacketUpdateRunicCapacityS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Player player = context.getPlayer();
-        var info = RunicShieldInfo.getFromLiving(player);
+        var info = RunicShieldInfo.getFromLiving(Minecraft.getInstance().player);
         if (info != null) {
             info.syncCapacityClientSide(
                     this.shieldCapacity

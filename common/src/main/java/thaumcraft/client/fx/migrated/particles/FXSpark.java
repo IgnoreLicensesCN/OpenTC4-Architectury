@@ -66,8 +66,8 @@ public class FXSpark extends ThaumcraftParticle {
                         var14 - f2 * var12,
                         var15 - f3 * var12 - f5 * var12
                 )
-                .color(rCol, gCol, bCol, alpha)
                 .uv(var9, var11)
+                .color(rCol, gCol, bCol, alpha)
                 .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
                 .endVertex();
         consumer.vertex(
@@ -75,19 +75,19 @@ public class FXSpark extends ThaumcraftParticle {
                         var14 + f2 * var12,
                         var15 - f3 * var12 + f5 * var12
                 )
-                .color(rCol, gCol, bCol, alpha)
                 .uv(var9, var10)
+                .color(rCol, gCol, bCol, alpha)
                 .uv2(LightTexture.FULL_BRIGHT)
                 .endVertex();
         consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
                 )
-                .color(rCol, gCol, bCol, alpha)
                 .uv(var8, var10)
+                .color(rCol, gCol, bCol, alpha)
                 .uv2(LightTexture.FULL_BRIGHT)
                 .endVertex();
         consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(rCol, gCol, bCol, alpha)
                 .uv(var8, var11)
+                .color(rCol, gCol, bCol, alpha)
                 .uv2(LightTexture.FULL_BRIGHT)
                 .endVertex();
     }

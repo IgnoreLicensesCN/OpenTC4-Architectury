@@ -1,21 +1,3 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "X": {
-      "tag": "thaumcraft:shards"
-    }
-  },
-  "pattern": [
-    "#",
-    "X",
-    "#"
-  ],
-  "result": {
-    "item": "thaumcraft:wood_wand_rod"
-  },
-  "show_notification": true
+  "type": "thaumcraft:iron_cap_wood_rod"
 }
