@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.client.fx.migrated.particles.FXSlimyBubble;
@@ -21,11 +22,24 @@ import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances
 
 public class DeathFluid extends FiniteFlowingFluid {
 
-    public DeathFluid(int maxLevel, Direction gravityDirection) {
-        super(maxLevel, gravityDirection);
+    public DeathFluid(Direction gravityDirection) {
+        super(gravityDirection);
     }
     public DeathFluid() {
-        this(4, Direction.DOWN);
+        this(Direction.DOWN);
+    }
+
+
+    public static final int MAX_LEVEL = 4;
+    public static final IntegerProperty LIQUID_LEVEL = IntegerProperty.create("liquid_lvl", 1, MAX_LEVEL);
+    @Override
+    public IntegerProperty getLiquidLevelProp() {
+        return LIQUID_LEVEL;
+    }
+
+    @Override
+    public int getMaxLevel() {
+        return MAX_LEVEL;
     }
 
     public @NotNull Item getBucket() {
@@ -39,7 +53,7 @@ public class DeathFluid extends FiniteFlowingFluid {
 
     @Override
     protected BlockState createLegacyBlock(FluidState fluidState) {
-        return DEATH_FLUID().defaultBlockState().setValue(liquidLevel, fluidState.getValue(liquidLevel));
+        return DEATH_FLUID().defaultBlockState().setValue(getLiquidLevelProp(), fluidState.getValue(getLiquidLevelProp()));
     }
 
     @Override
@@ -59,7 +73,7 @@ public class DeathFluid extends FiniteFlowingFluid {
         var bubble = new FXSlimyBubble(
                 clientLevel,
                 x + rand.nextFloat(),
-                y + 0.1F + (0.225F*fluidState.getValue(liquidLevel)),
+                y + 0.1F + (0.225F*fluidState.getValue(getLiquidLevelProp())),
                 z + rand.nextFloat(),
                 (rand.nextFloat()-0.5F) * 0.075F
         );
@@ -68,7 +82,7 @@ public class DeathFluid extends FiniteFlowingFluid {
         Minecraft.getInstance().particleEngine.add(bubble);
         if (rand.nextInt(50) == 0) {
             double var21 = x + rand.nextFloat();
-            double var22 = y + ((double) fluidState.getValue(liquidLevel) /maxLevel);
+            double var22 = y + ((double) fluidState.getValue(getLiquidLevelProp()) / getMaxLevel());
             double var23 = z + rand.nextFloat();
             level.playSound(null,
                     var21,

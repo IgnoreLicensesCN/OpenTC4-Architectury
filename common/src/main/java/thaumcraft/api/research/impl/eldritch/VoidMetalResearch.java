@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class VoidMetalResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"void_metal");
     public VoidMetalResearch() {
-        super(ID,2, List.of(THAUMIUM.id,ELDRITCH_MINOR.id));
+        super(ID,2, List.of(THAUMIUM.ID,ELDRITCH_MINOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.METAL, 3, Aspects.ELDRITCH, 3, Aspects.DARKNESS, 3, Aspects.VOID, 5);

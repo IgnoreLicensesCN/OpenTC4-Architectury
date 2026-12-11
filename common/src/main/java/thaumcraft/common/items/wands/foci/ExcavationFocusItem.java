@@ -167,8 +167,8 @@ public class ExcavationFocusItem extends BasicFocusItem {
 
         var wandItem = usingWand.getItem();
         var focusItem = focusStack.getItem();
-        if (!((wandItem instanceof ICentiVisContainerItem<? extends Aspect> containerNotCasted)
-                && (focusItem instanceof IWandFocusItem<? extends Aspect> wandFocusItem))
+        if (!((wandItem instanceof ICentiVisContainerItem<?> containerNotCasted)
+                && (focusItem instanceof IWandFocusItem<?> wandFocusItem))
         ){
             user.stopUsingItem();
             return;
@@ -297,7 +297,7 @@ public class ExcavationFocusItem extends BasicFocusItem {
         }
         var wandItem = usingWand.getItem();
         if (!(
-                (wandItem instanceof ICentiVisContainerItem<? extends Aspect> centiVisContainer)
+                (wandItem instanceof ICentiVisContainerItem<?> centiVisContainer)
                 && (wandItem instanceof IWandFocusEngineItem focusEngine)
         )){
             return false;

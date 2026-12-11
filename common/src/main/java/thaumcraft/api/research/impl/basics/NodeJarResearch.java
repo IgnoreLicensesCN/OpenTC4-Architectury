@@ -19,7 +19,7 @@ public final class NodeJarResearch
         extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"node_jar");
     public NodeJarResearch() {
-        super(ID,3, List.of(NODE_PRESERVE.id));
+        super(ID,3, List.of(NODE_PRESERVE.ID));
     }
 
     public static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

@@ -13,7 +13,7 @@ import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
 
 public class PacketPlayerCreateResearchNoteC2S extends BaseC2SMessage {
     public static MessageType messageType;
-    public static final String ID = OpenTC4.MOD_ID + ":create_research_note";
+    public static final String ID = "create_research_note";
     private ResearchItemResourceLocation researchToCreateNote;
     private int inventorySlotWithInkWell;
     @Override

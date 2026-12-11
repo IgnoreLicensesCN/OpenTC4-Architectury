@@ -16,12 +16,12 @@ public class WandConsumptionType {
 
     public WandConsumptionType(WandConsumptionTypeResourceLocation id) {
         this.id = id;
-        if (WAND_CONSUMPTION_TYPES.putIfAbsent(id, this) != this){
+        if (WAND_CONSUMPTION_TYPES.put(id, this) != null){
             var exception = new IllegalStateException("Duplicate Wand Consumption Type!" + id);
             if (throwDuplicate){
                 throw exception;
             }else if (logDuplicate){
-                OpenTC4.LOGGER.error(exception);
+                OpenTC4.LOGGER.error("",exception);
             }
         }
     }

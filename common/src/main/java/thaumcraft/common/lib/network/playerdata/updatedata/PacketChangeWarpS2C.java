@@ -9,10 +9,10 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
-import thaumcraft.client.lib.PlayerNotifications;
+//import thaumcraft.client.lib.PlayerNotifications;
 
 public class PacketChangeWarpS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":warp_message";
+    public static final String ID = "warp_message";
 
     public final int data;
     public final byte type;
@@ -86,7 +86,7 @@ public class PacketChangeWarpS2C extends ThaumcraftBaseS2CMessage {
                         Component.translatable("tc.addwarptemp");
             }
 
-            PlayerNotifications.addNotification(text);
+//            PlayerNotifications.addNotification(text);//TODO
         }
     }
 

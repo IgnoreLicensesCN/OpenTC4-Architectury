@@ -15,7 +15,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.JAR_LABEL;
 public final class VoidJarResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"void_jar");
     public VoidJarResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(JAR_LABEL.id));
+        super(ID,GIVEN_ASPECTS, List.of(JAR_LABEL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.ENTROPY, 3, Aspects.VOID, 6);

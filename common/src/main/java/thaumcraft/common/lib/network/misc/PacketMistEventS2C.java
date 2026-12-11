@@ -8,12 +8,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
-import thaumcraft.client.lib.RenderEventHandler;
+//import thaumcraft.client.lib.RenderEventHandler;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.lib.effects.DeathGazeEffect;
 
+//TODO:Mist
 public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":misc_event";
+    public static final String ID = "misc_event";
     public static MessageType messageType;
     private short type;
     public static final short WARP_EVENT = 0;
@@ -57,14 +58,14 @@ public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
                         1.0F, 1.0F);
                 break;
             case 1:
-                RenderEventHandler.fogFiddled = true;
-                RenderEventHandler.fogDuration = 2400;
+//                RenderEventHandler.fogFiddled = true;
+//                RenderEventHandler.fogDuration = 2400;
                 break;
             case 2:
-                RenderEventHandler.fogFiddled = true;
-                if (RenderEventHandler.fogDuration < 200) {
-                    RenderEventHandler.fogDuration = 200;
-                }
+//                RenderEventHandler.fogFiddled = true;
+//                if (RenderEventHandler.fogDuration < 200) {
+//                    RenderEventHandler.fogDuration = 200;
+//                }
             case 3:
         }
     }

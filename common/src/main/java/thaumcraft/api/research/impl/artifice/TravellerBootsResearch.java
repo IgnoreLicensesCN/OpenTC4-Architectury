@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class TravellerBootsResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"traveller_boots");
     public TravellerBootsResearch() {
-        super(ID,2, List.of(ENCHANTED_FABRIC.id,INFUSION.id));
+        super(ID,2, List.of(ENCHANTED_FABRIC.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TRAVEL, 3, Aspects.EARTH, 3, Aspects.FLIGHT, 3, Aspects.WATER, 3);

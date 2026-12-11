@@ -1,9 +1,12 @@
 package com.linearity.opentc4.mixin.entity.enemy;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import thaumcraft.common.entities.abstracts.ISpiderWithoutSkeletonRiding;
@@ -26,14 +29,14 @@ public class SpiderMixin implements ITaintConvertableEntity {
         usualTaintedMobConversion((LivingEntity)(Object)this,TAINTED_SPIDER());
     }
 
-    @ModifyReturnValue(
+    @WrapOperation(
             method = "finalizeSpawn",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;")
     )
-    public Skeleton createSkeleton(Skeleton original) {
-        if (this instanceof ISpiderWithoutSkeletonRiding spiderWithoutSkeletonRiding && !spiderWithoutSkeletonRiding.canBeRiddenBySkeletonWhenSpawn()){
+    public <T extends Entity> T createSkeleton(EntityType<T> type, Level arg, Operation<T> original) {
+        if (this instanceof ISpiderWithoutSkeletonRiding spiderWithoutSkeletonRiding && type == EntityType.SKELETON && !spiderWithoutSkeletonRiding.canBeRiddenBySkeletonWhenSpawn()){
             return null;
         }
-        return original;
+        return original.call(type,arg);
     }
 }

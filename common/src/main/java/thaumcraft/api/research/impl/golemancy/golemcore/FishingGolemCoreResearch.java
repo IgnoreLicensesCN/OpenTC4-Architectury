@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class FishingGolemCoreResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"fishing_golem_core");
     public FishingGolemCoreResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(HARVEST_CORE.id,INFUSION.id));
+        super(ID,GIVEN_ASPECTS, List.of(HARVEST_CORE.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.HARVEST, 3, Aspects.BEAST, 3, Aspects.HUNGER, 3);

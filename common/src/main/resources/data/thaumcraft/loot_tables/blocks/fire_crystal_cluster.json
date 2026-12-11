@@ -10,8 +10,7 @@
           "name": "thaumcraft:fire_crystal_cluster",
           "conditions": [
             {
-              "condition": "minecraft:entity_properties",
-              "entity": "living_entity"
+              "condition": "minecraft:survives_explosion"
             }
           ]
         }
@@ -34,8 +33,7 @@
             {
               "condition": "minecraft:inverted",
               "term": {
-                "condition": "minecraft:entity_properties",
-                "entity": "living_entity"
+                "condition": "minecraft:survives_explosion"
               }
             }
           ]

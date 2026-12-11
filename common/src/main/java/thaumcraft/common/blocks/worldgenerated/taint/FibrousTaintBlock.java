@@ -14,6 +14,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.lib.world.biomes.BiomeUtils;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeTags;
 
 //blocktaintfibres:0
 public class FibrousTaintBlock extends AbstractTaintFibreBlock{

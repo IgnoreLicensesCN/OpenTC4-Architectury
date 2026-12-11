@@ -34,7 +34,7 @@ public class ThaumcraftDefaultInstabilityActions {
         var containerPos = container.getBlockPos();
         var containerPosAbove = containerPos.above();
         if (level.getBlockState(containerPosAbove).isAir()){
-            level.setBlockAndUpdate(containerPosAbove, ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GOO_FLUID().defaultFluidState().setValue(ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GOO_FLUID().liquidLevel,7).createLegacyBlock());
+            level.setBlockAndUpdate(containerPosAbove, ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GOO_FLUID().defaultFluidState().setValue(ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GOO_FLUID().getLiquidLevelProp(),7).createLegacyBlock());
         }
         level.playSound(null,containerPos, SoundEvents.PLAYER_SWIM, SoundSource.BLOCKS,0.3F,1.F);
     };
@@ -42,7 +42,7 @@ public class ThaumcraftDefaultInstabilityActions {
         var containerPos = container.getBlockPos();
         var containerPosAbove = containerPos.above();
         if (level.getBlockState(containerPosAbove).isAir()){
-            level.setBlockAndUpdate(containerPosAbove, ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GAS_FLUID().defaultFluidState().setValue(ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GAS_FLUID().liquidLevel,7).createLegacyBlock());
+            level.setBlockAndUpdate(containerPosAbove, ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GAS_FLUID().defaultFluidState().setValue(ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GAS_FLUID().getLiquidLevelProp(),7).createLegacyBlock());
         }
         level.playSound(null,containerPos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,0.3F,1.F);
     };

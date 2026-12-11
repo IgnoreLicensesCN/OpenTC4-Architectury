@@ -16,14 +16,7 @@ import java.util.Collections;
 import java.util.Map;
 
 public class ThaumcraftRunicShieldTypes {
-    public static final CommonRunicShield COMMON = new CommonRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"common"),0);
-    public static final ChargedRunicShield CHARGED = new ChargedRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"charged"),100);
-    public static final HealingRunicShield HEALING = new HealingRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"healing"),200);
-    public static final EmergencyRunicShield EMERGENCY = new EmergencyRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"emergency"),300);
-    public static final KineticRunicShield KINETIC = new KineticRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"kinetic"),400);
-    public static void init(){
 
-    }
     @ApiStatus.Internal
     public static final Map<RunicShieldTypeResourceLocation,AbstractRunicShieldType<?>> RUNIC_SHIELD_TYPES = Maps.newHashMap();
     public static final Map<RunicShieldTypeResourceLocation,AbstractRunicShieldType<?>> RUNIC_SHIELD_TYPES_VIEW = Collections.unmodifiableMap(RUNIC_SHIELD_TYPES);
@@ -34,4 +27,13 @@ public class ThaumcraftRunicShieldTypes {
     @ApiStatus.Internal
     public static final Int2ObjectMap<RunicShieldTypeResourceLocation> RUNIC_SHIELD_READ_PALETTE = new Int2ObjectOpenHashMap<>();
     public static final Int2ObjectMap<RunicShieldTypeResourceLocation> RUNIC_SHIELD_READ_PALETTE_VIEW = Int2ObjectMaps.unmodifiable(RUNIC_SHIELD_READ_PALETTE);
+
+    public static final CommonRunicShield COMMON = new CommonRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"common"),0);
+    public static final ChargedRunicShield CHARGED = new ChargedRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"charged"),100);
+    public static final HealingRunicShield HEALING = new HealingRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"healing"),200);
+    public static final EmergencyRunicShield EMERGENCY = new EmergencyRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"emergency"),300);
+    public static final KineticRunicShield KINETIC = new KineticRunicShield(RunicShieldTypeResourceLocation.of(OpenTC4.MOD_ID,"kinetic"),400);
+    public static void init(){
+
+    }
 }

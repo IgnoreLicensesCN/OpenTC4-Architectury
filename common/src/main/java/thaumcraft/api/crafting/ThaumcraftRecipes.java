@@ -3,6 +3,7 @@ package thaumcraft.api.crafting;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
+import com.linearity.opentc4.utils.FastCrucibleRecipeMatcher;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -20,7 +21,6 @@ import static thaumcraft.api.crafting.ThaumcraftRecipes.RecipeSerializers.RECIPE
 import static thaumcraft.api.crafting.arcane.AbstractArcaneRecipe.registerArcaneRecipes;
 import static thaumcraft.api.crafting.crucible.CrucibleRecipe.registerCrucibleRecipes;
 import static thaumcraft.api.crafting.infusion.InfusionRecipes.registerInfusionRecipes;
-import static thaumcraft.api.crafting.infusion.InfusionRecipes.registerSimpleInfusionRecipes;
 
 public class ThaumcraftRecipes {
     public static class RecipeSerializers {
@@ -53,6 +53,7 @@ public class ThaumcraftRecipes {
     }
     public static void registerRecipesClient(){
         registerCrucibleRecipes();
+        FastCrucibleRecipeMatcher.onDatapackReload();
         registerInfusionRecipes();
         registerArcaneRecipes();
     }

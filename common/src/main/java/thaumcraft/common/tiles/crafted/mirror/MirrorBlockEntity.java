@@ -15,12 +15,12 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.visnet.VisNetHandler;
-import thaumcraft.common.config.ConfigBlocks;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import java.util.ArrayList;
 
 import static com.linearity.opentc4.Consts.MirrorBlockEntityTagAccessors.*;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.MIRROR;
 import static thaumcraft.common.blocks.crafted.mirror.AbstractMirrorBlock.FACING;
 
 public class MirrorBlockEntity extends AbstractMirrorBlockEntity {
@@ -79,7 +79,7 @@ public class MirrorBlockEntity extends AbstractMirrorBlockEntity {
             if (this.spawnItem(outStack)) {
                 firstStack.setCount(firstStack.getCount() - 1);
                 this.addSelfAndLinkedInstability(1);//TODO:[maybe wont finished]azanor did something strange?Vote in democracy to decide if change to "addSelfInstability"
-                this.level.blockEvent(getBlockPos(), ConfigBlocks.blockMirror, 1, 0);
+                this.level.blockEvent(getBlockPos(), MIRROR(), 1, 0);
                 if (firstStack.isEmpty()) {
                     this.storedItems.removeFirst();
                 }

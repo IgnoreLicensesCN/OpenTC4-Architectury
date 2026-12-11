@@ -26,7 +26,7 @@ public enum ManaBeanGrowListeners {
             if (level == null){return;}
             var selfPos = be.getBlockPos();
             List<Aspect> aspectsCanCombine = new ArrayList<>(5);
-            AspectList<Aspect> aspectsChangeInto = new LinkedHashAspectList<>(11,1);
+            AspectList<Aspect> aspectsChangeInto = new LinkedHashAspectList<>(11);
             var selfCanCombine = be.getAspectOwning();
             if (!selfCanCombine.isEmpty()){
                 aspectsChangeInto.addAll(selfCanCombine,1);

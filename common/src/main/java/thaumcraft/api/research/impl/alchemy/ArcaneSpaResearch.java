@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ArcaneSpaResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_spa");
     public ArcaneSpaResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(BATH_SALTS.id));
+        super(ID,GIVEN_ASPECTS, List.of(BATH_SALTS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.MECHANISM, 3, Aspects.ORDER, 3);

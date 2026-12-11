@@ -3,6 +3,11 @@ package com.linearity.opentc4.fabric;
 import com.linearity.opentc4.OpenTC4;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+import net.fabricmc.loader.api.entrypoint.EntrypointContainer;
+import terrablender.api.TerraBlenderApi;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 
 public final class OpenTC4Fabric implements ModInitializer {
     @Override

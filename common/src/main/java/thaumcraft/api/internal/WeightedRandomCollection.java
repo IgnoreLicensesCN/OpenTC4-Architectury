@@ -19,7 +19,7 @@ public class WeightedRandomCollection<Obj>{
     public void add(Obj obj, int weight) {
         internalContainer.add(new ObjectIntPair<>(obj,weight));
         sorted = false;
-        if (Integer.MAX_VALUE - totalWeight > weight) {
+        if (Integer.MAX_VALUE - totalWeight < weight) {
             throw new IllegalArgumentException("total weight out of int limit.");
         }
         totalWeight += weight;

@@ -19,14 +19,17 @@ public interface IChampionModifierOwnerLivingEntity {
     );
 
     class ChampionModifierMultiMap {
-        protected final Map<Class<?>,Map<Class<BiPredicate<LivingEntity, /*ModifierClass*/ Object>>, Set</*ModifierClass*/ ?>>> internalMap = new ConcurrentHashMap<>();
+        protected final Map<
+                Class<?>,
+                Map<Class<BiPredicate<LivingEntity, /*ModifierClass*/ Object>>, Set</*ModifierClass*/ ?>>
+                > internalMap = new ConcurrentHashMap<>();
 
         @SuppressWarnings("unchecked")
         public <ModifierClass> Set<ModifierClass> get(BiPredicate<LivingEntity, ModifierClass> checker,
                                       Class<ModifierClass> championModifierClass,
                                                       LivingEntity target
         ){
-            return (Set<ModifierClass>) internalMap.get(championModifierClass).computeIfAbsent(
+            return (Set<ModifierClass>) internalMap.computeIfAbsent(championModifierClass,_c -> new ConcurrentHashMap<>()).computeIfAbsent(
                     (Class<BiPredicate<LivingEntity, Object>>) checker.getClass(),
                     k -> {
                         Set<ModifierClass> result = ConcurrentHashMap.newKeySet();

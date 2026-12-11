@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class HoverHarnessResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"hover_harness");
     public HoverHarnessResearch() {
-        super(ID,3, List.of(TRAVELLER_BOOTS.id));
+        super(ID,3, List.of(TRAVELLER_BOOTS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.FLIGHT, 6, Aspects.TRAVEL, 6, Aspects.AIR, 6, Aspects.MECHANISM, 3);

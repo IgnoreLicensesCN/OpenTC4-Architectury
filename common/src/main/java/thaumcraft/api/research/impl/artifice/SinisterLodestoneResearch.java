@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class SinisterLodestoneResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sinister_lodestone");
     public SinisterLodestoneResearch() {
-        super(ID,1, List.of(GOGGLES.id),2);
+        super(ID,1, List.of(GOGGLES.ID),2);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SENSES, 3, Aspects.DARKNESS, 3, Aspects.ELDRITCH, 3, Aspects.AURA, 3);

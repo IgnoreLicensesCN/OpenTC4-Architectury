@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ThaumiumGolemResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"thaumium_golem");
     public ThaumiumGolemResearch() {
-        super(ID,2, List.of(IRON_GOLEM.id,THAUMIUM.id));
+        super(ID,2, List.of(IRON_GOLEM.ID,THAUMIUM.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SOUL, 10, Aspects.MOTION, 10, Aspects.METAL, 3, Aspects.MAGIC, 3, Aspects.EXCHANGE, 3);

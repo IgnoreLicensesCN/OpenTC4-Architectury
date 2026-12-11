@@ -12,7 +12,7 @@ import thaumcraft.api.research.ResearchAndScannedInfo;
 import java.util.Collection;
 
 public class PacketSyncClueCompletedS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_clue";
+    public static final String ID = "sync_clue";
     public static MessageType messageType;
 
     public Collection<ClueResourceLocation> data;

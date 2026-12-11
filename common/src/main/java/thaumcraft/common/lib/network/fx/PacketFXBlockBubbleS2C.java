@@ -13,7 +13,7 @@ import com.linearity.opentc4.Color;
 
 public class PacketFXBlockBubbleS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = OpenTC4.MOD_ID + ":block_bubble";
+   public static final String ID = "block_bubble";
    public static MessageType messageType;
 
    private final int x;

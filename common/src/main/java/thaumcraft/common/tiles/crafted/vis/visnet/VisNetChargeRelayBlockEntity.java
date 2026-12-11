@@ -37,7 +37,7 @@ public class VisNetChargeRelayBlockEntity extends VisNetRelayBlockEntity {
             if (be instanceof IVisNetChargeRelayChargeableContainer chargeableContainer) {
                 var stackToCharge = chargeableContainer.getStackToCharge();
                 if (!stackToCharge.isEmpty()) {
-                    if (stackToCharge.getItem() instanceof ICentiVisContainerItem<? extends Aspect> centiVisContainerNotCasted) {
+                    if (stackToCharge.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted) {
                         var centiVisContainer = (ICentiVisContainerItem<Aspect>)centiVisContainerNotCasted;
                         var aspRoomRemaining = centiVisContainer.getAspectsWithRoomRemaining(stackToCharge);
                         if (!aspRoomRemaining.isEmpty()) {

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class WandRechargePedestalResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"wand_recharge_pedestal");
     public WandRechargePedestalResearch() {
-        super(ID,2, List.of(INFUSION.id,NODE_PRESERVE.id,NODE_STABILIZER.id));
+        super(ID,2, List.of(INFUSION.ID,NODE_PRESERVE.ID,NODE_STABILIZER.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 6, Aspects.MAGIC, 3, Aspects.EXCHANGE, 3, Aspects.ENERGY, 3);

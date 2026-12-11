@@ -14,7 +14,7 @@ import thaumcraft.api.research.ResearchAndScannedInfo;
 
 public class PacketPlayerCompleteResearchWithAspectC2S extends BaseC2SMessage {
     public static MessageType messageType;
-    public static final String ID = OpenTC4.MOD_ID + ":complete_research_with_aspect";
+    public static final String ID = "complete_research_with_aspect";
     private final ResearchItemResourceLocation researchToCompleteWithAspect;
     @Override
     public MessageType getType() {

@@ -4,7 +4,6 @@ import com.linearity.annotations.InterfaceShouldAttachTo;
 import com.linearity.opentc4.mixin.accessors.EntityAccessor;
 import com.linearity.opentc4.mixin.accessors.FishingHookAccessor;
 import com.linearity.opentc4.mixin.accessors.ProjectileAccessor;
-import com.linearity.opentc4.mixinattachments.FishingHookMixinAccessor;
 import com.linearity.opentc4.mixinattachments.supercallproviders.entity.FishingHookSuperAccessor;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.BlockPos;
@@ -31,7 +30,6 @@ public interface FishingHookTickOverride {
 
         FishingHookAccessor fishingHookAccessor = (FishingHookAccessor) thiz;
         fishingHookAccessor.getSyncronizedRandom().setSeed(thiz.getUUID().getLeastSignificantBits() ^ thiz.level().getGameTime());
-        var fishingHookMixinAccessor = (FishingHookMixinAccessor) thiz;
         ((FishingHookSuperAccessor)thiz).opentc4$projectileSuper$tick();
         if (owner == null || !(thiz instanceof FishingHookShouldStopFishingOverride shouldStopFishingOverride)) {
             thiz.discard();
@@ -57,36 +55,37 @@ public interface FishingHookTickOverride {
             }
 
             boolean bl = f > 0.0F;
-            if (fishingHookMixinAccessor.opentc4$getCurrentState() == FishingHookMixinAccessor.FishHookState.FLYING) {
+            if (thiz.currentState == FishingHook.FishHookState.FLYING) {
                 if (thiz.getHookedIn() != null) {
                     thiz.setDeltaMovement(Vec3.ZERO);
-                    fishingHookMixinAccessor.opentc4$setCurrentState(FishingHookMixinAccessor.FishHookState.HOOKED_IN_ENTITY);
+
+                    thiz.currentState = (FishingHook.FishHookState.HOOKED_IN_ENTITY);
                     return;
                 }
 
                 if (bl) {
                     thiz.setDeltaMovement(thiz.getDeltaMovement().multiply(0.3, 0.2, 0.3));
-                    fishingHookMixinAccessor.opentc4$setCurrentState(FishingHookMixinAccessor.FishHookState.BOBBING);
+                    thiz.currentState =(FishingHook.FishHookState.BOBBING);
                     return;
                 }
 
                 fishingHookAccessor.checkCollision();
             } else {
-                if (fishingHookMixinAccessor.opentc4$getCurrentState() == FishingHookMixinAccessor.FishHookState.HOOKED_IN_ENTITY) {
+                if (thiz.currentState == FishingHook.FishHookState.HOOKED_IN_ENTITY) {
                     var hookedIn = thiz.getHookedIn();
                     if (hookedIn != null) {
                         if (!hookedIn.isRemoved() && hookedIn.level().dimension() == thiz.level().dimension()) {
                             thiz.setPos(hookedIn.getX(), hookedIn.getY(0.8), hookedIn.getZ());
                         } else {
                             fishingHookAccessor.setHookedEntity(null);
-                            fishingHookMixinAccessor.opentc4$setCurrentState(FishingHookMixinAccessor.FishHookState.FLYING);
+                            thiz.currentState = (FishingHook.FishHookState.FLYING);
                         }
                     }
 
                     return;
                 }
 
-                if (fishingHookMixinAccessor.opentc4$getCurrentState() == FishingHookMixinAccessor.FishHookState.BOBBING) {
+                if (thiz.currentState == FishingHook.FishHookState.BOBBING) {
                     Vec3 vec3 = thiz.getDeltaMovement();
                     double d = thiz.getY() + vec3.y - blockPos.getY() - f;
                     if (Math.abs(d) < 0.01) {
@@ -126,13 +125,13 @@ public interface FishingHookTickOverride {
 
             thiz.move(MoverType.SELF, thiz.getDeltaMovement());
             ((ProjectileAccessor)thiz).updateRotation();
-            if (((FishingHookMixinAccessor) thiz).opentc4$getCurrentState() == FishingHookMixinAccessor.FishHookState.FLYING && (thiz.onGround() || thiz.horizontalCollision)) {
+            if (thiz.currentState == FishingHook.FishHookState.FLYING && (thiz.onGround() || thiz.horizontalCollision)) {
                 thiz.setDeltaMovement(Vec3.ZERO);
             }
 
             double e = 0.92;
             thiz.setDeltaMovement(thiz.getDeltaMovement().scale(0.92));
-            ((EntityAccessor)thiz).reapplyPosition();
+            ((EntityAccessor)thiz).opentc4$reapplyPosition();
         }
 
     }

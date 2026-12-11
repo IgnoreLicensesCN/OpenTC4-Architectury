@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class LumberGolemCoreResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"lumber_golem_core");
     public LumberGolemCoreResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(HARVEST_CORE.id,ELEMENTALAXE.id));
+        super(ID,GIVEN_ASPECTS, List.of(HARVEST_CORE.ID,ELEMENTAL_AXE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TREE, 6, Aspects.HARVEST, 3, Aspects.TOOL, 3, Aspects.ENERGY, 3);

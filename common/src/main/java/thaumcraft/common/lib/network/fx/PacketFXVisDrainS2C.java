@@ -14,7 +14,7 @@ import java.util.Random;
 
 public class PacketFXVisDrainS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = OpenTC4.MOD_ID + ":fx_vis_drain";
+   public static final String ID = "fx_vis_drain";
    public static MessageType messageType;
 
    private final int x, y, z;

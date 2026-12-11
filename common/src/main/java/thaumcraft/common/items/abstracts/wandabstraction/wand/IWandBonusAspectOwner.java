@@ -26,7 +26,7 @@ public interface IWandBonusAspectOwner extends IBonusAspectOwnerItem<Aspect>, IW
             AtomicDouble craftingCostCentiVis = new AtomicDouble( 0);
             Set<Aspect> totalCraftingAspectTypes = new HashSet<>(6);
 
-            if (component.getItem() instanceof ICraftingCostAspectOwnerComponentItem<? extends Aspect> craftingCostOwner){
+            if (component.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> craftingCostOwner){
                 craftingCostOwner.getCraftingCostCentiVis().forEach((costAspect,costAmount) -> {
                     totalCraftingAspectTypes.add(costAspect);
                     craftingCostCentiVis.updateAndGet(v ->  (v + costAmount));

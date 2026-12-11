@@ -1,6 +1,7 @@
 package thaumcraft.common.blocks.abstracts;
 
 import com.linearity.annotations.UtilityLikeAbstraction;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -60,6 +61,9 @@ public abstract class AbstractNodeBlock extends SuppressedWarningBlock implement
                                 }
                         );
                     }
+                }
+                else {
+                    OpenTC4.LOGGER.error("",new NullPointerException("didnt find node"));
                 }
             }
         }

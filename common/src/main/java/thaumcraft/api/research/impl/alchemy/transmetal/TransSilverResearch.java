@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class TransSilverResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"trans_silver");
     public TransSilverResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(TRANS_IRON.id));
+        super(ID,GIVEN_ASPECTS, List.of(TRANS_IRON.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.METAL, 3, Aspects.EXCHANGE, 2, Aspects.GREED, 1);

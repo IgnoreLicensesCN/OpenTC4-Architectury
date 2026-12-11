@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.jetbrains.annotations.NotNull;
@@ -29,13 +30,21 @@ public class AlchemicalFurnaceBlock extends AbstractExtendedMenuProviderContaine
     public static final BooleanProperty HAS_ASPECT = BooleanProperty.create("has_aspect");
     public AlchemicalFurnaceBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH)
+        this.registerDefaultState(
+                this.stateDefinition.any()
+                .setValue(FACING, Direction.NORTH)
                 .setValue(LIT, false)
                 .setValue(HAS_ASPECT, false)
         );
     }
     public AlchemicalFurnaceBlock(){
         this(Properties.copy(Blocks.FURNACE).strength(3,25).lightLevel(state -> state.getValue(LIT) ? 12 : 0));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING, LIT, HAS_ASPECT);
     }
 
     @Override

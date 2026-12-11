@@ -15,7 +15,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.PRIME_PEARL;
 public final class PrimePearlNodeControlResearch extends AspectUnlockableResearchWithParentsWithWarp {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"prime_pearl_node_control");
     public PrimePearlNodeControlResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(PRIME_PEARL.id), 1);
+        super(ID, GIVEN_ASPECTS, List.of(PRIME_PEARL.ID), 1);
     }
     private static final AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(
             Aspects.AURA,Aspects.MAGIC,Aspects.ORDER,Aspects.ENTROPY

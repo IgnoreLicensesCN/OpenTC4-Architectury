@@ -285,7 +285,7 @@ public enum EntityBasicAspectGetters {
                 UnmodifiableAspectList.of(Aspects.ELDRITCH, 20, Aspects.BEAST, 20,Aspects.ENTROPY, 20)
         );
         addBasicAspectsForEntity(
-                EntityType.WITHERBOSS,
+                EntityType.WITHER,
                 UnmodifiableAspectList.of(Aspects.UNDEAD, 20, Aspects.ENTROPY, 20,Aspects.FIRE, 15)
         );
         addBasicAspectsForEntity(

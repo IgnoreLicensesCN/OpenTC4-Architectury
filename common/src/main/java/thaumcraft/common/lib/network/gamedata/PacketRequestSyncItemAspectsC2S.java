@@ -21,7 +21,7 @@ import java.util.Map;
 public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
     public static boolean /*only server side checks*/ REALLY_SYNC_ASPECT_TO_CLIENT = true;
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":require_sync_item_aspects";
+    public static String ID = "require_sync_item_aspects";
     @Override
     public MessageType getType() {
         return messageType;

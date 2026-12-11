@@ -100,7 +100,7 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
             Component component = this.getCustomName();
             boolean bl = this.isNoAi();
             float f = i / 4.0F;
-            int k = (int) Math.sqrt(getSize());
+            int k = (int) Math.sqrt(i);
 
             for (int l = 0; l < k; l++) {
                 float g = (l % 2 - 0.5F) * f;
@@ -242,8 +242,8 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
         var widthTotal = anotherSlime.getBbWidth() + this.getBbWidth();
         if (anotherSlime.position().distanceToSqr(this.position()) < widthTotal*widthTotal) {
             this.setSize(Math.min(100, thisSlimeSize + anotherSlime.getSize()),true);
-            anotherSlime.discard();
         }
+        anotherSlime.discard();
     }
 
 }

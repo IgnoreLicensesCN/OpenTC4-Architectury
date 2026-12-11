@@ -84,7 +84,7 @@ public class WandUtils {
         if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
             var focus = engine.getFocusItemStack(wandStack);
             var focusItem = focus.getItem();
-            if (focusItem instanceof IWandFocusItem<? extends Aspect> wandFocusItem) {
+            if (focusItem instanceof IWandFocusItem<?> wandFocusItem) {
 
                 list.add(Component.literal(ChatFormatting.BOLD + "" + ChatFormatting.ITALIC + ChatFormatting.GREEN + focusItem.getName(focus)));
                 if (OpenTC4CommonProxy.INSTANCE.isShiftKeyDown()){

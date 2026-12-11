@@ -18,7 +18,7 @@ import thaumcraft.client.fx.migrated.particles.FXBoreParticles;
 import thaumcraft.common.ClientFXUtils;
 
 public class PacketFXBlockDigS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":block_dig";
+    public static final String ID = "block_dig";
     public static MessageType messageType;
 
     private final int x;

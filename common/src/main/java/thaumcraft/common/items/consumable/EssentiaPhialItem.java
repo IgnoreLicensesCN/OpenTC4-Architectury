@@ -58,7 +58,7 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
                 }
             }
         }else {
-            if (state.getBlock() instanceof IEssentiaContainerItemFillableBlock<? extends Aspect> fillableNotCasted) {
+            if (state.getBlock() instanceof IEssentiaContainerItemFillableBlock<?> fillableNotCasted) {
                 var fillable = (IEssentiaContainerItemFillableBlock<Aspect>) fillableNotCasted;
                 if (fillable.canBeFilledWithEssentiaContainerItem(
                         level, pos, state, stack, this, essentiaOwning)){

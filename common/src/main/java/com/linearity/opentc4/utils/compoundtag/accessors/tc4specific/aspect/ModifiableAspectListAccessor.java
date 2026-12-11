@@ -72,7 +72,7 @@ public class ModifiableAspectListAccessor extends CompoundTagAccessor<AspectList
 
         @Override
         public AspectList<Aspect> copyResult(AspectList<Aspect> toCopy) {
-            var result = new LinkedHashAspectList<>(toCopy.size(),1);
+            var result = new LinkedHashAspectList<>(toCopy.size());
             result.addAll(toCopy);
             return result;
         }

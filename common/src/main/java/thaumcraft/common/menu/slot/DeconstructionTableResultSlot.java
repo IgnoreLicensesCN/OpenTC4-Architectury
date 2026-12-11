@@ -11,7 +11,8 @@ import thaumcraft.common.tiles.crafted.DeconstructionTableBlockEntity;
 
 import java.util.Optional;
 
-import static thaumcraft.api.aspects.Aspects.ASPECT_RESOURCE_LOCATION_TO_ITEM_MAP;
+import static thaumcraft.api.aspects.Aspects.ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP;
+
 
 public class DeconstructionTableResultSlot extends Slot {
     DeconstructionTableBlockEntity deconstructionTable;
@@ -69,7 +70,7 @@ public class DeconstructionTableResultSlot extends Slot {
         if (aspect.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        return ASPECT_RESOURCE_LOCATION_TO_ITEM_MAP.get(aspect.aspectKey)
+        return ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP.get(aspect.aspectKey).get()
                 .getDefaultInstance();
     }
 

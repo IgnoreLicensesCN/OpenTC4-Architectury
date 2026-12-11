@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.entities.monster.tainted.ThaumicSlimeEntity;
@@ -29,8 +30,8 @@ public class FluxGooBlock extends FiniteLiquidBlock {
     public static BlockState fullOfGoo(){
         var blockInstance = ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO();
         return blockInstance.defaultBlockState().setValue(
-                blockInstance.finiteFluid.liquidLevel,
-                blockInstance.finiteFluid.maxLevel
+                blockInstance.finiteFluid.getLiquidLevelProp(),
+                blockInstance.finiteFluid.getMaxLevel()
         );
     }
 
@@ -63,4 +64,14 @@ public class FluxGooBlock extends FiniteLiquidBlock {
         }
     }
 
+
+    @Override
+    public IntegerProperty getLiquidLevelProp() {
+        return FluxGooFluid.LIQUID_LEVEL;
+    }
+
+    @Override
+    public int getMaxLevel() {
+        return FluxGooFluid.MAX_LEVEL;
+    }
 }

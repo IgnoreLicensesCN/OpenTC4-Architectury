@@ -89,7 +89,7 @@ public class FXSonic extends ThaumcraftParticle {
 //        GL11.glTranslated(xx, yy, zz);
 //        float b = 1.0F;
 //        int frame = Math.min(15, (int)(14.0F * fade) + 1);
-//        UtilsFX.bindTexture("textures/models/ripple" + frame + ".png");
+//        UtilsFXMigrated.bindTexture("textures/models/ripple" + frame + ".png");
 //        b = 0.5F;
 //        int i = 220;
 //        int j = i % 65536;
@@ -106,7 +106,7 @@ public class FXSonic extends ThaumcraftParticle {
 //        GL11.glDisable(GL11.GL_BLEND);
 //        GL11.glEnable(2884);
 //        GL11.glPopMatrix();
-//        Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFX.getParticleTexture());
+//        Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
 //        tessellator.startDrawingQuads();
 //    }
 

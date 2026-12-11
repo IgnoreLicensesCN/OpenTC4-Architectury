@@ -14,7 +14,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.readRunicShieldsMap;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeRunicShieldsMap;
 
 public class PacketUpdateRunicChargeS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":runic_charge";
+    public static final String ID = "runic_charge";
 
     public static MessageType messageType;
 

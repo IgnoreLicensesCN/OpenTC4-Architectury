@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class AirGolemUpgradeResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"air_golem_upgrade");
     public AirGolemUpgradeResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.id));
+        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AIR, 6, Aspects.MOTION, 3);

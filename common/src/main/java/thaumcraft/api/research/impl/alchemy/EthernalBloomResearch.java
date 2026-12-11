@@ -19,7 +19,7 @@ public final class EthernalBloomResearch extends ResearchNoteUnlockedAndCopyable
     public EthernalBloomResearch() {
         super(ID,
                 2,
-                List.of(/*CRUCIBLE.id*/),
+                List.of(/*CRUCIBLE.ID*/),
                 0,
                 Set::of,
                 () -> Set.of(Aspects.TAINT),

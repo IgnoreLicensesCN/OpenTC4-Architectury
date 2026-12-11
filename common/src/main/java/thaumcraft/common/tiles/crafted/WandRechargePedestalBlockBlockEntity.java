@@ -30,7 +30,7 @@ public class WandRechargePedestalBlockBlockEntity extends AbstractPedestalBlockE
 
     @Override
     public boolean canPlaceItem(int i, ItemStack itemStack) {
-        return itemStack.getItem() instanceof ICentiVisContainerItem<? extends Aspect> && !itemStack.is(RECHARGE_PEDESTAL_CANNOT_APPLY);
+        return itemStack.getItem() instanceof ICentiVisContainerItem<?> && !itemStack.is(RECHARGE_PEDESTAL_CANNOT_APPLY);
     }
 
     protected int tickCount = System.identityHashCode(this) & 63;
@@ -47,7 +47,7 @@ public class WandRechargePedestalBlockBlockEntity extends AbstractPedestalBlockE
         if (fillingStack.is(RECHARGE_PEDESTAL_CANNOT_APPLY)) {
             return;
         }
-        if (fillingStack.getItem() instanceof ICentiVisContainerItem<? extends Aspect> centiVisContainerItem) {
+        if (fillingStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItem) {
             var centiVisRequiring = centiVisContainerItem.getAspectsWithRoomRemaining(fillingStack);
             if (centiVisRequiring.isEmpty()) {
                 return;

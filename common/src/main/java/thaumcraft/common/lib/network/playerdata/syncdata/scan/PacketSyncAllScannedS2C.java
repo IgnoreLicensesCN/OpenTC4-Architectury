@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class PacketSyncAllScannedS2C extends ThaumcraftBaseS2CMessage {
 
-    public static final String ID = OpenTC4.MOD_ID + ":sync_all_scanned";
+    public static final String ID = "sync_all_scanned";
     private final Map<ScannedTypeResourceLocation, Set<ResourceLocation>> scanneds;
     public static MessageType messageType;
 

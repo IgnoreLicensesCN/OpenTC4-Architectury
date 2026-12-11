@@ -48,7 +48,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
     }
 
     @Override
-    public AspectList<Aspect> getAspectRequirementMin() {
+    public @NotNull AspectList<Aspect> getAspectRequirementMin() {
         return aspectsRequiring;
     }
 

@@ -3,6 +3,7 @@ package thaumcraft.api.aspects.aspectlists.unmodifiable;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import oshi.annotation.concurrent.NotThreadSafe;
@@ -115,16 +116,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
     @NotThreadSafe//unless you've already created those instances via this.
     @SuppressWarnings("unchecked")
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp aspect,int value){
-        if (value == 1){
-            return ofSingle(aspect);
-        }
-        return (UnmodifiableCentiVisList<Asp>) aspectMapOfSingleAspectMultiValue
-                .computeIfAbsent(aspect,_ignored -> new Int2ObjectOpenHashMap<>())
-                .computeIfAbsent(value,aspectAmount -> {
-                    var map = new Object2IntLinkedOpenHashMap<Aspect>();
-                    map.put(aspect,aspectAmount);
-                    return new UnmodifiableCentiVisList<>(map);
-                });
+        return (UnmodifiableCentiVisList<Asp>) aspect.getAsCentiVisListWithAmount(value);
     }
 
     @Override
@@ -260,5 +252,16 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         return new UnmodifiableCentiVisList<>(resultMap);
+    }
+
+    @ApiStatus.Internal
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(Asp instance){
+        return forInstance(instance,1);
+    }
+    @ApiStatus.Internal
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(Asp instance,int amount){
+        Object2IntLinkedOpenHashMap<Asp> map = new Object2IntLinkedOpenHashMap<>();
+        map.put(instance,amount);
+        return new UnmodifiableCentiVisList<>(map);
     }
 }

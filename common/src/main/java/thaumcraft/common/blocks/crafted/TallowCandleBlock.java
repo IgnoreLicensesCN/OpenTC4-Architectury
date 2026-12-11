@@ -41,7 +41,7 @@ public class TallowCandleBlock extends SuppressedWarningBlock implements IInfusi
         this.color = color;
         this.registerDefaultState(
                 this.stateDefinition.any()
-                        .setValue(WAX, 0)
+                        .setValue(WAX, 1)
         );
     }
 
@@ -79,6 +79,7 @@ public class TallowCandleBlock extends SuppressedWarningBlock implements IInfusi
     protected void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {
+        super.createBlockStateDefinition(builder);
         builder.add(WAX);
     }
     @Override

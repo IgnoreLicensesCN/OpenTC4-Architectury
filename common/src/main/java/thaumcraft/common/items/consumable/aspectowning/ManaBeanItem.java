@@ -66,7 +66,7 @@ public class ManaBeanItem extends BlockItem implements IBonusAspectOwnerItem<Asp
 
     @Override
     public @NotNull @UnmodifiableView AspectList<Aspect> getAspectsToDisplay(ItemStack stack) {
-        return UnmodifiableAspectList.ofSingle(getContainingAspectFromStack(stack));
+        return UnmodifiableAspectList.of(getContainingAspectFromStack(stack));
     }
 
     @Override
@@ -75,7 +75,7 @@ public class ManaBeanItem extends BlockItem implements IBonusAspectOwnerItem<Asp
         if (aspect.isEmpty()){
             return UnmodifiableAspectList.of();
         }
-        return UnmodifiableAspectList.ofSingle(aspect);
+        return UnmodifiableAspectList.of(aspect);
     }
 
     public void writeOwningBonusAspect(ItemStack stack, Aspect aspect) {

@@ -30,7 +30,6 @@ import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandI
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
 
-import static net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS;
 
 public class TableBlock extends SuppressedWarningBlock implements IWandInteractableBlockOrBlockEntity {
@@ -86,13 +85,13 @@ public class TableBlock extends SuppressedWarningBlock implements IWandInteracta
                                 blockPos,
                                 ThaumcraftBlocks.ThaumcraftBlockInstances.RESEARCH_TABLE_LEFT_PART()
                                         .defaultBlockState()
-                                        .setValue(FACING,probablyLeftPartDirection)
+                                        .setValue(ResearchTableLeftPartBlock.FACING,probablyLeftPartDirection)
                         );
                         level.setBlockAndUpdate(
                                 probablyRightPartPos,
                                 ThaumcraftBlocks.ThaumcraftBlockInstances.RESEARCH_TABLE_RIGHT_PART()
                                         .defaultBlockState()
-                                        .setValue(FACING,probablyLeftPartDirection.getOpposite())
+                                        .setValue(ResearchTableRightPartBlock.FACING,probablyLeftPartDirection.getOpposite())
                         );
                         return InteractionResult.SUCCESS;
                     }

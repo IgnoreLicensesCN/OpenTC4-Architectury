@@ -1,7 +1,6 @@
 package thaumcraft.common.entities.goals.golem.transportresources.liquidinteraction;
 
 import dev.architectury.fluid.FluidStack;
-import lombok.RequiredArgsConstructor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -136,10 +135,13 @@ public abstract class AbstractGolemFluidGoal extends AbstractGolemGoal {
     }
 
     //wont find which is at home
-    @RequiredArgsConstructor
     public static class MarkedFluidHandlerIterator implements Iterator<FluidHandlerInfo>, GolemHelper.Resettable {
         public final BaseGolemEntity golem;
-        protected Iterator<Marker> markerIterator = golem.markers.iterator();
+        protected Iterator<Marker> markerIterator;
+        public MarkedFluidHandlerIterator(BaseGolemEntity golem){
+            this.golem = golem;
+            this.markerIterator = golem.markers.iterator();
+        }
         public FluidHandlerInfo info = new FluidHandlerInfo();
         public @Nullable("when !hasNext()") FluidHandlerInfo resultCache = null;
 

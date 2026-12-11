@@ -12,7 +12,7 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 public class PacketFXWispZapS2C extends ThaumcraftBaseS2CMessage {
 
-    public static final String ID = OpenTC4.MOD_ID + ":fx_wisp_zap";
+    public static final String ID = "fx_wisp_zap";
     public static MessageType messageType;
 
     private final int sourceId;

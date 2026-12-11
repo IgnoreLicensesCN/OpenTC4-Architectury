@@ -2,13 +2,9 @@ package com.linearity.opentc4.mixin.entity;
 
 import com.linearity.annotations.Modifiable;
 import com.linearity.opentc4.mixinattachments.*;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.warp.WarpInfo;
-import thaumcraft.common.items.abstracts.ISwordLikeItem;
 import thaumcraft.common.items.wands.WandCooldownManager;
+import thaumcraft.common.runicshield.IRunicShieldInfoOwnerLivingEntity;
 import thaumcraft.common.runicshield.RunicShieldHandler;
 import thaumcraft.common.runicshield.RunicShieldInfo;
 
@@ -34,7 +30,7 @@ import static thaumcraft.common.entities.ThaumcraftEntityEvents.updateFishingHoo
 @Mixin(value = Player.class, priority = 900)
 public abstract class PlayerMixin
         implements
-        PlayerRunicShieldInfoMixinAccessor,
+        IRunicShieldInfoOwnerLivingEntity,
         PlayerWarpInfoMixinAccessor,
         PlayerResearchAndScannedInfoAccessor,
         PlayerWandCooldownManagerMixinAccessor,
@@ -87,12 +83,12 @@ public abstract class PlayerMixin
     private RunicShieldInfo opentc4$playerRunicShieldInfo = new RunicShieldInfo();
 
     @Override
-    public RunicShieldInfo opentc4$getPlayerRunicShieldInfo() {
+    public RunicShieldInfo opentc4$getRunicShieldInfo() {
         return opentc4$playerRunicShieldInfo;
     }
 
     @Override
-    public void opentc4$setPlayerRunicShieldInfo(RunicShieldInfo opentc4$playerRunicShieldInfo) {
+    public void opentc4$setRunicShieldInfo(RunicShieldInfo opentc4$playerRunicShieldInfo) {
         this.opentc4$playerRunicShieldInfo = opentc4$playerRunicShieldInfo;
     }
 

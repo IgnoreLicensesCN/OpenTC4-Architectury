@@ -1,7 +1,8 @@
 package com.linearity.opentc4.mixin.entity;
 
 import com.llamalad7.mixinextras.injector.ModifyReceiver;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -45,18 +46,18 @@ public class AbstractArrowMixin {
         return damage;
     }
 
-    @ModifyReturnValue(
+    @WrapOperation(
             method = "onHitEntity",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
             )
     )
-    private boolean onHitSuccess(boolean original,Entity victim,DamageSource source,float causedDamage) {
+    private boolean onHitSuccess(Entity victim, DamageSource source, float causedDamage, Operation<Boolean> original) {
         AbstractArrow arrow = (AbstractArrow) (Object)this;
         if (arrow instanceof AspectArrowEntity aspectArrowEntity) {
-            return aspectArrowOnHitEntity(aspectArrowEntity,victim,source,causedDamage,original);
+            aspectArrowOnHitEntity(aspectArrowEntity,victim,source,causedDamage);
         }
-        return original;
+        return original.call(victim,source,causedDamage);
     }
 }

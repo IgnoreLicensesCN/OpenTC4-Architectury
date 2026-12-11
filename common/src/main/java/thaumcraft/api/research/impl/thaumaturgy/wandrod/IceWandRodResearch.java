@@ -24,6 +24,6 @@ public final class IceWandRodResearch extends AspectUnlockableResearchWithParent
             Aspects.MAGIC, 3
     );
     public IceWandRodResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.id,INFUSION.id));
+        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.ID,INFUSION.ID));
     }
 }

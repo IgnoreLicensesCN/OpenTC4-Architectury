@@ -311,8 +311,7 @@ public class TravelingTrunkEntity extends AbstractGolemUpgradeApplicableEntity<T
     }
 
     protected void openInventoryForPlayer(ServerPlayer player){
-        openExtendedMenu(player,menuProvider);
-//        player.openGui(Thaumcraft.instance, 2, this.level(), this.getEntityId(), 0, 0);
+//        openExtendedMenu(player,menuProvider);//TODO
     }
 
     @Override

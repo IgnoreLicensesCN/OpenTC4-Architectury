@@ -26,7 +26,9 @@ import thaumcraft.common.tiles.crafted.ArcaneWorkbenchBlockEntity;
 import java.util.List;
 import java.util.Optional;
 
-import static thaumcraft.api.crafting.arcane.AbstractArcaneRecipe.getAbstractArcaneRecipes;
+import static com.linearity.opentc4.OpenTC4.platformUtils;
+import static thaumcraft.api.crafting.arcane.AbstractArcaneRecipe.ARCANE_RECIPES_VIEW;
+
 
 public class ArcaneWorkbenchMenu extends AbstractThaumcraftMenu<ArcaneWorkbenchBlockEntity> {
 
@@ -148,6 +150,9 @@ public class ArcaneWorkbenchMenu extends AbstractThaumcraftMenu<ArcaneWorkbenchB
 
     @Override
     public void slotsChanged(Container container) {
+        if (this.blockEntity == null || this.blockEntity.getLevel() == null){
+            return;
+        }
         slotChangedCraftingGrid(this, this.blockEntity.getLevel(),
                 this.player, this.craftingContainer, this.resultContainer);
     }
@@ -166,7 +171,7 @@ public class ArcaneWorkbenchMenu extends AbstractThaumcraftMenu<ArcaneWorkbenchB
             ItemStack itemStack = ItemStack.EMPTY;
             CentiVisList<Aspect> costAspects = new LinkedHashCentiVisList<>();
             var workbench = arcaneWorkbenchMenu.blockEntity;
-            for (var arcaneRecipe: getAbstractArcaneRecipes()) {
+            for (var arcaneRecipe: ARCANE_RECIPES_VIEW.values()) {
                 if (arcaneRecipe.matches(workbench,level,serverPlayer)){
                     itemStack = arcaneRecipe.getCraftingResult(workbench);
                     if (!itemStack.isEmpty()){
@@ -179,7 +184,7 @@ public class ArcaneWorkbenchMenu extends AbstractThaumcraftMenu<ArcaneWorkbenchB
             if (itemStack.isEmpty()) {
                 arcaneWorkbenchMenu.blockEntity.setRecipeResourceLocation(AbstractArcaneRecipeResourceLocation.EMPTY);
                 costAspects = new LinkedHashCentiVisList<>();
-                Optional<CraftingRecipe> optional = level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, craftingContainer, level);
+                Optional<CraftingRecipe> optional = platformUtils.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, craftingContainer, level);
                 if (optional.isPresent()) {
                     CraftingRecipe craftingRecipe = optional.get();
                     if (resultContainer.setRecipeUsed(level, serverPlayer, craftingRecipe)) {

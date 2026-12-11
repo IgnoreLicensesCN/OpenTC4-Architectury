@@ -31,17 +31,13 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import tc4tweak.ConfigurationHandler;
 import thaumcraft.common.config.Config;
-import thaumcraft.common.config.ConfigEntities;
 import thaumcraft.common.entities.SpecialItemEntity;
 import thaumcraft.common.entities.abstracts.ICustomSpecialDropEntity;
 import thaumcraft.common.entities.championmod.ChampionModifier;
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifiedNamingRuleOwner;
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifierAttachRuleOwner;
 import thaumcraft.common.entities.championmod.abstracts.entity.IRandomChampionModifierPickRuleOwner;
-import thaumcraft.common.entities.monster.boss.ThaumcraftBossEntity;
-
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -49,21 +45,10 @@ import java.util.function.Predicate;
 
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 import static thaumcraft.common.entities.championmod.ChampionModifierManager.CHAMPION_MODIFIERS_FOR_RANDOM;
+import static thaumcraft.common.lib.world.ThaumcraftWorlds.OUTER;
 
 public class EntityUtils {
 
-    @Deprecated(forRemoval = true, since = "got some misunderstanding")
-    public static class AttributeModifierTweaked extends AttributeModifier {
-
-        public AttributeModifierTweaked(UUID p_i1606_1_, String p_i1606_2_, double p_i1606_3_, Operation p_i1606_5_) {
-            super(p_i1606_1_, p_i1606_2_, p_i1606_3_, p_i1606_5_);
-        }
-
-        @Override
-        public double getAmount() {
-            return ConfigurationHandler.INSTANCE.getChampionModValue(getId(), super.getAmount());
-        }
-    }
 
     public static void init() {
         Registry.ATTRIBUTES.register();
@@ -127,27 +112,27 @@ public class EntityUtils {
     public static class ThaumcraftAttributeCategoryInstances {
 
         public static Attribute CHAMPION_MOD() {
-            return Registry.SUPPLIER_CHAMPION_MOD.get();
+            return Registry.CHAMPION_MOD_INSTANCE;
         }
 
         public static Attribute STEP_HEIGHT_ADDITION_NOT_SNEAKING() {
-            return Registry.SUPPLIER_STEP_HEIGHT_ADDITION_NOT_SNEAKING.get();
+            return Registry.STEP_HEIGHT_ADDITION_NOT_SNEAKING_INSTANCE;
         }
 
         public static Attribute FLYING_SPEED_CONTROL_OVERRIDE() {
-            return Registry.SUPPLIER_FLYING_SPEED_CONTROL_OVERRIDE.get();
+            return Registry.FLYING_SPEED_CONTROL_OVERRIDE_INSTANCE;
         }
 
         public static Attribute HARNESS_FLYING_SPEED_ADD_PERCENT() {
-            return Registry.SUPPLIER_HARNESS_FLYING_SPEED_ADD_PERCENT.get();
+            return Registry.HARNESS_FLYING_SPEED_ADD_PERCENT_INSTANCE;
         }
 
         public static Attribute HARNESS_FUEL_DURATION_ADD_PERCENT() {
-            return Registry.SUPPLIER_HARNESS_FUEL_DURATION_ADD_PERCENT.get();
+            return Registry.HARNESS_FUEL_DURATION_ADD_PERCENT_INSTANCE;
         }
 
         public static Attribute JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING() {
-            return Registry.SUPPLIER_JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING.get();
+            return Registry.JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING_INSTANCE;
         }
 
         public static final UUID[] HP_BUFF_UUIDS = new UUID[] {
@@ -204,30 +189,38 @@ public class EntityUtils {
     //TODO:If this way failed again,we start modify/replace that map.
     public static class Registry {
         public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(OpenTC4.MOD_ID, Registries.ATTRIBUTE);
+        public static final Attribute JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING_INSTANCE = new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".jump_y_velocity_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true);
+        public static final Attribute CHAMPION_MOD_INSTANCE = new RangedAttribute("tc.mobmod", ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, 100.0F).setSyncable(true);
+        public static final Attribute STEP_HEIGHT_ADDITION_NOT_SNEAKING_INSTANCE = new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".step_height_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true);
+        public static final Attribute FLYING_SPEED_CONTROL_OVERRIDE_INSTANCE = new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".flying_speed_control_override", 0, 0, 100.0F).setSyncable(true);
+        public static final Attribute HARNESS_FLYING_SPEED_ADD_PERCENT_INSTANCE = new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_flying_speed_add_percent", 0, -100, 100.0F).setSyncable(true);
+        public static final Attribute HARNESS_FUEL_DURATION_ADD_PERCENT_INSTANCE = new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_fuel_duration_add_percent", 0, -100, 100.0F).setSyncable(true);
+
         public static final RegistrySupplier<Attribute> SUPPLIER_CHAMPION_MOD = ATTRIBUTES.register(
                 "champion_modifier_applied_state",
-                () -> new RangedAttribute("tc.mobmod", ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, ChampionModifierBaseValues.CHAMPION_MOD_BASE_VALUE_NOT_ATTACHED, 100.0F).setSyncable(true)
+                () -> CHAMPION_MOD_INSTANCE
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_STEP_HEIGHT_ADDITION_NOT_SNEAKING = ATTRIBUTES.register(
                 "attributes." + OpenTC4.MOD_ID + ".step_height_addition_not_sneaking",
-                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".step_height_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
+                () -> STEP_HEIGHT_ADDITION_NOT_SNEAKING_INSTANCE
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_FLYING_SPEED_CONTROL_OVERRIDE = ATTRIBUTES.register(
                 "attributes." + OpenTC4.MOD_ID + ".flying_speed_control_override",
-                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".flying_speed_control_override", 0, 0, 100.0F).setSyncable(true)
+                () -> FLYING_SPEED_CONTROL_OVERRIDE_INSTANCE
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_HARNESS_FLYING_SPEED_ADD_PERCENT = ATTRIBUTES.register(
                 "attributes." + OpenTC4.MOD_ID + ".harness_flying_speed_add_percent",
-                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_flying_speed_add_percent", 0, -100, 100.0F).setSyncable(true)
+                () -> HARNESS_FLYING_SPEED_ADD_PERCENT_INSTANCE
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_HARNESS_FUEL_DURATION_ADD_PERCENT = ATTRIBUTES.register(
                 "attributes." + OpenTC4.MOD_ID + ".harness_fuel_duration_add_percent",
-                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".harness_fuel_duration_add_percent", 0, -100, 100.0F).setSyncable(true)
+                () -> HARNESS_FUEL_DURATION_ADD_PERCENT_INSTANCE
         );
         public static final RegistrySupplier<Attribute> SUPPLIER_JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING = ATTRIBUTES.register(
                 "attributes." + OpenTC4.MOD_ID + ".jump_y_velocity_addition_not_sneaking",
-                () -> new RangedAttribute("attributes." + OpenTC4.MOD_ID + ".jump_y_velocity_addition_not_sneaking", 0, 0, 100.0F).setSyncable(true)
+                () -> JUMP_Y_VELOCITY_ADDITION_NOT_SNEAKING_INSTANCE
         );
+
 //        public static final RegistrySupplier<Attribute> SUPPLIER_FORWARD_IMPULSE_NOT_IN_WATER = ATTRIBUTES.register(
 //                "attributes." + Thaumcraft.MOD_ID + "." + "forward_impulse_not_in_water",
 //                () -> new RangedAttribute("attributes." + Thaumcraft.MOD_ID + "." + "forward_impulse_not_in_water",0,0,100).setSyncable(true)
@@ -504,17 +497,17 @@ public class EntityUtils {
                         championChance -= Config.championMobs ? 2 : 0;
                     }
 
-                    if (dim == Config.dimensionOuter) {
+                    if (dim.equals(OUTER)) {
                         championChance -= 3;
                     }
 
                     Holder<Biome> biomeHolder = level.getBiome(pos);
-                    AtomicReference<ResourceKey<Biome>> biomeResKeyRef = new AtomicReference<>();
-                    biomeHolder.unwrapKey().ifPresent(biomeResKeyRef::set);
-                    if (biomeResKeyRef.get() == null) {
-                        biomeResKeyRef.set(BiomeWithTypes.getBiomeResKey(biomeHolder.value()));
-                    }
-                    Collection<BiomeType> biomeTypes = BiomeWithTypes.getBiomeTypes(biomeResKeyRef.get());
+//                    AtomicReference<ResourceKey<Biome>> biomeResKeyRef = new AtomicReference<>();
+//                    biomeHolder.unwrapKey().ifPresent(biomeResKeyRef::set);
+//                    if (biomeResKeyRef.get() == null) {
+//                        biomeResKeyRef.set(BiomeWithTypes.getBiomeResKey(biomeHolder));
+//                    }
+                    Collection<BiomeType> biomeTypes = BiomeWithTypes.getBiomeTypes(biomeHolder);
 
                     if (biomeTypes.contains(BiomeType.SPOOKY)
                             || biomeTypes.contains(BiomeType.NETHER)
@@ -529,14 +522,15 @@ public class EntityUtils {
                     int cc = 0;
                     boolean whitelisted = false;
 
-                    for (Class<?> clazz : ConfigEntities.championModWhitelist.keySet()) {
-                        if (clazz.isAssignableFrom(mob.getClass())) {
-                            whitelisted = true;
-                            if (Config.championMobs || monster instanceof ThaumcraftBossEntity) {
-                                cc = Math.max(cc, ConfigEntities.championModWhitelist.get(clazz) - 1);
-                            }
-                        }
-                    }
+                    //TODO:[maybe wont finished]Whitelist
+//                    for (Class<?> clazz : ConfigEntities.championModWhitelist.keySet()) {
+//                        if (clazz.isAssignableFrom(mob.getClass())) {
+//                            whitelisted = true;
+//                            if (Config.championMobs || monster instanceof ThaumcraftBossEntity) {
+//                                cc = Math.max(cc, ConfigEntities.championModWhitelist.get(clazz) - 1);
+//                            }
+//                        }
+//                    }
 
                     championChance -= cc;
                     AttributeInstance maxHealthAttr = monster.getAttribute(Attributes.MAX_HEALTH);

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ArcaneBoreResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_bore");
     public ArcaneBoreResearch() {
-        super(ID,2, List.of(EXCAVATION_FOCUS.id,INFUSION.id));
+        super(ID,2, List.of(EXCAVATION_FOCUS.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MINE, 6, Aspects.MOTION, 3, Aspects.MECHANISM, 3, Aspects.TOOL, 3);

@@ -22,7 +22,7 @@ public final class ResearchMasteryResearch
     public ResearchMasteryResearch() {
         super(ID,
                 2,
-                List.of(RESEARCH_EXPERTISE.id),
+                List.of(RESEARCH_EXPERTISE.ID),
                 1);
     }
     private static final AspectList<Aspect> GIVEN_ASPECTS =

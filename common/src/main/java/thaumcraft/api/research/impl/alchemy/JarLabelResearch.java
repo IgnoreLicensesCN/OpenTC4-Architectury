@@ -13,7 +13,7 @@ public class JarLabelResearch extends AutoUnlockedWithParentsResearchItem
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"jar_label");
 
     public JarLabelResearch() {
-        super(ID, Set.of(DISTILL_ESSENTIA.id));
+        super(ID, Set.of(DISTILL_ESSENTIA.ID));
     }
 
 }

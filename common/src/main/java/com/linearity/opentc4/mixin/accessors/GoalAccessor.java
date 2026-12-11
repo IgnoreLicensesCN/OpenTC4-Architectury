@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(Goal.class)
 public interface GoalAccessor {
     @Invoker("adjustedTickDelay")
-    int adjustedTickDelay(int i);
+    int opentc4$adjustedTickDelay(int i);
 }

@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:random_patch",
+  "type": "thaumcraft:wild_node_feature",
   "config": {
     "aura_gen": true
   }

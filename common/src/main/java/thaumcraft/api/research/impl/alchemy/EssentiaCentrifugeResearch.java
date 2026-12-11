@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class EssentiaCentrifugeResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"essentia_centrifuge");
     public EssentiaCentrifugeResearch() {
-        super(ID,2, List.of(TUBE_FILTER.id));
+        super(ID,2, List.of(TUBE_FILTER.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.ENTROPY, 3, Aspects.MAGIC, 3, Aspects.EXCHANGE, 3, Aspects.CRAFT, 3);

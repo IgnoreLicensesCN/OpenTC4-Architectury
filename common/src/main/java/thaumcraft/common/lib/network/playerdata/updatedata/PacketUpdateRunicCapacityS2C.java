@@ -13,7 +13,7 @@ import thaumcraft.common.runicshield.shieldtypes.AbstractRunicShieldType;
 import static thaumcraft.common.lib.network.ByteBufUtil.*;
 
 public class PacketUpdateRunicCapacityS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":runic_capacity";
+    public static final String ID = "runic_capacity";
 
     public static MessageType messageType;
 

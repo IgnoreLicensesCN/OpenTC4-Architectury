@@ -1,4 +1,5 @@
 {
   "exhaustion": 0.1,
-  "message_id": "water_arrow_damage_message"
+  "message_id": "water_arrow_damage_message",
+  "scaling": "always"
 }

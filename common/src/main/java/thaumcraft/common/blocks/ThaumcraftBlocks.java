@@ -138,6 +138,9 @@ public class ThaumcraftBlocks {
         public static Block THAUMIUM_BLOCK() {
             return Registry.SUPPLIER_THAUMIUM_BLOCK.get();
         }
+        public static Block VOID_BLOCK(){
+            return Registry.SUPPLIER_VOID_BLOCK.get();
+        }
 
         public static Block TALLOW_BLOCK() {
             return Registry.SUPPLIER_TALLOW_BLOCK.get();
@@ -837,6 +840,10 @@ public class ThaumcraftBlocks {
                 "thaumium_block",
                 () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))
         );//harness and resistance may changed,but i think it's also suitable
+        public static final RegistrySupplier<Block> SUPPLIER_VOID_BLOCK = BLOCKS.register(
+                "void_block",
+                () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))
+        );
         public static final RegistrySupplier<Block> SUPPLIER_TALLOW_BLOCK = BLOCKS.register(
                 "tallow_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)
                         .strength(2.F, 10.F))
@@ -1604,8 +1611,8 @@ public class ThaumcraftBlocks {
     }
 
     public static void init() {
-        Registry.init();
         ThaumcraftFluids.init();
+        Registry.init();
         PoiTypeRegistry.init();
     }
 

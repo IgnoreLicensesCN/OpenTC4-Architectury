@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.common.ThaumcraftSounds;
-import thaumcraft.common.config.ConfigBlocks;
+import thaumcraft.common.blocks.ThaumcraftBlocks;
 
 import java.util.ArrayList;
 
@@ -136,10 +136,10 @@ public class FXSwarm extends ThaumcraftParticle {
         this.pushOutOfBlocksUnified(pos -> {
 
             var state = level.getBlockState(pos);
-            var block = state.getBlock();
+//            var block = state.getBlock();
             boolean airFlag = state.isAir();
             boolean fluidFlag = state.getFluidState().isEmpty();
-            return !airFlag && !fluidFlag && block == ConfigBlocks.blockTaintFibres;
+            return !airFlag && !fluidFlag && state.is(ThaumcraftBlocks.Tags.TAINTED_MATERIAL_BLOCK);
         });
         this.moveEntity(this.xd, this.yd, this.zd);
         this.xd *= 0.985;

@@ -19,7 +19,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class VoidWandCapResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"void_wand_cap");
     public VoidWandCapResearch() {
-        super(ID,3, List.of(THAUMIUM_WAND_CAP.id, VOID_METAL.id),1);
+        super(ID,3, List.of(THAUMIUM_WAND_CAP.ID, VOID_METAL.ID),1);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.VOID, 5, Aspects.ELDRITCH, 5, Aspects.TOOL, 3, Aspects.MAGIC, 3, Aspects.AURA, 3);

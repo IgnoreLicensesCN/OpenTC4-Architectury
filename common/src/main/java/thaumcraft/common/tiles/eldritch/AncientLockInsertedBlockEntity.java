@@ -15,7 +15,7 @@ import thaumcraft.common.blocks.worldgenerated.eldritch.AncientLockEmptyBlock;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
-import static thaumcraft.common.lib.world.dim.cell.features.bossroom.AbstractBossRoom.BOSS_ROOM_INDEX;
+import static thaumcraft.common.blocks.worldgenerated.eldritch.AncientLockEmptyBlock.BOSS_ROOM_INDEX;
 
 public class AncientLockInsertedBlockEntity extends BlockEntity {
     protected int tickCount = System.identityHashCode(this) & 63;

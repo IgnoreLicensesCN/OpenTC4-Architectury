@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class TallowGolemResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"tallow_golem");
     public TallowGolemResearch() {
-        super(ID,2, List.of(CLAY_GOLEM.id,TALLOW.id));
+        super(ID,2, List.of(CLAY_GOLEM.ID,TALLOW.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SOUL, 3, Aspects.MOTION, 3, Aspects.FLESH, 3, Aspects.MAGIC, 3, Aspects.EXCHANGE, 3);

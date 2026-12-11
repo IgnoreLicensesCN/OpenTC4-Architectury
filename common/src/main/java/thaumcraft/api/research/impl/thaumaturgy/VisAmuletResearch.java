@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.WAND_RECHARGE_PEDESTA
 public final class VisAmuletResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"vis_amulet");
     public VisAmuletResearch() {
-        super(ID,2, List.of(WAND_RECHARGE_PEDESTAL.id));
+        super(ID,2, List.of(WAND_RECHARGE_PEDESTAL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 3, Aspects.MAGIC, 6, Aspects.ENERGY, 3, Aspects.VOID, 3);

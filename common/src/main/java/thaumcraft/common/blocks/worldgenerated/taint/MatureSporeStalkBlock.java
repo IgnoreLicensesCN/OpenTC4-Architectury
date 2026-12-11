@@ -9,6 +9,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.entities.monster.tainted.EntityTaintSpore;
+import thaumcraft.common.entities.monster.tainted.TaintSporeEntity;
 
 import java.util.List;
 
@@ -37,7 +38,7 @@ public class MatureSporeStalkBlock extends AbstractTaintFibreBlock{
                 x,     y + 1, z,
                 x + 1, y + 2, z + 1
         );
-        List<EntityTaintSpore> sporesNearby = world.getEntitiesOfClass(EntityTaintSpore.class, box);
+        var sporesNearby = world.getEntitiesOfClass(TaintSporeEntity.class, box);
 
         if (sporesNearby.isEmpty()) {
             world.setBlockAndUpdate(blockPos, ThaumcraftBlocks.ThaumcraftBlockInstances.SPORE_STALK().defaultBlockState());

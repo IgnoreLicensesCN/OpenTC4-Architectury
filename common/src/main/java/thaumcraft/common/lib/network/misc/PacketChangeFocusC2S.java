@@ -12,7 +12,7 @@ import thaumcraft.common.items.wands.WandManager;
 
 //TODO:Key and renderings to change focus
 public class PacketChangeFocusC2S extends BaseC2SMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":change_focus";
+    public static final String ID = "change_focus";
 
     public static MessageType messageType;
 

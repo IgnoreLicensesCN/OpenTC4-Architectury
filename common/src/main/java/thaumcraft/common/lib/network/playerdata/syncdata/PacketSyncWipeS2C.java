@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
 public class PacketSyncWipeS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_wipe";
+    public static final String ID = "sync_wipe";
 
     public PacketSyncWipeS2C() {
     }

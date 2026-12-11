@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class HealingRunicShieldResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"healing_runic_shield");
     public HealingRunicShieldResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(RUNIC_ARMOR.id));
+        super(ID,GIVEN_ASPECTS, List.of(RUNIC_ARMOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 3, Aspects.ARMOR, 3, Aspects.HEAL, 4, Aspects.WATER, 4);

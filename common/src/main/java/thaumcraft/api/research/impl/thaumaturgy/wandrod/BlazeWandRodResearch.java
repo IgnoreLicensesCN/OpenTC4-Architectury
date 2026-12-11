@@ -24,6 +24,6 @@ public final class BlazeWandRodResearch extends AspectUnlockableResearchWithPare
             Aspects.MAGIC, 3
     );
     public BlazeWandRodResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.id,INFUSION.id));
+        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.ID,INFUSION.ID));
     }
 }

@@ -300,7 +300,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         int index = (int) (mod * 10);
         var cached = this.cachedResultMap.get(index);
         if (cached == null) {
-            AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size(), 1);
+            AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size());
             final float finalMod = mod;
             basicCostAspects.forEach((asp, amount) -> aspsResult.put(asp, (int) (amount * finalMod)));
             cached = new UnmodifiableAspectView<>(aspsResult);

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.SILVERWOOD_WAND_ROD;
 public final class GreatwoodStaffRodResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"greatwood_staff_rod");
     public GreatwoodStaffRodResearch() {
-        super(ID,1, List.of(SILVERWOOD_WAND_ROD.id));
+        super(ID,1, List.of(SILVERWOOD_WAND_ROD.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TOOL, 3, Aspects.TREE, 6, Aspects.MAGIC, 3);

@@ -14,38 +14,37 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class BiomeTypeUtils {
-    public static boolean hasTreeType(BiomeGenerationSettings generationSettings, String treeName) {
-        for (HolderSet<PlacedFeature> featureStage : generationSettings.features()) {
-            ;
-            for (Holder<PlacedFeature> placedFeatureHolder : featureStage.stream().toList()) {
-                PlacedFeature placedFeature = placedFeatureHolder.value();
-                for (ConfiguredFeature<?, ?> configuredFeature : placedFeature.getFeatures().toList()) {
-                    if (configuredFeature.config() instanceof TreeConfiguration treeConfig) {
-
-                        if (treeConfig.trunkProvider instanceof SimpleStateProvider simpleStateProvider) {
-                            if(simpleStateProvider.getState(null,null).is(Blocks.ACACIA_LOG)
-                                    && (Objects.equals(treeName, "acacia"))
-                            ) {
-                                return true;
-                            }
-                            if(simpleStateProvider.getState(null,null).is(Blocks.SPRUCE_LOG)
-                                    && (Objects.equals(treeName, "spruce"))
-                            ) {
-                                return true;
-                            }
-                            if(simpleStateProvider.getState(null,null).is(Blocks.OAK_LOG)
-                                    && (Objects.equals(treeName, "oak"))
-                            ) {
-                                return true;
-                            }
-                            if(simpleStateProvider.getState(null,null).is(Blocks.JUNGLE_LOG)
-                                    && (Objects.equals(treeName, "jungle"))
-                            ) {
-                                return true;
-                            }
+    public static boolean hasTreeType(Iterable<Holder<PlacedFeature>> featureHolders,String treeName) {
+        for (var placedFeatureHolder : featureHolders) {
+            PlacedFeature placedFeature = placedFeatureHolder.value();
+            for (ConfiguredFeature<?, ?> configuredFeature : placedFeature.getFeatures().toList()) {
+                if (configuredFeature.config() instanceof TreeConfiguration treeConfig) {
+                    if (treeConfig.trunkProvider instanceof SimpleStateProvider simpleStateProvider
+                            && treeConfig.trunkProvider.getClass() == SimpleStateProvider.class) {
+                        if(simpleStateProvider.getState(null,null).getBlock().arch$registryName().getPath().contains(treeName)
+                        ) {
+                            return true;
                         }
                     }
                 }
+            }
+        }
+        return false;
+    }
+    public static boolean hasTreeType(List<Iterable<Holder<PlacedFeature>>> generationSettingsFeatures,String treeName) {
+        treeName = treeName.toLowerCase(Locale.ROOT);
+        for (var featurePart : generationSettingsFeatures) {
+            if (hasTreeType(featurePart,treeName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public static boolean hasTreeTypeForHolderSets(List<HolderSet<PlacedFeature>> generationSettingsFeatures,String treeName) {
+        treeName = treeName.toLowerCase(Locale.ROOT);
+        for (var featurePart : generationSettingsFeatures) {
+            if (hasTreeType(featurePart,treeName)) {
+                return true;
             }
         }
         return false;

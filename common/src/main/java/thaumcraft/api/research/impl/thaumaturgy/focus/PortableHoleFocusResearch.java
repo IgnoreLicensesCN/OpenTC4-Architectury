@@ -19,7 +19,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.INFUSION;
 public final class PortableHoleFocusResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"portable_hole");
     public PortableHoleFocusResearch() {
-        super(ID,2, List.of(FIRE_FOCUS.id/*which requires TODO:[maybe wont finished]trade focus*/,INFUSION.id));
+        super(ID,2, List.of(FIRE_FOCUS.ID/*which requires TODO:[maybe wont finished]trade focus*/,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

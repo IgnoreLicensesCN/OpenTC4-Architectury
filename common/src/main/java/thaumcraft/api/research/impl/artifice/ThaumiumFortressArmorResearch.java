@@ -21,7 +21,7 @@ public final class ThaumiumFortressArmorResearch extends ResearchNoteUnlockedAnd
     public ThaumiumFortressArmorResearch() {
         super(ID,
                 2,
-                List.of(THAUMIUM.id, INFUSION_ENCHANTMENT.id),
+                List.of(THAUMIUM.ID, INFUSION_ENCHANTMENT.ID),
                 0,
                 Set::of,
                 () ->  Set.of(Aspects.ARMOR),

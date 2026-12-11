@@ -97,10 +97,10 @@ public class ArcaneStaffRecipe extends AbstractArcaneRecipe {
         if (cap.isEmpty() || rod.isEmpty()){
             return null;
         }
-        if (!(cap.getItem() instanceof ICraftingCostAspectOwnerComponentItem<? extends Aspect> capCostOwner)){
+        if (!(cap.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> capCostOwner)){
             return null;
         }
-        if (!(rod.getItem() instanceof ICraftingCostAspectOwnerComponentItem<? extends Aspect> rodCostOwner)){
+        if (!(rod.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> rodCostOwner)){
             return null;
         }
         var requiredCentiVis = new HashCentiVisList<>();

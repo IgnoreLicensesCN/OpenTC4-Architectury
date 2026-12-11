@@ -22,7 +22,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.readAspect;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketAspectCombinationC2S extends BaseC2SMessage {
-   public static final String ID = OpenTC4.MOD_ID + ":aspect_combination";
+   public static final String ID = "aspect_combination";
    public static MessageType messageType;
 
    private final BlockPos tablePos;

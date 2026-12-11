@@ -1,41 +1,22 @@
 package thaumcraft.common.lib.events;
 
-import com.google.common.collect.MapMaker;
-import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import dev.architectury.event.EventResult;
 import dev.architectury.event.events.client.ClientTickEvent;
-import dev.architectury.event.events.common.PlayerEvent;
-import dev.architectury.platform.Platform;
-import dev.architectury.utils.Env;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.common.items.abstracts.IRepairableItem;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IEnchantmentRepairVisProviderItem;
-import thaumcraft.common.config.ConfigItems;
-import thaumcraft.common.entities.golems.EntityGolemBase;
-import thaumcraft.common.items.junkbox.ItemBathSalts;
-import thaumcraft.common.items.junkbox.ItemCrystalEssence;
 import thaumcraft.common.items.wands.WandManager;
 import thaumcraft.common.lib.effects.effectshaderhandlers.BlurredVisionShaderHandler;
 import thaumcraft.common.lib.effects.effectshaderhandlers.DeathGazeShaderHandler;
 import thaumcraft.common.lib.effects.effectshaderhandlers.SunScornedShaderHandler;
 import thaumcraft.common.lib.effects.effectshaderhandlers.UnnaturalHungerShaderHandler;
 import thaumcraft.common.lib.enchantment.ThaumcraftEnchantments;
-import thaumcraft.common.lib.research.ScanManager;
-import thaumcraft.common.lib.utils.EntityUtils;
 
-import java.io.File;
-import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -48,27 +29,17 @@ import static thaumcraft.common.items.equipment.armor.thaumaturge.TravellerBoots
 
 //TODO
 public class EventHandlerEntity {
-   public static HashMap<String,ArrayList<WeakReference<Entity>>> linkedEntities = new HashMap<>();
-
-   public static File getThaumcraftPlayersDirectory(MinecraftServer server) {
-      File saveRootDir = server.getServerDirectory();
-      File thaumcraftPlayerDir = new File(saveRootDir, "thaumcraft_players");
-      if (!thaumcraftPlayerDir.exists()) {
-         thaumcraftPlayerDir.mkdirs();
-      }
-      return thaumcraftPlayerDir;
-   }
-   public static final Map<ItemEntity,Player> itemDropByPlayer =
-           new MapMaker().weakKeys().weakValues().concurrencyLevel(2).makeMap();
+//   public static final Map<ItemEntity,Player> itemDropByPlayer =
+//           new MapMaker().weakKeys().weakValues().concurrencyLevel(2).makeMap();
    public static void init() {
       {
          //wdym we have architectury
-         PlayerEvent.DROP_ITEM.register(((player, entity) -> {
-            if (player instanceof ServerPlayer) {
-               itemDropByPlayer.put(entity,player);
-            }
-            return EventResult.pass();
-         }));
+//         PlayerEvent.DROP_ITEM.register(((player, entity) -> {
+//            if (player instanceof ServerPlayer) {
+//               itemDropByPlayer.put(entity,player);
+//            }
+//            return EventResult.pass();
+//         }));
          ClientTickEvent.CLIENT_POST.register(mc -> {
             var player = mc.player;
             if (player == null){return;}
@@ -218,24 +189,24 @@ public class EventHandlerEntity {
       }
    }
 
-   @SubscribeEvent
-   public void playerInteract(EntityInteractEvent event) {
-      if (event.target instanceof EntityGolemBase
-              && !((EntityGolemBase) event.target).getOwnerName().isEmpty()
-              && !((EntityGolemBase)event.target).getOwnerName().equals(event.Player.getGameProfile().getName())
-      ) {
-         if (Platform.getEnvironment() != Env.CLIENT) {
-            event.Player.displayClientMessage(new ChatComponentTranslation("You are not my Master!"));
-         }
+//   @SubscribeEvent
+//   public void playerInteract(EntityInteractEvent event) {
+//      if (event.target instanceof EntityGolemBase
+//              && !((EntityGolemBase) event.target).getOwnerName().isEmpty()
+//              && !((EntityGolemBase)event.target).getOwnerName().equals(event.Player.getGameProfile().getName())
+//      ) {
+//         if (Platform.getEnvironment() != Env.CLIENT) {
+//            event.Player.displayClientMessage(new ChatComponentTranslation("You are not my Master!"));
+//         }
+//
+//         event.setCanceled(true);
+//      }
+//
+//   }
 
-         event.setCanceled(true);
-      }
-
-   }
-
-   @SubscribeEvent
-   public void entitySpawns(EntityJoinWorldEvent event) {
-      if (Platform.getEnvironment() != Env.CLIENT) {
+//   @SubscribeEvent
+//   public void entitySpawns(EntityJoinWorldEvent event) {
+//      if (Platform.getEnvironment() != Env.CLIENT) {
 //         remove this feature
 //         if (event.entity instanceof EntityEnderPearl) {
 //            int x = MathHelper.floor_double(event.entity.posX);
@@ -260,23 +231,23 @@ public class EventHandlerEntity {
 //            }
 //         }
 
-         if (event.entity instanceof Player) {
-            ArrayList<WeakReference<Entity>> dudes = linkedEntities.get(event.entity.getName().getString());
-            if (dudes != null) {
-               for(WeakReference dude : dudes) {
-                  if (dude.get() != null && ((Entity)dude.get()).timeUntilPortal == 0) {
-                     ((Entity)dude.get()).timeUntilPortal = ((Entity)dude.get()).getPortalCooldown();
-                     ((Entity)dude.get()).travelToDimension(event.world.dimension());
-                  }
-               }
-            }
-         } else if (event.entity instanceof LivingEntity mob) {
-            AttributeInstance championMobInstance = mob.getAttribute(EntityUtils.ThaumcraftAttributeCategoryInstances.CHAMPION_MOD());
-            if (championMobInstance == null) {return;}
-         }
-      }
-
-   }
+//         if (event.entity instanceof Player) {
+//            ArrayList<WeakReference<Entity>> dudes = linkedEntities.get(event.entity.getName().getString());
+//            if (dudes != null) {
+//               for(WeakReference dude : dudes) {
+//                  if (dude.get() != null && ((Entity)dude.get()).timeUntilPortal == 0) {
+//                     ((Entity)dude.get()).timeUntilPortal = ((Entity)dude.get()).getPortalCooldown();
+//                     ((Entity)dude.get()).travelToDimension(event.world.dimension());
+//                  }
+//               }
+//            }
+//         } else if (event.entity instanceof LivingEntity mob) {
+//            AttributeInstance championMobInstance = mob.getAttribute(EntityUtils.ThaumcraftAttributeCategoryInstances.CHAMPION_MOD());
+//            if (championMobInstance == null) {return;}
+//         }
+//      }
+//
+//   }
 
 
 //   @SubscribeEvent
@@ -296,43 +267,45 @@ public class EventHandlerEntity {
 //
 //   }
 
-   @SubscribeEvent
-   public void livingDrops(LivingDropsEvent event) {
-      boolean fakePlayerFlag = event.source.getEntity() != null && event.source.getEntity() instanceof FakePlayer;
-      if (Platform.getEnvironment() != Env.CLIENT
-              && event.recentlyHit
-              && !fakePlayerFlag
-              && event.entity instanceof EntityMob
-              && !(event.entity instanceof EntityThaumcraftBoss)
-              && ((EntityMob)event.entity).getAttribute(
-                      EntityUtils.ThaumcraftAttributeCategoryInstances.CHAMPION_MOD()
-      ).getAttributeValue() >= (double)0.0F) {
-         int i = 5 + event.entity.getRandom().nextInt(3);
-
-         while(i > 0) {
-            int j = EntityXPOrb.getXPSplit(i);
-            i -= j;
-            event.entity.level().spawnEntityInWorld(
-                    new EntityXPOrb(event.entity.level(), event.entity.posX, event.entity.posY, event.entity.posZ, j
-                    ));
-         }
-
-         int lb = Math.min(2, MathHelper.floor_float((float)(event.entity.getRandom().nextInt(9) + event.lootingLevel) / 5.0F));
-         event.drops.add(
-                 new EntityItem(event.entity.level(),
-                         event.entityLiving.posX,
-                         event.entityLiving.posY + (double)event.entityLiving.getEyeHeight(),
-                         event.entityLiving.posZ,
-                         new ItemStack(ConfigItems.itemLootbag, 1, lb)));
-      }
+   //TODO:[maybe wont finished]champion mob drop more xp
+   //TODO:[maybe wont finished]villager drop coin
+//   @SubscribeEvent
+//   public void livingDrops(LivingDropsEvent event) {
+//      boolean fakePlayerFlag = event.source.getEntity() != null && event.source.getEntity() instanceof FakePlayer;
+//      if (Platform.getEnvironment() != Env.CLIENT
+//              && event.recentlyHit
+//              && !fakePlayerFlag
+//              && event.entity instanceof EntityMob
+//              && !(event.entity instanceof EntityThaumcraftBoss)
+//              && ((EntityMob)event.entity).getAttribute(
+//                      EntityUtils.ThaumcraftAttributeCategoryInstances.CHAMPION_MOD()
+//      ).getAttributeValue() >= (double)0.0F) {
+//         int i = 5 + event.entity.getRandom().nextInt(3);
+//
+//         while(i > 0) {
+//            int j = EntityXPOrb.getXPSplit(i);
+//            i -= j;
+//            event.entity.level().spawnEntityInWorld(
+//                    new EntityXPOrb(event.entity.level(), event.entity.posX, event.entity.posY, event.entity.posZ, j
+//                    ));
+//         }
+//
+//         int lb = Math.min(2, MathHelper.floor_float((float)(event.entity.getRandom().nextInt(9) + event.lootingLevel) / 5.0F));
+//         event.drops.add(
+//                 new EntityItem(event.entity.level(),
+//                         event.entityLiving.posX,
+//                         event.entityLiving.posY + (double)event.entityLiving.getEyeHeight(),
+//                         event.entityLiving.posZ,
+//                         new ItemStack(ConfigItems.itemLootbag, 1, lb)));
+//      }
 
 //      if (event.entityLiving instanceof EntityZombie && !(event.entityLiving instanceof EntityBrainyZombie) && event.recentlyHit && event.entity.getRandom().nextInt(10) - event.lootingLevel < 1) {
 //         event.drops.add(new EntityItem(event.entity.level(), event.entityLiving.posX, event.entityLiving.posY + (double)event.entityLiving.getEyeHeight(), event.entityLiving.posZ, new ItemStack(ConfigItems.itemZombieBrain)));
 //      }
 
-      if (event.entityLiving instanceof EntityVillager && event.entity.getRandom().nextInt(10) - event.lootingLevel < 1) {
-         event.drops.add(new EntityItem(event.entity.level(), event.entityLiving.posX, event.entityLiving.posY + (double)event.entityLiving.getEyeHeight(), event.entityLiving.posZ, new ItemStack(ThaumcraftItems.GOLD_COIN)));
-      }
+//      if (event.entityLiving instanceof EntityVillager && event.entity.getRandom().nextInt(10) - event.lootingLevel < 1) {
+//         event.drops.add(new EntityItem(event.entity.level(), event.entityLiving.posX, event.entityLiving.posY + (double)event.entityLiving.getEyeHeight(), event.entityLiving.posZ, new ItemStack(ThaumcraftItems.GOLD_COIN)));
+//      }
 
 //      if (event.source == ThaumcraftDamageSources.dissolve) {
 //         AspectList<Aspect>aspects = ScanManager.generateEntityAspects(event.entityLiving);
@@ -349,7 +322,7 @@ public class EventHandlerEntity {
 //         }
 //      }
 
-   }
+//   }
 
 //   @SubscribeEvent
 //   public void livingTick(LivingDeathEvent event) {

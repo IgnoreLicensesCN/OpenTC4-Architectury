@@ -42,7 +42,6 @@ import java.util.List;
 
 import static com.linearity.opentc4.Consts.ThaumatoriumBlockEntityTagAccessors.OWNING_ASPECTS;
 import static com.linearity.opentc4.Consts.ThaumatoriumBlockEntityTagAccessors.RECIPES;
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.common.blocks.crafted.essentia.thaumatorium.ThaumatoriumBottomBlock.FACING;
 
 public class ThaumatoriumBlockEntity extends TileThaumcraftWithMenu<ThaumatoriumMenu,ThaumatoriumBlockEntity> implements
@@ -358,7 +357,7 @@ public class ThaumatoriumBlockEntity extends TileThaumcraftWithMenu<Thaumatorium
         }
         var recipe = rememberedRecipes.get(recipeIndex);
         var inStack = getCatalyst();
-        if (!recipe.matches(aspectsOwning,inStack)){
+        if (!recipe.matches(null,aspectsOwning,inStack)){
             return null;
         }
         recipe.removeMatching(aspectsOwning,inStack);

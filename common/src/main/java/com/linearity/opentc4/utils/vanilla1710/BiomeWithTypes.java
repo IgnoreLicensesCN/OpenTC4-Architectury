@@ -1,7 +1,12 @@
 package com.linearity.opentc4.utils.vanilla1710;
 
 import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Multimap;
+import dev.architectury.registry.level.biome.BiomeModifications;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -9,66 +14,83 @@ import net.minecraft.world.level.biome.Biome;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
+import static com.linearity.opentc4.utils.vanilla1710.BiomeType.convertIntoContext;
 
 public class BiomeWithTypes {
 
     public static final Multimap<ResourceKey<Biome>, BiomeType> types = HashMultimap.create();
 
     public static void init() {
+
+    }
+    public static RegistryAccess getRegistryAccess() {
+        MinecraftServer server = platformUtils.getServer();
+        if (server != null) {
+            return server.registryAccess();
+        }
+        var mc = Minecraft.getInstance();
+        var connection = mc.getConnection();
+        if (connection != null) {
+            return connection.registryAccess();
+        }
+        return null;
+    }
+
+    public static void onDatapackReload(){
         cacheAllBiomes();
     }
 
     private static void cacheAllBiomes() {
-        MinecraftServer server = platformUtils.getServer();
-        var registry = server.registryAccess().registryOrThrow(Registries.BIOME);
-
-        registry.entrySet().forEach(entry -> {
-            Biome biome = entry.getValue();
-            ResourceKey<Biome> key = entry.getKey();
-
-            for (BiomeType type : BiomeType.values()) {
-                if (type.matches(biome, key)) {
-                    types.put(key, type);
-                }
-            }
-        });
-    }
-
-    /** 安全 getter: 先查缓存，如果没找到就动态计算一次 */
-    public static Collection<BiomeType> getBiomeTypes(ResourceKey<Biome> key) {
-
-        Collection<BiomeType> result = types.get(key);
-        if (result.isEmpty()) {
-            Biome biome = getBiome(key);
-            if (biome != null) {
-                for (BiomeType type : BiomeType.values()) {
-                    if (type.matches(biome, key)) {
-                        types.put(key, type);
+        var r = getRegistryAccess();
+        if (r == null) {return;}
+        var registry = r.registryOrThrow(Registries.BIOME);
+        registry.asHolderIdMap().forEach(
+            h -> {
+                for(BiomeType type:BiomeType.values()){
+                    if (type.matches(convertIntoContext(h)) && h.unwrapKey().isPresent()) {
+                        types.put(h.unwrapKey().get(), type);
                     }
                 }
             }
-        }
-        return types.get(key);
-    }
-    public static Biome getBiome(ResourceKey<Biome> key) {
-        MinecraftServer server = platformUtils.getServer();
-        var registry = server.registryAccess().registryOrThrow(Registries.BIOME);
-        return registry.get(key);
+        );
     }
 
-    @Nullable
-    public static ResourceKey<Biome> getBiomeResKey(Biome key) {
-        MinecraftServer server = platformUtils.getServer();
-        var registry = server.registryAccess().registryOrThrow(Registries.BIOME);
-        AtomicReference<ResourceKey<Biome>> result = new AtomicReference<>();
-        registry.entrySet().forEach(entry -> {
-            if (entry.getValue() == key) {
-                result.set(entry.getKey());
+    public static Collection<BiomeType> getBiomeTypes(Holder<Biome> biome) {
+        return getBiomeTypes(convertIntoContext(biome));
+    }
+    public static Collection<BiomeType> getBiomeTypes(BiomeModifications.BiomeContext ctx){
+        List<BiomeType> types = Lists.newArrayList();
+        for (BiomeType type : BiomeType.values()) {
+            if (type.matches(ctx)) {
+                types.add(type);
             }
-        });
-        return result.get();
+        }
+        return types;
+
+    }
+
+//    public static Collection<BiomeType> getBiomeTypes(ResourceKey<Biome> key) {
+//        Collection<BiomeType> result = types.get(key);
+//        if (result.isEmpty()) {
+//            var biome = getBiome(key);
+//            for (BiomeType type : BiomeType.values()) {
+//                if (type.matches(biome)) {
+//                    types.put(key, type);
+//                }
+//            }
+//        }
+//        return types.get(key);
+//    }
+//    public static Holder<Biome> getBiome(ResourceKey<Biome> key) {
+//        var registry = getRegistryAccess().registryOrThrow(Registries.BIOME);
+//        return registry.getHolder(key);
+//    }
+
+    @Nullable
+    public static ResourceKey<Biome> getBiomeResKey(Holder<Biome> key) {
+        return key.unwrapKey().orElse(null);
     }
 }

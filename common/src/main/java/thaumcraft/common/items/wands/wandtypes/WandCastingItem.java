@@ -253,7 +253,7 @@ public class WandCastingItem extends Item
         CalcCacheableCentiVisList<Aspect> result = CalcCacheableCentiVisList.emptySingleton();
         for (var componentStack : getWandComponents(usingWand)) {
             var componentItem = componentStack.getItem();
-            if (componentItem instanceof IAspectCapacityOwnerComponentItem<? extends Aspect> owner) {
+            if (componentItem instanceof IAspectCapacityOwnerComponentItem<?> owner) {
                 result = result.add(
                         (CalcCacheableCentiVisList<Aspect>) owner.getCentiVisCapacity(componentStack),
                         ArrayCentiVisList::new
@@ -305,7 +305,7 @@ public class WandCastingItem extends Item
         var focusStack = getFocusItemStack(usingWand);
         if (!focusStack.isEmpty()) {
             var focusItem = focusStack.getItem();
-            if (focusItem instanceof IWandFocusItem<? extends Aspect> focus) {
+            if (focusItem instanceof IWandFocusItem<?> focus) {
                 var result = focus.onFocusUseOn(useOnContext,focusStack);
                 if (result != null) {
                     return result;
@@ -367,7 +367,7 @@ public class WandCastingItem extends Item
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
-                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus) {
+                if (focusItem instanceof IWandFocusItem<?> focus) {
                     focus.onUsingFocusTick(usingWand, focusStack, livingEntity, useRemainingCount);
                 }
             }
@@ -384,7 +384,7 @@ public class WandCastingItem extends Item
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
 
-                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus) {
+                if (focusItem instanceof IWandFocusItem<?> focus) {
                     return focus.onFocusRightClick(usingWand, focusStack, level, player, interactionHand);
                 }
             }
@@ -410,7 +410,7 @@ public class WandCastingItem extends Item
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
-                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus) {
+                if (focusItem instanceof IWandFocusItem<?> focus) {
                     focus.onStoppedUsingFocus(usingWand, focusStack, level, user, useRemainingTicks);
                 }
             }
@@ -424,7 +424,7 @@ public class WandCastingItem extends Item
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
-                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus) {
+                if (focusItem instanceof IWandFocusItem<?> focus) {
                     focus.onLeftClickBlock(usingWand, focusStack, user, interactionHand);
                 }
             }
@@ -437,7 +437,7 @@ public class WandCastingItem extends Item
 //            var focusStack = getFocusItemStack(usingWand);
 //            if (!focusStack.isEmpty()) {
 //                var focusItem = focusStack.getItem();
-//                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus
+//                if (focusItem instanceof IWandFocusItem<?> focus
 //                        && focus.isUpgradedWith(focusStack, ThaumcraftFocusUpgradeTypes.ARCHITECT)
 //                        && focus instanceof IArchitectDisplayItem architect
 //                ) {
@@ -453,7 +453,7 @@ public class WandCastingItem extends Item
 //            var focusStack = getFocusItemStack(usingWand);
 //            if (!focusStack.isEmpty()) {
 //                var focusItem = focusStack.getItem();
-//                if (focusItem instanceof IWandFocusItem<? extends Aspect> focus
+//                if (focusItem instanceof IWandFocusItem<?> focus
 //                        && focus.isUpgradedWith(focusStack, ThaumcraftFocusUpgradeTypes.ARCHITECT)
 //                        && focus instanceof IArchitectDisplayItem architect
 //                ) {

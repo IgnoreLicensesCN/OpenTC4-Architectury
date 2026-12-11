@@ -14,7 +14,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-import thaumcraft.client.lib.UtilsFX;
+import thaumcraft.client.lib.UtilsFXMigrated;
 
 public class FXBeamBore extends ThaumcraftParticle {
    public int particle = 16;
@@ -153,16 +153,16 @@ public class FXBeamBore extends ThaumcraftParticle {
 
       switch (this.type) {
          case 1:
-            UtilsFX.bindTexture("textures/misc/beam1.png");
+            UtilsFXMigrated.bindTexture("textures/misc/beam1.png");
             break;
          case 2:
-            UtilsFX.bindTexture("textures/misc/beam2.png");
+            UtilsFXMigrated.bindTexture("textures/misc/beam2.png");
             break;
          case 3:
-            UtilsFX.bindTexture("textures/misc/beam3.png");
+            UtilsFXMigrated.bindTexture("textures/misc/beam3.png");
             break;
          default:
-            UtilsFX.bindTexture("textures/misc/beam.png");
+            UtilsFXMigrated.bindTexture("textures/misc/beam.png");
       }
       RenderSystem.texParameter(3553, 10242, 10497);
       RenderSystem.texParameter(3553, 10243, 10497);
@@ -252,7 +252,7 @@ public class FXBeamBore extends ThaumcraftParticle {
          this.renderImpact(consumer, f, f1, f2, f3, f4, f5,camera);
       }
 
-//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFX.getParticleTexture());
+//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
 //      tessellator.startDrawingQuads();
       this.prevSize = size;
    }
@@ -271,7 +271,7 @@ public class FXBeamBore extends ThaumcraftParticle {
 //      GL11.glDepthMask(false);
 //      GL11.glEnable(GL11.GL_BLEND);
 //      GL11.glBlendFunc(770, 1);
-      UtilsFX.bindTexture(UtilsFX.getParticleTexture());
+      UtilsFXMigrated.bindTexture(UtilsFXMigrated.getParticleTexture());
 //      GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.66F);
       int part = this.age % 16;
       float var8 = (float)part / 16.0F;

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.NODE_PRESERVE;
 public final class NodeStabilizerResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"node_stabilizer");
     public NodeStabilizerResearch() {
-        super(ID,1, List.of(NODE_PRESERVE.id));
+        super(ID,1, List.of(NODE_PRESERVE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 4, Aspects.ORDER, 4, Aspects.ENERGY, 4);

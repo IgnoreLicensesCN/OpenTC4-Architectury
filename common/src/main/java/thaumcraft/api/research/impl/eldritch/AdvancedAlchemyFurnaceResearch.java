@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class AdvancedAlchemyFurnaceResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"advanced_alchemy_furnace");
     public AdvancedAlchemyFurnaceResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(PRIME_PEARL.id,DISTILL_ESSENTIA.id,VIS_POWER.id));
+        super(ID,GIVEN_ASPECTS, List.of(PRIME_PEARL.ID,DISTILL_ESSENTIA.ID,VIS_POWER.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 1, Aspects.MAGIC, 1, Aspects.ORDER, 1, Aspects.ENTROPY, 1);

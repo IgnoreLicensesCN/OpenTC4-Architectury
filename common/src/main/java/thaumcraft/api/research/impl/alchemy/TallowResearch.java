@@ -16,7 +16,7 @@ import java.util.List;
 public final class TallowResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"tallow");
     public TallowResearch() {
-        super(ID,1, List.of(/*CRUCIBLE.id*/));
+        super(ID,1, List.of(/*CRUCIBLE.ID*/));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.FLESH, 3, Aspects.MAGIC, 1);

@@ -22,6 +22,7 @@ public class LevelMixin implements CoordLookupOwnerLevel{
 
     @Override
     public <T> void opentc4$registerCoordLookupForLevel(CoordLookupTypeKey<T> type, CoordLookup<T> coordLookup) {
+//        new Exception("initializing lookup").printStackTrace();
         opentc4$getCoordLookupsForType(type).add(coordLookup);
     }
 
@@ -34,7 +35,7 @@ public class LevelMixin implements CoordLookupOwnerLevel{
 
     @Inject(
             method = "<init>",
-            at = @At("TAIL")
+            at = @At("CTOR_HEAD")
     )
     public void initLookupsOnInit(CallbackInfo ci) {
         for (var consumer:LEVEL_COORD_LOOKUP_CONSUMERS){

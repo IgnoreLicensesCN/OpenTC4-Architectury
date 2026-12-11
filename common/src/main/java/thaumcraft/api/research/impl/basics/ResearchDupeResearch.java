@@ -22,7 +22,7 @@ public final class ResearchDupeResearch
     public ResearchDupeResearch() {
         super(ID,
                 3,
-                List.of(RESEARCH_MASTERY.id),
+                List.of(RESEARCH_MASTERY.ID),
                 1);
     }
     private static final AspectList<Aspect> GIVEN_ASPECTS =

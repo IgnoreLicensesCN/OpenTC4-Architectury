@@ -10,7 +10,7 @@ import thaumcraft.common.entities.golems.BaseGolemEntity;
 
 public class PacketSetGolemConfigC2S extends BaseC2SMessage {
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":set_golem_config";
+    public static String ID = "set_golem_config";
 
     public final CompoundTag config;
     public final int golemID;

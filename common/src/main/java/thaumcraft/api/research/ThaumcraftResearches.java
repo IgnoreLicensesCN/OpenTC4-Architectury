@@ -38,8 +38,8 @@ public class ThaumcraftResearches {
     public static @NotNull ResearchMasteryResearch RESEARCH_MASTERY = new ResearchMasteryResearch();//RESEARCHER2
     public static @NotNull ResearchDupeResearch RESEARCH_DUPE = new ResearchDupeResearch();
 
-    public static @NotNull NodePreserveResearch NODE_PRESERVE = new NodePreserveResearch();
     public static @NotNull NodeTakeItAllResearch NODE_TAKE_IT_ALL = new NodeTakeItAllResearch();//NODETAPPER1
+    public static @NotNull NodePreserveResearch NODE_PRESERVE = new NodePreserveResearch();
     public static @NotNull NodeJarResearch NODE_JAR = new NodeJarResearch();
     public static @NotNull MasterNodeTrappingResearch MASTER_NODE_TRAPPING = new MasterNodeTrappingResearch();//NODETAPPER2
 

@@ -7,18 +7,19 @@ import net.minecraft.network.chat.Component;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-import thaumcraft.client.lib.PlayerNotifications;
-import thaumcraft.client.gui.GuiResearchBrowser;
+//import thaumcraft.client.lib.PlayerNotifications;
+//import thaumcraft.client.gui.GuiResearchBrowser;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
-import static thaumcraft.api.research.client.ThaumcraftResearchCategories.BASICS;
+//import static thaumcraft.api.research.client.ThaumcraftResearchCategories.BASICS;
 import static thaumcraft.api.research.ThaumcraftResearches.ASPECTS;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
+
 public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":aspect_discovery";
+    public static final String ID = "aspect_discovery";
     public static MessageType messageType;
 
     private final Aspect aspect;
@@ -48,15 +49,15 @@ public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {
 
         Component notification = Component.translatable("tc.addaspectdiscovery", aspect.getImageComponent().copy().append(aspect.getName()))
                 .withStyle(ChatFormatting.GOLD);
-        PlayerNotifications.addNotification(notification);
+//        PlayerNotifications.addNotification(notification);
 
         player.playSound(
                 net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP, // 原 "random.orb" 替换为 Minecraft 1.20+
                 0.2F,
                 0.5F + player.getRandom().nextFloat() * 0.2F
         );
-        GuiResearchBrowser.highlightedResearch.add(ASPECTS.id);
-        GuiResearchBrowser.highlightedCategory.add(BASICS.categoryKey);
+//        GuiResearchBrowser.highlightedResearch.add(ASPECTS.id);
+//        GuiResearchBrowser.highlightedCategory.add(BASICS.categoryKey);//TODO
     }
 
     @Override

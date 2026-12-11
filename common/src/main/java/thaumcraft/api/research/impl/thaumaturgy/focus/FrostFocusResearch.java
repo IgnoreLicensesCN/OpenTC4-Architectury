@@ -22,6 +22,6 @@ public final class FrostFocusResearch extends AspectUnlockableResearchWithParent
             Aspects.COLD, 6
     );
     public FrostFocusResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(FIRE_FOCUS.id));
+        super(ID, GIVEN_ASPECTS, List.of(FIRE_FOCUS.ID));
     }
 }

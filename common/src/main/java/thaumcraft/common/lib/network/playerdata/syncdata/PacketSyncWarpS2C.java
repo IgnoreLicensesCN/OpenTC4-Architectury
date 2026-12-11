@@ -9,7 +9,7 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 
 public class PacketSyncWarpS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_warp";
+    public static final String ID = "sync_warp";
     public static MessageType messageType;
 
     public final WarpInfo data;

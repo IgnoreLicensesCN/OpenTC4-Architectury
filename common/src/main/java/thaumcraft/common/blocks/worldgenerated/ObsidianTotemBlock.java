@@ -61,7 +61,7 @@ public class ObsidianTotemBlock extends SuppressedWarningBlock {
 
         int x = pos.getX(), y = pos.getY(), z = pos.getZ();
 
-        int base = (x % 4 + y % 4 + z % 4) % 4; // 0~3
+        int base = Math.abs(x % 4 + y % 4 + z % 4) % 4; // 0~3
 
         return RENDER_STATES_TOP_TOTEM[base];
     }
@@ -78,7 +78,7 @@ public class ObsidianTotemBlock extends SuppressedWarningBlock {
             }
 
             int x = selfPos.getX(), y = selfPos.getY(), z = selfPos.getZ();
-            int base = (x % 4 + y % 4 + z % 4) % 4;
+            int base = (Math.abs(x % 4 + y % 4 + z % 4)) % 4;
 
             return RENDER_STATES_TOP_TOTEM[base];
         }
@@ -102,7 +102,7 @@ public class ObsidianTotemBlock extends SuppressedWarningBlock {
                 }
 
                 int x = blockPos.getX(), y = blockPos.getY(), z = blockPos.getZ();
-                int base = (x % 4 + y % 4 + z % 4) % 4;
+                int base = Math.abs(x % 4 + y % 4 + z % 4) % 4;
 
                 level.setBlock(blockPos, RENDER_STATES_TOP_TOTEM[base], 2);
                 return;

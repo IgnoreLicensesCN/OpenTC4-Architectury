@@ -1,16 +1,41 @@
 package thaumcraft.client.lib;
 
+import com.linearity.opentc4.OpenTC4;
+import com.mojang.blaze3d.systems.RenderSystem;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import thaumcraft.client.fx.migrated.particles.FXSparkle;
 import thaumcraft.common.ClientFXUtils;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 public class UtilsFXMigrated {
     public static final String[] colorNames = new String[]{"White", "Orange", "Magenta", "Light Blue", "Yellow", "Lime", "Pink", "Gray", "Light Gray", "Cyan", "Purple", "Blue", "Brown", "Green", "Red", "Black"};
 
+    private static Map<String,ResourceLocation> boundTextures = new ConcurrentHashMap<>();
+    public static void bindTexture(String texture) {
+        ResourceLocation rl = boundTextures.computeIfAbsent(texture, t -> new ResourceLocation("thaumcraft", t));
+        RenderSystem.setShaderTexture(0, rl);
+    }
+    public static ResourceLocation getParticleTexture() {
+        return new ResourceLocation(OpenTC4.MOD_ID, "particle/particles.png");
+    }
+    public static void bindTexture(String mod, String texture) {
+        String key = mod + ":" + texture;
+        ResourceLocation rl = boundTextures.computeIfAbsent(key, t -> new ResourceLocation(mod, t));
+
+        RenderSystem.setShaderTexture(0, rl);
+    }
+
+    public static void bindTexture(ResourceLocation resource) {
+        RenderSystem.setShaderTexture(0, resource);
+    }
     public static void infusedStoneSparkle(Level world, int x, int y, int z, int colorValue) {
         if (Platform.getEnvironment() != Env.CLIENT) {
             return;

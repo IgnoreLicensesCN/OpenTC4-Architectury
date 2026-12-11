@@ -21,7 +21,7 @@ public final class FertilityLampResearch extends ResearchNoteUnlockedAndCopyable
     public FertilityLampResearch() {
         super(ID,
                 2,
-                List.of(ARCANE_LAMP.id,INFUSION.id),
+                List.of(ARCANE_LAMP.ID,INFUSION.ID),
                 0,
                 Set::of,
                 () ->  Set.of(Aspects.LIGHT,Aspects.LIFE),

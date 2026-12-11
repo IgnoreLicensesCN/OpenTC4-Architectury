@@ -14,7 +14,7 @@ import java.util.List;
 public final class PavingStoneOfTravelResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"paving_stone_of_travel");
     public PavingStoneOfTravelResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(ARCANESTONE.id));
+        super(ID,GIVEN_ASPECTS, List.of());
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TRAVEL, 3, Aspects.EARTH, 3, Aspects.FLIGHT, 3);

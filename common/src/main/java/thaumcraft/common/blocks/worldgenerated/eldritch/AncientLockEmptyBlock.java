@@ -10,16 +10,15 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
-import thaumcraft.common.lib.world.dim.cell.features.bossroom.AbstractBossRoom;
-
-import static thaumcraft.common.lib.world.dim.cell.features.bossroom.AbstractBossRoom.BOSS_ROOM_INDEX;
 
 public class AncientLockEmptyBlock extends SuppressedWarningBlock {
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
+    public static final IntegerProperty BOSS_ROOM_INDEX = IntegerProperty.create("boss_room_index", 0, 3);
     //     0     1
     //   ----------
     // 7 |    |    | 2
@@ -39,8 +38,9 @@ public class AncientLockEmptyBlock extends SuppressedWarningBlock {
                 .mapColor(MapColor.COLOR_BLACK)
                 .lightLevel(s -> 5)
                 .requiresCorrectToolForDrops());
-        this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, Direction.DOWN)
+        this.registerDefaultState(
+                this.stateDefinition.any()
+                .setValue(FACING, Direction.NORTH)
                 .setValue(BOSS_ROOM_INDEX, 0)
         );
     }
@@ -48,8 +48,7 @@ public class AncientLockEmptyBlock extends SuppressedWarningBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING);
-        builder.add(BOSS_ROOM_INDEX);
+        builder.add(FACING,BOSS_ROOM_INDEX);
     }
 
     @Override

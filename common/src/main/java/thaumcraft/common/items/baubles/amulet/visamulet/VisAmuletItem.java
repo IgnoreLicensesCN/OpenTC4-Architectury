@@ -110,7 +110,7 @@ public class VisAmuletItem extends AccessoryItem implements
         var holdingStacks = new ItemStack[]{living.getMainHandItem(),living.getOffhandItem()};
         for (var holdingStack : holdingStacks) {
             if (!holdingStack.isEmpty()
-                    && holdingStack.getItem() instanceof ICentiVisContainerItem<? extends Aspect> containerToFillNotCasted) {
+                    && holdingStack.getItem() instanceof ICentiVisContainerItem<?> containerToFillNotCasted) {
                 var containerToFill = (ICentiVisContainerItem<Aspect>) containerToFillNotCasted;
                 selfModified[0] |= fillCentiVisContainerHolding(selfStack, holdingStack, containerToFill, selfStackOwningAspect);
             }

@@ -1,8 +1,8 @@
 {
-  "type": "minecraft:random_patch",
+  "type": "thaumcraft:totem_feature",
   "config": {
-    "tries": 96,
-    "xz_spread": 7,
+    "tries": 12,
+    "xz_spread": 56,
     "y_spread": 3
   }
 }

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class WardedArcanaResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"warded_arcana");
     public WardedArcanaResearch() {
-        super(ID,2, List.of(THAUMIUM.id));
+        super(ID,2, List.of(THAUMIUM.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TOOL, 6, Aspects.MIND, 3, Aspects.MECHANISM, 3, Aspects.ARMOR, 3);

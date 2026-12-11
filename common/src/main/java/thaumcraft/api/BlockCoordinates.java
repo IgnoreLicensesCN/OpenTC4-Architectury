@@ -97,14 +97,14 @@ public class BlockCoordinates implements Comparable<BlockCoordinates>
     }
 
     public void readNBT(@NotNull CompoundTag nbt) {
-        this.x = BLOCK_X_ACCESSOR.readFromCompoundTag(nbt);
-        this.y = BLOCK_Y_ACCESSOR.readFromCompoundTag(nbt);
-        this.z = BLOCK_Z_ACCESSOR.readFromCompoundTag(nbt);
+        this.x = BLOCK_X_ACCESSOR.readIntFromCompoundTag(nbt);
+        this.y = BLOCK_Y_ACCESSOR.readIntFromCompoundTag(nbt);
+        this.z = BLOCK_Z_ACCESSOR.readIntFromCompoundTag(nbt);
     }
 
     public void writeNBT(@NotNull CompoundTag nbt) {
-        BLOCK_X_ACCESSOR.writeToCompoundTag(nbt, x);
-        BLOCK_Y_ACCESSOR.writeToCompoundTag(nbt, y);
-        BLOCK_Z_ACCESSOR.writeToCompoundTag(nbt, z);
+        BLOCK_X_ACCESSOR.writeIntToCompoundTag(nbt, x);
+        BLOCK_Y_ACCESSOR.writeIntToCompoundTag(nbt, y);
+        BLOCK_Z_ACCESSOR.writeIntToCompoundTag(nbt, z);
     }
 }

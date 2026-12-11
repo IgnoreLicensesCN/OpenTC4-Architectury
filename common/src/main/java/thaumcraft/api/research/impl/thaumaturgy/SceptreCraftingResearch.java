@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.SILVERWOOD_WAND_ROD;
 public final class SceptreCraftingResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sceptre_crafting");
     public SceptreCraftingResearch() {
-        super(ID,3, List.of(SILVERWOOD_WAND_ROD.id));
+        super(ID,3, List.of(SILVERWOOD_WAND_ROD.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TOOL, 6, Aspects.CRAFT, 6, Aspects.TREE, 6, Aspects.MAGIC, 9);

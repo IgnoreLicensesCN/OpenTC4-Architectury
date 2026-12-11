@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,12 +21,16 @@ public abstract class FiniteLiquidBlock extends LiquidBlock {
     public FiniteLiquidBlock(FiniteFlowingFluid fluid, Properties props) {
         super(fluid, props);
         this.finiteFluid = fluid;
-        this.registerDefaultState(this.stateDefinition.any().setValue(finiteFluid.liquidLevel, finiteFluid.maxLevel));
+        this.registerDefaultState(this.stateDefinition.any().setValue(getLiquidLevelProp(), getMaxLevel()));
     }
 
+    protected abstract IntegerProperty getLiquidLevelProp();
+    protected abstract int getMaxLevel();
+
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(finiteFluid.liquidLevel);
+    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(getLiquidLevelProp());
     }
 
     @Override
@@ -45,7 +50,7 @@ public abstract class FiniteLiquidBlock extends LiquidBlock {
 
     @Override
     public @NotNull ItemStack pickupBlock(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
-        if (blockState.getFluidState().getValue(finiteFluid.liquidLevel) == finiteFluid.maxLevel) {
+        if (blockState.getFluidState().getValue(getLiquidLevelProp()) == getMaxLevel()) {
             var bucketItem = this.fluid.getBucket();
             if (bucketItem == Items.AIR){
                 return ItemStack.EMPTY;

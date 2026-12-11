@@ -58,7 +58,7 @@ public class PrimalStaffRodItem extends ThaumcraftAspectRegenStaffRodItem implem
     @Override
     public void tickAsComponent(@NotNull ItemStack finalParentStack, @NotNull ItemStack usingWand, @NotNull ItemStack selfStack, Level level, Entity owner, int finalParentAtContainerIndex, boolean parentSelected) {
         var wandItem = usingWand.getItem();
-        if (wandItem instanceof ICentiVisContainerItem<? extends Aspect> containerNotCasted){
+        if (wandItem instanceof ICentiVisContainerItem<?> containerNotCasted){
             var container = (ICentiVisContainerItem<Aspect>)containerNotCasted;
             if (owner.tickCount % 50 == 0) {
                 var owningVis = container.getAllCentiVisOwning(usingWand);

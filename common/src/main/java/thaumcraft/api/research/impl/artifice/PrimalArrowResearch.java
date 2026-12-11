@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.BONE_BOW;
 public final class PrimalArrowResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"primal_arrow");
     public PrimalArrowResearch() {
-        super(ID,2, List.of(BONE_BOW.id));
+        super(ID,2, List.of(BONE_BOW.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WEAPON, 3, Aspects.AIR, 3, Aspects.FIRE, 3, Aspects.WATER, 3, Aspects.EARTH, 3, Aspects.ORDER, 3, Aspects.ENTROPY, 3);

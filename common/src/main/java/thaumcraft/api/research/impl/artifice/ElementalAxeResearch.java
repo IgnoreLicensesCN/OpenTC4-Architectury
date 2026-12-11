@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ElementalAxeResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"elemental_axe");
     public ElementalAxeResearch() {
-        super(ID,2, List.of(THAUMIUM.id,INFUSION.id));
+        super(ID,2, List.of(THAUMIUM.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TOOL, 3, Aspects.WATER, 3, Aspects.MOTION, 3);

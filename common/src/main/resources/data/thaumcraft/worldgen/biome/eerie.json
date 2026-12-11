@@ -13,6 +13,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
+    "fog_color": 2237081,
     "sky_color": 2237081,
     "foliage_color": 4215616,
     "water_color": 3035999,

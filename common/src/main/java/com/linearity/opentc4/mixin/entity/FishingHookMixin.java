@@ -1,6 +1,5 @@
 package com.linearity.opentc4.mixin.entity;
 
-import com.linearity.opentc4.mixinattachments.FishingHookMixinAccessor;
 import com.linearity.opentc4.mixinattachments.FishingHookWeakRefSupplierOwner;
 import com.linearity.opentc4.mixinattachments.overrides.entity.fishinghook.*;
 import com.linearity.opentc4.mixinattachments.supercallproviders.entity.FishingHookSuperAccessor;
@@ -18,7 +17,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(value = FishingHook.class,priority = Integer.MIN_VALUE/2)
-public abstract class FishingHookMixin extends Entity implements FishingHookSuperAccessor, FishingHookMixinAccessor, FishingHookWeakRefSupplierOwner {
+public abstract class FishingHookMixin extends Entity implements FishingHookSuperAccessor, FishingHookWeakRefSupplierOwner {
 
     @Unique
     private final FishingHookWeakRefSupplier opentc4$selfSupplier = new FishingHookWeakRefSupplier((FishingHook)(Object) this);
@@ -95,25 +94,5 @@ public abstract class FishingHookMixin extends Entity implements FishingHookSupe
     }
 
     @Shadow
-    private Enum<?> currentState;
-    @Override
-    public FishHookState opentc4$getCurrentState() {
-        return FishHookState.valueOf(String.valueOf(currentState));
-    }
-
-    @Unique
-    private static Class<?> opentc4$fishHookStateEnumClass = null;
-    @Override
-    public void opentc4$setCurrentState(FishHookState currentState)  {
-        if (opentc4$fishHookStateEnumClass == null){
-            try {
-                opentc4$fishHookStateEnumClass = Class.forName("net.minecraft.world.entity.projectile.FishingHook$FishHookState")
-                ;
-            }catch (Exception e){
-                throw new IllegalStateException("Could not find FishingHook$FishHookState");
-            }
-        }
-        this.currentState = Enum.valueOf((Class) opentc4$fishHookStateEnumClass,currentState.name());
-    }
-
+    public FishingHook.FishHookState currentState;
 }

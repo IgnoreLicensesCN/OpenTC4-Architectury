@@ -116,16 +116,16 @@ public class WorldCoordinates implements Comparable<WorldCoordinates>
     
     public void readNBT(CompoundTag tag) {
 
-    	this.x = WORLD_X_ACCESSOR.readFromCompoundTag(tag);
-    	this.y = WORLD_Y_ACCESSOR.readFromCompoundTag(tag);
-    	this.z = WORLD_Z_ACCESSOR.readFromCompoundTag(tag);
+    	this.x = WORLD_X_ACCESSOR.readIntFromCompoundTag(tag);
+    	this.y = WORLD_Y_ACCESSOR.readIntFromCompoundTag(tag);
+    	this.z = WORLD_Z_ACCESSOR.readIntFromCompoundTag(tag);
     	this.dim = WORLD_DIM_ACCESSOR.readFromCompoundTag(tag);
     }
     
     public void writeNBT(CompoundTag nbt) {
-        WORLD_X_ACCESSOR.writeToCompoundTag(nbt,x);
-        WORLD_Y_ACCESSOR.writeToCompoundTag(nbt,y);
-        WORLD_Z_ACCESSOR.writeToCompoundTag(nbt,z);
+        WORLD_X_ACCESSOR.writeIntToCompoundTag(nbt,x);
+        WORLD_Y_ACCESSOR.writeIntToCompoundTag(nbt,y);
+        WORLD_Z_ACCESSOR.writeIntToCompoundTag(nbt,z);
         WORLD_DIM_ACCESSOR.writeToCompoundTag(nbt,dim);
     }
 

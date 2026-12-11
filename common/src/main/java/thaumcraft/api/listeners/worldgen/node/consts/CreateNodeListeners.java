@@ -8,6 +8,7 @@ import net.minecraft.world.level.Level;
 import thaumcraft.api.listeners.worldgen.node.CreateNodeContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.CreateNodeListener;
 import thaumcraft.api.nodes.INodeBlockEntity;
+import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
@@ -35,7 +36,7 @@ public class CreateNodeListeners {
         if (te == null) {return false;}
         if (te instanceof INodeBlockEntity nodeBlockEntity) {
             nodeBlockEntity.setNodeType(context.nodeType);
-            nodeBlockEntity.setNodeModifier(context.nodeModifier);
+            nodeBlockEntity.setNodeModifier(context.nodeModifier == null ? NodeModifier.EMPTY : context.nodeModifier);
             nodeBlockEntity.setAspectsWithBase(context.aspects);
         }
         return false;

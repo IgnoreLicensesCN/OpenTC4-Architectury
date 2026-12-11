@@ -101,7 +101,7 @@ public enum CalculateWandConsumptionListenerEnum {
             if (context.casting instanceof IWandFocusEngineItem focusEngine) {
                 if (focusEngine.canApplyFocus()){
                     var focusStack = focusEngine.getFocusItemStack(context.wandStack);
-                    if (!focusStack.isEmpty() && context.wandConsumptionType == CONSUMPTION_FOCUS && focusStack.getItem() instanceof IWandFocusItem<? extends Aspect> wandFocusItem) {
+                    if (!focusStack.isEmpty() && context.wandConsumptionType == CONSUMPTION_FOCUS && focusStack.getItem() instanceof IWandFocusItem<?> wandFocusItem) {
                         context.currentConsumption -= (float) wandFocusItem
                                 .getFocusUpgradesWithWandModifiers(focusStack,context.wandStack)
                                 .getOrDefault(ThaumcraftFocusUpgradeTypes.FRUGAL,0) / 10.0F;

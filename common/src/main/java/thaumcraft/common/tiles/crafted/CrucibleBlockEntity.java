@@ -269,9 +269,9 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity {
                 if (blockAbove == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS() || blockAbove == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO()) {
                     if (blockAbove instanceof FiniteLiquidBlock finiteLiquidBlock) {
                         //stacking flux
-                        int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.liquidLevel);
-                        if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel) {
-                            this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.liquidLevel, fluidLevel + 1));
+                        int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.getLiquidLevelProp());
+                        if (fluidLevel < finiteLiquidBlock.finiteFluid.getMaxLevel()) {
+                            this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.getLiquidLevelProp(), fluidLevel + 1));
                         }
                     }
                 } else {
@@ -293,9 +293,9 @@ public class CrucibleBlockEntity extends SingleFluidContainerBlockEntity {
                     else if (pickBlock == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS() || pickBlock == ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO()) {
                         //also stacking flux
                         if (pickBlock instanceof FiniteLiquidBlock finiteLiquidBlock) {
-                            int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.liquidLevel);
-                            if (fluidLevel < finiteLiquidBlock.finiteFluid.maxLevel) {
-                                this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.liquidLevel, fluidLevel + 1));
+                            int fluidLevel = stateAbove.getValue(finiteLiquidBlock.finiteFluid.getLiquidLevelProp());
+                            if (fluidLevel < finiteLiquidBlock.finiteFluid.getMaxLevel()) {
+                                this.level.setBlockAndUpdate(posAbove, stateAbove.setValue(finiteLiquidBlock.finiteFluid.getLiquidLevelProp(), fluidLevel + 1));
                             }
                         }
                     }

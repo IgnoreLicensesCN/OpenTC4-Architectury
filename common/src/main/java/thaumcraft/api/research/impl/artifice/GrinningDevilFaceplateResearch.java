@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class GrinningDevilFaceplateResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"grinning_devil_faceplate");
     public GrinningDevilFaceplateResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(THAUMIUM_FORTRESS_ARMOR.id));
+        super(ID,GIVEN_ASPECTS, List.of(THAUMIUM_FORTRESS_ARMOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.HEAL, 5, Aspects.MIND, 5, Aspects.ARMOR, 3);

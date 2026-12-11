@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class TravellingTrunkResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"travelling_trunk");
     public TravellingTrunkResearch() {
-        super(ID,2, List.of(INFUSION.id, WOOD_GOLEM.id));
+        super(ID,2, List.of(INFUSION.ID, WOOD_GOLEM.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SOUL, 3, Aspects.TRAVEL, 3, Aspects.TREE, 3, Aspects.VOID, 3);

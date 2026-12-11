@@ -86,7 +86,7 @@ public class FocalManipulatorBlockEntity
         tickCount+=1;
         if (tickCount%5==0){
             var stack = getItem(0);
-            if (!(stack.getItem() instanceof IWandFocusItem<? extends Aspect> focus)){
+            if (!(stack.getItem() instanceof IWandFocusItem<?> focus)){
                 this.centiVisRequiring.clear();
                 this.upgradeToApply = FocusUpgradeTypeResourceLocation.EMPTY;
                 return;
@@ -135,7 +135,7 @@ public class FocalManipulatorBlockEntity
         if (!this.centiVisRequiring.isEmpty()) return;
         var stack = getItem(0);
         if (stack.isEmpty()) return;
-        if (!(stack.getItem() instanceof IWandFocusItem<? extends Aspect> focus)) return;
+        if (!(stack.getItem() instanceof IWandFocusItem<?> focus)) return;
         FocusUpgradeType upgrade = FocusUpgradeType.getType(upgradeToApply);
         if (upgrade == null) return;
         int rank = focus.getRank(stack);

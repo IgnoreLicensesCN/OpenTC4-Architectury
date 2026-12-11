@@ -310,7 +310,7 @@ public class ThaumcraftEntityEvents {
         var keyOptional = damageSource.typeHolder().unwrapKey();
         var category = DamageTypeCategories.InvulnerableTime.DEFAULT;
         if (keyOptional.isPresent()) {
-            category = INVULNERABLE_TIME_CATEGORIES_REGISTERED.get(keyOptional.get().location());
+            category = INVULNERABLE_TIME_CATEGORIES_REGISTERED.getOrDefault(keyOptional.get().location(),DamageTypeCategories.InvulnerableTime.DEFAULT);
         }
         if (category != DamageTypeCategories.InvulnerableTime.DEFAULT) {
             var invTimeStored = thiz.invulnerableTime;//store default state

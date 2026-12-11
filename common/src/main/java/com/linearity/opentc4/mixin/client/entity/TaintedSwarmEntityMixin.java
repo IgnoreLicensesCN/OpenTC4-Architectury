@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.common.entities.monster.tainted.TaintedSwarmEntity;
 
 @Mixin(TaintedSwarmEntity.class)
@@ -20,15 +21,13 @@ public abstract class TaintedSwarmEntityMixin implements TaintedSwarmEntityClien
     }
 
 
-    @Shadow
-    public abstract Level level();
     @Inject(
             method = "tick",
             at = @At("TAIL")
     )
-    private void opentc4$clientTick(){
+    private void opentc4$clientTick(CallbackInfo ci){
         var thiz = (TaintedSwarmEntity)(Object) this;
-        if (level().isClientSide) {
+        if (thiz.level().isClientSide) {
             TaintedSwarmEntity.ClientTickContext.clientTick(thiz);
         }
     }

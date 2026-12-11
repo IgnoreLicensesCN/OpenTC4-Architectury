@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class HarvestGolemCoreResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"harvest_golem_core");
     public HarvestGolemCoreResearch() {
-        super(ID,2, List.of(GATHER_CORE.id));
+        super(ID,2, List.of(GATHER_CORE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.HARVEST, 6, Aspects.CROP, 3, Aspects.TRAVEL, 3);

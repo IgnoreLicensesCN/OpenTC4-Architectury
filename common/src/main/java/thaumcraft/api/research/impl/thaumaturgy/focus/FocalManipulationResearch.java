@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class FocalManipulationResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"focal_manipulation");
     public FocalManipulationResearch() {
-        super(ID,2, List.of(VIS_POWER.id,INFUSION.id,FIRE_FOCUS.id));
+        super(ID,2, List.of(VIS_POWER.ID,INFUSION.ID,FIRE_FOCUS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 8, Aspects.TOOL, 8, Aspects.CRAFT, 5, Aspects.CRYSTAL, 5, Aspects.ENERGY, 5);

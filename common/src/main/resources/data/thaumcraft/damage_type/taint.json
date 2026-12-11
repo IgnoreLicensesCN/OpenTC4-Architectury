@@ -2,5 +2,6 @@
   "exhaustion": 0.0,
   "message_id": "taint",
   "bypasses_armor": true,
-  "magic": true
+  "magic": true,
+  "scaling": "always"
 }

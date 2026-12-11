@@ -188,7 +188,7 @@ public class ThaumcraftCraftingManager {
 //            for (var componentItem : wand.getWandComponents(itemstack)) {
 //                var craftCostTotalCentiVis = 0;
 //                var aspectCount = 0;
-//                if (componentItem.getItem() instanceof ICraftingCostAspectOwnerComponentItem<? extends Aspect> costAspectOwner) {
+//                if (componentItem.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> costAspectOwner) {
 //                    var aspectList = costAspectOwner.getCraftingCostCentiVis();
 //                    for (var centiVisValue : aspectList.getAspectView().values()) {
 //                        craftCostTotalCentiVis += centiVisValue;

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class InfernalFurnaceResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"infernal_furnace");
     public InfernalFurnaceResearch() {
-        super(ID,2, List.of(NITOR.id,ALUMENTUM.id));
+        super(ID,2, List.of(NITOR.ID,ALUMENTUM.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.FIRE, 6, Aspects.METAL, 3, Aspects.CRAFT, 3, Aspects.AURA, 3);

@@ -18,7 +18,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.*;
 
 public class PacketAddItemAspectsS2C extends ThaumcraftBaseS2CMessage {
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":add_item_aspects_result";
+    public static String ID = "add_item_aspects_result";
 
     @Override
     public MessageType getType() {

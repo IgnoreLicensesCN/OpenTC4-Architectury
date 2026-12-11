@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.NITOR;
 public final class ArcaneLampResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_lamp");
     public ArcaneLampResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(NITOR.id));
+        super(ID,GIVEN_ASPECTS, List.of(NITOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.SENSES, 3, Aspects.DARKNESS, 3);

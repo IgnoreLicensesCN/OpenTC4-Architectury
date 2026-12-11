@@ -145,11 +145,6 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
 
-    @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> ofSingle(Asp aspect){
-        return (UnmodifiableAspectList<Asp>) aspect.unmodifiableSingle;
-    }
-
     @Override
     public int hashCode() {
         return hash;
@@ -257,7 +252,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     @SafeVarargs
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp... aspects){
         if (aspects.length == 1){
-            return ofSingle(aspects[0]);
+            return of(aspects[0],1);
         }
         AspectList<Asp> out = new LinkedHashAspectList<>();
         for (var aspect : aspects){
@@ -280,9 +275,6 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
 
     @SuppressWarnings("unchecked")
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value){
-        if (value == 1){
-            return ofSingle(aspect);
-        }
         return (UnmodifiableAspectList<Asp>) aspect.getAsAspectListWithAmount(value);
     }
 

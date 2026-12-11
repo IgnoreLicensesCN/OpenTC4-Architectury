@@ -5,11 +5,11 @@ import dev.architectury.networking.NetworkManager;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-import tc4tweak.ConfigurationHandler;
+//import tc4tweak.ConfigurationHandler;
 import thaumcraft.common.config.Config;
 
 public class PacketConfigS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":config";
+    public static final String ID = "config";
     public static MessageType messageType;
 
     private boolean allowCheatSheet;
@@ -30,8 +30,8 @@ public class PacketConfigS2C extends ThaumcraftBaseS2CMessage {
         this.wuss = Config.wuss;
         this.researchDifficulty = Config.researchDifficulty;
         this.aspectTotalCap = Config.aspectTotalCap;
-        this.checkWorkbenchRecipes = ConfigurationHandler.INSTANCE.isCheckWorkbenchRecipes();
-        this.smallerJars = ConfigurationHandler.INSTANCE.isSmallerJars();
+//        this.checkWorkbenchRecipes = ConfigurationHandler.INSTANCE.isCheckWorkbenchRecipes();
+//        this.smallerJars = ConfigurationHandler.INSTANCE.isSmallerJars();
     }
 
     public static void encode(PacketConfigS2C msg, FriendlyByteBuf buf) {
@@ -79,19 +79,20 @@ public class PacketConfigS2C extends ThaumcraftBaseS2CMessage {
         Config.wuss = this.wuss;
         Config.researchDifficulty = this.researchDifficulty;
         Config.aspectTotalCap = this.aspectTotalCap;
-        ConfigurationHandler.INSTANCE.setCheckWorkbenchRecipes(this.checkWorkbenchRecipes);
-        ConfigurationHandler.INSTANCE.setSmallerJars(this.smallerJars);
+//        ConfigurationHandler.INSTANCE.setCheckWorkbenchRecipes(this.checkWorkbenchRecipes);
+//        ConfigurationHandler.INSTANCE.setSmallerJars(this.smallerJars);
         OpenTC4.LOGGER.info(
-                "Client received server config settings.CHEAT_SHEET[{}], WARDED_STONE[{}], MIRRORS[{}], HARD_NODES[{}], WUSS_MODE[{}], RESEARCH_DIFFICULTY[{}], ASPECT_TOTAL_CAP[{}], CHECK_WORKBENCH_RECIPES[{}], SMALLER_JARS[{}]",
+                "Client received server config settings.CHEAT_SHEET[{}], WARDED_STONE[{}], MIRRORS[{}], HARD_NODES[{}], WUSS_MODE[{}], RESEARCH_DIFFICULTY[{}], ASPECT_TOTAL_CAP[{}]",//, CHECK_WORKBENCH_RECIPES[{}], SMALLER_JARS[{}]
                 Config.allowCheatSheet,
                 Config.wardedStone,
                 Config.allowMirrors,
                 Config.hardNode,
                 Config.wuss,
                 Config.researchDifficulty,
-                Config.aspectTotalCap,
-                ConfigurationHandler.INSTANCE.isCheckWorkbenchRecipes(),
-                ConfigurationHandler.INSTANCE.isSmallerJars()
+                Config.aspectTotalCap
+//                ,
+//                ConfigurationHandler.INSTANCE.isCheckWorkbenchRecipes(),
+//                ConfigurationHandler.INSTANCE.isSmallerJars()
         );
     }
 }

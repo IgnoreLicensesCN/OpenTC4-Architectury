@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class PureTinResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"pure_tin");
     public PureTinResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(PURE_IRON.id));
+        super(ID,GIVEN_ASPECTS, List.of(PURE_IRON.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.METAL, 3, Aspects.ORDER, 2, Aspects.CRYSTAL, 1);

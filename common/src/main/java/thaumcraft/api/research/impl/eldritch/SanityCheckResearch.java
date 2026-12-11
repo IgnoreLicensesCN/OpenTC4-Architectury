@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.ELDRITCH_MINOR;
 public final class SanityCheckResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sanity_check");
     public SanityCheckResearch() {
-        super(ID,1, List.of(ELDRITCH_MINOR.id));
+        super(ID,1, List.of(ELDRITCH_MINOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MIND, 5, Aspects.ELDRITCH, 3, Aspects.SENSES, 5);

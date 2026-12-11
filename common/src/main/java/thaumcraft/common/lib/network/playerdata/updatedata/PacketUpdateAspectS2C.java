@@ -9,7 +9,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.client.lib.PlayerNotifications;
+//import thaumcraft.client.lib.PlayerNotifications;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -18,7 +18,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 @RequiredArgsConstructor
 public class PacketUpdateAspectS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":aspect_pool";
+    public static final String ID = "aspect_pool";
     public static MessageType messageType;
 
     private final Aspect key;
@@ -68,11 +68,11 @@ public class PacketUpdateAspectS2C extends ThaumcraftBaseS2CMessage {
                         aspect.getImageComponent().copy().append(aspect.getName())
                 );
 
-                PlayerNotifications.addNotification(text);
+//                PlayerNotifications.addNotification(text);
 
-                for (int i = 0; i < this.amountChanged; i++) {
-                    PlayerNotifications.addAspectNotification(aspect);
-                }
+//                for (int i = 0; i < this.amountChanged; i++) {
+//                    PlayerNotifications.addAspectNotification(aspect);
+//                }//TODO
 
                 if (System.currentTimeMillis() > lastSound) {
                     player.playSound(

@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class SortingGolemCoreResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sorting_golem_core");
     public SortingGolemCoreResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(EMPTY_CORE.id,FILL_CORE.id,INFUSION.id));
+        super(ID,GIVEN_ASPECTS, List.of(EMPTY_CORE.ID,FILL_CORE.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.VOID, 3, Aspects.EXCHANGE, 3, Aspects.GREED, 3, Aspects.HUNGER, 3);

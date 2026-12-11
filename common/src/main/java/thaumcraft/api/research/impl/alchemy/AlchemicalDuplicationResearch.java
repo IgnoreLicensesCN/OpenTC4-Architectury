@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class AlchemicalDuplicationResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"alchemical_duplication");
     public AlchemicalDuplicationResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(TALLOW.id));
+        super(ID,GIVEN_ASPECTS, List.of(TALLOW.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 3, Aspects.GREED, 3, Aspects.CRAFT, 3);

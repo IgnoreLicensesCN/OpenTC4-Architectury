@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class TubeFilterResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"tube_filter");
     public TubeFilterResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(TUBES.id));
+        super(ID,GIVEN_ASPECTS, List.of(TUBES.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.MAGIC, 3, Aspects.EXCHANGE, 3, Aspects.ORDER, 3);

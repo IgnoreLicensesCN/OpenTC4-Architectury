@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.FIRE_FOCUS;
 public final class ExcavationFocusResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"excavation_focus");
     public ExcavationFocusResearch() {
-        super(ID,2, List.of(FIRE_FOCUS.id));
+        super(ID,2, List.of(FIRE_FOCUS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

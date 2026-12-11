@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class HandMirrorResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"hand_mirror");
     public HandMirrorResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(MIRROR.id));
+        super(ID,GIVEN_ASPECTS, List.of(MIRROR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.TOOL, 6, Aspects.ELDRITCH, 3, Aspects.CRYSTAL, 3, Aspects.TRAVEL, 3);

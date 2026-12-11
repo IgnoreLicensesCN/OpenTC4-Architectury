@@ -123,7 +123,7 @@ public class FXBlockWard extends ThaumcraftParticle {
 //        GL11.glPushMatrix();
 //        float fade = ((float) this.age + f) / (float) this.lifetime;
 //        int frame = Math.min(15, (int)(15.0F * fade));
-//        UtilsFX.bindTexture("textures/models/hemis" + frame + ".png");
+//        UtilsFXMigrated.bindTexture("textures/models/hemis" + frame + ".png");
 //        GL11.glDepthMask(false);
 //        GL11.glEnable(GL11.GL_BLEND);
 //        GL11.glBlendFunc(770, 1);
@@ -154,7 +154,7 @@ public class FXBlockWard extends ThaumcraftParticle {
 //        GL11.glDisable(GL11.GL_BLEND);
 //        GL11.glDepthMask(true);
 //        GL11.glPopMatrix();
-//        Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFX.getParticleTexture());
+//        Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
 //        tessellator.startDrawingQuads();
 //    }
 

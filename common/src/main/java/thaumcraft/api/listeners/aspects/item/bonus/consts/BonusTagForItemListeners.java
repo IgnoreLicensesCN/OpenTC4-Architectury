@@ -260,7 +260,7 @@ public enum BonusTagForItemListeners {
             @NotNull UnmodifiableAspectList<Aspect> basicAspects,
             @NotNull AspectList<Aspect> currentAspects
     ) {
-        if (item instanceof IBonusAspectOwnerItem<? extends Aspect> owner) {
+        if (item instanceof IBonusAspectOwnerItem<?> owner) {
             var aspectsFromContainer = owner.opentc4$getOwningBonusAspects(itemstack);
             if (!aspectsFromContainer.isEmpty()) {
                 aspectsFromContainer.forEach(

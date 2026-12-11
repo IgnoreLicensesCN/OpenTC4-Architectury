@@ -24,6 +24,6 @@ public final class QuartzWandRodResearch extends AspectUnlockableResearchWithPar
             Aspects.MAGIC, 3
     );
     public QuartzWandRodResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.id,INFUSION.id));
+        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.ID,INFUSION.ID));
     }
 }

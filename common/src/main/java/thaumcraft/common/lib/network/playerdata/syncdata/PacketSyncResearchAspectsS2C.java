@@ -15,7 +15,7 @@ import thaumcraft.api.research.ResearchAndScannedInfo;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_aspects";
+    public static final String ID = "sync_aspects";
     public static MessageType messageType;
 
     public AspectList<Aspect> data;

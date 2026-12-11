@@ -9,7 +9,7 @@ import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import tc4tweak.ConfigurationHandler;
+//import tc4tweak.ConfigurationHandler;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -168,9 +168,9 @@ public class ThaumcraftLootBags {
 
     public static ItemStack getVisAmulet(RandomSource random) {
         var result = VIS_AMULET().getDefaultInstance();
-        if (!ConfigurationHandler.INSTANCE.isMoreRandomizedLoot()) {
-            return result;//.copy();
-        }
+//        if (!ConfigurationHandler.INSTANCE.isMoreRandomizedLoot()) {
+//            return result;//.copy();
+//        }
         CentiVisList<Aspect> centiVisOwning = new ArrayCentiVisList<>();
         for (Aspect a : Aspects.getPrimalAspects()) {
             centiVisOwning.addAll(

@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class VoidFortressArmorResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"void_fortress_armor");
     public VoidFortressArmorResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(VOID_METAL.id,ENCHANTED_FABRIC.id,ELDRITCH_MAJOR.id));
+        super(ID,GIVEN_ASPECTS, List.of(VOID_METAL.ID,ENCHANTED_FABRIC.ID,ELDRITCH_MAJOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.ARMOR, 5, Aspects.ELDRITCH, 3, Aspects.CLOTH, 3, Aspects.DARKNESS, 3, Aspects.VOID, 5);

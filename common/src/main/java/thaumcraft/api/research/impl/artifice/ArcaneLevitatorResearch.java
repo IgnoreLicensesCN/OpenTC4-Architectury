@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.NITOR;
 public final class ArcaneLevitatorResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_levitator");
     public ArcaneLevitatorResearch() {
-        super(ID,1, List.of(NITOR.id));
+        super(ID,1, List.of(NITOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MOTION, 3, Aspects.FLIGHT, 3, Aspects.AIR, 3);

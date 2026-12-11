@@ -113,6 +113,7 @@ public class AspectOrbEntity extends Entity {
 
     protected void refreshColor() {
         int[] rgb = {0,0,0};
+        if (owningAspect.isEmpty()){return;}
         this.owningAspect.forEach((aspect,amount) -> {
             var color = new Color(aspect.color);
             rgb[0] += color.r() *amount;
@@ -243,8 +244,8 @@ public class AspectOrbEntity extends Entity {
             AspectList<Aspect> tookAspect = new HashAspectList<>();
             owningAspect.forEach((aspect,amount) -> {
                 var stack = InventoryUtils.isOwningCentiVisContainerWithRoom(aspect, amount, player);
-                if (this.orbCooldown == 0 && player.takeXpDelay == 0 && stack != null && stack.getItem() instanceof ICentiVisContainerItem<? extends Aspect> centiVisContainerNotCasted) {
-                    var centiVisContainerCasted = (ICentiVisContainerItem<Aspect>) stack.getItem();
+                if (this.orbCooldown == 0 && player.takeXpDelay == 0 && stack != null && stack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted) {
+                    var centiVisContainerCasted = (ICentiVisContainerItem<Aspect>) centiVisContainerNotCasted;
                     int remaining = centiVisContainerCasted.addCentiVis(stack, aspect, amount, true);
                     tookAspect.put(aspect,remaining);
                 }

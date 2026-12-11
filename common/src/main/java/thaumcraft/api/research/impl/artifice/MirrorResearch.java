@@ -23,7 +23,7 @@ public final class MirrorResearch extends ResearchNoteUnlockedAndCopyableResearc
     public MirrorResearch() {
         super(ID,
                 2,
-                List.of(INFUSION.id),
+                List.of(INFUSION.ID),
                 0,
                 () ->   Set.of(EntityType.ENDERMAN.arch$registryName()),
                 Set::of,

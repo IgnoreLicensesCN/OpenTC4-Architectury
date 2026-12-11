@@ -130,7 +130,7 @@ public class ArcaneWorkbenchBlockEntity extends TileThaumcraftWithMenu<ArcaneWor
             return false;
         }
         var wandItem = wandStack.getItem();
-        if (!(wandItem instanceof ICentiVisContainerItem<? extends Aspect> visContainerNotCasted)){
+        if (!(wandItem instanceof ICentiVisContainerItem<?> visContainerNotCasted)){
             return false;
         }
         var visContainer = (ICentiVisContainerItem<Aspect>) visContainerNotCasted;
@@ -160,7 +160,7 @@ public class ArcaneWorkbenchBlockEntity extends TileThaumcraftWithMenu<ArcaneWor
             return false;
         }
         var wandItem = wandStack.getItem();
-        if (!(wandItem instanceof ICentiVisContainerItem<? extends Aspect> centiVisContainerNotCasted)){
+        if (!(wandItem instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted)){
             OpenTC4.LOGGER.warn("wand not found but centiVis cost required:" + centiVisList
                     + " player:" + player.getStringUUID()
                     + "(" + player.getGameProfile().getName() + ")"

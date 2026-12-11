@@ -13,7 +13,7 @@ import thaumcraft.common.ClientFXUtils;
 
 public class PacketFXBlockArcS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = OpenTC4.MOD_ID + ":fx_block_arc";
+   public static final String ID = "fx_block_arc";
    public static MessageType messageType;
 
    private final int x;

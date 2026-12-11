@@ -118,7 +118,7 @@ implements IEssentiaTransportOutBlockEntity {
                 if (fluidAmount == 0){
                     this.level.setBlockAndUpdate(posToCheck, Blocks.AIR.defaultBlockState());
                 }else if (fluidState.getType() instanceof FiniteFlowingFluid finiteFlowingFluid){
-                    this.level.setBlockAndUpdate(posToCheck,fluidState.setValue(finiteFlowingFluid.liquidLevel,fluidAmount).createLegacyBlock());
+                    this.level.setBlockAndUpdate(posToCheck,fluidState.setValue(finiteFlowingFluid.getLiquidLevelProp(),fluidAmount).createLegacyBlock());
                 }else {
                     this.level.setBlockAndUpdate(posToCheck, Blocks.AIR.defaultBlockState());
                 }

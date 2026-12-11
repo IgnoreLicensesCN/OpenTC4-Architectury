@@ -71,6 +71,6 @@ public abstract class WrappedChangeableGoal extends Goal {
 
     @Override
     protected int adjustedTickDelay(int i) {
-        return ((GoalAccessor)getCurrentGoal()).adjustedTickDelay(i);
+        return ((GoalAccessor)getCurrentGoal()).opentc4$adjustedTickDelay(i);
     }
 }

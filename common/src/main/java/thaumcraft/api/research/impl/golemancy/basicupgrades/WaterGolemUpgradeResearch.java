@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class WaterGolemUpgradeResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"water_golem_upgrade");
     public WaterGolemUpgradeResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.id));
+        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 6, Aspects.SENSES, 3);

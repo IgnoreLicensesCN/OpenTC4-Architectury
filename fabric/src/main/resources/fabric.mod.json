@@ -20,6 +20,9 @@
     "main": [
       "com.linearity.opentc4.fabric.OpenTC4Fabric"
     ],
+    "terrablender":[
+      "com.linearity.opentc4.fabric.OpenTC4TerraBlenderFabric"
+    ],
     "client": [
       "com.linearity.opentc4.fabric.client.OpenTC4FabricClient"
     ]
@@ -29,15 +32,14 @@
     "opentc4fabric.mixins.json"
   ],
   "depends": {
-    "terrablender": ">=3.0.1.0",
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.20.1",
     "java": ">=17",
     "architectury": ">=9.2.14",
     "fabric-api": "*",
-    "accessories": ">=1.0.0"
+    "accessories": "*",
+    "terrablender": "*"
   },
   "suggests": {
-    "another-mod": "*"
   }
 }

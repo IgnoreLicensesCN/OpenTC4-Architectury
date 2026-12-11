@@ -90,7 +90,6 @@ public class Aspects {
     public static final CompoundAspect EMPTY_COMPOUND = CompoundAspect.EMPTY;
     public static final PrimalAspect EMPTY_PRIMAL = PrimalAspect.EMPTY;
 
-    public static final Map<ResourceLocation, AspectItem> ASPECT_RESOURCE_LOCATION_TO_ITEM_MAP = new HashMap<>();
     public static final Map<ResourceLocation, RegistrySupplier<AspectItem>> ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP = new HashMap<>();
 
     public static void init() {
@@ -101,15 +100,10 @@ public class Aspects {
                 continue;
             }
             var aspectInstance = aspectResAndInstanceLoc.getValue();
-            ASPECT_RESOURCE_LOCATION_TO_ITEM_MAP.computeIfAbsent(aspectResLoc,
-                    aspResLocation -> {
-                        var supplier = ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP.computeIfAbsent(
-                                aspResLocation, aspResLocationToCompute -> ThaumcraftItemsRegistry.ITEMS.register(
-                                        aspResLocationToCompute, () -> new AspectItem(aspectInstance)
-                                )
-                        );
-                        return supplier.get();
-                    }
+            ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP.computeIfAbsent(aspectResLoc,
+                    aspResLocation -> ThaumcraftItemsRegistry.ITEMS.register(
+                            aspResLocation, () -> new AspectItem(aspectInstance)
+                    )
             );
         }
     }

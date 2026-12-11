@@ -19,7 +19,7 @@ public final class ThaumiumResearch extends ResearchNoteUnlockedAndCopyableResea
     public ThaumiumResearch() {
         super(ID,
                 1,
-                List.of(/*CRUCIBLE.id*/),
+                List.of(/*CRUCIBLE.ID*/),
                 0,
                 Set::of,
                 () ->  Set.of(Aspects.METAL),

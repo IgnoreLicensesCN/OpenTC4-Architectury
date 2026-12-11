@@ -19,7 +19,7 @@ public final class MasterNodeTrappingResearch
         extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"master_node_trapping");
     public MasterNodeTrappingResearch() {
-        super(ID,2, List.of(NODE_TAKE_IT_ALL.id));
+        super(ID,2, List.of(NODE_TAKE_IT_ALL.ID));
     }
 
     public static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

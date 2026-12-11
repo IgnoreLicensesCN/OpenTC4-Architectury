@@ -1,7 +1,5 @@
 package thaumcraft.common.tiles.junkbox;
 
-import net.minecraft.inventory.ISidedInventory;
-import net.minecraft.tileentity.TileEntity;
 
 //if me i would remove this be and make this block a trapdoor with collision box(like AdvancedAlchemicalFurnace core block but EMPTY this time)
 //maybe azanor forgot this plan.

@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.GREATWOOD_WAND_ROD;
 import static thaumcraft.api.research.ThaumcraftResearches.INFUSION;
 
 public final class BoneWandRodResearch extends AspectUnlockableResearchWithParentsWithWarp {
-    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "ice_wand_rod");
+    public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "bone_wand_rod");
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(
             Aspects.TOOL, 3,
@@ -25,6 +25,6 @@ public final class BoneWandRodResearch extends AspectUnlockableResearchWithParen
             Aspects.MAGIC, 3
     );
     public BoneWandRodResearch() {
-        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.id,INFUSION.id),1);
+        super(ID, GIVEN_ASPECTS, List.of(GREATWOOD_WAND_ROD.ID,INFUSION.ID),1);
     }
 }

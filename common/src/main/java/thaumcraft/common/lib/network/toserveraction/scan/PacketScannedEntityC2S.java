@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import static thaumcraft.api.scan.ScanManager.onScanEntity;
 
 public class PacketScannedEntityC2S extends BaseC2SMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":scanned_entity_2s";
+    public static final String ID = "scanned_entity_2s";
     public static MessageType messageType;
 
     @Override

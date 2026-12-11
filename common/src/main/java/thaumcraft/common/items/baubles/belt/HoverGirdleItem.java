@@ -1,10 +1,8 @@
 package thaumcraft.common.items.baubles.belt;
 
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.Multimap;
 import io.wispforest.accessories.api.AccessoryItem;
+import io.wispforest.accessories.api.attributes.AccessoryAttributeBuilder;
 import io.wispforest.accessories.api.slot.SlotReference;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
@@ -27,9 +25,9 @@ public class HoverGirdleItem extends AccessoryItem implements IAugmentationRunic
     public static final UUID HOVER_GIRDLE_FLYING_CONTROL_OVERRIDE_UUID = UUID.fromString("97962631-69c9-409b-b3af-85cf8ad73c2f");
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getModifiers(ItemStack stack, SlotReference reference, UUID uuid) {
-        Multimap<Attribute, AttributeModifier> modifiers = ArrayListMultimap.create();
-        modifiers.put(
+    public void getDynamicModifiers(ItemStack stack, SlotReference reference, AccessoryAttributeBuilder builder) {
+        super.getDynamicModifiers(stack, reference, builder);
+        builder.addExclusive(
                 HARNESS_FUEL_DURATION_ADD_PERCENT(),
                 new AttributeModifier(
                         HOVER_GIRDLE_FUEL_DURATION_UUID,
@@ -38,7 +36,7 @@ public class HoverGirdleItem extends AccessoryItem implements IAugmentationRunic
                         AttributeModifier.Operation.ADDITION
                 )
         );
-        modifiers.put(
+        builder.addExclusive(
                 FLYING_SPEED_CONTROL_OVERRIDE(),
                 new AttributeModifier(
                         HOVER_GIRDLE_FLYING_CONTROL_OVERRIDE_UUID,
@@ -47,8 +45,8 @@ public class HoverGirdleItem extends AccessoryItem implements IAugmentationRunic
                         AttributeModifier.Operation.ADDITION
                 )
         );
-        return modifiers;
     }
+
 
     @Override
     public void tick(ItemStack stack, SlotReference reference) {

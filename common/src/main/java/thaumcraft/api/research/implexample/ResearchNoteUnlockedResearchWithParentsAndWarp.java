@@ -1,5 +1,6 @@
 package thaumcraft.api.research.implexample;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Range;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
@@ -25,8 +26,8 @@ public abstract class ResearchNoteUnlockedResearchWithParentsAndWarp
     }
 
     @Override
-    public void completeResearchFor(Player player) {
-        super.completeResearchFor(player);
-        addResearchWarpTo(player,getWarp());
+    public void completeResearchFor(LivingEntity living) {
+        super.completeResearchFor(living);
+        addResearchWarpTo(living,getWarp());
     }
 }

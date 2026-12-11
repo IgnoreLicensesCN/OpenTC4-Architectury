@@ -11,5 +11,5 @@ public interface EntityAccessor {
     @Accessor("random")
     RandomSource opentc4$Entity$getRandom();
     @Invoker("reapplyPosition")
-    void reapplyPosition();
+    void opentc4$reapplyPosition();
 }

@@ -35,7 +35,7 @@ public class PacketFXZapS2C extends ThaumcraftSendNextTickS2CMessage<PacketFXZap
       return Collapser.INSTANCE;
    }
 
-   public static final String ID = OpenTC4.MOD_ID + ":fx_zap";
+   public static final String ID = "fx_zap";
    public static MessageType messageType;
 
    private final IntList sourcesAndTargets;

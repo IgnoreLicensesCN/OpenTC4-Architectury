@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.HashSet;
 
 public class PacketSyncResearchCompletedS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_research";
+    public static final String ID = "sync_research";
     public static MessageType messageType;
 
     private final Collection<ResearchItemResourceLocation> data;

@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import thaumcraft.api.damage.ThaumcraftDamageSources;
 
@@ -38,9 +39,19 @@ public class DeathFluidBlock extends FiniteLiquidBlock{
                                         ThaumcraftDamageSources.DISSOLVE
                                 )
                         ),
-                        blockState.getValue(finiteFluid.liquidLevel) + 1
+                        blockState.getValue(finiteFluid.getLiquidLevelProp()) + 1
                 );
             }
         }
+    }
+
+    @Override
+    public IntegerProperty getLiquidLevelProp() {
+        return DeathFluid.LIQUID_LEVEL;
+    }
+
+    @Override
+    public int getMaxLevel() {
+        return DeathFluid.MAX_LEVEL;
     }
 }

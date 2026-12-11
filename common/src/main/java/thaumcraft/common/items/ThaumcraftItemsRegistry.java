@@ -232,6 +232,8 @@ public class ThaumcraftItemsRegistry {
     );
     public static final RegistrySupplier<BlockItem> SUPPLIER_THAUMIUM_BLOCK = ITEMS.register(
             "thaumium_block", () -> new BlockItem(ThaumcraftBlocks.ThaumcraftBlockInstances.THAUMIUM_BLOCK(), new Item.Properties()));
+    public static final RegistrySupplier<BlockItem> SUPPLIER_VOID_BLOCK = ITEMS.register(
+            "void_block", () -> new BlockItem(ThaumcraftBlocks.ThaumcraftBlockInstances.VOID_BLOCK(), new Item.Properties()));
     public static final RegistrySupplier<BlockItem> SUPPLIER_TALLOW_BLOCK = ITEMS.register(
             "tallow_block", () -> new BlockItem(ThaumcraftBlocks.ThaumcraftBlockInstances.TALLOW_BLOCK(), new Item.Properties()));
     public static final RegistrySupplier<BlockItem> SUPPLIER_ARCANE_STONE_BLOCK = ITEMS.register(
@@ -884,7 +886,7 @@ public class ThaumcraftItemsRegistry {
             VoidHoeItem::new
     );
     public static final RegistrySupplier<VoidAxeItem> SUPPLIER_VOID_AXE = ITEMS.register(
-            "void_axed",
+            "void_axe",
             VoidAxeItem::new
     );
 

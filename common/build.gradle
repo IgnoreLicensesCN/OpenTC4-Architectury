@@ -3,6 +3,7 @@ architectury {
 }
 
 repositories {
+    maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url 'https://maven.wispforest.io/releases' }
     maven { url 'https://maven.su5ed.dev/releases' }
     maven { url 'https://maven.fabricmc.net' }
@@ -32,6 +33,9 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
-    modImplementation("io.wispforest:accessories-common:${project.accessories_version}")
-    modCompileOnly "com.github.glitchfiend:TerraBlender-common:1.20.1-3.0.1.10"
+    modImplementation("io.wispforest:accessories-common:${rootProject.accessories_version}")
+    modImplementation "com.github.glitchfiend:TerraBlender-common:1.20.1-${rootProject.terrablender_version}"
+}
+loom {
+    accessWidenerPath = file("src/main/resources/opentc4.accesswidener")
 }

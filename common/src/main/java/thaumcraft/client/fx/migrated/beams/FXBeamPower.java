@@ -8,17 +8,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import org.lwjgl.opengl.GL11;
-import thaumcraft.api.nodes.IRevealer;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-import thaumcraft.client.lib.UtilsFX;
+import thaumcraft.client.lib.UtilsFXMigrated;
 
 public class FXBeamPower extends ThaumcraftParticle {
    public int particle = 16;
@@ -130,7 +125,7 @@ public class FXBeamPower extends ThaumcraftParticle {
       float var9 = 1.0F;
       float slide = OpenTC4CommonProxy.INSTANCE.getLocalPlayerTicks();
       float size = 0.7F;
-      UtilsFX.bindTexture("textures/misc/beam1.png");
+      UtilsFXMigrated.bindTexture("textures/misc/beam1.png");
       RenderSystem.texParameter(3553, 10242, 10497);
       RenderSystem.texParameter(3553, 10243, 10497);
       RenderSystem.disableCull();
@@ -212,7 +207,7 @@ public class FXBeamPower extends ThaumcraftParticle {
 //      GL11.glEnable(2884);
 //      GL11.glPopMatrix();
       this.renderFlare(consumer, f, f1, f2, f3, f4, f5,camera);
-//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFX.getParticleTexture());
+//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
 //      tessellator.startDrawingQuads();
       this.prevSize = size;
    }
@@ -233,7 +228,7 @@ public class FXBeamPower extends ThaumcraftParticle {
 //      GL11.glDepthMask(false);
 //      GL11.glEnable(GL11.GL_BLEND);
 //      GL11.glBlendFunc(770, 1);
-      UtilsFX.bindTexture(UtilsFX.getParticleTexture());
+      UtilsFXMigrated.bindTexture(UtilsFXMigrated.getParticleTexture());
 //      GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.66F);
       int part = this.age % 16;
       float var8 = (float)part / 16.0F;

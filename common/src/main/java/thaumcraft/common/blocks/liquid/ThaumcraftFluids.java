@@ -41,11 +41,9 @@ public class ThaumcraftFluids {
         public static final RegistrySupplier<PureFluid.PureFluidSource> SUPPLIER_PURE_FLUID_SOURCE = FLUIDS.register("pure_fluid_source", PureFluid.PureFluidSource::new);
         public static final RegistrySupplier<PureFluid.PureFluidFlowing> SUPPLIER_PURE_FLUID_FLOWING = FLUIDS.register("pure_fluid_flowing", PureFluid.PureFluidFlowing::new);
 
-        static {
-            FLUIDS.register();
-        }
     }
     public static void init(){
+        Registry.FLUIDS.register();
     }
 
     public static class Tags{

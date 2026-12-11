@@ -38,7 +38,7 @@ public class PacketFXBlockSparkleS2C extends ThaumcraftSendNextTickS2CMessage<Pa
       return Collapser.INSTANCE;
    }
 
-   public static final String ID = OpenTC4.MOD_ID + ":block_sparkle";
+   public static final String ID = "block_sparkle";
    public static MessageType messageType;
 
    private final List<BlockPos> pos;

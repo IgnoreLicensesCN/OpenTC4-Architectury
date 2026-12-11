@@ -5,7 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import thaumcraft.common.blocks.worldgenerated.eldritch.AncientLockEmptyBlock;
 import thaumcraft.common.lib.world.dim.cell.CellState;
 import thaumcraft.common.lib.world.dim.cell.features.CellFeature;
 
@@ -14,7 +14,6 @@ import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances
 import static thaumcraft.common.lib.world.dim.cell.CellState.cellConnectedTo;
 
 public abstract class AbstractBossRoom extends CellFeature {
-    public static final IntegerProperty BOSS_ROOM_INDEX = IntegerProperty.create("boss_room_index", 0, 3);
 
     protected AbstractBossRoom(boolean preventInitCorePathConnection) {
         super(preventInitCorePathConnection);
@@ -137,8 +136,8 @@ public abstract class AbstractBossRoom extends CellFeature {
                         int zz = z + 5 + dir.getStepZ() == 0 ? xOffset : dir.getStepZ() < 0 ? -2 : 8;
 
                         var state = PATTERN_DOORWAY[xOffset][zOffset];
-                        if (state.hasProperty(BOSS_ROOM_INDEX)) {
-                            state = state.setValue(BOSS_ROOM_INDEX, getBossRoomIndex());
+                        if (state.hasProperty(AncientLockEmptyBlock.BOSS_ROOM_INDEX)) {
+                            state = state.setValue(AncientLockEmptyBlock.BOSS_ROOM_INDEX, getBossRoomIndex());
                         }
                         world.setBlock(mutable.set(xx, y + 2 + zOffset, zz), state, 3 /*getBossRoomIndex() * 4 + dir*/);
                     }

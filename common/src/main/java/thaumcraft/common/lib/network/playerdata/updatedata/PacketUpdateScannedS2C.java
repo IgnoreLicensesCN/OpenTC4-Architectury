@@ -11,7 +11,7 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 
 public class PacketUpdateScannedS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":update_scanned";
+    public static final String ID = "update_scanned";
     public static MessageType messageType;
 
     private final ScannedTypeResourceLocation scannedType;

@@ -17,7 +17,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.HELL_BAT_FOCUS;
 public final class VampireBatResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"vampire_bat");
     public VampireBatResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(HELL_BAT_FOCUS.id,FOCAL_MANIPULATION.id));
+        super(ID,GIVEN_ASPECTS, List.of(HELL_BAT_FOCUS.ID,FOCAL_MANIPULATION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.HUNGER, 5, Aspects.LIFE, 5, Aspects.MAGIC, 5);

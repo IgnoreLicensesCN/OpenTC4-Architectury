@@ -11,7 +11,7 @@ import thaumcraft.client.fx.migrated.other.FXShieldRunes;
 
 public class PacketFXShieldS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = OpenTC4.MOD_ID + ":fx_shield";
+   public static final String ID = "fx_shield";
    public static MessageType messageType;
 
    private final int source;

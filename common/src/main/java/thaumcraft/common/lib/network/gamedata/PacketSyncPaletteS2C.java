@@ -22,7 +22,7 @@ import static thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes.RUNIC_SHI
 @RequiredArgsConstructor
 public class PacketSyncPaletteS2C extends ThaumcraftBaseS2CMessage {
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":sync_palette";
+    public static String ID = "sync_palette";
     public static Int2ObjectMap<AspectResourceLocation> CLIENT_READ_ASPECT_PALETTE = ASPECT_READ_PALETTE_VIEW;
     public static Object2IntMap<AspectResourceLocation> CLIENT_WRITE_ASPECT_PALETTE = ASPECT_WRITE_PALETTE_VIEW;
     public static Int2ObjectMap<RunicShieldTypeResourceLocation> CLIENT_READ_RUNIC_SHIELD_PALETTE = RUNIC_SHIELD_READ_PALETTE_VIEW;

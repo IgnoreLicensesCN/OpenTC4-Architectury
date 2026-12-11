@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ThaumatoriumResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"thaumatorium");
     public ThaumatoriumResearch() {
-        super(ID,3, List.of(ESSENTIA_CENTRIFUGE.id));
+        super(ID,3, List.of(ESSENTIA_CENTRIFUGE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.MAGIC, 6, Aspects.EXCHANGE, 3, Aspects.CRAFT, 3);

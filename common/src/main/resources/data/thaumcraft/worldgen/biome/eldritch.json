@@ -14,6 +14,7 @@
       "tick_delay": 6000
     },
     "sky_color": 0,
+    "fog_color": 1052688,
     "foliage_color": 1052688,
     "water_color": 39168,
     "water_fog_color": 39168,

@@ -7,7 +7,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-import thaumcraft.client.lib.UtilsFX;
+import thaumcraft.client.lib.UtilsFXMigrated;
 import thaumcraft.common.lib.utils.Utils;
 
 import java.util.ArrayList;
@@ -99,7 +99,7 @@ public class FXArc extends ThaumcraftParticle {
 
       pose.translate(ePX, ePY, ePZ);
       float size = 0.25F;
-      UtilsFX.bindTexture("textures/misc/beamh.png");
+      UtilsFXMigrated.bindTexture("textures/misc/beamh.png");
 //      GL11.glDepthMask(false);
 //      GL11.glEnable(GL11.GL_BLEND);
 //      GL11.glBlendFunc(770, 1);
@@ -144,7 +144,7 @@ public class FXArc extends ThaumcraftParticle {
 //      GL11.glDepthMask(true);
 //      GL11.glPopMatrix();
       pose.popPose();
-//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFX.getParticleTexture());
+//      Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
 //      tessellator.startDrawingQuads();
    }
 }

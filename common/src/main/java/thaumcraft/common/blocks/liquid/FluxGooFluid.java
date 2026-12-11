@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.entities.monster.tainted.ThaumicSlimeEntity;
@@ -13,21 +14,34 @@ import static thaumcraft.common.ThaumcraftSounds.GORE;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO;
 
 public class FluxGooFluid extends FiniteFlowingFluid {
-    public FluxGooFluid(int maxLevel, Direction gravityDirection) {
-        super(maxLevel, gravityDirection);
-    }
-    public FluxGooFluid() {
-        this(8, Direction.DOWN);
+
+
+    public static final int MAX_LEVEL = 8;
+    public static final IntegerProperty LIQUID_LEVEL = IntegerProperty.create("liquid_lvl", 1, MAX_LEVEL);
+    @Override
+    public IntegerProperty getLiquidLevelProp() {
+        return LIQUID_LEVEL;
     }
 
     @Override
-    public int getTickDelay(LevelReader levelReader) {
+    public int getMaxLevel() {
+        return MAX_LEVEL;
+    }
+    public FluxGooFluid(Direction gravityDirection) {
+        super(gravityDirection);
+    }
+    public FluxGooFluid() {
+        this(Direction.DOWN);
+    }
+
+    @Override
+    public int getTickDelay(@NotNull LevelReader levelReader) {
         return 40;
     }
 
     @Override
-    protected @NotNull BlockState createLegacyBlock(FluidState fluidState) {
-        return FLUX_GOO().defaultBlockState().setValue(liquidLevel, getAmount(fluidState));
+    protected @NotNull BlockState createLegacyBlock(@NotNull FluidState fluidState) {
+        return FLUX_GOO().defaultBlockState().setValue(getLiquidLevelProp(), getAmount(fluidState));
     }
 
     @Override

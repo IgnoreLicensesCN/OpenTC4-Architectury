@@ -14,6 +14,8 @@ import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import java.util.ArrayList;
 import java.util.List;
 
+import static thaumcraft.api.crafting.crucible.CrucibleRecipe.CRUCIBLE_RECIPES_VIEW;
+
 public class FastCrucibleRecipeMatcher {
     //size->visSize->recipe
     private static final IntComparator INTEGER_COMPARATOR = IntComparators.NATURAL_COMPARATOR;
@@ -21,6 +23,7 @@ public class FastCrucibleRecipeMatcher {
 
     public static void onDatapackReload() {
         recipeMap.clear();
+        CRUCIBLE_RECIPES_VIEW.values().forEach(FastCrucibleRecipeMatcher::registerRecipe);
     }
 
     public static void registerRecipe(CrucibleRecipe recipe) {

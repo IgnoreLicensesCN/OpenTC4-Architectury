@@ -16,7 +16,7 @@ import java.util.List;
 public final class NitorResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"nitor");
     public NitorResearch() {
-        super(ID,1, List.of(/*CRUCIBLE.id*/));
+        super(ID,1, List.of(/*CRUCIBLE.ID*/));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.LIGHT, 3, Aspects.FIRE, 1);

@@ -6,7 +6,7 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.IAspectC
 public class ArcaneCraftingRecipeResolver extends IAspectCalculableRecipeResolver {
 
     public ArcaneCraftingRecipeResolver(int weight) {
-        super(weight, AbstractArcaneRecipe::getAbstractArcaneRecipes);
+        super(weight, AbstractArcaneRecipe.ARCANE_RECIPES_VIEW::values);
     }
 
 }

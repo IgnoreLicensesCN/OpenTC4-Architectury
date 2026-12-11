@@ -9,7 +9,7 @@
           "Name": "minecraft:earth_infused_stone"
         },
         "target": {
-          "predicate_type": "thaumcraft:tag_match",
+          "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:stone_ore_replaceables"
         }
       },

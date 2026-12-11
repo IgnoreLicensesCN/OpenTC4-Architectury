@@ -18,7 +18,7 @@ import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedI
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedVisNodeS2C;
 
 public class PacketHandler {
-    public static final SimpleNetworkManager INSTANCE = SimpleNetworkManager.create(OpenTC4.MOD_ID + "main_net_manager");
+    public static final SimpleNetworkManager INSTANCE = SimpleNetworkManager.create(OpenTC4.MOD_ID);
 
 
     public static void init() {

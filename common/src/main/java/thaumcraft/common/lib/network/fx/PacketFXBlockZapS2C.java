@@ -12,7 +12,7 @@ import static thaumcraft.common.ThaumcraftSounds.ZAP;
 
 public class PacketFXBlockZapS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = "thaumcraft:fx_block_zap";
+   public static final String ID = "fx_block_zap";
    public static MessageType messageType;
 
    private final float x;

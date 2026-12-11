@@ -9,7 +9,7 @@ import net.minecraft.network.FriendlyByteBuf;
 
 public class PacketFXEssentiaSourceS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = "thaumcraft:fx_essentia_source";
+   public static final String ID = "fx_essentia_source";
    public static MessageType messageType;
 
    private final int x;

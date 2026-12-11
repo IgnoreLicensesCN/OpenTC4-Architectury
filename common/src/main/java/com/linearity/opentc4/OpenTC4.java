@@ -2,7 +2,12 @@ package com.linearity.opentc4;
 
 import com.linearity.opentc4.chatcomponent.ComponentRendering;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
+import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
+import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.SlimeRenderer;
+import net.minecraft.world.entity.EntityType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import thaumcraft.api.crafting.ThaumcraftRecipes;
@@ -26,6 +31,8 @@ import thaumcraft.common.blocks.ThaumcraftBlockAndItemColors;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.entities.ThaumcraftEntities;
 import thaumcraft.common.items.ThaumcraftItemsRegistry;
+import thaumcraft.common.lib.effects.ThaumcraftEffects;
+import thaumcraft.common.lib.network.PacketHandler;
 import thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S;
 import thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C;
 import thaumcraft.common.lib.network.gamedata.PacketSyncRecipesS2C;
@@ -50,6 +57,7 @@ import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
+import static thaumcraft.common.entities.ThaumcraftEntities.Registry.SUPPLIER_THAUMIC_SLIME;
 
 public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
@@ -79,7 +87,6 @@ public final class OpenTC4 {
     }
 
     public static void onInitialize() {
-        platformUtils.init();
 
 
         Aspects.init();//not related to any item/block/entity or anything else.it's suitable
@@ -90,7 +97,6 @@ public final class OpenTC4 {
         ThaumcraftWandConsumptionTypes.init();
 
         ThaumcraftRunicShieldTypes.init();
-        ThaumcraftEnchantments.init();
         ThaumcraftBlocks.init();
         ThaumcraftItems.init();
         ThaumcraftBlockEntities.init();
@@ -100,7 +106,7 @@ public final class OpenTC4 {
         BiomeWithTypes.init();
         EventHandlerEntity.init();
         EntityUtils.init();
-        ThaumcraftBiomes.init();
+//        ThaumcraftBiomes.init();
         ThaumcraftBiomeTags.init();
         ThaumcraftEnchantments.init();
         ThaumcraftWorldGen.init();
@@ -118,6 +124,11 @@ public final class OpenTC4 {
         CellStateProperties.init();
         ThaumcraftRecipes.init();
 
+        CoordLookup.Default.init();
+        PacketHandler.init();
+        ThaumcraftEffects.init();
+
+        platformUtils.init();
         PLAYER_JOIN.register(player -> {
             new PacketSyncPaletteS2C().opentc4$sendTo(player);
             new PacketSyncRecipesS2C().sendTo(player);
@@ -131,6 +142,9 @@ public final class OpenTC4 {
         ThaumcraftRenderers.init();
         ComponentRendering.init();
         registerRecipesClient();
+        EntityRendererRegistry.register(
+                SUPPLIER_THAUMIC_SLIME, SlimeRenderer::new
+        );
     }
 
     public static void onCommonSetup(){
@@ -154,6 +168,7 @@ public final class OpenTC4 {
 
         ThaumcraftRecipes.onDatapackReload();
         InfernalFurnaceLavaBlock.InfernalFurnaceSmeltingBonusManager.onDatapackReload();
+        BiomeWithTypes.onDatapackReload();
 
     }
 

@@ -59,7 +59,7 @@ public class CompoundTagMixin implements IAccessorCacheableTag {
     public void opentc4$checkAccessorWhenDebug(CompoundTagAccessor<?> accessor) {
         if (DEBUG_FLAG && CHECK_TAG_ACCESSOR_WHEN_DEBUG){
             var accessorBefore = opentc4$tagKeyOccupiedByAccessors.put(accessor.tagKey, accessor);
-            if (accessorBefore != accessor) {
+            if (accessorBefore != accessor && accessorBefore != null) {
                 throw new IllegalArgumentException("Accessor tag key collision for cache");
             }
         }

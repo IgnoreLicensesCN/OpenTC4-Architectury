@@ -11,7 +11,7 @@ import java.util.Set;
 
 
 public class PacketSyncScannedVisNodeS2C extends AbstractPacketSyncScannedS2C {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_scanned_vis_node";
+    public static final String ID = "sync_scanned_vis_node";
     public static MessageType messageType;
 
     @Override

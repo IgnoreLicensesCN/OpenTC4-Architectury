@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ElementalSwordResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"elemental_sword");
     public ElementalSwordResearch() {
-        super(ID,2, List.of(THAUMIUM.id,INFUSION.id));
+        super(ID,2, List.of(THAUMIUM.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WEAPON, 3, Aspects.AIR, 3, Aspects.ENERGY, 3);

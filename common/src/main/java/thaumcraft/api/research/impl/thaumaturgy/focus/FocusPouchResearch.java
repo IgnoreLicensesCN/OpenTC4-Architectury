@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.FIRE_FOCUS;
 public final class FocusPouchResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"focus_pouch");
     public FocusPouchResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(FIRE_FOCUS.id));
+        super(ID,GIVEN_ASPECTS, List.of(FIRE_FOCUS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

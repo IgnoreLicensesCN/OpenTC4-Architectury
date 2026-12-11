@@ -26,5 +26,5 @@ public abstract class AbstractGolemCoreItemWithGui extends AbstractGolemCoreItem
         }
     }
 
-    public abstract void openMenuFor(BaseGolemEntity golem,ItemStack upgrade,ServerPlayer player);
+    public /*abstract*/ void openMenuFor(BaseGolemEntity golem,ItemStack upgrade,ServerPlayer player){};//TODO:Impl GUI
 }

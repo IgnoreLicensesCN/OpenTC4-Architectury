@@ -21,7 +21,7 @@ public final class DeathLiquidResearch extends ResearchNoteUnlockedAndCopyableRe
     public DeathLiquidResearch() {
         super(ID,
                 2,
-                List.of(ENTROPIC_PROCESSING.id),
+                List.of(ENTROPIC_PROCESSING.ID),
                 3,
                 Set::of,
                 () -> Set.of(Aspects.DEATH,Aspects.POISON),

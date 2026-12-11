@@ -99,7 +99,6 @@ public class ThaumcraftWorldGen {
                     },
                     (context, properties) -> {
                         var genProp = properties.getGenerationProperties();
-
                         genProp.addFeature(
                                 GenerationStep.Decoration.VEGETAL_DECORATION,
                                 PATCH_OBSIDIAN_TOTEM
@@ -161,9 +160,10 @@ public class ThaumcraftWorldGen {
                     (context, properties) -> {
                         var resLoc = context.getKey().orElse(new ResourceLocation("idk", "what"));
                         Set<Aspect> met = new HashSet<>();
-                        for (var t : getBiomeTypes(ResourceKey.create(Registries.BIOME, resLoc))) {
+
+                        for (var t : getBiomeTypes(/*ResourceKey.create(Registries.BIOME, resLoc)*/context)) {
                             var info = biomeInfo.get(t);
-                            if (t != null) {
+                            if (t != null && info != null) {
                                 var aspect = info.getAspect();
                                 if (aspect != null && met.add(aspect)) {
                                     var s = m.get(aspect);

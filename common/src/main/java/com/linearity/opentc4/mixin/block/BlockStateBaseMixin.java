@@ -28,7 +28,7 @@ public class BlockStateBaseMixin {
             return drops;
         }
         var dowsingLevel = EnchantmentHelper.getEnchantments(toolStack).get(ThaumcraftEnchantments.ThaumcraftEnchantmentInstances.DOWSING());
-        if (!(toolStack.getItem() instanceof IDowsingTool || dowsingLevel > 0)) {
+        if (!(toolStack.getItem() instanceof IDowsingTool && dowsingLevel > 0)) {
             return drops;
         }
         var random = RandomSource.createNewThreadLocalInstance();

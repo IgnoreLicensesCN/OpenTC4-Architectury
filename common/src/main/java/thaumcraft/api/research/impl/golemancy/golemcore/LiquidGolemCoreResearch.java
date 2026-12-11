@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class LiquidGolemCoreResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"liquid_golem_core");
     public LiquidGolemCoreResearch() {
-        super(ID,2, List.of(FILL_CORE.id));
+        super(ID,2, List.of(FILL_CORE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 3, Aspects.EXCHANGE, 3, Aspects.TRAVEL, 3);

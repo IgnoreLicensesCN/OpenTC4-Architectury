@@ -103,11 +103,6 @@ public class VisNetRelayBlockEntity extends VisNetNodeBlockEntity implements IWa
                 if (parentPos.equals(selfPos)) {
                     visNetRelayBlockEntity.removeParent();
                 } else {
-                    if (
-                            !CommonUtils.isChunkLoaded(level,parentPos)
-                    ){
-                        return;
-                    }
                     if (LevelBlockEntityAccessing.getExistingBlockEntity(level, parentPos) instanceof VisNetNodeBlockEntity node) {
                         visNetRelayBlockEntity.setParent(node);
                     }

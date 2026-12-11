@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ThaumiumWandCapResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"thaumium_wand_cap");
     public ThaumiumWandCapResearch() {
-        super(ID,2, List.of(GOLD_WAND_CAP.id, THAUMIUM.id,INFUSION.id));
+        super(ID,2, List.of(GOLD_WAND_CAP.ID, THAUMIUM.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(

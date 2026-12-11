@@ -65,11 +65,8 @@ public class AspectArrowEntity
         }
 
         //mixin point
-        public static boolean aspectArrowOnHitEntity(AspectArrowEntity aspectArrow, Entity victim, DamageSource source, float causedDamage, boolean hitSuccess){
-            if (hitSuccess) {
-                aspectArrow.getAspectArrowProperties().onArrowHitEntity(aspectArrow,victim,source,causedDamage);
-            }
-            return hitSuccess;
+        public static void aspectArrowOnHitEntity(AspectArrowEntity aspectArrow, Entity victim, DamageSource source, float causedDamage){
+            aspectArrow.getAspectArrowProperties().onArrowHitEntity(aspectArrow,victim,source,causedDamage);
         }
         //mixin point
         public static Entity aspectArrowOnModifyReceiver(AspectArrowEntity aspectArrow, Entity victim, DamageSource source, float causedDamage){

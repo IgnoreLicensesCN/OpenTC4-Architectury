@@ -24,7 +24,7 @@ public final class BrainJarResearch extends ResearchNoteUnlockedAndCopyableResea
     public BrainJarResearch() {
         super(ID,
                 2,
-                List.of(INFUSION.id),
+                List.of(INFUSION.ID),
                 3,
                 () -> Set.of(BRAINY_ZOMBIE().arch$registryName(),GIANT_BRAINY_ZOMBIE().arch$registryName()),
                 Set::of,

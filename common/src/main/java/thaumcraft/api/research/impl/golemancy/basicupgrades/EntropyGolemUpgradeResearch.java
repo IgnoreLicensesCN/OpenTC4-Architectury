@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class EntropyGolemUpgradeResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"entropy_golem_upgrade");
     public EntropyGolemUpgradeResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.id));
+        super(ID,GIVEN_ASPECTS, List.of(GOLEM_BELL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.ENTROPY, 6, Aspects.MIND, 3);

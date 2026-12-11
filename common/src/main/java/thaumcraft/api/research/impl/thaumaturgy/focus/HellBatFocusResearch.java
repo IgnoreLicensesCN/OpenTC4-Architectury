@@ -23,7 +23,7 @@ public final class HellBatFocusResearch extends ResearchNoteUnlockedAndCopyableR
     public HellBatFocusResearch() {
         super(ID,
                 2,
-                List.of(FIRE_FOCUS.id,INFUSION.id),
+                List.of(FIRE_FOCUS.ID,INFUSION.ID),
                 2,
                 () ->  Set.of(FIRE_BAT().arch$registryName()),
                 () ->  Set.of(Aspects.FIRE),

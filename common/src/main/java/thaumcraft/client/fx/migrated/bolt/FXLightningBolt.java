@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.fx.migrated.WRVector3;
-import thaumcraft.client.lib.UtilsFX;
+import thaumcraft.client.lib.UtilsFXMigrated;
 
 public class FXLightningBolt extends ThaumcraftParticle {
 
@@ -253,7 +253,7 @@ public class FXLightningBolt extends ThaumcraftParticle {
                 GL11.glBlendFunc(770, 771);
         }
 
-        UtilsFX.bindTexture("textures/misc/p_large.png");
+        UtilsFXMigrated.bindTexture("textures/misc/p_large.png");
 //        tessellator.startDrawingQuads();
 //        tessellator.setBrightness(15728880);
         this.renderBolt(consumer, f, f1, f2, f3, f5, 0, ma,camera);
@@ -298,7 +298,7 @@ public class FXLightningBolt extends ThaumcraftParticle {
                 GL11.glBlendFunc(770, 771);
         }
 
-        UtilsFX.bindTexture("textures/misc/p_small.png");
+        UtilsFXMigrated.bindTexture("textures/misc/p_small.png");
 //        tessellator.startDrawingQuads();
 //        tessellator.setBrightness(15728880);
         this.renderBolt(consumer, f, f1, f2, f3, f5, 1, ma,camera);
@@ -306,7 +306,7 @@ public class FXLightningBolt extends ThaumcraftParticle {
 //        GL11.glDisable(GL11.GL_BLEND);
 //        GL11.glDepthMask(true);
 //        GL11.glPopMatrix();
-        UtilsFX.bindTexture("thaumcraft", "textures/particle/particles.png");
+        UtilsFXMigrated.bindTexture("thaumcraft", "textures/particle/particles.png");
 //        tessellator.startDrawingQuads();
     }
 

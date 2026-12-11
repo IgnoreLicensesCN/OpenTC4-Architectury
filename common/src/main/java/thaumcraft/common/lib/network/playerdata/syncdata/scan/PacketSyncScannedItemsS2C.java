@@ -10,7 +10,7 @@ import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 import java.util.Set;
 
 public class PacketSyncScannedItemsS2C extends AbstractPacketSyncScannedS2C {
-    public static final String ID = OpenTC4.MOD_ID + ":sync_scanned_items";
+    public static final String ID = "sync_scanned_items";
     public static MessageType messageType;
 
     @Override

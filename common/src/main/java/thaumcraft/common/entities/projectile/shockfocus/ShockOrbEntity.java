@@ -6,14 +6,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
-import tc4tweak.ConfigurationHandler;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
@@ -69,11 +66,12 @@ public class ShockOrbEntity extends ThrowableProjectile {
     }
 
     public static boolean canEarthShockHurt(Entity entity) {
-        return switch (ConfigurationHandler.INSTANCE.getEarthShockHarmMode()) {
-            case OnlyLiving -> entity instanceof LivingEntity;
-            case ExceptItemXp -> !(entity instanceof ItemEntity) && !(entity instanceof ExperienceOrb);
-            default -> true;
-        };
+        return entity instanceof LivingEntity;
+//        return switch (ConfigurationHandler.INSTANCE.getEarthShockHarmMode()) {
+//            case OnlyLiving -> entity instanceof LivingEntity;
+//            case ExceptItemXp -> !(entity instanceof ItemEntity) && !(entity instanceof ExperienceOrb);
+//            default -> true;
+//        };
     }
 
     @Override

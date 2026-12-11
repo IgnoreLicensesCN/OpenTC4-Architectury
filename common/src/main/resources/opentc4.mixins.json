@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
+    "client.BlockColorsMixin",
     "client.ClientLevelMixin",
     "client.ClientPacketListenerMixin",
     "client.FontRendererMixin",
@@ -24,6 +25,7 @@
     "client.entity.BaseGolemEntityMixin",
     "client.entity.EldritchGuardianEntityMixin",
     "client.entity.EldritchWardenEntityMixin",
+    "client.entity.EntityRenderDispatcherMixin",
     "client.entity.TaintacleEntityMixin",
     "client.entity.TaintedSwarmEntityMixin",
     "client.entity.TaintSporeEntityMixin",
@@ -33,10 +35,10 @@
     "client.render.ModelPredicateProviderRegistryAccessor"
   ],
   "mixins": [
-    "BiomeMixin",
     "CompoundTagMixin",
     "DamageSourcesMixin",
     "EnchantmentCategoryWeaponMixin",
+    "LevelChunkMixin",
     "LevelMixin",
     "MinecraftServerMixin",
     "MinecraftServerMixinAfter",
@@ -48,7 +50,6 @@
     "ServerPlayerGameModeMixin",
     "accessors.BiomeAccessor",
     "accessors.BrainProviderAccessor",
-    "accessors.ClimateSettingsAccessor",
     "accessors.DefaultAttributesAccessor",
     "accessors.DropExperienceBlockAccessor",
     "accessors.EntityAccessor",

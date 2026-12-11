@@ -5,11 +5,11 @@ import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import thaumcraft.client.lib.PlayerNotifications;
+//import thaumcraft.client.lib.PlayerNotifications;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 public class PacketPlayerNotificationS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":player_notification";
+    public static final String ID = "player_notification";
     public static MessageType messageType;
     private final Component component;
     public PacketPlayerNotificationS2C(Component component) {
@@ -32,6 +32,6 @@ public class PacketPlayerNotificationS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        PlayerNotifications.addNotification(component);
+//        PlayerNotifications.addNotification(component);
     }
 }

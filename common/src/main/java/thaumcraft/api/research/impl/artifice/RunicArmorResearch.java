@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class RunicArmorResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"runic_armor");
     public RunicArmorResearch() {
-        super(ID,3, List.of(ENCHANTED_FABRIC.id,INFUSION.id));
+        super(ID,3, List.of(ENCHANTED_FABRIC.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.ARMOR, 6, Aspects.AIR, 3, Aspects.MAGIC, 3, Aspects.ENERGY, 3, Aspects.MIND, 3);

@@ -20,7 +20,7 @@ public class PacketSyncRecipesS2C extends BaseS2CMessage {
     public static final int JSON_LENGTH_LIMIT = 262144;
 
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":sync_recipes";
+    public static String ID = "sync_recipes";
     @Override
     public MessageType getType() {
         return messageType;

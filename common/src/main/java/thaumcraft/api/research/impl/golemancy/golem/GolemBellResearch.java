@@ -11,6 +11,6 @@ import static thaumcraft.api.research.ThaumcraftResearches.STRAW_GOLEM;
 public final class GolemBellResearch extends AutoUnlockedWithParentsResearchItem {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID, "golem_bell");
     public GolemBellResearch() {
-        super(ID, Set.of(STRAW_GOLEM.id));
+        super(ID, Set.of(STRAW_GOLEM.ID));
     }
 }

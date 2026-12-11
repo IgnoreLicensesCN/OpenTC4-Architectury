@@ -14,6 +14,7 @@ public class CrabSpawnerPassage extends CellFeature {
     @Override
     public void specialPlacement(WorldGenLevel world, RandomSource random, int x, int y, int z, CellState cellState) {
         var pos = new BlockPos.MutableBlockPos();
+//        var getForPlacementPos = new BlockPos.MutableBlockPos(x, y, z);
         for(int xOffset = -4; xOffset <= 4; ++xOffset) {
             for(int yOffset = -4; yOffset < 5; ++yOffset) {
                 for(int zOffset = -4; zOffset <= 4; ++zOffset) {
@@ -30,7 +31,7 @@ public class CrabSpawnerPassage extends CellFeature {
                                 currentState =  ThaumcraftBlocks.ThaumcraftBlockInstances.GLOWING_CRUSTED_STONE().defaultBlockState();
                             } else if (random.nextInt(25) == 0){
                                 if (world.getRandom().nextBoolean() || world.getRandom().nextInt(25) == 0){
-                                    var newState = getCrabSpawnerForPlacement(world, random, x, y, z, cellState);
+                                    var newState = getCrabSpawnerForPlacement(world, random, pos, cellState);
                                     if (newState != null){
                                         currentState = newState;
                                     }

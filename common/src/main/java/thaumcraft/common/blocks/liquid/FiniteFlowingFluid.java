@@ -29,20 +29,16 @@ import java.util.Map;
 import static com.linearity.opentc4.utils.consts.DirectionHelper.getDirectionAroundNotOpposite;
 
 public abstract class FiniteFlowingFluid extends FlowingFluid {
-    public final IntegerProperty liquidLevel;
-    public final int maxLevel;
     public final Direction gravityDirection;
     public static final int MIN_LEVEL = 1;
-    public FiniteFlowingFluid(int maxLevel, Direction gravityDirection) {
-        this.maxLevel = maxLevel;
-        this.liquidLevel = IntegerProperty.create("level", MIN_LEVEL, maxLevel);
+    public FiniteFlowingFluid(Direction gravityDirection) {
         this.gravityDirection = gravityDirection;
     }
 
     @Override
     protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
         super.createFluidStateDefinition(builder);
-        builder.add(liquidLevel);
+        builder.add(getLiquidLevelProp(),LEVEL);
     }
 
     @Override
@@ -117,7 +113,7 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
 
     @Override
     public int getAmount(FluidState fluidState) {
-        return fluidState.getValue(liquidLevel);
+        return fluidState.getValue(getLiquidLevelProp());
     }
 
     @Override
@@ -136,9 +132,9 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
                 && selfState.getType() == this;
     }
     protected boolean stackToBlockInGravityDirection(FluidState selfState, BlockPos selfPos, ServerLevel serverLevel, FluidState toState, BlockPos toPos){
-        int selfLiquidLevel = selfState.getValue(liquidLevel);
-        int toLiquidLevel = toState.getValue(liquidLevel);
-        var toMaxLevel = ((FiniteFlowingFluid)toState.getType()).maxLevel;
+        int selfLiquidLevel = selfState.getValue(getLiquidLevelProp());
+        int toLiquidLevel = toState.getValue(getLiquidLevelProp());
+        var toMaxLevel = ((FiniteFlowingFluid) toState.getType()).getMaxLevel();
         if (toLiquidLevel >= toMaxLevel){
             return false;
         }
@@ -147,14 +143,14 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
         var remainLevel = selfLiquidLevel - levelCanAdd;
         serverLevel.setBlockAndUpdate(
                 toPos,
-                toState.setValue(liquidLevel, toLiquidLevel + levelCanAdd)
+                toState.setValue(getLiquidLevelProp(), toLiquidLevel + levelCanAdd)
                 .createLegacyBlock()
         );
         if (remainLevel < MIN_LEVEL){
             serverLevel.setBlockAndUpdate(selfPos, Blocks.AIR.defaultBlockState());
         }else {
             serverLevel.setBlockAndUpdate(selfPos,
-                    selfState.setValue(liquidLevel, remainLevel)
+                    selfState.setValue(getLiquidLevelProp(), remainLevel)
                             .createLegacyBlock()
             );
         }
@@ -177,7 +173,7 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
     }
     //assert we have same liquidLevel
     protected void tryMoveAround(FluidState fluidState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource){
-        int selfLevel = fluidState.getValue(liquidLevel);
+        int selfLevel = fluidState.getValue(getLiquidLevelProp());
         if (selfLevel == 1){
             return;
         }
@@ -187,7 +183,7 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
             var stateAround = serverLevel.getBlockState(blockPos.relative(dirAround));
             var fluidStateAround = stateAround.getFluidState();
             if (!fluidStateAround.isEmpty() && canStackToFluid(fluidState, serverLevel,fluidStateAround)){
-                int level = stateAround.getValue(liquidLevel);
+                int level = stateAround.getValue(getLiquidLevelProp());
                 if (level < selfLevel){
                     directionToStack.add(new ObjectIntPair<>(new SimplePair<>(dirAround,fluidStateAround), level));
                     totalLevel += level;
@@ -209,14 +205,14 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
             CollectionsMinecraft.shuffle(directionToStack, randomSource);
         }
 
-        setFluidWithCheck(serverLevel,fluidState.setValue(liquidLevel, levelEach),blockPos);
+        setFluidWithCheck(serverLevel,fluidState.setValue(getLiquidLevelProp(), levelEach),blockPos);
         for (int i=0;i<directionToStack.size();i++){
             var pair = directionToStack.get(i).left();
             int levelToSet = levelEach;
             if (i < levelRemaining){
                 levelToSet += 1;
             }
-            setFluidWithCheck(serverLevel,pair.b().setValue(liquidLevel, levelToSet),blockPos.relative(pair.a()));
+            setFluidWithCheck(serverLevel,pair.b().setValue(getLiquidLevelProp(), levelToSet),blockPos.relative(pair.a()));
         }
     }
     protected void setFluidWithCheck(ServerLevel serverLevel,FluidState fluidState,BlockPos blockPos){
@@ -230,12 +226,15 @@ public abstract class FiniteFlowingFluid extends FlowingFluid {
     }
 
     protected void decreaseOrRemove(Level level, BlockPos pos, FluidState state) {
-        int lvl = state.getValue(liquidLevel);
+        int lvl = state.getValue(getLiquidLevelProp());
         if (lvl <= 1)
             level.removeBlock(pos, false);
         else
-            level.setBlockAndUpdate(pos, state.setValue(liquidLevel, lvl - 1).createLegacyBlock());
+            level.setBlockAndUpdate(pos, state.setValue(getLiquidLevelProp(), lvl - 1).createLegacyBlock());
     }
 
 
+    public abstract IntegerProperty getLiquidLevelProp();
+
+    public abstract int getMaxLevel();
 }

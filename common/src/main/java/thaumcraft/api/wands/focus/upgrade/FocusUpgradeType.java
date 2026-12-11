@@ -32,15 +32,15 @@ import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 
 //maybe i should evolve this part.
 public class FocusUpgradeType {
-    public static final FocusUpgradeType EMPTY = new FocusUpgradeType(
-            FocusUpgradeTypeResourceLocation.EMPTY, UnmodifiableAspectList.empty()
-    );
     //idk if anyone want to tag upgrade but place it here
     public static final Multimap<ResourceLocation, FocusUpgradeType> FOCUS_UPGRADE_TYPE_TAGGED = MultimapBuilder.hashKeys().hashSetValues().build();
 
     private static final Map<FocusUpgradeTypeResourceLocation, FocusUpgradeType> types = new ConcurrentHashMap<>();
     public static final Map<FocusUpgradeTypeResourceLocation, FocusUpgradeType> typesView = Collections.unmodifiableMap(types);
 
+    public static final FocusUpgradeType EMPTY = new FocusUpgradeType(
+            FocusUpgradeTypeResourceLocation.EMPTY, UnmodifiableAspectList.empty()
+    );
     @UnmodifiableView
     public static Map<FocusUpgradeTypeResourceLocation, FocusUpgradeType> getTypes() {
         return typesView;

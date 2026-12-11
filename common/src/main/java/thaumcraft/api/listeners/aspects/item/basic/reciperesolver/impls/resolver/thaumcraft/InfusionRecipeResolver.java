@@ -6,7 +6,7 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.IAspectC
 public class InfusionRecipeResolver extends IAspectCalculableRecipeResolver {
 
     public InfusionRecipeResolver(int weight) {
-        super(weight, InfusionRecipe::getInfusionRecipes,(recipe,aspList) -> {
+        super(weight, InfusionRecipe.INFUSION_RECIPES_VIEW::values,(recipe, aspList) -> {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
             aspListAdditional.forEach((asp,amount) ->

@@ -7,11 +7,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import thaumcraft.api.entities.ITaintedMob;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.lib.effects.ThaumcraftEffects;
 
 import static thaumcraft.common.blocks.liquid.ThaumcraftFluids.ThaumcraftFluidInstances.FLUX_GAS_FLUID;
+import static thaumcraft.common.entities.ThaumcraftEntities.EntityTags.TAINTED;
 
 public class FluxGasBlock extends FiniteLiquidBlock {
    public FluxGasBlock() {
@@ -30,8 +31,9 @@ public class FluxGasBlock extends FiniteLiquidBlock {
    public static BlockState fullOfGas(){
       var blockInstance = ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GAS();
       return blockInstance.defaultBlockState().setValue(
-              blockInstance.finiteFluid.liquidLevel,
-              blockInstance.finiteFluid.maxLevel);
+              blockInstance.finiteFluid.getLiquidLevelProp(),
+              blockInstance.finiteFluid.getMaxLevel()
+      );
    };
    @Override
    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
@@ -40,7 +42,7 @@ public class FluxGasBlock extends FiniteLiquidBlock {
 
       if (level.random.nextInt(10) != 0) return;
 
-      boolean isTainted = entity instanceof ITaintedMob;
+      boolean isTainted = entity.getType().is(TAINTED);
       if (isTainted) return;
 
       MobEffectInstance effect;
@@ -52,5 +54,15 @@ public class FluxGasBlock extends FiniteLiquidBlock {
       living.addEffect(effect);
 
       finiteFluid.decreaseOrRemove(level,pos,state.getFluidState());
+   }
+
+   @Override
+   public IntegerProperty getLiquidLevelProp() {
+      return FluxGasFluid.LIQUID_LEVEL;
+   }
+
+   @Override
+   public int getMaxLevel() {
+      return FluxGasFluid.MAX_LEVEL;
    }
 }

@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ChargedRunicShieldResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"charged_runic_shield");
     public ChargedRunicShieldResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(RUNIC_ARMOR.id));
+        super(ID,GIVEN_ASPECTS, List.of(RUNIC_ARMOR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 3, Aspects.ARMOR, 3, Aspects.ENERGY, 6);

@@ -265,65 +265,79 @@ public class FXSparkle extends ThaumcraftParticle {
         float v0 = 0.375f, v1 = 0.4375f;
 
         // 经典 old-school quad 展开
-        buffer.vertex(
-                        px - f1 * size - f4 * size,
-                        py - f2 * size,
-                        pz - f3 * size - f5 * size
-                )
-                .color(
-                        rCol,
-                        gCol,
-                        bCol,
-                        alpha
-                ).uv(
-                        u1,
-                        v1
-                ).endVertex();
-
-        buffer.vertex(
-                        px - f1 * size + f4 * size,
-                        py + f2 * size,
-                        pz - f3 * size + f5 * size
-                )
-                .color(
-                        rCol,
-                        gCol,
-                        bCol,
-                        alpha
-                ).uv(
-                        u1,
-                        v0
-                ).endVertex();
-
-        buffer.vertex(
-                        px + f1 * size + f4 * size,
-                        py + f2 * size,
-                        pz + f3 * size + f5 * size
-                )
-                .color(
-                        rCol,
-                        gCol,
-                        bCol,
-                        alpha
-                ).uv(
-                        u0,
-                        v0
-                ).endVertex();
-
-        buffer.vertex(
-                        px + f1 * size - f4 * size,
-                        py - f2 * size,
-                        pz + f3 * size - f5 * size
-                )
-                .color(
-                        rCol,
-                        gCol,
-                        bCol,
-                        alpha
-                ).uv(
-                        u0,
-                        v1
-                ).endVertex();
+//        buffer.vertex(
+//                        px - f1 * size - f4 * size,
+//                        py - f2 * size,
+//                        pz - f3 * size - f5 * size
+//                )
+//                .overlayCoords(0)
+//                .normal(0,0,0)
+//                .uv2(getLightColor(partialTicks))
+//                .color(
+//                        rCol,
+//                        gCol,
+//                        bCol,
+//                        alpha
+//                ).uv(
+//                        u1,
+//                        v1
+//                )
+//                .endVertex();
+//
+//        buffer.vertex(
+//                        px - f1 * size + f4 * size,
+//                        py + f2 * size,
+//                        pz - f3 * size + f5 * size
+//                )
+//                .overlayCoords(0)
+//                .normal(0,0,0)
+//                .uv2(getLightColor(partialTicks))
+//                .color(
+//                        rCol,
+//                        gCol,
+//                        bCol,
+//                        alpha
+//                ).uv(
+//                        u1,
+//                        v0
+//                ).endVertex();
+//
+//        buffer.vertex(
+//                        px + f1 * size + f4 * size,
+//                        py + f2 * size,
+//                        pz + f3 * size + f5 * size
+//                )
+//                .overlayCoords(0)
+//                .normal(0,0,0)
+//                .uv2(getLightColor(partialTicks))
+//                .color(
+//                        rCol,
+//                        gCol,
+//                        bCol,
+//                        alpha
+//                ).uv(
+//                        u0,
+//                        v0
+//                ).endVertex();
+//
+//        buffer.vertex(
+//                        px + f1 * size - f4 * size,
+//                        py - f2 * size,
+//                        pz + f3 * size - f5 * size
+//                )
+//                .overlayCoords(0)
+//                .normal(0,0,0)
+//                .uv2(getLightColor(partialTicks))
+//                .color(
+//                        rCol,
+//                        gCol,
+//                        bCol,
+//                        alpha
+//                ).uv(
+//                        u0,
+//                        v1
+//                ).endVertex();
+        //TODO
     }
 
 

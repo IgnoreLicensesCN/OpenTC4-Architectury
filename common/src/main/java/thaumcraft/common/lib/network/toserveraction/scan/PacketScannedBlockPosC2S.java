@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import static thaumcraft.api.scan.ScanManager.onScanBlockPos;
 
 public class PacketScannedBlockPosC2S extends BaseC2SMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":scanned_block_pos_2s";
+    public static final String ID = "scanned_block_pos_2s";
     public static MessageType messageType;
 
     @Override

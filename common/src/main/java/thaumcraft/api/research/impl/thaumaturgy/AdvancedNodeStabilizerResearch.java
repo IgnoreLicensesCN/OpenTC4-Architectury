@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.NODE_STABILIZER;
 public final class AdvancedNodeStabilizerResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"advanced_node_stabilizer");
     public AdvancedNodeStabilizerResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(NODE_STABILIZER.id));
+        super(ID,GIVEN_ASPECTS, List.of(NODE_STABILIZER.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 9, Aspects.MAGIC, 6, Aspects.ORDER, 6, Aspects.ENERGY, 6);

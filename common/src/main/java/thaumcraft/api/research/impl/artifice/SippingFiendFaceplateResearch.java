@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class SippingFiendFaceplateResearch extends AspectUnlockableResearchWithParentsWithWarp {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sipping_fiend_faceplate");
     public SippingFiendFaceplateResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(THAUMIUM_FORTRESS_ARMOR.id),3);
+        super(ID,GIVEN_ASPECTS, List.of(THAUMIUM_FORTRESS_ARMOR.ID),3);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.UNDEAD, 5, Aspects.LIFE, 5, Aspects.ARMOR, 3);

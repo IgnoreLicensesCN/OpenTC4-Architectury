@@ -15,7 +15,7 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import java.util.Collection;
 
 public class PacketAddRecipesS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":add_recipes";
+    public static final String ID = "add_recipes";
     public static MessageType messageType;
     private final Collection<Recipe<?>> recipes;
     public PacketAddRecipesS2C(Collection<Recipe<?>> recipes){

@@ -69,7 +69,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     public int regenerationTickPeriod;
     int wait;
     public ResourceLocation id;
-    public NodeLockResourceLocation nodeLockId;
+    public @Nullable NodeLockResourceLocation nodeLockId;
     boolean catchUp;
     public int drainColor;
     public Color targetColor;
@@ -145,7 +145,10 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         ++thiz.tickCount;
         thiz.checkLock();
 
-        change |= INodeLockBlock.getNodeLock(thiz.getLockId()).nodeLockTick(thiz);
+        var nodeLock = thiz.getCurrentNodeLock();
+        if (nodeLock != null) {
+            change |= nodeLock.nodeLockTick(thiz);
+        }
         change |= thiz.handleAttackAnotherNode();
         change |= thiz.handleRecharge();
         change |= thiz.getNodeType().nodeTypeTick(thiz);
@@ -177,7 +180,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         var usingStack = useOnContext.getItemInHand();
         var usingItem = usingStack.getItem();
         var player = useOnContext.getPlayer();
-        if (usingItem instanceof ICentiVisContainerItem<? extends Aspect> && player != null) {
+        if (usingItem instanceof ICentiVisContainerItem<?> && player != null) {
             player.startUsingItem(useOnContext.getHand());
             return InteractionResult.CONSUME;
         }
@@ -194,7 +197,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
             player.stopUsingItem();
             return;
         }
-        if (!(usingWand.getItem() instanceof ICentiVisContainerItem<? extends Aspect> visContainerNotCasted)
+        if (!(usingWand.getItem() instanceof ICentiVisContainerItem<?> visContainerNotCasted)
                 || !(usingWand.getItem() instanceof IWandComponentsOwnerItem componentsOwner)
         ) {
             return;
@@ -363,7 +366,10 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     }
 
     @Override
-    public void setNodeModifier(@NotNull NodeModifier nodeModifier) {
+    public void setNodeModifier(@Nullable("null -> empty") NodeModifier nodeModifier) {
+        if (nodeModifier == null){
+            nodeModifier = NodeModifier.EMPTY;
+        }
         this.nodeModifier = nodeModifier;
     }
 

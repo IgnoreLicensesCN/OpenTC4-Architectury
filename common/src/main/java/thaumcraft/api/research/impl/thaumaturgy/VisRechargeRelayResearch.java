@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class VisRechargeRelayResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"vis_recharge_relay");
     public VisRechargeRelayResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(VIS_POWER.id,WAND_RECHARGE_PEDESTAL.id,GREATWOOD_WAND_ROD.id));
+        super(ID,GIVEN_ASPECTS, List.of(VIS_POWER.ID,WAND_RECHARGE_PEDESTAL.ID,GREATWOOD_WAND_ROD.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 3, Aspects.AURA, 3, Aspects.MECHANISM, 3, Aspects.ENERGY, 6);

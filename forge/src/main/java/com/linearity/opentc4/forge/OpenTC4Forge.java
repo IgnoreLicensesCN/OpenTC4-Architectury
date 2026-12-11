@@ -9,6 +9,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import terrablender.core.TerraBlender;
+import terrablender.core.TerraBlenderForge;
+import thaumcraft.common.lib.world.biomes.TerraBlendBiomeRegion;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -28,9 +32,11 @@ public final class OpenTC4Forge {
 //        MinecraftForge.EVENT_BUS.register(ForgeCapabilityEvents.class);
         bus.addListener(OpenTC4Forge::onCommonSetup);
         bus.addListener(OpenTC4Forge::onSetupClient);
+
         // Run our common setup.
         OpenTC4.init(platformUniqueUtilsForge);
         OpenTC4.onInitialize();
+        ThaumcraftBiomes.init();//terrablender fabric uses a api but forge...well they put config into <clinit>
     }
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {

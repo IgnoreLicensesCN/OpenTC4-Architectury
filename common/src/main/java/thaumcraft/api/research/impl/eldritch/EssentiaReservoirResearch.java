@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class EssentiaReservoirResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"essentia_reservoir");
     public EssentiaReservoirResearch() {
-        super(ID,2, List.of(VOID_METAL.id,ESSENTIA_CENTRIFUGE.id,INFUSION.id));
+        super(ID,2, List.of(VOID_METAL.ID,ESSENTIA_CENTRIFUGE.ID,INFUSION.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.WATER, 5, Aspects.VOID, 3, Aspects.EXCHANGE, 3, Aspects.MAGIC, 5, Aspects.VOID, 5);

@@ -71,10 +71,10 @@ with open("sanity_checker/jsons/sanity_checker.json", "w+") as outfile:
 
 for i in range(165):
     with open(f"sanity_checker/jsons/sanity_checker_states/sanity_checker_{i}.json", "w+") as outFile:
-        outFile.write("""{
+        outFile.write(f"""{{
     "parent": "item/sanity_checker",
-    "textures": {
-        "layer0": f"item/sanity_checker_states/sanity_checker_{i}"
-    }
-}
+    "textures": {{
+        "layer0": "item/sanity_checker_states/sanity_checker_{i}"
+    }}
+}}
 """)

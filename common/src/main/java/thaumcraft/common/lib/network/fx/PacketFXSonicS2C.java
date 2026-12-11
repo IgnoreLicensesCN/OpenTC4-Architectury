@@ -11,7 +11,7 @@ import thaumcraft.client.fx.migrated.other.FXSonic;
 
 public class PacketFXSonicS2C extends ThaumcraftBaseS2CMessage {
 
-   public static final String ID = OpenTC4.MOD_ID + ":fx_sonic";
+   public static final String ID = "fx_sonic";
    public static MessageType messageType;
 
    private final int source;

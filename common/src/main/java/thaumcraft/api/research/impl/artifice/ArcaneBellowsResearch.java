@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ArcaneBellowsResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_bellows");
     public ArcaneBellowsResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(INFERNAL_FURNACE.id));
+        super(ID,GIVEN_ASPECTS, List.of(INFERNAL_FURNACE.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AIR, 6, Aspects.MECHANISM, 3, Aspects.MOTION, 3);

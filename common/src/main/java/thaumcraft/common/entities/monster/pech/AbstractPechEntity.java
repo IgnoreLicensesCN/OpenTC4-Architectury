@@ -55,7 +55,6 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.internal.WeightedRandomCollection;
 import thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator;
-import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.abstracts.DoorBreakingMonster;
 import thaumcraft.common.entities.goals.WrappedChangeableGoal;
@@ -898,7 +897,8 @@ public abstract class AbstractPechEntity extends DoorBreakingMonster
         if (!player.isShiftKeyDown() && (usingStack.isEmpty() || !(usingStack.getItem() instanceof NameTagItem nameTagItem))) {
             if (this.isTamed()) {
                 if (!level().isClientSide) {
-                    player.openGui(Thaumcraft.instance, 1, this.level(), this.getEntityId(), 0, 0);
+                    //TODO:GUI
+//                    player.openGui(Thaumcraft.instance, 1, this.level(), this.getEntityId(), 0, 0);
                 }
                 return InteractionResult.sidedSuccess(level().isClientSide);
             }

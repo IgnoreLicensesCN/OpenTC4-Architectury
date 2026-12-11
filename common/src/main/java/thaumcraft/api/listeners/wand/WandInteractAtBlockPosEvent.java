@@ -55,43 +55,43 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
 
     @AllArgsConstructor
     public enum DefaultImpl {
-        CREATE_THAUMONOMICON(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_THAUMONOMICON(new WandInteractAtBlockPosEvent(0) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createThaumonomicon(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_CRUCIBLE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_CRUCIBLE(new WandInteractAtBlockPosEvent(100) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createCrucible(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_INFERNAL_FURNACE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_INFERNAL_FURNACE(new WandInteractAtBlockPosEvent(200) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createInfernalFurnace(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_ADVANCED_ALCHEMICAL_FURNACE(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_ADVANCED_ALCHEMICAL_FURNACE(new WandInteractAtBlockPosEvent(300) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createAdvancedAlchemicalFurnace(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_THAUMATORIUM(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_THAUMATORIUM(new WandInteractAtBlockPosEvent(400) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createThaumatorium(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_INFUSION_ALTAR(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_INFUSION_ALTAR(new WandInteractAtBlockPosEvent(500) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createInfusionAltar(level, wand, wandUser, pos, side);
             }
         }),
-        CREATE_NODE_JAR(new WandInteractAtBlockPosEvent(WEIGHT += 100) {
+        CREATE_NODE_JAR(new WandInteractAtBlockPosEvent(600) {
             @Override
             public boolean tryTriggerEventAt(Level level, ItemStack wand, @Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
                 return createNodeJar(level, wand, wandUser, pos, side);

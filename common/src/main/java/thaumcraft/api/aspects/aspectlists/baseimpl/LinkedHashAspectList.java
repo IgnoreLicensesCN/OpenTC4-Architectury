@@ -30,8 +30,8 @@ public class LinkedHashAspectList<Asp extends Aspect>
         super(new Object2IntLinkedOpenHashMap<>(aspects));
     }
 
-    public LinkedHashAspectList(int size, float loadFactor) {
-        super(new Object2IntLinkedOpenHashMap<>(size, loadFactor));
+    public LinkedHashAspectList(int size) {
+        super(new Object2IntLinkedOpenHashMap<>(size));
     }
 
     public LinkedHashAspectList(@NotNull LinkedHashAspectList<Asp> another) {

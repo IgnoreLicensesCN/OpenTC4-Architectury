@@ -97,7 +97,6 @@ public class InfernalFurnaceCornerBlock extends AbstractInfernalFurnaceComponent
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(CORNER_UP);
-        builder.add(AT_CORNER);
+        builder.add(CORNER_UP,AT_CORNER);
     }
 }

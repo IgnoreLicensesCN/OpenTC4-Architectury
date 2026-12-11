@@ -16,7 +16,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.WAND_RECHARGE_PEDESTA
 public final class CompoundRechargeFocusResearch extends AspectUnlockableResearchWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"compound_recharge_focus");
     public CompoundRechargeFocusResearch() {
-        super(ID,GIVEN_ASPECTS, List.of(WAND_RECHARGE_PEDESTAL.id));
+        super(ID,GIVEN_ASPECTS, List.of(WAND_RECHARGE_PEDESTAL.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 6, Aspects.MAGIC, 6, Aspects.EXCHANGE, 6, Aspects.ENERGY, 3, Aspects.TOOL, 3);

@@ -19,7 +19,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class FleshGolemResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"flesh_golem");
     public FleshGolemResearch() {
-        super(ID,2, List.of(WOOD_GOLEM.id),3);
+        super(ID,2, List.of(WOOD_GOLEM.ID),3);
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SOUL, 7, Aspects.MOTION, 7, Aspects.FLESH, 6, Aspects.EXCHANGE, 3);

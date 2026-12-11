@@ -55,7 +55,7 @@ public class NodeAspectGenerators {
             var silverwood = defaultCtx.silverwood;
             var small = defaultCtx.small;
 
-            int baura = BiomeHandler.getBiomeAura(biomeHolder.value());
+            int baura = BiomeHandler.getBiomeAura(biomeHolder);
             if (type == NodeType.TAINTED) {
 
                 baura = (int) ((float) baura * 1.5F);
@@ -66,7 +66,7 @@ public class NodeAspectGenerators {
             }
 
             int value = random.nextInt(baura / 2) + baura / 2;
-            Aspect aspectFromBiome = BiomeHandler.getRandomBiomeTag(biomeHolder.value(), random);
+            Aspect aspectFromBiome = BiomeHandler.getRandomBiomeTag(biomeHolder, random);
             if (aspectFromBiome != null) {
                 previous.addAll(aspectFromBiome, 2);
             } else {

@@ -66,7 +66,7 @@ public class ThaumcraftGUI {
                 simpleMenuTypeSupplier(DeconstructionTableMenu::new,DeconstructionTableBlockEntity.class)
         );
         public static final RegistrySupplier<MenuType<ResearchTableMenu>> SUPPLIER_RESEARCH_TABLE = MENUS.register(
-                "research_Table",
+                "research_table",
                 simpleMenuTypeSupplier(ResearchTableMenu::new, ResearchTableBlockEntity.class)
         );
         public static final RegistrySupplier<MenuType<AlchemicalFurnaceMenu>> SUPPLIER_ALCHEMICAL_FURNACE = MENUS.register(

@@ -21,7 +21,7 @@ public final class TaintedBottleResearch extends ResearchNoteUnlockedAndCopyable
     public TaintedBottleResearch() {
         super(ID,
                 2,
-                List.of(ENTROPIC_PROCESSING.id),
+                List.of(ENTROPIC_PROCESSING.ID),
                 2,
                 Set::of,
                 () ->  Set.of(Aspects.TAINT),

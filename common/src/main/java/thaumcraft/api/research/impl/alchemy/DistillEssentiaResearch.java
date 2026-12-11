@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class DistillEssentiaResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"distill_essentia");
     public DistillEssentiaResearch() {
-        super(ID,1, List.of(NITOR.id,ALUMENTUM.id));
+        super(ID,1, List.of(NITOR.ID,ALUMENTUM.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 3, Aspects.WATER, 3, Aspects.SLIME, 3);

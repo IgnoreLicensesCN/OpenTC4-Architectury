@@ -20,7 +20,7 @@ import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 //ResearchTableBlockEntity only packet
 public class PacketAspectPlaceC2S extends BaseC2SMessage {
-   public static final String ID = OpenTC4.MOD_ID + ":aspect_place";
+   public static final String ID = "aspect_place";
    public static MessageType messageType;
 
    private final BlockPos placeAspectToPos;

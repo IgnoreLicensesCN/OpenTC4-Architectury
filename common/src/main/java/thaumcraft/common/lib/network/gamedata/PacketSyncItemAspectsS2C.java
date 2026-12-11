@@ -10,7 +10,7 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 public class PacketSyncItemAspectsS2C extends ThaumcraftBaseS2CMessage {
     public static MessageType messageType;
-    public static String ID = OpenTC4.MOD_ID + ":sync_item_aspects_result";
+    public static String ID = "sync_item_aspects_result";
 
     @Override
     public MessageType getType() {

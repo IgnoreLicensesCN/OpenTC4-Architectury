@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.NODE_STABILIZER;
 public final class VisPowerResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"vis_power");
     public VisPowerResearch() {
-        super(ID,2, List.of(NODE_STABILIZER.id));
+        super(ID,2, List.of(NODE_STABILIZER.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.AURA, 3, Aspects.MECHANISM, 3, Aspects.ENERGY, 6);

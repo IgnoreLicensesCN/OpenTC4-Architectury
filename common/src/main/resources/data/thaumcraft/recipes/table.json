@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "S": {
-      "item": "minecraft:wooden_slabs"
+      "tag": "minecraft:wooden_slabs"
     },
     "W": {
       "tag": "minecraft:planks"

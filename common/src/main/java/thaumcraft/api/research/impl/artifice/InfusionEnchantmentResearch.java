@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class InfusionEnchantmentResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"infusion_enchantment");
     public InfusionEnchantmentResearch() {
-        super(ID,3, List.of(BRAIN_JAR.id));
+        super(ID,3, List.of(BRAIN_JAR.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MAGIC, 6, Aspects.MIND, 3, Aspects.WEAPON, 3, Aspects.ARMOR, 3, Aspects.TOOL, 3);

@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class ArcaneEarResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"arcane_ear");
     public ArcaneEarResearch() {
-        super(ID,1, List.of(GOGGLES.id));
+        super(ID,1, List.of(GOGGLES.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.SENSES, 3, Aspects.ENERGY, 3, Aspects.AIR, 3);

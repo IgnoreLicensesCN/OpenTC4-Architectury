@@ -13,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -24,14 +25,19 @@ public abstract class Aspect {
 	public final @NotNull AspectResourceLocation aspectKey;
 	public final @RGBColor int color;
 	public final int blend;
-	public final UnmodifiableAspectList<Aspect> unmodifiableSingle = UnmodifiableAspectList.forInstance(this);
 	private final Int2ObjectMap<UnmodifiableAspectList<Aspect>> unmodifiableSingleKey = new Int2ObjectOpenHashMap<>();
+	private final Int2ObjectMap<UnmodifiableCentiVisList<Aspect>> unmodifiableCentiVisSingleKey = new Int2ObjectOpenHashMap<>();
 	private final int hash;
 
-	public UnmodifiableAspectList<Aspect> getAsAspectListWithAmount(int amount){
-		if (amount == 1){
-			return unmodifiableSingle;
+	public UnmodifiableCentiVisList<Aspect> getAsCentiVisListWithAmount(int amount){
+		var got = unmodifiableCentiVisSingleKey.get(amount);
+		if (got == null){
+			got = UnmodifiableCentiVisList.forInstance(this, amount);
+			unmodifiableCentiVisSingleKey.put(amount, got);
 		}
+		return got;
+	}
+	public UnmodifiableAspectList<Aspect> getAsAspectListWithAmount(int amount){
 		var got = unmodifiableSingleKey.get(amount);
 		if (got == null){
 			got = UnmodifiableAspectList.forInstance(this, amount);

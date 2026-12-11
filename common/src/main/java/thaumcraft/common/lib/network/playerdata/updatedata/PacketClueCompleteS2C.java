@@ -7,14 +7,14 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import thaumcraft.client.lib.PlayerNotifications;
+//import thaumcraft.client.lib.PlayerNotifications;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
 public class PacketClueCompleteS2C extends ThaumcraftBaseS2CMessage {
-    public static final String ID = OpenTC4.MOD_ID + ":clue_complete";
+    public static final String ID = "clue_complete";
 
     public static MessageType messageType;
 
@@ -48,7 +48,7 @@ public class PacketClueCompleteS2C extends ThaumcraftBaseS2CMessage {
 
         ResearchAndScannedInfo.getFromLiving(player).addClue(this.key);
 
-        PlayerNotifications.addNotification(Component.translatable("tc.addclue").withStyle(ChatFormatting.GREEN));
+//        PlayerNotifications.addNotification(Component.translatable("tc.addclue").withStyle(ChatFormatting.GREEN));//TODO
         player.playSound(ThaumcraftSounds.LEARN, 0.2F, 1.0F + player.getRandom().nextFloat() * 0.1F);
 
         //TODO:[maybe wont finished]resourcepack defined clue hint behavior and show it

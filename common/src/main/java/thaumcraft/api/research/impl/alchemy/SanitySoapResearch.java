@@ -18,7 +18,7 @@ import static thaumcraft.api.research.ThaumcraftResearches.*;
 public final class SanitySoapResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"sanity_soap");
     public SanitySoapResearch() {
-        super(ID,1, List.of(BATH_SALTS.id));
+        super(ID,1, List.of(BATH_SALTS.ID));
     }
 
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.MIND, 5, Aspects.ORDER, 5, Aspects.HEAL, 5, Aspects.ELDRITCH, 5);

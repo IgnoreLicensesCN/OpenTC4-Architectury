@@ -1,7 +1,7 @@
 package thaumcraft.common.lib.world;
 
 @Deprecated(forRemoval = true)
-public class WorldGenBigMagicTree extends WorldGenAbstractTree {
+public class WorldGenBigMagicTree /*extends WorldGenAbstractTree*/ {
 //   static final byte[] otherCoordPairs = new byte[]{2, 0, 0, 1, 2, 1};
 //   Random rand = new Random();
 //   Level worldObj;

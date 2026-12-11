@@ -47,8 +47,8 @@ public abstract class CrucibleRecipe
         IAspectCalculableRecipe {
     public static void onDatapackReload() {
         CRUCIBLE_RECIPES.clear();
-        FastCrucibleRecipeMatcher.onDatapackReload();
         registerCrucibleRecipes();
+        FastCrucibleRecipeMatcher.onDatapackReload();
     }
 
     public static final UnmodifiableAspectList<Aspect> ORE_PURIFICATION_COST = UnmodifiableAspectList.of(Aspects.METAL, 1, Aspects.ORDER, 1);
@@ -158,7 +158,7 @@ public abstract class CrucibleRecipe
     //if dynamic,plz set this
     // to least aspects and vis size of this recipe
     // to ensure fastCrucibleRecipeMatcher works
-    public abstract AspectList<Aspect> getAspectRequirementMin();
+    public abstract @NotNull AspectList<Aspect> getAspectRequirementMin();
 
     public abstract boolean catalystMatches(ItemStack cat);
 
@@ -198,7 +198,6 @@ public abstract class CrucibleRecipe
         }
         CRUCIBLE_RECIPES.put(recipeID, this);
 //		crucibleRecipes.add(this);
-        FastCrucibleRecipeMatcher.registerRecipe(this);
     }
 
     @Nullable

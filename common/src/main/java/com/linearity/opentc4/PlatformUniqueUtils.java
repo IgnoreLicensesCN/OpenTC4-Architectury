@@ -3,6 +3,7 @@ package com.linearity.opentc4;
 import com.mojang.brigadier.CommandDispatcher;
 import dev.architectury.fluid.FluidStack;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import org.apache.logging.log4j.util.TriConsumer;
@@ -31,7 +33,12 @@ import java.util.UUID;
 
 //a impl for fabric and one for forge
 public abstract class PlatformUniqueUtils {
-
+    public RecipeManager getRecipeManager(){
+        if (getServer() != null){
+            return getServer().getRecipeManager();
+        }
+        return Minecraft.getInstance().getConnection().getRecipeManager();
+    }
 
     public abstract MinecraftServer getServer();
     public abstract KeyMapping registerKeyBinding(String key, int glfwKeyCode, String categoryName);
@@ -44,9 +51,9 @@ public abstract class PlatformUniqueUtils {
     public abstract void registerEntityDefaultAttribute(EntityType<? extends LivingEntity> entityType, Attribute attribute);
     public abstract void registerOnLeftClickBlockListenerForItem(IAttackBlockListenerItem listener, Item forItem);
 
-    @Deprecated(forRemoval = true,since = "i should impl loading like forge")
+//    @Deprecated(forRemoval = true,since = "i should impl loading like forge")//TODO:Make it like forge
     public abstract void registerModelForItem(Item item, ResourceLocation modelLocation);
-    @Deprecated(forRemoval = true,since = "i should impl loading like forge")
+//    @Deprecated(forRemoval = true,since = "i should impl loading like forge")
     public void registerModel(ResourceLocation modelLocation){};
     public abstract BakedModel getModel(ResourceLocation modelLocation);
 

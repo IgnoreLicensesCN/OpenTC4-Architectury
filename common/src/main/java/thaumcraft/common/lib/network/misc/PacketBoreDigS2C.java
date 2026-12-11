@@ -13,7 +13,7 @@ import thaumcraft.common.tiles.crafted.ArcaneBoreBlockEntity;
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public class PacketBoreDigS2C extends ThaumcraftBaseS2CMessage {
-   public static final String ID = OpenTC4.MOD_ID + ":bore_dig";
+   public static final String ID = "bore_dig";
 
    public static MessageType messageType;
 

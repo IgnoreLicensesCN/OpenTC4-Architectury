@@ -5,7 +5,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 
 public abstract class AdvancedGolemEntity extends BaseGolemEntity {
-    public AdvancedGolemEntity(EntityType<? extends Mob> entityType, Level level) {
+    public AdvancedGolemEntity(EntityType<? extends AdvancedGolemEntity> entityType, Level level) {
         super(entityType, level);
     }
     @Override
