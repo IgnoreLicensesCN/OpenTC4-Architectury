@@ -145,23 +145,10 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
 
-    private static final Map<Aspect,UnmodifiableAspectList<Aspect>> aspectMapOfSingleAspect = new HashMap<>();
-    //reducing CME in case someone wants multi-threading
-    static {
-        Aspects.ALL_ASPECTS.forEach((aspectKey, aspect) -> {
-            var map = new Object2IntLinkedOpenHashMap<Aspect>();
-            map.put(aspect,1);
-            var listToPut = new UnmodifiableAspectList<>(map);
-            aspectMapOfSingleAspect.put(aspect,listToPut);
-        });
-    }
-
     @SuppressWarnings("unchecked")
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> ofSingle(Asp aspect){
         return (UnmodifiableAspectList<Asp>) aspect.unmodifiableSingle;
     }
-    private static final Map<Aspect, Int2ObjectMap<UnmodifiableAspectList<Aspect>>> aspectMapOfSingleAspectMultiValue = new ConcurrentHashMap<>();
-
 
     @Override
     public int hashCode() {
@@ -291,19 +278,12 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         return new UnmodifiableAspectList<>(aspects);
     }
 
-    @NotThreadSafe//unless you've already created those instances via this.
     @SuppressWarnings("unchecked")
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value){
         if (value == 1){
             return ofSingle(aspect);
         }
-        return (UnmodifiableAspectList<Asp>) aspectMapOfSingleAspectMultiValue
-                .computeIfAbsent(aspect,_ignored -> new Int2ObjectOpenHashMap<>())
-                .computeIfAbsent(value,aspectAmount -> {
-                    var map = new Object2IntLinkedOpenHashMap<Aspect>();
-                    map.put(aspect,aspectAmount);
-                    return new UnmodifiableAspectList<>(map);
-                });
+        return (UnmodifiableAspectList<Asp>) aspect.getAsAspectListWithAmount(value);
     }
 
     //you should cache it yourself now.
@@ -423,8 +403,12 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
 
     @ApiStatus.Internal
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance){
+        return forInstance(instance,1);
+    }
+    @ApiStatus.Internal
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance,int amount){
         Object2IntLinkedOpenHashMap<Asp> map = new Object2IntLinkedOpenHashMap<>();
-        map.put(instance,1);
+        map.put(instance,amount);
         return new UnmodifiableAspectList<>(map);
     }
 }

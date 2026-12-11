@@ -35,7 +35,7 @@ public class AbstractApprenticesRingItem extends AccessoryItem
 
     @Override
     public @Unmodifiable @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
-        return UnmodifiableAspectList.of(aspect);
+        return UnmodifiableAspectList.of(aspect,3);
     }
 
     @Override

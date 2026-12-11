@@ -522,30 +522,7 @@ public class ThaumcraftItemBasicEssentia {
                 ItemMatcher.of(ARCANE_EAR()),
                 UnmodifiableAspectList.of(Aspects.SENSES, 4)
         );
-        registerItemBasicAspects(
-                AIR_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
-        registerItemBasicAspects(
-                WATER_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
-        registerItemBasicAspects(
-                FIRE_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
-        registerItemBasicAspects(
-                EARTH_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
-        registerItemBasicAspects(
-                ORDER_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
-        registerItemBasicAspects(
-                ENTROPY_APPRENTICES_RING(),
-                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
-        );
+        registerEssentiaForApprenticesRing();
         registerItemBasicAspects(
                 (FOCUS_POUCH()),
                 UnmodifiableAspectList.of(Aspects.MAGIC, 5,Aspects.POISON, 5, Aspects.ENTROPY, 5, Aspects.ELDRITCH, 5, Aspects.WEAPON, 5)
@@ -672,6 +649,10 @@ public class ThaumcraftItemBasicEssentia {
                 (Items.SPAWNER),
                 UnmodifiableAspectList.of(Aspects.BEAST, 4,Aspects.TRAVEL, 4, Aspects.UNDEAD, 4, Aspects.MAGIC, 4)
         );
+        registerItemBasicAspects(
+                Items.END_CRYSTAL,
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 3, Aspects.MAGIC, 3,Aspects.HEAL, 3)
+        );
 
         for (var i : BuiltInRegistries.ITEM) {
             if (ITEMS_WITH_REGISTERED_BASIC_ASPECTS.contains(i)) {
@@ -682,6 +663,33 @@ public class ThaumcraftItemBasicEssentia {
                 registerCalculatedAspectAdditions(ItemMatcher.of(i), UnmodifiableAspectList.of(Aspects.HUNGER, foodProp.getNutrition()));
             }
         }
+    }
+
+    private static void registerEssentiaForApprenticesRing() {
+        registerItemBasicAspects(
+                AIR_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
+        registerItemBasicAspects(
+                WATER_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
+        registerItemBasicAspects(
+                FIRE_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
+        registerItemBasicAspects(
+                EARTH_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
+        registerItemBasicAspects(
+                ORDER_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
+        registerItemBasicAspects(
+                ENTROPY_APPRENTICES_RING(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 5)
+        );
     }
 
     private static void registerEssentiaForShards() {

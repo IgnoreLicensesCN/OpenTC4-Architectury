@@ -3,6 +3,9 @@ package thaumcraft.api.aspects;
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.chatcomponent.AspectChatComponent;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,8 +25,20 @@ public abstract class Aspect {
 	public final @RGBColor int color;
 	public final int blend;
 	public final UnmodifiableAspectList<Aspect> unmodifiableSingle = UnmodifiableAspectList.forInstance(this);
+	private final Int2ObjectMap<UnmodifiableAspectList<Aspect>> unmodifiableSingleKey = new Int2ObjectOpenHashMap<>();
 	private final int hash;
 
+	public UnmodifiableAspectList<Aspect> getAsAspectListWithAmount(int amount){
+		if (amount == 1){
+			return unmodifiableSingle;
+		}
+		var got = unmodifiableSingleKey.get(amount);
+		if (got == null){
+			got = UnmodifiableAspectList.forInstance(this, amount);
+			unmodifiableSingleKey.put(amount, got);
+		}
+		return got;
+	}
 	/**
 	 * Use this constructor to register your own aspects.
 	 * @param aspectKey the key that will be used to reference this aspect, as well as its latin display name

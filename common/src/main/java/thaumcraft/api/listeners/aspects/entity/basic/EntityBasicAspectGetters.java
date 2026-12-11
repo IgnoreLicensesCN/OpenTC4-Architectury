@@ -21,6 +21,9 @@ import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.*;
+import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.CULTIST_CLERIC;
+
 public enum EntityBasicAspectGetters {
     ENTITY_BASIC(
             new EntityBasicAspectGetter(0) {
@@ -158,11 +161,302 @@ public enum EntityBasicAspectGetters {
     }
 
     public static void init(){
-        addBasicAspectsForEntity(EntityType.ZOMBIE,UnmodifiableAspectList.of(
-                Aspects.UNDEAD, 2,
-                Aspects.MAN, 1,
-                Aspects.EARTH, 1)
+        addBasicAspectsForEntity(EntityType.ZOMBIE,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 2, Aspects.MAN, 1, Aspects.EARTH, 1)
         );
-        //TODO:Fill all in
+        addBasicAspectsForEntity(
+                EntityType.GIANT,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 4, Aspects.MAN, 3,Aspects.EARTH, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SKELETON,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 3, Aspects.MAN, 1,Aspects.EARTH, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.WITHER_SKELETON,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 4, Aspects.MAN, 1,Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.CREEPER,
+                UnmodifiableAspectList.of(Aspects.PLANT, 2, Aspects.FIRE, 2)
+        );
+//        TODO:[maybe wont finished]powered bonus aspects
+//        addBasicAspectsForEntity(
+//                UnmodifiableAspectList.of(Aspects.PLANT, 3, Aspects.FIRE, 3,Aspects.ENERGY, 3), new ThaumcraftApi.EntityTagsNBT("powered", (byte) 1)
+//        );
+        addBasicAspectsForEntity(
+                EntityType.HORSE,
+                UnmodifiableAspectList.of(Aspects.BEAST, 4, Aspects.EARTH, 1,Aspects.AIR, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.PIG,
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.EXPERIENCE_ORB,
+                UnmodifiableAspectList.of(Aspects.MIND, 5)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SHEEP,
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.COW,
+                UnmodifiableAspectList.of(Aspects.BEAST, 3, Aspects.EARTH, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.MOOSHROOM,
+                UnmodifiableAspectList.of(Aspects.BEAST, 3, Aspects.PLANT, 1,Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SNOW_GOLEM,
+                UnmodifiableAspectList.of(Aspects.COLD, 3, Aspects.WATER, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.OCELOT,
+                UnmodifiableAspectList.of(Aspects.BEAST, 3, Aspects.ENTROPY, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.CHICKEN,
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.FLIGHT, 2,Aspects.AIR, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SQUID,
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.WATER, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.WOLF,
+                UnmodifiableAspectList.of(Aspects.BEAST, 3, Aspects.EARTH, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.BAT,
+                UnmodifiableAspectList.of(Aspects.BEAST, 1, Aspects.FLIGHT, 1,Aspects.AIR, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.BOAT,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 2, Aspects.WATER, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.CHEST_BOAT,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 2, Aspects.WATER, 2,Aspects.VOID,4)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SPIDER,
+                UnmodifiableAspectList.of(Aspects.BEAST, 3, Aspects.ENTROPY, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SLIME,
+                UnmodifiableAspectList.of(Aspects.SLIME, 2, Aspects.WATER, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.GHAST,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 3, Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.ZOMBIFIED_PIGLIN,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 4, Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.PIGLIN,
+                UnmodifiableAspectList.of(Aspects.FIRE, 2,Aspects.MAN, 3, Aspects.AIR, 2,Aspects.GREED,2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.ENDERMAN,
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 4, Aspects.TRAVEL, 2,Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.CAVE_SPIDER,
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.POISON, 2,Aspects.EARTH, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SILVERFISH,
+                UnmodifiableAspectList.of(Aspects.BEAST, 1, Aspects.EARTH, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.BLAZE,
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 4, Aspects.FIRE, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.MAGMA_CUBE,
+                UnmodifiableAspectList.of(Aspects.SLIME, 3, Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.ENDER_DRAGON,
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 20, Aspects.BEAST, 20,Aspects.ENTROPY, 20)
+        );
+        addBasicAspectsForEntity(
+                EntityType.WITHERBOSS,
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 20, Aspects.ENTROPY, 20,Aspects.FIRE, 15)
+        );
+        addBasicAspectsForEntity(
+                EntityType.WITCH,
+                UnmodifiableAspectList.of(Aspects.MAN, 3, Aspects.MAGIC, 2,Aspects.FIRE, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.VILLAGER,
+                UnmodifiableAspectList.of(Aspects.MAN, 3, Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.IRON_GOLEM,
+                UnmodifiableAspectList.of(Aspects.METAL, 4, Aspects.EARTH, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                EntityType.CHEST_MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 1,Aspects.VOID, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.FURNACE_MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 1,Aspects.FIRE, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.TNT_MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 1,Aspects.FIRE, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.HOPPER_MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 1,Aspects.EXCHANGE, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.SPAWNER_MINECART,
+                UnmodifiableAspectList.of(Aspects.MECHANISM, 3, Aspects.AIR, 1,Aspects.MAGIC, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.END_CRYSTAL,
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 3, Aspects.MAGIC, 3,Aspects.HEAL, 3)
+        );
+        addBasicAspectsForEntity(
+                EntityType.ITEM_FRAME,
+                UnmodifiableAspectList.of(Aspects.SENSES, 3, Aspects.CLOTH, 1)
+        );
+        addBasicAspectsForEntity(
+                EntityType.PAINTING,
+                UnmodifiableAspectList.of(Aspects.SENSES, 5, Aspects.CLOTH, 3)
+        );
+        addBasicAspectsForEntity(
+                PRIMAL_ORB(),
+                UnmodifiableAspectList.of(Aspects.AIR, 5, Aspects.ENTROPY, 10,Aspects.MAGIC, 10, Aspects.ENERGY, 10)
+        );
+        addBasicAspectsForEntity(
+                FIRE_BAT(),
+                UnmodifiableAspectList.of(Aspects.BEAST, 2, Aspects.FLIGHT, 1,Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                PECH_FORAGER(),
+                UnmodifiableAspectList.of(Aspects.MAN, 2, Aspects.MAGIC, 2,Aspects.EXCHANGE, 2, Aspects.GREED, 2)
+        );
+        addBasicAspectsForEntity(
+                PECH_STALKER(),
+                UnmodifiableAspectList.of(Aspects.MAN, 2, Aspects.MAGIC, 2,Aspects.EXCHANGE, 2, Aspects.WEAPON, 2)
+        );
+        addBasicAspectsForEntity(
+                PECH_MAGE(),
+                UnmodifiableAspectList.of(Aspects.MAN, 2, Aspects.MAGIC, 4,Aspects.EXCHANGE, 2)
+        );
+        addBasicAspectsForEntity(
+                THAUMIC_SLIME(),
+                UnmodifiableAspectList.of(Aspects.SLIME, 2,Aspects.MAGIC, 1, Aspects.WATER, 1)
+        );
+        addBasicAspectsForEntity(
+                BRAINY_ZOMBIE(),
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 3,Aspects.MAN, 1, Aspects.MIND, 1,Aspects.EARTH, 1)
+        );
+        addBasicAspectsForEntity(
+                GIANT_BRAINY_ZOMBIE(),
+                UnmodifiableAspectList.of(Aspects.UNDEAD, 4,Aspects.MAN, 2, Aspects.MIND, 1,Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINTACLE(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 3, Aspects.WATER, 2)
+        );
+        addBasicAspectsForEntity(
+                SMALL_TAINTACLE(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 1,Aspects.WATER, 1)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_SPIDER(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 1,Aspects.EARTH, 1)
+        );
+        addBasicAspectsForEntity(
+                TAINT_SPORE(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINT_SPORE_SWARMER(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_SWARM(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 3,Aspects.AIR, 3)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_PIG(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_SHEEP(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.EARTH, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_COW(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 3,Aspects.EARTH, 3)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_CHICKEN(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.FLIGHT, 2, Aspects.AIR, 1)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_VILLAGER(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 3,Aspects.AIR, 2)
+        );
+        addBasicAspectsForEntity(
+                TAINTED_CREEPER(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                MIND_SPIDER(),
+                UnmodifiableAspectList.of(Aspects.TAINT, 2,Aspects.FIRE, 2)
+        );
+        addBasicAspectsForEntity(
+                ELDRITCH_GUARDIAN(),
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 4,Aspects.DEATH, 2, Aspects.UNDEAD, 4)
+        );
+        addBasicAspectsForEntity(
+                ELDRITCH_ORB(),
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 2,Aspects.DEATH, 2)
+        );
+        addBasicAspectsForEntity(
+                CULTIST_KNIGHT(),
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 1,Aspects.MAN, 2,Aspects.ENTROPY, 1)
+        );
+        addBasicAspectsForEntity(
+                CULTIST_CLERIC(),
+                UnmodifiableAspectList.of(Aspects.ELDRITCH, 1,Aspects.MAN, 2,Aspects.ENTROPY, 1)
+        );
+
+
+        //TODO:[maybe wont finished]wisp bonus aspect
+        addBasicAspectsForEntity(
+                WISP(),
+                UnmodifiableAspectList.of(Aspects.MAGIC, 1, Aspects.AIR, 1)
+        );
+//        addBasicAspectsForEntity(
+//                EntityType.THAUMCRAFT.WISP,
+//                UnmodifiableAspectList.of(tag, 2, Aspects.MAGIC, 1, Aspects.AIR, 1
+//                ), new ThaumcraftApi.EntityTagsNBT("Type", tag.getAspectKey())
+//        );
+
+        //TODO:[maybe wont finished]golem entity aspects
+//        addBasicAspectsForEntity(
+//                WOOD_GOLEM(),
+//                UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.EARTH, 2,Aspects.MAGIC, 2)
+//        );
+//        addBasicAspectsForEntity(
+//                ADVANCED_WOOD_GOLEM(),
+//                UnmodifiableAspectList.of(Aspects.AIR, 2, Aspects.EARTH, 2,Aspects.MAGIC, 2)
+//        );
     }
 }
