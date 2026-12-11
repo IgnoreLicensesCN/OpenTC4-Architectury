@@ -158,4 +158,13 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
     public @NotNull @UnmodifiableView AspectList<Aspect> getAspectsToDisplay(ItemStack stack) {
         return getEssentiaOwning(stack);
     }
+
+    @Override
+    public @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
+        AspectList<Aspect> owningBonus = IEssentiaContainerItem.super.opentc4$getOwningBonusAspects(stack);
+        if (owningBonus.isEmpty()){
+            return owningBonus;
+        }
+        return UnmodifiableAspectList.<Aspect>of(Aspects.VOID,-1).addAllAsNew(owningBonus);
+    }
 }

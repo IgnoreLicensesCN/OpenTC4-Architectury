@@ -70,7 +70,7 @@ public class ManaBeanItem extends BlockItem implements IBonusAspectOwnerItem<Asp
     }
 
     @Override
-    public @NotNull AspectList<Aspect> getOwningBonusAspects(ItemStack stack) {
+    public @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
         var aspect = getContainingAspectFromStack(stack);
         if (aspect.isEmpty()){
             return UnmodifiableAspectList.of();

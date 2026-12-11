@@ -29,7 +29,7 @@ public class WispEssenceItem  extends Item implements IBonusAspectOwnerItem<Aspe
     }
 
     @Override
-    public @Unmodifiable @NotNull AspectList<Aspect> getOwningBonusAspects(ItemStack stack) {
+    public @Unmodifiable @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
         var aspect = getOwningAspect(stack);
         if (aspect.isEmpty()){
             return UnmodifiableAspectList.of();
@@ -58,6 +58,6 @@ public class WispEssenceItem  extends Item implements IBonusAspectOwnerItem<Aspe
 
     @Override
     public @NotNull @UnmodifiableView AspectList<Aspect> getAspectsToDisplay(ItemStack stack) {
-        return getOwningBonusAspects(stack);
+        return opentc4$getOwningBonusAspects(stack);
     }
 }

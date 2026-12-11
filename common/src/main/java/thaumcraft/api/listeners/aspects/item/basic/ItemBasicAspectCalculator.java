@@ -22,14 +22,14 @@ public class ItemBasicAspectCalculator {
     private static final Map<Item, UnmodifiableAspectList<Aspect>> ITEM_BASIC_ASPECTS_CALCULATED = new HashMap<>();
     private static final List<SimplePair<RecipeItemMatcher, UnmodifiableAspectList<Aspect>>> CALCULATED_ASPECT_ADDITIONS = new ArrayList<>();
     public static final List<SimplePair<RecipeItemMatcher, UnmodifiableAspectList<Aspect>>> CALCULATED_ASPECT_ADDITIONS_VIEW = Collections.unmodifiableList(CALCULATED_ASPECT_ADDITIONS);
-    public static void registerCalculatedAspectAdditions(RecipeItemMatcher matcher,UnmodifiableAspectList<Aspect> aspects) {
+    public static void registerCalculatedAspectAdditions(RecipeItemMatcher matcher,UnmodifiableAspectList<Aspect>/*allow negative values*/ aspects) {
         CALCULATED_ASPECT_ADDITIONS.add(new SimplePair<>(matcher, aspects));
     }
 
     private static final RecipeResolveContext.ResolvedAspectAdder adder = (item, aspects) -> {
         for (var entry:CALCULATED_ASPECT_ADDITIONS_VIEW) {
             if (entry.a().opentc4$matches(item.getDefaultInstance())){
-                aspects = aspects.addAllAsNew(entry.b());
+                aspects = aspects.addAllAsNewKeepPositive(entry.b());
             }
         }
         var current = ITEM_BASIC_ASPECTS_CALCULATED.getOrDefault(item,UnmodifiableAspectList.EMPTY);

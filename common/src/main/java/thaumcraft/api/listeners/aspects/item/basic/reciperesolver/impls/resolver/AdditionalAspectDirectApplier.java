@@ -26,7 +26,7 @@ public class AdditionalAspectDirectApplier extends AbstractRecipeResolver {
                 alreadyCalculated = UnmodifiableAspectList.EMPTY;
                 for (var entry:CALCULATED_ASPECT_ADDITIONS_VIEW) {
                     if (entry.a().opentc4$matches(item.getDefaultInstance())){
-                        alreadyCalculated = alreadyCalculated.addAllAsNew(entry.b());
+                        alreadyCalculated = alreadyCalculated.addAllAsNewKeepPositive(entry.b());
                     }
                 }
                 if (!alreadyCalculated.isEmpty()){

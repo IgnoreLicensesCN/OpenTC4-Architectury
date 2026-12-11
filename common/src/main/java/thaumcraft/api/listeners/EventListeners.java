@@ -1,5 +1,6 @@
 package thaumcraft.api.listeners;
 
+import thaumcraft.api.listeners.aspects.block.basic.BlockBasicAspectGetters;
 import thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters;
 import thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectCalculator;
 import thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator;
@@ -24,6 +25,7 @@ public class EventListeners {
         NodeGenerationManager.init();
         ItemBonusAspectCalculator.init();
         EntityBasicAspectGetters.init();
+        BlockBasicAspectGetters.init();
         ConsumptionModifierCalculator.init();
         WarpEventManager.init();
         WriteAspectManager.init();

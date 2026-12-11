@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:order_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_order_infused_stone",
+      "required": false
+    }
+  ]
+}

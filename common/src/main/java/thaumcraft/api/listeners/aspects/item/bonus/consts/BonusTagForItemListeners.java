@@ -1,6 +1,8 @@
 package thaumcraft.api.listeners.aspects.item.bonus.consts;
 
 import com.linearity.annotations.Modifiable;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.Util;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -17,6 +19,7 @@ import thaumcraft.api.listeners.aspects.item.bonus.listeners.BonusTagForItemList
 import java.util.List;
 import java.util.Map;
 
+import static thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters.getAspectsForGameProfile;
 import static thaumcraft.api.listeners.aspects.item.bonus.consts.HelperConsts.*;
 
 
@@ -258,7 +261,7 @@ public enum BonusTagForItemListeners {
             @NotNull AspectList<Aspect> currentAspects
     ) {
         if (item instanceof IBonusAspectOwnerItem<? extends Aspect> owner) {
-            var aspectsFromContainer = owner.getOwningBonusAspects(itemstack);
+            var aspectsFromContainer = owner.opentc4$getOwningBonusAspects(itemstack);
             if (!aspectsFromContainer.isEmpty()) {
                 aspectsFromContainer.forEach(
                         (aspect, value) -> {
@@ -268,7 +271,21 @@ public enum BonusTagForItemListeners {
                         }
                 );
             }
+            currentAspects.removeIfNotPositive();
         }
+    }
+
+    //applied to PlayerHeadItem
+    public static AspectList<Aspect> getBonusAspectsForPlayerHead(/*PlayerHeadItem*/ItemStack stack) {
+        var tag = stack.getTag();
+        if (tag == null) {
+            return UnmodifiableAspectList.of();
+        }
+        if (tag.contains("SkullOwner", 8) && !Util.isBlank(tag.getString("SkullOwner"))) {
+            GameProfile gameProfile = new GameProfile(null, tag.getString("SkullOwner"));
+            return getAspectsForGameProfile(gameProfile);
+        }
+        return UnmodifiableAspectList.of();
     }
 
     public final BonusTagForItemListener listener;

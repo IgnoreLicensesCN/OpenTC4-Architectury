@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:water_infused_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:deepslate_water_infused_stone",
+      "required": false
+    }
+  ]
+}

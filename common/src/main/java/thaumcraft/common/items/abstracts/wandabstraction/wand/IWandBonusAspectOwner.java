@@ -20,7 +20,7 @@ public interface IWandBonusAspectOwner extends IBonusAspectOwnerItem<Aspect>, IW
 
     @Unmodifiable//usually
     @NotNull
-    default AspectList<Aspect> getOwningBonusAspects(ItemStack stack){
+    default AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack){
         double totalCraftingCostCentiVisDividedByType = 0;
         for (var component:getWandComponents(stack)){
             AtomicDouble craftingCostCentiVis = new AtomicDouble( 0);

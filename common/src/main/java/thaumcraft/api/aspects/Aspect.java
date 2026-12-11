@@ -8,6 +8,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 
@@ -19,6 +21,7 @@ public abstract class Aspect {
 	public final @NotNull AspectResourceLocation aspectKey;
 	public final @RGBColor int color;
 	public final int blend;
+	public final UnmodifiableAspectList<Aspect> unmodifiableSingle = UnmodifiableAspectList.forInstance(this);
 	private final int hash;
 
 	/**

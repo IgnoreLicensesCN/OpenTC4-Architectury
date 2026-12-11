@@ -1,8 +1,8 @@
 package thaumcraft.api.listeners.aspects.entity.basic;
 
 import com.google.common.collect.MapMaker;
-import com.linearity.annotations.Modifiable;
 import com.linearity.annotations.ShouldNotModify;
+import com.mojang.authlib.GameProfile;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -25,26 +25,36 @@ public enum EntityBasicAspectGetters {
     ENTITY_BASIC(
             new EntityBasicAspectGetter(0) {
                 @Override
-                public void onGetBasicAspect(Entity entityToGetAspect, @Modifiable AspectList<Aspect> aspects) {
-                    aspects.addAll(EntityBasicAspectGetters.getBasicAspectsForEntityType(entityToGetAspect.getType()));
+                public UnmodifiableAspectList<Aspect> onGetBasicAspect(Entity entityToGetAspect, UnmodifiableAspectList<Aspect> aspects) {
+                    return onEntityBasic(entityToGetAspect, aspects);
                 }
             }
     ),
     PLAYER_BASIC(
-            new EntityBasicAspectGetter(0) {
+            new EntityBasicAspectGetter(100) {
                 @Override
-                public void onGetBasicAspect(Entity entityToGetAspect, @Modifiable AspectList<Aspect> aspects) {
-                    if (entityToGetAspect instanceof Player player) {
-                        aspects.addAll(EntityBasicAspectGetters.getAspectsForPlayer(player));
-                    }
+                public UnmodifiableAspectList<Aspect> onGetBasicAspect(Entity entityToGetAspect, UnmodifiableAspectList<Aspect> aspects) {
+                    return onPlayerBasic(entityToGetAspect, aspects);
                 }
             }
     ),
     ;
+
+    private static UnmodifiableAspectList<Aspect> onEntityBasic(Entity entityToGetAspect, UnmodifiableAspectList<Aspect> aspects) {
+        return aspects.addAllAsNew(EntityBasicAspectGetters.getBasicAspectsForEntityType(entityToGetAspect.getType()));
+    }
+
+    private static UnmodifiableAspectList<Aspect> onPlayerBasic(Entity entityToGetAspect, UnmodifiableAspectList<Aspect> aspects) {
+        if (entityToGetAspect instanceof Player player) {
+            aspects = aspects.addAllAsNew(EntityBasicAspectGetters.getAspectsForPlayer(player));
+        }
+        return aspects;
+    }
+
     private static final Map<EntityType<?>,@Unmodifiable AspectList<Aspect>> ENTITY_TYPE_TO_ASPECTS = new ConcurrentHashMap<>();
     private static final Map<TagKey<EntityType<?>>,@Unmodifiable AspectList<Aspect>> ADDITIONAL_ENTITY_TYPE_ASPECTS = new ConcurrentHashMap<>();
     private static final Map<EntityType<?>,@Unmodifiable AspectList<Aspect>> CALCULATED_RESULT = new ConcurrentHashMap<>();
-    private static final Map<Player,@Unmodifiable AspectList<Aspect>> ASPECTS_FOR_PLAYER = new MapMaker().weakKeys().makeMap();
+    private static final Map<String,@Unmodifiable AspectList<Aspect>> ASPECTS_FOR_PLAYER = new MapMaker().weakKeys().makeMap();
     private static final Map<String,@Unmodifiable AspectList<Aspect>> ASPECTS_FOR_PLAYER_SPECIAL_NAMES = new ConcurrentHashMap<>();
 
     static {
@@ -101,13 +111,18 @@ public enum EntityBasicAspectGetters {
     }
 
     public static @Unmodifiable AspectList<Aspect> getAspectsForPlayer(Player player){
-        var playerName = getSafeStringForResourceLocation(player.getGameProfile().getName());
+        return getAspectsForGameProfile(player.getGameProfile());
+    }
+    public static @Unmodifiable AspectList<Aspect> getAspectsForGameProfile(GameProfile profile){
+        return getAspectsForPlayerName(getSafeStringForResourceLocation(profile.getName()));
+    }
+    public static @Unmodifiable AspectList<Aspect> getAspectsForPlayerName(String playerName){
         var specialCase = ASPECTS_FOR_PLAYER_SPECIAL_NAMES.getOrDefault(playerName,UnmodifiableAspectList.EMPTY);
         if (!specialCase.isEmpty()){
             return specialCase;
         }
-        return ASPECTS_FOR_PLAYER.computeIfAbsent(player,p -> {
-            Random rand = new Random(playerName.hashCode());
+        return ASPECTS_FOR_PLAYER.computeIfAbsent(playerName,n -> {
+            Random rand = new Random(n.hashCode());
             Aspect[] posa = Aspects.ALL_ASPECTS.values()
                     .toArray(new Aspect[0]);
             return UnmodifiableAspectList.of(

@@ -10,16 +10,11 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.common.entities.projectile.AspectArrowEntity;
 
 //TODO:[maybe wont finished]dispense behavior
-public class EarthArrowItem extends ArrowItem {
+public class EarthArrowItem extends AspectArrowItem {
     public EarthArrowItem(Properties properties) {
-        super(properties);
+        super(properties, Aspects.EARTH);
     }
     public EarthArrowItem() {
         this(new Properties());
-    }
-
-    @Override
-    public @NotNull AbstractArrow createArrow(Level level, ItemStack itemStack, LivingEntity livingEntity) {
-        return new AspectArrowEntity(level, Aspects.EARTH);
     }
 }

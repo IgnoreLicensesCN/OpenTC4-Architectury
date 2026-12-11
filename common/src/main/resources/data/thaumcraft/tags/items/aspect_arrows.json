@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "required": false,
+      "id": "thaumcraft:air_arrow"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:earth_arrow"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:entropy_arrow"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:fire_arrow"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:order_arrow"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:water_arrow"
+    }
+  ]
+}

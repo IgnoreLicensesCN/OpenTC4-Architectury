@@ -1537,9 +1537,8 @@ public class ThaumcraftItemsRegistry {
         }
         var cinnabarRegistrySupplier = ITEMS.register(
                 "cinnabar_cluster",
-                () -> new ClusterItem(Set.of(
-                        CINNABAR_ORES
-                ), () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
+                () -> new ClusterItem(getOreTags("cinnabar"),
+                        () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
                         () -> new ItemStack(SUPPLIER_QUICKSILVER_DROP.get(),1)
                 )
         );

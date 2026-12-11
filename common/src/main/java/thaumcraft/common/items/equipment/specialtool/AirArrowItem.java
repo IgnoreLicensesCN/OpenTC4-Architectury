@@ -9,16 +9,11 @@ import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.common.entities.projectile.AspectArrowEntity;
 
-public class AirArrowItem extends ArrowItem {
+public class AirArrowItem extends AspectArrowItem {
     public AirArrowItem(Properties properties) {
-        super(properties);
+        super(properties, Aspects.AIR);
     }
     public AirArrowItem() {
         this(new Properties());
-    }
-
-    @Override
-    public @NotNull AbstractArrow createArrow(Level level, ItemStack itemStack, LivingEntity livingEntity) {
-        return new AspectArrowEntity(level, Aspects.AIR);
     }
 }

@@ -27,7 +27,7 @@ public class CrystalEssenceItem extends Item implements IBonusAspectOwnerItem<As
     }
 
     @Override
-    public @Unmodifiable @NotNull AspectList<Aspect> getOwningBonusAspects(ItemStack stack) {
+    public @Unmodifiable @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
         return UnmodifiableAspectList.of(getOwningAspect(stack));
     }
 
@@ -52,6 +52,6 @@ public class CrystalEssenceItem extends Item implements IBonusAspectOwnerItem<As
 
     @Override
     public @NotNull @UnmodifiableView AspectList<Aspect> getAspectsToDisplay(ItemStack stack) {
-        return getOwningBonusAspects(stack);
+        return opentc4$getOwningBonusAspects(stack);
     }
 }

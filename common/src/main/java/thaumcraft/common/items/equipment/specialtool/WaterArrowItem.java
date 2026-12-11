@@ -9,16 +9,11 @@ import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.common.entities.projectile.AspectArrowEntity;
 
-public class WaterArrowItem extends ArrowItem {
+public class WaterArrowItem extends AspectArrowItem {
     public WaterArrowItem(Properties properties) {
-        super(properties);
+        super(properties, Aspects.WATER);
     }
     public WaterArrowItem() {
         this(new Properties());
-    }
-
-    @Override
-    public @NotNull AbstractArrow createArrow(Level level, ItemStack itemStack, LivingEntity livingEntity) {
-        return new AspectArrowEntity(level, Aspects.WATER);
     }
 }

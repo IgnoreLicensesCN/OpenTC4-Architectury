@@ -96,6 +96,7 @@
     "item.ItemMixin",
     "item.ItemStackMixin",
     "item.MilkBucketItemMixin",
+    "item.PlayerHeadItemMixin",
     "thaumcraftspecial.ThaumcraftFishingHookMixin"
   ],
   "injectors": {

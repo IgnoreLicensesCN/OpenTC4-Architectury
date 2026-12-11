@@ -9,5 +9,5 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 public interface IBonusAspectOwnerItem<Asp extends Aspect> {
     @Unmodifiable//usually
     @NotNull
-    AspectList<Asp> getOwningBonusAspects(ItemStack stack);
+    AspectList<Asp>/*allow negative*/ opentc4$getOwningBonusAspects(ItemStack stack);
 }

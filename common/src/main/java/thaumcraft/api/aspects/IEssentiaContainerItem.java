@@ -10,7 +10,7 @@ import thaumcraft.api.listeners.aspects.item.bonus.IBonusAspectOwnerItem;
 //(dont impl for empty jar)(oh there's no special "empty jar" now)
 public interface IEssentiaContainerItem<Asp extends Aspect> extends IBonusAspectOwnerItem<Asp> {
     @NotNull AspectList<Asp> getEssentiaOwning(ItemStack itemstack);
-    default @NotNull AspectList<Asp> getOwningBonusAspects(ItemStack stack){
+    default @NotNull AspectList<Asp> opentc4$getOwningBonusAspects(ItemStack stack){
         return getEssentiaOwning(stack);
     }
     int getAspectTypeSize(ItemStack itemstack);//for example 1 for jar and Integer.MAX_VALUE for ESSENTIA_RESERVOIR

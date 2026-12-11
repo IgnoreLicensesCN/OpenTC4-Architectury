@@ -5,8 +5,10 @@ import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
 import net.minecraft.util.RandomSource;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -86,9 +88,32 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     };
 
     public UnmodifiableAspectList<A> addAllAsNew(AspectList<A> aspects) {
+        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable){
+            return unmodifiable;
+        }
+        if (aspects.isEmpty()){
+            return this;
+        }
+        Object2IntLinkedOpenHashMap<A> resultMap = addWithThisIntoOneMap(aspects);
+        return new UnmodifiableAspectList<>(resultMap);
+    }
+
+    private @NotNull Object2IntLinkedOpenHashMap<A> addWithThisIntoOneMap(AspectList<A> aspects) {
         Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size(),1);
         aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
+        return resultMap;
+    }
+
+    public UnmodifiableAspectList<A> addAllAsNewKeepPositive(AspectList<A> aspects) {
+        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable){
+            return unmodifiable;
+        }
+        if (aspects.isEmpty()){
+            return this;
+        }
+        Object2IntLinkedOpenHashMap<A> resultMap = addWithThisIntoOneMap(aspects);
+        resultMap.object2IntEntrySet().removeIf(entry -> entry.getIntValue() <= 0);
         return new UnmodifiableAspectList<>(resultMap);
     }
 
@@ -130,14 +155,10 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             aspectMapOfSingleAspect.put(aspect,listToPut);
         });
     }
-    @NotThreadSafe//at least for writing unless you've already created those instances in someway like during loading?
+
     @SuppressWarnings("unchecked")
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> ofSingle(Asp aspect){
-        return (UnmodifiableAspectList<Asp>) aspectMapOfSingleAspect.computeIfAbsent(aspect, asp -> {
-            var map = new Object2IntLinkedOpenHashMap<Aspect>();
-            map.put(asp,1);
-            return new UnmodifiableAspectList<>(map);
-        });
+        return (UnmodifiableAspectList<Asp>) aspect.unmodifiableSingle;
     }
     private static final Map<Aspect, Int2ObjectMap<UnmodifiableAspectList<Aspect>>> aspectMapOfSingleAspectMultiValue = new ConcurrentHashMap<>();
 
@@ -399,4 +420,11 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
                 return result;
             }
     );
+
+    @ApiStatus.Internal
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance){
+        Object2IntLinkedOpenHashMap<Asp> map = new Object2IntLinkedOpenHashMap<>();
+        map.put(instance,1);
+        return new UnmodifiableAspectList<>(map);
+    }
 }
