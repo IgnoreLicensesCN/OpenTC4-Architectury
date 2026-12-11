@@ -5,9 +5,8 @@
 
 -----------------------
 
-<p>since tc4 has many extensions and they made tc4 colorful.I have to "take care of" them --rewriting and extending API is needed.</p>
-<p>it's not a good idea to use LLM to fast impl this proj.They would make this messy:making duplicate utils and little abstracts would be less extensible.</p>
-<p>and it's so many years.many modders left and i think it's not needed to be hurried to make this project.maybe i have to rewrite some of those extension mods.</p>
-<p>slowly,slowly</p>
+<p>so as you can see...there's no renderer and no GUI and with lots of bugs.You may want to do something to this repo?idk but i wont stop.</p>
+<p>made with almost no ai...for a year without compile.Anyone try to got understood should be careful.</p>
+<p>Oh i may have to make json loads research rendering--i removed research category so that it becomes client rendering feature now.</p>
 
 
