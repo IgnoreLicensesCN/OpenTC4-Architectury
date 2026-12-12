@@ -1,21 +1,19 @@
 package thaumcraft.common.lib.network.toserveraction;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 import thaumcraft.common.lib.utils.HexCoord;
 import thaumcraft.common.tiles.abstracts.IResearchAspectPlaceableBlockEntity;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 //ResearchTableBlockEntity only packet

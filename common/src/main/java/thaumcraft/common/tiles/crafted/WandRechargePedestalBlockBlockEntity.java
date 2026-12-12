@@ -15,8 +15,8 @@ import thaumcraft.common.tiles.abstracts.AbstractPedestalBlockEntity;
 import thaumcraft.common.tiles.abstracts.IWandRechargePedestalAspectAdder;
 import thaumcraft.common.tiles.abstracts.IWandRechargePedestalUpgradeBlock;
 
-import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.RECHARGE_PEDESTAL_CANNOT_APPLY;
+import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
 import static thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity.COORD_LOOKUP_KEY_FOR_NODE;
 
 public class WandRechargePedestalBlockBlockEntity extends AbstractPedestalBlockEntity implements IWandRechargePedestalAspectAdder {

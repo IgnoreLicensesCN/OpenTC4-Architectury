@@ -1,16 +1,13 @@
 package thaumcraft.common.lib.network.misc;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import dev.architectury.networking.NetworkManager;
-import net.minecraft.core.BlockPos;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.tiles.crafted.ArcaneBoreBlockEntity;
-
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public class PacketBoreDigS2C extends ThaumcraftBaseS2CMessage {
    public static final String ID = "bore_dig";

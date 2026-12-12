@@ -1,6 +1,5 @@
 package thaumcraft.common.lib.network.misc;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
@@ -8,8 +7,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class PacketItemKeyC2S extends BaseC2SMessage {
     public static final String ID = "item_key";

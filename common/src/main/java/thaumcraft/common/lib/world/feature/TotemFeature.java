@@ -11,6 +11,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
+import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.utils.Utils;
 import thaumcraft.common.lib.world.feature.configuration.TotemConfiguration;
 
@@ -48,7 +49,7 @@ public class TotemFeature extends Feature<TotemConfiguration> {
                     randomSource.nextInt(k) - randomSource.nextInt(k),
                     randomSource.nextInt(j) - randomSource.nextInt(j)
             );
-            if (startPlace(featurePlaceContext)) {
+            if (randomSource.nextInt(10* Config.nodeRarity)==0 && startPlace(featurePlaceContext)) {
                 return true;
             }
         }

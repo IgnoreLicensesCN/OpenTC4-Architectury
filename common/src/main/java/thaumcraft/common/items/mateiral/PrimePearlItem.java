@@ -23,10 +23,9 @@ import thaumcraft.api.nodes.NodeModifier;
 
 import java.util.List;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
+import static thaumcraft.api.research.ThaumcraftResearches.PRIME_PEARL_NODE_CONTROL;
 import static thaumcraft.common.blocks.liquid.FluxGasBlock.fullOfGas;
 import static thaumcraft.common.blocks.liquid.FluxGooBlock.fullOfGoo;
-import static thaumcraft.api.research.ThaumcraftResearches.PRIME_PEARL_NODE_CONTROL;
 
 
 public class PrimePearlItem extends Item {

@@ -14,10 +14,12 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.common.items.abstracts.*;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.common.items.ThaumcraftToolAndArmorMaterial;
+import thaumcraft.common.items.abstracts.IDefaultEssentiaFueledItem;
+import thaumcraft.common.items.abstracts.IFlyingAbilityProviderWearing;
+import thaumcraft.common.items.abstracts.IVisDiscountGearItem;
 import thaumcraft.common.lib.enchantment.ThaumcraftEnchantments;
 import thaumcraft.common.runicshield.IAugmentationRunicShieldProviderItem;
 
@@ -26,7 +28,8 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.linearity.opentc4.utils.equip.ArmorSlotAccess.CHESTPLATE_ACCESS;
-import static thaumcraft.common.lib.utils.EntityUtils.ThaumcraftAttributeCategoryInstances.*;
+import static thaumcraft.common.lib.utils.EntityUtils.ThaumcraftAttributeCategoryInstances.FLYING_SPEED_CONTROL_OVERRIDE;
+import static thaumcraft.common.lib.utils.EntityUtils.ThaumcraftAttributeCategoryInstances.HARNESS_FUEL_DURATION_ADD_PERCENT;
 
 public class ThaumostaticHarnessItem extends ArmorItem implements
         IDefaultEssentiaFueledItem,

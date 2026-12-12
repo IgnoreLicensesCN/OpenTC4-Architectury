@@ -36,7 +36,7 @@ public class BlockCrystal /*extends BlockContainer implements IInfusionStabilise
 //      if (md <= 6 && random.nextInt(17) == 0) {
 //         FXSpark ef = new FXSpark(world, (double)i + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), (double)j + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), (double)k + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), 0.2F + random.nextFloat() * 0.1F);
 //         Color c = new Color(md == 6 ? BlockCustomOreItem.colors[random.nextInt(6) + 1] : BlockCustomOreItem.colors[md + 1]);
-//         ef.setRBGColorF((float)c.getRed() / 255.0F, (float)c.getGreen() / 255.0F, (float)c.getBlue() / 255.0F);
+//         ef.setRGBColorF((float)c.getRed() / 255.0F, (float)c.getGreen() / 255.0F, (float)c.getBlue() / 255.0F);
 //         ef.setAlphaF(0.8F);
 //         Minecraft.getInstance().particleEngine.add(ef);
 //

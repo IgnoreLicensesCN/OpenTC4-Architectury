@@ -1,6 +1,6 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
-import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import lombok.RequiredArgsConstructor;
@@ -9,12 +9,13 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import thaumcraft.api.aspects.Aspect;
-//import thaumcraft.client.lib.PlayerNotifications;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 import static thaumcraft.common.lib.network.ByteBufUtil.readAspect;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
+
+//import thaumcraft.client.lib.PlayerNotifications;
 
 @RequiredArgsConstructor
 public class PacketUpdateAspectS2C extends ThaumcraftBaseS2CMessage {
@@ -53,7 +54,7 @@ public class PacketUpdateAspectS2C extends ThaumcraftBaseS2CMessage {
     @Override
     public void handle(NetworkManager.PacketContext context) {
         Aspect aspect = this.key;
-        var player = Minecraft.getInstance().player;
+        var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         if (aspect != null && player != null) {
             var info = ResearchAndScannedInfo.getFromLiving(player);
             info.setResearchAspect(

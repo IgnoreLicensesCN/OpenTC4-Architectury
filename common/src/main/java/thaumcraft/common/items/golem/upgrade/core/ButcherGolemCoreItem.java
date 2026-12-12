@@ -5,7 +5,6 @@ import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.entities.golems.GolemGoalSelector;
 
 import static thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemAIProviderItem.DefaultGoalsAndIDs.*;
-import static thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemAIProviderItem.DefaultGoalsAndIDs.GOLEM_MELEE_ATTACK_GOAL_PROVIDER;
 
 public class ButcherGolemCoreItem extends AbstractGolemCoreItemWithGui{
     public ButcherGolemCoreItem() {

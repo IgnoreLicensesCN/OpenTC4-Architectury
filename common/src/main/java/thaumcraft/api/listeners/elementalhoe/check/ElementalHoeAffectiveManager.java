@@ -4,7 +4,6 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import thaumcraft.api.listeners.elementalhoe.IElementalHoeAffectiveBlock;
 
 public class ElementalHoeAffectiveManager {
     public static final ListenerManager<ElementalHoeAffectiveChecker> AFFECTIVE_CONDITIONS = new ListenerManager<>();

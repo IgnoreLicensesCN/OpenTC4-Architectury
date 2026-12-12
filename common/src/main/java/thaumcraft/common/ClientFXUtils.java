@@ -23,10 +23,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.client.fx.migrated.particles.*;
 import thaumcraft.client.fx.migrated.beams.*;
-import thaumcraft.client.fx.migrated.bolt.*;
-import thaumcraft.client.fx.migrated.other.*;
+import thaumcraft.client.fx.migrated.bolt.FXLightningBolt;
+import thaumcraft.client.fx.migrated.other.FXBlockWard;
+import thaumcraft.client.fx.migrated.particles.*;
 import thaumcraft.common.tiles.crafted.CrucibleBlockEntity;
 import thaumcraft.common.tiles.crafted.vis.visnet.VisNetRelayBlockEntity;
 
@@ -53,7 +53,7 @@ public class ClientFXUtils {
         FXSparkle ef2 = new FXSparkle(world, tx, ty, tz, tx, ty, tz, 3.0F, 6, 2);
         ef2.setGravity(0.0F);
         ef2.setNoClip(true);
-        ef2.setRBGColorF(r, g, b);
+        ef2.setRGBColorF(r, g, b);
         Minecraft.getInstance().particleEngine.add(ef2);
 
         FXArc efa = new FXArc(world, x, y, z, tx, ty, tz, r, g, b, h);
@@ -157,7 +157,7 @@ public class ClientFXUtils {
                     z,
                     size
             );
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     r,
                     g,
                     b
@@ -184,7 +184,7 @@ public class ClientFXUtils {
                 miny
         );
         Color c = new Color(color);
-        fx.setRBGColorF(
+        fx.setRGBColorF(
                 (float) c.getRed() / 255.0F,
                 (float) c.getGreen() / 255.0F,
                 (float) c.getBlue() / 255.0F
@@ -223,7 +223,7 @@ public class ClientFXUtils {
                     3
             );
             if (tile.owningAspects.isEmpty()) {
-                fb.setRBGColorF(
+                fb.setRGBColorF(
                         1.0F,
                         1.0F,
                         1.0F
@@ -234,7 +234,7 @@ public class ClientFXUtils {
                     randomAspect = Aspects.EMPTY;
                 }
                 Color color = new Color(randomAspect.getColor());
-                fb.setRBGColorF(
+                fb.setRGBColorF(
                         (float) color.getRed() / 255.0F,
                         (float) color.getGreen() / 255.0F,
                         (float) color.getBlue() / 255.0F
@@ -261,7 +261,7 @@ public class ClientFXUtils {
                 0.0F,
                 1
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 cr,
                 cg,
                 cb
@@ -285,7 +285,7 @@ public class ClientFXUtils {
                 0.0F,
                 -4
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 0.5F,
                 0.5F,
                 0.7F
@@ -310,7 +310,7 @@ public class ClientFXUtils {
                 0.0F,
                 -4
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 0.5F,
                 0.5F,
                 0.7F
@@ -884,14 +884,14 @@ public class ClientFXUtils {
                 Items.SLIME_BALL
         );
         if (e.level().getRandom().nextBoolean()) {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.6F,
                     0.0F,
                     0.3F
             );
             fx.setAlphaF(0.4F);
         } else {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.3F,
                     0.0F,
                     0.3F
@@ -919,14 +919,14 @@ public class ClientFXUtils {
                 Items.SLIME_BALL
         );
         if (worldObj.getRandom().nextBoolean()) {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.6F,
                     0.0F,
                     0.3F
             );
             fx.setAlphaF(0.4F);
         } else {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.3F,
                     0.0F,
                     0.3F
@@ -952,14 +952,14 @@ public class ClientFXUtils {
                 Items.SLIME_BALL
         );
         if (e.level().getRandom().nextBoolean()) {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.6F,
                     0.0F,
                     0.3F
             );
             fx.setAlphaF(0.4F);
         } else {
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.3F,
                     0.0F,
                     0.3F
@@ -1001,7 +1001,7 @@ public class ClientFXUtils {
                     e.getZ() + (double) f3,
                     Items.SLIME_BALL
             );
-            fx.setRBGColorF(
+            fx.setRGBColorF(
                     0.4F,
                     0.0F,
                     0.4F
@@ -1069,7 +1069,7 @@ public class ClientFXUtils {
                 e.getZ() + (double) f3,
                 Items.SLIME_BALL
         );
-        fx.setRBGColorF(
+        fx.setRGBColorF(
                 0.7F,
                 0.0F,
                 1.0F
@@ -1109,7 +1109,7 @@ public class ClientFXUtils {
                         e.getZ() + (double) f3,
                         Items.SLIME_BALL
                 );
-                fx.setRBGColorF(
+                fx.setRGBColorF(
                         0.1F,
                         0.0F,
                         0.1F
@@ -1209,7 +1209,7 @@ public class ClientFXUtils {
                 (double) y2 - (double) 0.5F,
                 (double) z2 + (double) 0.5F
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 0.4F + worldObj.getRandom().nextFloat() * 0.2F,
                 0.2F,
                 0.6F + worldObj.getRandom().nextFloat() * 0.3F
@@ -1231,7 +1231,7 @@ public class ClientFXUtils {
                 (double) y2 - (double) 0.5F,
                 (double) z2 + (double) 0.5F
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 0.2F,
                 0.6F + worldObj.getRandom().nextFloat() * 0.3F,
                 0.3F
@@ -1276,7 +1276,7 @@ public class ClientFXUtils {
                 age,
                 delay
         );
-        fb.setRBGColorF(
+        fb.setRGBColorF(
                 r,
                 g,
                 b

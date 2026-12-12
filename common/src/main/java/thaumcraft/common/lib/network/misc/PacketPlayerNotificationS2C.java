@@ -1,12 +1,12 @@
 package thaumcraft.common.lib.network.misc;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-//import thaumcraft.client.lib.PlayerNotifications;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
+
+//import thaumcraft.client.lib.PlayerNotifications;
 
 public class PacketPlayerNotificationS2C extends ThaumcraftBaseS2CMessage {
     public static final String ID = "player_notification";

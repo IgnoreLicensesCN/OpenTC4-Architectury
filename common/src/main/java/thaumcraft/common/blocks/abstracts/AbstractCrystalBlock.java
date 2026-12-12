@@ -1,12 +1,8 @@
 package thaumcraft.common.blocks.abstracts;
 
 import com.linearity.colorannotation.annotation.RGBColor;
-import com.linearity.opentc4.Color;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import thaumcraft.client.fx.migrated.particles.FXSpark;
 import thaumcraft.common.ThaumcraftSounds;
 
 public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implements IInfusionStabilizerBlock  {
@@ -69,22 +64,6 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
         builder.add(FACING);
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (level instanceof ClientLevel world) {
-            var random = world.random;
-            var i = blockPos.getX();
-            var j = blockPos.getY();
-            var k = blockPos.getZ();
-            if (random.nextInt(17) == 0) {
-                FXSpark ef = new FXSpark(world, (double)i + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), (double)j + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), (double)k + 0.3 + (double)(world.getRandom().nextFloat() * 0.4F), 0.2F + random.nextFloat() * 0.1F);
-                Color c = new Color(particleColors[random.nextInt(particleColors.length)]);
-                ef.setRBGColorF((float)c.getRed() / 255.0F, (float)c.getGreen() / 255.0F, (float)c.getBlue() / 255.0F);
-                ef.setAlphaF(0.8F);
-                Minecraft.getInstance().particleEngine.add(ef);
-            }
-        }
-    }
 
     @Override
     public boolean isCollisionShapeFullBlock(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {

@@ -8,6 +8,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.lib.UtilsFXMigrated.vertexConsumerDrawSimple;
+
 
 public class FXBlockRunes extends ThaumcraftParticle {
 
@@ -145,22 +147,7 @@ public class FXBlockRunes extends ThaumcraftParticle {
             quad[i] = v.add(cx, cy, cz);
         }
 
-        buffer.vertex(quad[0].x, quad[0].y, quad[0].z)
-                .uv(u2, v2)
-                .color(rCol, gCol, bCol, a)
-                .endVertex();
-        buffer.vertex(quad[1].x, quad[1].y, quad[1].z)
-                .uv(u2, v1)
-                .color(rCol, gCol, bCol, a)
-                .endVertex();
-        buffer.vertex(quad[2].x, quad[2].y, quad[2].z)
-                .uv(u1, v1)
-                .color(rCol, gCol, bCol, a)
-                .endVertex();
-        buffer.vertex(quad[3].x, quad[3].y, quad[3].z)
-                .uv(u1, v2)
-                .color(rCol, gCol, bCol, a)
-                .endVertex();
+        vertexConsumerDrawSimple(buffer,quad,u1,u2,v1,v2,rCol,gCol, bCol, alpha);
     }
 
 }

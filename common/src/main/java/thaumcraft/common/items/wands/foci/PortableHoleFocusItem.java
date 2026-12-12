@@ -24,10 +24,10 @@ import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.tiles.technique.HoleBlockEntity;
 
+import java.util.List;
+
 import static thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes.CONSUMPTION_FOCUS;
 import static thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes.*;
-
-import java.util.List;
 
 public class PortableHoleFocusItem extends BasicFocusItem{
 

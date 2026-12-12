@@ -9,8 +9,6 @@ import thaumcraft.api.visnet.IVisNetChargeRelayChargeableContainer;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-
 public class VisNetChargeRelayBlockEntity extends VisNetRelayBlockEntity {
     public VisNetChargeRelayBlockEntity(BlockEntityType<? extends VisNetChargeRelayBlockEntity> blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);

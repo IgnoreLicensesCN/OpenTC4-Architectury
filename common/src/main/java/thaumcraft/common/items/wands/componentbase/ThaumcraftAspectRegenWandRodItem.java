@@ -1,6 +1,5 @@
 package thaumcraft.common.items.wands.componentbase;
 
-import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -10,9 +9,6 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.component.IInventoryTickableComponentItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
 

@@ -10,7 +10,6 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,11 +38,13 @@ import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModified
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifierAttachRuleOwner;
 import thaumcraft.common.entities.championmod.abstracts.entity.IRandomChampionModifierPickRuleOwner;
 
-import java.util.*;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
 import java.util.function.Predicate;
 
-import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
+import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION;
+import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL;
 import static thaumcraft.common.entities.championmod.ChampionModifierManager.CHAMPION_MODIFIERS_FOR_RANDOM;
 import static thaumcraft.common.lib.world.ThaumcraftWorlds.OUTER;
 

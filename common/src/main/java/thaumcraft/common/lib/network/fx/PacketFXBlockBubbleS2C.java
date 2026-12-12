@@ -1,14 +1,12 @@
 package thaumcraft.common.lib.network.fx;
 
-import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.Color;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.common.ClientFXUtils;
-
-import com.linearity.opentc4.Color;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 
 public class PacketFXBlockBubbleS2C extends ThaumcraftBaseS2CMessage {

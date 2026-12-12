@@ -34,18 +34,6 @@ public class CrustedTaintBlock extends AbstractTaintBlock {
     }
 
     @Override
-    public void animateTick(BlockState blockState, Level world, BlockPos blockPos, RandomSource random) {
-        if (world instanceof ClientLevel clientLevel && world.getBlockState(blockPos.below()).isAir()) {
-            if (random.nextInt(10) == 0) {
-                int i = blockPos.getX();
-                int j = blockPos.getY();
-                int k = blockPos.getZ();
-                ClientFXUtils.dropletFX(clientLevel, (float)i + 0.1F + world.getRandom().nextFloat() * 0.8F, (float)j, (float)k + 0.1F + world.getRandom().nextFloat() * 0.8F, 0.3F, 0.1F, 0.8F);
-            }
-        }
-    }
-
-    @Override
     public void onBlockOutOfTaintBiome(BlockState blockState, ServerLevel world, BlockPos blockPos, RandomSource random) {
         if (random.nextInt(20) == 0) {
             world.setBlock(blockPos, ThaumcraftBlocks.ThaumcraftBlockInstances.FLUX_GOO().defaultBlockState(), 3);

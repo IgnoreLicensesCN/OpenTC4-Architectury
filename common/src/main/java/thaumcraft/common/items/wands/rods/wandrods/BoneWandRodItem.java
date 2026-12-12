@@ -10,8 +10,8 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.common.items.abstracts.wandabstraction.component.ICraftingCostAspectOwnerComponentItem;
 import thaumcraft.common.items.wands.componentbase.ThaumcraftAspectRegenWandRodItem;
 
+import static thaumcraft.api.wands.WandUtils.getPrimalAspectCentiVisListWithValueCastedUnmodifiable;
 import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
-import static thaumcraft.api.wands.WandUtils.*;
 
 public class BoneWandRodItem extends ThaumcraftAspectRegenWandRodItem implements ICraftingCostAspectOwnerComponentItem<Aspect> {
     public BoneWandRodItem() {

@@ -16,12 +16,15 @@ import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import thaumcraft.api.internal.WeightedRandomCollection;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
-import thaumcraft.common.entities.monster.boss.*;
+import thaumcraft.common.entities.monster.boss.CultistPortalEntity;
+import thaumcraft.common.entities.monster.boss.EldritchGolemEntity;
+import thaumcraft.common.entities.monster.boss.EldritchWardenEntity;
+import thaumcraft.common.entities.monster.boss.GiantTaintacleEntity;
 import thaumcraft.common.entities.monster.tainted.TaintacleEntity;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.EntityUtils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.dim.cell.features.CellFeature;
 
 import static net.minecraft.world.level.block.SlabBlock.TYPE;

@@ -1,7 +1,7 @@
 {
   "variants": {
-    "axis=y": { "model": "thaumcraft:block/greatwood" },
-    "axis=x": { "model": "thaumcraft:block/greatwood", "x": 90, "y": 90 },
-    "axis=z": { "model": "thaumcraft:block/greatwood", "x": 90 }
+    "axis=y": { "model": "thaumcraft:block/greatwood_log" },
+    "axis=x": { "model": "thaumcraft:block/greatwood_log", "x": 90, "y": 90 },
+    "axis=z": { "model": "thaumcraft:block/greatwood_log", "x": 90 }
   }
 }

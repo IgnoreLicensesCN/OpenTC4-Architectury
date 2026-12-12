@@ -1,6 +1,7 @@
 package com.linearity.opentc4.chatcomponent;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -86,7 +87,7 @@ public class ComponentRendering {
             );
             var aspect = ALL_ASPECTS.get(aspectResourceLocation);
             assert aspect != null;
-            var player = Minecraft.getInstance().player;
+            var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
             if (player != null){
                 if (!aspect.hasDiscoveredBy(player)){
                     myTexture = UNDISCOVERED_TEXTURE;

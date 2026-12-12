@@ -1,8 +1,6 @@
 package thaumcraft.common.lib.network.gamedata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import dev.architectury.networking.simple.BaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -12,7 +10,10 @@ import lombok.RequiredArgsConstructor;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
-import thaumcraft.common.lib.resourcelocations.*;
+import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
+import thaumcraft.common.lib.resourcelocations.RunicShieldTypeResourceLocation;
+import thaumcraft.common.lib.resourcelocations.VariedResourceLocation;
+import thaumcraft.common.lib.resourcelocations.VariedResourceLocationBuilder;
 
 import static thaumcraft.api.aspects.Aspects.ASPECT_READ_PALETTE_VIEW;
 import static thaumcraft.api.aspects.Aspects.ASPECT_WRITE_PALETTE_VIEW;

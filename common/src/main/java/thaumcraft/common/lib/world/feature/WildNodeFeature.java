@@ -11,8 +11,6 @@ import thaumcraft.common.lib.world.feature.configuration.WildNodeConfiguration;
 
 import java.util.IdentityHashMap;
 
-import static thaumcraft.api.listeners.worldgen.node.NodeGenerationManager.createRandomNodeAt;
-
 //im lazy for this part so if you want to make it structure you may have to make pr yourselves.
 public class WildNodeFeature extends Feature<WildNodeConfiguration> {
     public WildNodeFeature(){

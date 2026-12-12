@@ -41,21 +41,4 @@ public class AncientLockInsertedBlock extends AncientLockEmptyBlock implements E
             }
         };
     }
-
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            return;
-        }
-        if (!(level instanceof ClientLevel clientLevel)){
-            return;
-        }
-        final int i = blockPos.getX();
-        final int j = blockPos.getY();
-        final int k = blockPos.getZ();
-        FXSpark ef = new FXSpark(clientLevel, (float)i + level.random.nextFloat(), (float)j + level.random.nextFloat(), (float)k + level.random.nextFloat(), 0.5F);
-        ef.setRBGColorF(0.65F + level.random.nextFloat() * 0.1F, 1.0F, 1.0F);
-        ef.setAlphaF(0.8F);
-        Minecraft.getInstance().particleEngine.add(ef);
-    }
 }

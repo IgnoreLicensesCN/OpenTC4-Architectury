@@ -12,7 +12,7 @@ import thaumcraft.common.tiles.junkbox.TileNodeEnergized;
 
 @SideOnly(Side.CLIENT)
 public class TileNodeEnergizedRenderer extends TileEntitySpecialRenderer {
-   static String tx1 = "textures/items/lightningringv.png";
+   static String tx1 = "textures/item/lightningringv.png";
 
    public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
       EntityLivingBase viewer = Minecraft.getMinecraft().renderViewEntity;

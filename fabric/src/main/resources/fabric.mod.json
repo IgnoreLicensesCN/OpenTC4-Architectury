@@ -15,7 +15,7 @@
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [
-      "com.linearity.opentc4.client.OpenTC4DataGenerator"
+      "com.linearity.opentc4.fabric.client.OpenTC4DataGenerator"
     ],
     "main": [
       "com.linearity.opentc4.fabric.OpenTC4Fabric"

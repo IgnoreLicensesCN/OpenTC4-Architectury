@@ -8,12 +8,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.IAspectDisplayBlockEntity;
+import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.aspects.item.bonus.IBonusAspectOwnerItem;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraft;
 
 import static com.linearity.opentc4.Consts.NodeJarTagAccessors.NODE_INFO;
 

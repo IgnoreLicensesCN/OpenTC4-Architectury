@@ -4,8 +4,8 @@ import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.MapMaker;
 import com.linearity.colorannotation.annotation.RGBColor;
-import com.linearity.opentc4.mixin.client.accessors.ClientPacketListenerAccessor;
 import com.linearity.opentc4.mixin.accessors.ServerGamePacketListenerImplAccessor;
+import com.linearity.opentc4.mixin.client.accessors.ClientPacketListenerAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,9 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.lib.network.fx.PacketFXVisDrainS2C;
 
 import java.lang.reflect.Method;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 

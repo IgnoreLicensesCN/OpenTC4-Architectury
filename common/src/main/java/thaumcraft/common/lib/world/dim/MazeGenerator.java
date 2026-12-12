@@ -8,11 +8,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.lib.world.dim.cell.CellState;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 
-import static thaumcraft.common.lib.world.dim.cell.features.CellFeature.*;
 import static thaumcraft.common.lib.world.dim.cell.CellState.*;
+import static thaumcraft.common.lib.world.dim.cell.features.CellFeature.*;
 
 //TODO:[maybe wont finished]Language candy(from kt?) for better performance...but readable first
 //TODO:[maybe wont finished]api to extend generations

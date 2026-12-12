@@ -1,21 +1,9 @@
 package thaumcraft.common.lib.events;
 
 
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import thaumcraft.api.Keys;
 //import thaumcraft.common.entities.golems.ItemGolemBell;
-import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
-import thaumcraft.common.lib.network.PacketHandler;
 //import thaumcraft.common.lib.network.misc.PacketFocusChangeToServer;
-import thaumcraft.common.lib.network.misc.PacketItemKeyC2S;
 //import thaumcraft.common.lib.network.misc.PacketItemKeyToServer;
-
-import static com.linearity.opentc4.OpenTC4.platformUtils;
 
 //TODO:Impl
 public class KeyHandler {

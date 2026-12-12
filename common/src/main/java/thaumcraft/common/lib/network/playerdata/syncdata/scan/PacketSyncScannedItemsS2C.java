@@ -1,9 +1,8 @@
 package thaumcraft.common.lib.network.playerdata.syncdata.scan;
 
-import com.linearity.opentc4.OpenTC4;
-import net.minecraft.resources.ResourceLocation;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.scan.ThaumcraftScannedTypes;
 import thaumcraft.common.lib.resourcelocations.ScannedTypeResourceLocation;
 

@@ -15,9 +15,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.tiles.TileThaumcraft;
 
-import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.*;
+import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.LINKED_DIM;
+import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.LINKED_POS;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static com.linearity.opentc4.utils.compoundtag.accessors.mc.BlockPosAccessor.NULL_POS_TO_WRITE;
 
 public class AbstractMirrorBlockEntity extends TileThaumcraft {

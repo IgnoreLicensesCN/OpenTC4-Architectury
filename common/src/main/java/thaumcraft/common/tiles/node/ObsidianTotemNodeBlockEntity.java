@@ -5,8 +5,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
-import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
 public class ObsidianTotemNodeBlockEntity extends AbstractNodeBlockEntity {
     public ObsidianTotemNodeBlockEntity(BlockPos blockPos, BlockState blockState) {

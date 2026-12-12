@@ -2,11 +2,12 @@ package thaumcraft.common.lib.network.misc;
 
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-//import tc4tweak.ConfigurationHandler;
 import thaumcraft.common.config.Config;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
+
+//import tc4tweak.ConfigurationHandler;
 
 public class PacketConfigS2C extends ThaumcraftBaseS2CMessage {
     public static final String ID = "config";

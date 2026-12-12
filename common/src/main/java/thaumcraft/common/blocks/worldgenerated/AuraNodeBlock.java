@@ -97,7 +97,7 @@ public class AuraNodeBlock extends AbstractNodeBlock {
             BlockPos pos,
             CollisionContext ctx
     ) {
-        return COLLISION_SHAPE;
+        return SELECT_SHAPE;
     }
 
     @Override
@@ -146,14 +146,6 @@ public class AuraNodeBlock extends AbstractNodeBlock {
 //            node.serverRandomTickByBlockHandle();
 //        }
 //    }
-
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        var bEntity = LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos);
-        if (bEntity instanceof NodeBlockEntity node){
-            node.clientAnimateTickByBlockHandle();
-        }
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {

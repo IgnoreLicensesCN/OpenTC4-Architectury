@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.ILevitatorBlock;
 import thaumcraft.common.blocks.abstracts.ILevitatorRangeAmplifierBlock;
@@ -86,21 +85,4 @@ public class ArcaneLevitatorBlock extends SuppressedWarningBlock
         return getLevitatorUpliftRangeAddition(atLevel,levitatorPos,levitatorState,levitatorPos,levitatorState);
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource r) {
-        super.animateTick(blockState, level, blockPos, r);
-        if (this.getLevitatorUpliftRange(level,blockPos,blockState) > 0){
-            int i = blockPos.getX();
-            int j = blockPos.getY();
-            int k = blockPos.getZ();
-            ClientFXUtils.sparkle(
-                    (float)i + 0.2F + r.nextFloat() * 0.6F,
-                    (float)(j + 1),
-                    (float)k + 0.2F + r.nextFloat() * 0.6F,
-                    1.0F,
-                    3,
-                    -0.3F
-            );
-        }
-    }
 }

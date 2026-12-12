@@ -14,6 +14,7 @@ import net.minecraft.world.level.GrassColor;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.blocks.abstracts.AbstractCrystalBlock;
+import thaumcraft.common.blocks.worldgenerated.ores.AbstractInfusedStoneBlock;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.items.abstracts.IGoggles;
 import thaumcraft.common.lib.utils.EntityUtils;
@@ -213,119 +214,33 @@ public class ThaumcraftBlockAndItemColors {
                 (blockState, blockAndTintGetter, blockPos, i)
                         -> ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS()
         );
-
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_INFUSED_STONE()
-        );
-
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_INFUSED_STONE()
-        );
+        AbstractInfusedStoneBlock[] INFUSED_STONES = new AbstractInfusedStoneBlock[]{
+                ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_AIR_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_FIRE_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_WATER_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_EARTH_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ORDER_INFUSED_STONE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ENTROPY_INFUSED_STONE()
+        };
+        for (var infStone : INFUSED_STONES) {
+            blockColors.register(
+                    (blockState, blockAndTintGetter, blockPos, i)
+                            -> {
+                        if (i == 0) {
+                            return infStone.rgbColor;
+                        }
+                        return 0xFFFFFF;
+                    }, infStone
+            );
+        }
 
 
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_AIR_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_AIR_INFUSED_STONE()
-        );
-
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_FIRE_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_FIRE_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_WATER_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_WATER_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_EARTH_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_EARTH_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ORDER_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ORDER_INFUSED_STONE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> {
-                    if (i == 0) {
-                        return ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ENTROPY_INFUSED_STONE().rgbColor;
-                    }
-                    return 0xFFFFFF;
-                }, ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ENTROPY_INFUSED_STONE()
-        );
         blockColors.register(
                 (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.WHITE_TALLOW_CANDLE().color,
                 ThaumcraftBlocks.ThaumcraftBlockInstances.WHITE_TALLOW_CANDLE()

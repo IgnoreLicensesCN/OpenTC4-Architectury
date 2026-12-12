@@ -4,7 +4,6 @@ import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import thaumcraft.common.lib.world.feature.configuration.BigMagicTreeConfiguration;
 
-import static net.minecraft.core.Direction.*;
+import static net.minecraft.core.Direction.DOWN;
 import static net.minecraft.tags.BlockTags.LEAVES;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.MANA_BEAN;
 

@@ -10,7 +10,8 @@ import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLoc
 
 import java.util.Set;
 
-import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.*;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.EYE_LEFT;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.EYE_RIGHT;
 
 //ItemGolemDecoration:1
 public class GolemGlassesItem extends Item implements IGolemDecorationItem, IGolemHomeRangeModifierItem {

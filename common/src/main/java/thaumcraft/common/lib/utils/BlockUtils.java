@@ -1,11 +1,11 @@
 package thaumcraft.common.lib.utils;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
-import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
 
 public class BlockUtils {
    public static boolean isBlockAdjacentToAtleast(BlockGetter world, BlockPos pos, TagKey<Block> tag, int amount) {

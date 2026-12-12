@@ -8,8 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.listeners.IGolemPlayerInteractionListenerItem;
 
-import static dev.architectury.registry.menu.MenuRegistry.openExtendedMenu;
-
 @UtilityLikeAbstraction
 public abstract class AbstractGolemCoreItemWithGui extends AbstractGolemCoreItem implements IGolemPlayerInteractionListenerItem {
     public AbstractGolemCoreItemWithGui() {

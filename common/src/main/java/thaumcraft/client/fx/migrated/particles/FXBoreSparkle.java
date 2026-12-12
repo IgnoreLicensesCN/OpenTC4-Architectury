@@ -3,7 +3,7 @@ package thaumcraft.client.fx.migrated.particles;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.*;
+import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;

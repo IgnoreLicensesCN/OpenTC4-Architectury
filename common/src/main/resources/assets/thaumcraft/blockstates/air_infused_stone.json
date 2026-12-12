@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "thaumcraft:block/infused_stone" }
+    "": {
+      "model": "thaumcraft:block/infused_stones/air_infused_stone"
+    }
   }
 }

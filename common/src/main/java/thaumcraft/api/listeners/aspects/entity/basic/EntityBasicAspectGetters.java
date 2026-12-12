@@ -12,9 +12,9 @@ import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectView;
-import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 
 import java.util.Locale;
 import java.util.Map;
@@ -22,7 +22,6 @@ import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.*;
-import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.CULTIST_CLERIC;
 
 public enum EntityBasicAspectGetters {
     ENTITY_BASIC(

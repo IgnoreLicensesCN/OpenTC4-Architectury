@@ -44,7 +44,7 @@ public class FXBeamWand extends ThaumcraftParticle {
 
    public FXBeamWand(ClientLevel par1World, LivingEntity living, double tx, double ty, double tz, float red, float green, float blue, int age) {
       super(par1World, living.getX(), living.getY(), living.getZ(), 0.0F, 0.0F, 0.0F);
-      if (Minecraft.getInstance().player != Minecraft.getInstance().cameraEntity) {
+      if (OpenTC4CommonProxy.INSTANCE.getLocalPlayer() != Minecraft.getInstance().cameraEntity) {
          this.offset = (entityHeight(living) / 2.0F) + (double) 0.25F;
       }
 

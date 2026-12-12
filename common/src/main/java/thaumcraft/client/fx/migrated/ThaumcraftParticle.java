@@ -4,11 +4,12 @@ import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -27,6 +28,7 @@ import java.util.function.Predicate;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
 
+@Environment(EnvType.CLIENT)
 public abstract class ThaumcraftParticle extends TextureSheetParticle {
 
     public double getXD(){
@@ -102,7 +104,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         this.zd = par5;
     }
     public boolean removeIfTooFar(){
-        LocalPlayer player = Minecraft.getInstance().player;
+        var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         if (player != null) {
             // 可见距离，根据 fancyGraphics 调整
             int chunkDistance = Minecraft.getInstance().options.getEffectiveRenderDistance(); // 区块数
@@ -260,7 +262,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         this.gCol = g;
         this.bCol = b;
     }
-    public void setRBGColorF(float r, float g, float b) {
+    public void setRGBColorF(float r, float g, float b) {
         setRGB(r, g, b);
     }
     public void setAlphaF(float a) {

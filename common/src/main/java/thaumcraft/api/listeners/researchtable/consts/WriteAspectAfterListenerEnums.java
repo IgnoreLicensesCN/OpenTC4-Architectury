@@ -6,12 +6,10 @@ import net.minecraft.sounds.SoundSource;
 import thaumcraft.api.listeners.researchtable.WriteAspectContext;
 import thaumcraft.api.listeners.researchtable.listeners.WriteAspectAfterListener;
 import thaumcraft.api.research.ResearchAndScannedInfo;
-import thaumcraft.common.tiles.TileThaumcraft;
-import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.api.research.ThaumcraftResearches;
+import thaumcraft.common.ThaumcraftSounds;
+import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.tiles.crafted.ResearchTableBlockEntity;
-
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public enum WriteAspectAfterListenerEnums {
     RESEARCH_MASTERY(new WriteAspectAfterListener(10) {

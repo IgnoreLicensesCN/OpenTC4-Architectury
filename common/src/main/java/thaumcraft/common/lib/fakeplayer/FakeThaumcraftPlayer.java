@@ -14,7 +14,8 @@ import net.minecraft.world.level.ChunkPos;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.Map;
+import java.util.UUID;
 
 @Deprecated(forRemoval = true,since = "until it's really needed and i have better way to impl this(completely fake(including packet) server player?)")
 public class FakeThaumcraftPlayer extends ServerPlayer {

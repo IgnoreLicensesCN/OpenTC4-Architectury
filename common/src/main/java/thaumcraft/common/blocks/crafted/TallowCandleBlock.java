@@ -67,15 +67,6 @@ public class TallowCandleBlock extends SuppressedWarningBlock implements IInfusi
     }//torch
 
     @Override
-    public void animateTick(BlockState arg, Level arg2, BlockPos arg3, RandomSource arg4) {
-        double d = arg3.getX() + 0.5;
-        double e = arg3.getY() + 0.7;
-        double f = arg3.getZ() + 0.5;
-        arg2.addParticle(ParticleTypes.SMOKE, d, e, f, 0.0, 0.0, 0.0);
-        arg2.addParticle(ParticleTypes.FLAME, d, e, f, 0.0, 0.0, 0.0);
-    }//torch
-
-    @Override
     protected void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
     ) {

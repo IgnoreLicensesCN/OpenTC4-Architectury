@@ -1,20 +1,17 @@
 package thaumcraft.common.lib.network.fx;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.client.clientbe.InfusionMatrixBlockEntityClientAccessor;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.tiles.abstracts.IInfusionComponentStackProvider;
 import thaumcraft.common.tiles.crafted.infusion.InfusionMatrixBlockEntity;
-
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public class PacketFXInfusionSourceS2C extends ThaumcraftBaseS2CMessage {
 

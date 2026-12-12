@@ -1,13 +1,12 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.ClueResourceLocation;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.Collection;
 

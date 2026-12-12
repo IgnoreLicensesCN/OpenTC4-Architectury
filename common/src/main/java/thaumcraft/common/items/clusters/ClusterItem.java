@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
-import static thaumcraft.common.items.ThaumcraftItems.ItemTags.getNuggetTags;
 import static thaumcraft.common.items.abstracts.IDowsingTool.addDowsingResultForTag;
 
 public class ClusterItem extends Item implements InfernalFurnaceLavaBlock.IInfernalFurnaceBonusOwnerItem {

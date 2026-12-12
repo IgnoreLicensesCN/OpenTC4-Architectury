@@ -18,10 +18,8 @@ import thaumcraft.api.aspects.essentiabe.IEssentiaTransportInBlockEntity;
 import thaumcraft.api.aspects.essentiabe.IEssentiaTransportOutBlockEntity;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.calculateutils.DoNotReallyPutInList;
 import thaumcraft.api.listeners.lamp.fertility.check.FertilityLampAffectiveManager;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
-
-import java.util.*;
+import thaumcraft.common.tiles.TileThaumcraft;
 
 import static com.linearity.opentc4.Consts.FertilityArcaneLampTagAccessors.CHARGE;
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.ENTITY_TEST;

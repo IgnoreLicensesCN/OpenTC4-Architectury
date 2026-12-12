@@ -9,16 +9,15 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.IValueContainerBasedComparatorSignalProviderBlockEntity;
-import thaumcraft.api.aspects.*;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.essentiabe.IEssentiaForceOutBlockEntity;
 import thaumcraft.api.aspects.essentiabe.IEssentiaTransportOutBlockEntity;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceNozzleBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
-
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
+import thaumcraft.common.tiles.TileThaumcraft;
 
 public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends TileThaumcraft
     implements

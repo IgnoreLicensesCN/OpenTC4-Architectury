@@ -283,7 +283,7 @@ public class BlockEldritch /*extends BlockContainer*/ {
 //         }
 //
 //         FXSpark ef = new FXSpark(w, (float)i + w.rand.nextFloat(), (float)j + w.rand.nextFloat(), (float)k + w.rand.nextFloat(), 0.5F);
-//         ef.setRBGColorF(0.65F + w.rand.nextFloat() * 0.1F, 1.0F, 1.0F);
+//         ef.setRGBColorF(0.65F + w.rand.nextFloat() * 0.1F, 1.0F, 1.0F);
 //         ef.setAlphaF(0.8F);
 //         Minecraft.getInstance().particleEngine.add(ef);
 //

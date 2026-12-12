@@ -2,16 +2,19 @@ package thaumcraft.client.lib;
 
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import thaumcraft.client.fx.migrated.particles.FXSparkle;
 import thaumcraft.common.ClientFXUtils;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -63,5 +66,25 @@ public class UtilsFXMigrated {
                 Minecraft.getInstance().particleEngine.add(fx);
             }
         }
+    }
+
+    public static void vertexConsumerDrawSimple(VertexConsumer buffer, Vec3[] quadCoords,float u1,float u2,float v1,float v2,float rCol,float gCol,float bCol,float alpha) {
+        vertexSubmitPart(buffer, quadCoords[0], u2, v2, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[1], u2, v1, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[2], u1, v1, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[3], u1, v2, rCol, gCol, bCol, alpha);
+    }
+
+    public static void vertexSubmitPart(VertexConsumer buffer, Vec3 coords, float u, float v, float rCol, float gCol, float bCol, float alpha) {
+        vertexSubmitPart(buffer,coords.x,coords.y,coords.z,u,v,rCol,gCol,bCol,alpha);
+    }
+    public static void vertexSubmitPart(VertexConsumer buffer, double x,double y,double z, float u, float v, float rCol, float gCol, float bCol, float alpha) {
+        buffer.vertex(x,y,z)
+                .uv(u, v)
+                .color(rCol, gCol, bCol, alpha)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT)
+//                .normal(0,0,0)
+                .endVertex();
     }
 }

@@ -1,21 +1,20 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
+import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
+
+import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
+
 //import thaumcraft.client.lib.PlayerNotifications;
 //import thaumcraft.client.gui.GuiResearchBrowser;
-import thaumcraft.api.aspects.Aspect;
-import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
-import thaumcraft.api.research.ResearchAndScannedInfo;
-
 //import static thaumcraft.api.research.client.ThaumcraftResearchCategories.BASICS;
-import static thaumcraft.api.research.ThaumcraftResearches.ASPECTS;
-import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 
 public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {

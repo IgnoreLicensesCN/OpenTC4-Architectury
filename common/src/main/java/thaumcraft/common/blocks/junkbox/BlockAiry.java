@@ -245,10 +245,10 @@ public class BlockAiry /*extends BlockContainer*/ {
 //         float h = r.nextFloat() * 0.33F;
 //         FXSpark ef = new FXSpark(w, (float)i + w.rand.nextFloat(), (float)j + 0.1515F + h / 2.0F, (float)k + w.rand.nextFloat(), 0.33F + h);
 //         if (md == 10) {
-//            ef.setRBGColorF(0.65F + w.rand.nextFloat() * 0.1F, 1.0F, 1.0F);
+//            ef.setRGBColorF(0.65F + w.rand.nextFloat() * 0.1F, 1.0F, 1.0F);
 //            ef.setAlphaF(0.8F);
 //         } else {
-//            ef.setRBGColorF(0.3F - w.rand.nextFloat() * 0.1F, 0.0F, 0.5F + w.rand.nextFloat() * 0.2F);
+//            ef.setRGBColorF(0.3F - w.rand.nextFloat() * 0.1F, 0.0F, 0.5F + w.rand.nextFloat() * 0.2F);
 //         }
 //
 //         Minecraft.getInstance().particleEngine.add(ef);

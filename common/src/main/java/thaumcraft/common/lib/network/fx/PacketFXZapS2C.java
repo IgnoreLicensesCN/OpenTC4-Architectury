@@ -1,16 +1,15 @@
 package thaumcraft.common.lib.network.fx;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
+import dev.architectury.networking.simple.MessageType;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import thaumcraft.common.lib.network.IMessageCollapser;
-import dev.architectury.networking.simple.MessageType;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.bolt.FXLightningBolt;
+import thaumcraft.common.lib.network.IMessageCollapser;
 import thaumcraft.common.lib.network.ThaumcraftSendNextTickS2CMessage;
 
 public class PacketFXZapS2C extends ThaumcraftSendNextTickS2CMessage<PacketFXZapS2C> {

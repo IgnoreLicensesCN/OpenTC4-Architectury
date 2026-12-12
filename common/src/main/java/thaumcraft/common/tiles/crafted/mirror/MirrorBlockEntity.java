@@ -19,7 +19,8 @@ import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import java.util.ArrayList;
 
-import static com.linearity.opentc4.Consts.MirrorBlockEntityTagAccessors.*;
+import static com.linearity.opentc4.Consts.MirrorBlockEntityTagAccessors.INSTABILITY;
+import static com.linearity.opentc4.Consts.MirrorBlockEntityTagAccessors.STORED_ITEMS_ACCESSOR;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.MIRROR;
 import static thaumcraft.common.blocks.crafted.mirror.AbstractMirrorBlock.FACING;
 

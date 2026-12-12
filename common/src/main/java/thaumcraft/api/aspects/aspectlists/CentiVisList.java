@@ -46,7 +46,7 @@ public interface CentiVisList<Asp extends Aspect> extends AspectList<Asp> {//jus
         if (aspects instanceof CentiVisList<Asp> centiVisList){
             return centiVisList;
         }
-        Object2IntLinkedOpenHashMap<Asp> centiVisCapacity = new Object2IntLinkedOpenHashMap<>(aspects.size(),1);
+        Object2IntLinkedOpenHashMap<Asp> centiVisCapacity = new Object2IntLinkedOpenHashMap<>(aspects.size());
         aspects.forEach((key, value) -> centiVisCapacity.put(key,value*CENTIVIS_MULTIPLIER));
         return new LinkedHashCentiVisList<>(centiVisCapacity);
     }

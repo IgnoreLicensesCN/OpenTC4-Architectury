@@ -2,7 +2,6 @@ package thaumcraft.api.listeners.manabean.listeners;
 
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.listeners.manabean.ManaBeanEatContext;
-import thaumcraft.api.listeners.manabean.ManaBeanGrowContext;
 
 public abstract class ManaBeanEatListener implements Comparable<ManaBeanEatListener> {
     public final int weight;

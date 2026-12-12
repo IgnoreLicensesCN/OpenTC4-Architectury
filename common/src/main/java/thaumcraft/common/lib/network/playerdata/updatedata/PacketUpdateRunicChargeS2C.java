@@ -1,13 +1,12 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
-import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import dev.architectury.networking.NetworkManager;
+import dev.architectury.networking.simple.MessageType;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.client.Minecraft;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
-import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.entity.player.Player;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.runicshield.RunicShieldInfo;
 import thaumcraft.common.runicshield.shieldtypes.AbstractRunicShieldType;
 
@@ -44,7 +43,7 @@ public class PacketUpdateRunicChargeS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        RunicShieldInfo.getFromLiving(Minecraft.getInstance().player).syncChargeClientSide(
+        RunicShieldInfo.getFromLiving(OpenTC4CommonProxy.INSTANCE.getLocalPlayer()).syncChargeClientSide(
                 this.shieldCharged
         );
     }

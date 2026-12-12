@@ -1,7 +1,6 @@
 package thaumcraft.api.listeners.worldgen.node.listeners;
 
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public abstract class DoGenerateCondition implements Comparable<DoGenerateCondition> {

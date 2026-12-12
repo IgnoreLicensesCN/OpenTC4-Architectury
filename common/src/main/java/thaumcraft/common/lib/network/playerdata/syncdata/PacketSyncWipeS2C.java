@@ -1,13 +1,12 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.api.warp.WarpInfo;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.api.warp.WarpInfo;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 public class PacketSyncWipeS2C extends ThaumcraftBaseS2CMessage {
     public static final String ID = "sync_wipe";

@@ -1,13 +1,12 @@
 package thaumcraft.common.lib.network.fx;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.client.fx.migrated.particles.FXVisSparkle;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 import java.awt.*;
 import java.util.Random;
@@ -73,7 +72,7 @@ public class PacketFXVisDrainS2C extends ThaumcraftBaseS2CMessage {
       );
 
       Color c = new Color(color);
-      fb.setRBGColorF(c.getRed() / 255f, c.getGreen() / 255f, c.getBlue() / 255f);
+      fb.setRGBColorF(c.getRed() / 255f, c.getGreen() / 255f, c.getBlue() / 255f);
 
       mc.particleEngine.add(fb);
    }

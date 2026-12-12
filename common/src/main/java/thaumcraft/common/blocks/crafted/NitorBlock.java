@@ -119,38 +119,6 @@ public class NitorBlock extends SuppressedWarningBlock {
     }
 
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource rand) {
-        if (!(world instanceof ClientLevel clientLevel)) return;
-        FXSparkle ef2 = new FXSparkle(
-                clientLevel, pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5,
-                (float) pos.getX() + 0.5F + (rand.nextFloat() - rand.nextFloat()) / 3.0F,
-                (float) pos.getY() + 0.5F + (rand.nextFloat() - rand.nextFloat()) / 3.0F,
-                (float) pos.getZ() + 0.5F + (rand.nextFloat() - rand.nextFloat()) / 3.0F, 1.0F, 6, 3
-        );
-        ef2.setGravity(0.05F);
-        ef2.setNoClip(true);
-        Minecraft.getInstance().particleEngine.add(ef2);
-        if (rand.nextInt(9 - ClientFXUtils.particleCount(2)) == 0) {
-            ClientFXUtils.wispFX3(
-                    clientLevel,
-                    (float) pos.getX() + 0.5F,
-                    (float) pos.getY() + 0.5F,
-                    (float) pos.getZ() + 0.5F,
-                    (float) pos.getX() + 0.3F + rand.nextFloat() * 0.4F, (float) pos.getY() + 0.5F,
-                    (float) pos.getZ() + 0.3F + rand.nextFloat() * 0.4F, 0.5F, 4, true, -0.025F
-            );
-        }
-
-        if (rand.nextInt(15 - ClientFXUtils.particleCount(4)) == 0) {
-            ClientFXUtils.wispFX3(
-                    clientLevel, (float) pos.getX() + 0.5F, (float) pos.getY() + 0.5F, (float) pos.getZ() + 0.5F,
-                    (float) pos.getX() + 0.4F + rand.nextFloat() * 0.2F, (float) pos.getY() + 0.5F,
-                    (float) pos.getZ() + 0.4F + rand.nextFloat() * 0.2F, 0.25F, 1, true, -0.02F
-            );
-        }
-    }
-
-    @Override
     public @NotNull List<ItemStack> getDrops(BlockState blockState, LootParams.Builder builder) {
         return List.of(ThaumcraftItemInstances.NITOR().getDefaultInstance());
     }

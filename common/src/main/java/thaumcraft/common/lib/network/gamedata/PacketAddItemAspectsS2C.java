@@ -1,8 +1,6 @@
 package thaumcraft.common.lib.network.gamedata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import dev.architectury.networking.simple.BaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.Item;
@@ -13,7 +11,8 @@ import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 import java.util.Map;
 
-import static thaumcraft.common.lib.network.ByteBufUtil.*;
+import static thaumcraft.common.lib.network.ByteBufUtil.ITEM_ASPECTS_MAP_WRITER_SERVER_PALETTE;
+import static thaumcraft.common.lib.network.ByteBufUtil.ITEM_ASPECT_MAP_READER_CLIENT_PALETTE;
 
 
 public class PacketAddItemAspectsS2C extends ThaumcraftBaseS2CMessage {

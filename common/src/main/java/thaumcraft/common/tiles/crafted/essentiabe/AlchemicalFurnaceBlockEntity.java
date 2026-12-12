@@ -16,22 +16,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
-import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator;
-import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.blocks.abstracts.IThaumcraftFurnaceAttachmentBlock;
 import thaumcraft.common.blocks.crafted.essentia.AlchemicalFurnaceBlock;
 import thaumcraft.common.items.abstracts.IAlchemicalFurnaceSpeederFuel;
 import thaumcraft.common.menu.menu.AlchemicalFurnaceMenu;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.tiles.abstracts.IAlembic;
 import thaumcraft.common.tiles.abstracts.IDefaultWorldlyContainer;
 import thaumcraft.common.tiles.abstracts.IThaumcraftFurnace;
 
 import static com.linearity.opentc4.Consts.AlchemicalFurnaceBlockEntityTagAccessors.*;
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter.getBasicAspectsClient;
 import static thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter.getBasicAspectsServer;
 

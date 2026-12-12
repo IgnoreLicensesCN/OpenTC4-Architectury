@@ -23,8 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-
 public class ThaumcraftDefaultInstabilityActions {
 
     public static final BiConsumer<Level, IInfusionComponentStackProvider> IGNORE = (level, iInfusionComponentStackProvider) -> {};

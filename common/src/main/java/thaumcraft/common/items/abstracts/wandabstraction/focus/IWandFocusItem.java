@@ -14,9 +14,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
-import thaumcraft.common.items.abstracts.wandabstraction.component.IFocusUpgradeModifierComponentItem;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
+import thaumcraft.common.items.abstracts.wandabstraction.component.IFocusUpgradeModifierComponentItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
 import thaumcraft.common.items.wands.render.waveanimations.AbstractWandWaveAnimation;
 import thaumcraft.common.items.wands.render.waveanimations.ThaumcraftWandWaveAnimations;
 
@@ -60,7 +60,7 @@ public interface IWandFocusItem<Asp extends Aspect> {
     };
 
     default boolean isUpgradedWith(ItemStack focusStack, FocusUpgradeType focusUpgradetype,Object2IntMap<FocusUpgradeType> upgrades) {
-        return upgrades.getInt(focusUpgradetype) > 0;
+        return upgrades != null && upgrades.getInt(focusUpgradetype) > 0;
     }
 
     default int getRank(ItemStack focusStack) {

@@ -1,15 +1,12 @@
 package thaumcraft.common.entities.championmod.impl;
 
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.championmod.ChampionModifier;
-import thaumcraft.common.entities.championmod.abstracts.modifier.IClientTickableChampionModifier;
 import thaumcraft.common.entities.championmod.abstracts.modifier.IDamageListenerChampionModifier;
 import thaumcraft.common.entities.championmod.abstracts.modifier.ITickableChampionModifier;
 import thaumcraft.common.lib.network.fx.PacketFXShieldS2C;
@@ -22,7 +19,6 @@ import static net.minecraft.tags.DamageTypeTags.IS_FALL;
 
 public class WardedChampionModifier extends ChampionModifier
         implements
-        IClientTickableChampionModifier,
         ITickableChampionModifier,
         IDamageListenerChampionModifier
 {
@@ -41,24 +37,6 @@ public class WardedChampionModifier extends ChampionModifier
         int bh = (int) attrInstance.getBaseValue() / 2;
         living.setAbsorptionAmount(living.getAbsorptionAmount() + (float) bh);
     }
-    @Override
-    public void onClientTick(LivingEntity living) {
-        if (living.level().isClientSide()) {
-            if (living.level() instanceof ClientLevel clientLevel){
-                var random = living.getRandom();
-                if (!random.nextBoolean()) {
-                    var width = living.getBbWidth();
-                    var height = living.getBbHeight();
-                    var boundingBox = living.getBoundingBox();
-                    float w = random.nextFloat() * width;
-                    float d = random.nextFloat() * width;
-                    float h = random.nextFloat() * height;
-                    ClientFXUtils.drawGenericParticles(clientLevel, boundingBox.minX + (double)w, boundingBox.minY + (double)h, boundingBox.minZ + (double)d, 0.0F, 0.0F, 0.0F, 0.5F + random.nextFloat() * 0.1F, 0.5F + random.nextFloat() * 0.1F, 0.5F + random.nextFloat() * 0.1F, 0.6F, true, 21, 4, 1, 4 + random.nextInt(4), 0, 0.8F + random.nextFloat() * 0.3F);
-                }
-            }
-        }
-    }
-
     @Override
     public void onTick(LivingEntity victim) {
         if (victim.hurtTime <= 0 && victim.tickCount % 25 == 0) {

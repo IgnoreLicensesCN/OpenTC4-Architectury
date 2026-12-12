@@ -8,16 +8,14 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import thaumcraft.common.tiles.IThaumcraftBEWithMenu;
 import thaumcraft.common.menu.menu.*;
+import thaumcraft.common.tiles.IThaumcraftBEWithMenu;
 import thaumcraft.common.tiles.crafted.*;
 import thaumcraft.common.tiles.crafted.essentiabe.AlchemicalFurnaceBlockEntity;
 import thaumcraft.common.tiles.crafted.essentiabe.ThaumatoriumBlockEntity;
 import thaumcraft.common.tiles.crafted.vis.FocalManipulatorBlockEntity;
 
 import java.util.function.Supplier;
-
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public class ThaumcraftGUI {
     public static class ThaumcraftMenuTypeInstances {

@@ -8,7 +8,8 @@ import net.minecraft.world.level.block.Blocks;
 import thaumcraft.common.lib.world.dim.cell.CellState;
 
 import static net.minecraft.world.level.block.StairBlock.FACING;
-import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.*;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_ALTAR;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.ELDRITCH_PORTAL;
 import static thaumcraft.common.blocks.worldgenerated.eldritch.EldritchAltarBlock.ELDRITCH_ALTAR_EYES;
 
 public class PortalRoom extends CellFeature {

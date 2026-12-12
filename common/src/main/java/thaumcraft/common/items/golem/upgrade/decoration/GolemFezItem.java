@@ -8,7 +8,7 @@ import thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemRegenDelayModifierItem;
 import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLocation;
 
-import java.util.*;
+import java.util.Set;
 
 import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.HAT;
 

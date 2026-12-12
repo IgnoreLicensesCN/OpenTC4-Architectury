@@ -2,7 +2,6 @@ package thaumcraft.api.listeners.worldgen.node.listeners;
 
 import net.minecraft.world.level.Level;
 
-
 import java.util.Random;
 
 public abstract class NodeGenerationListener implements Comparable<NodeGenerationListener> {

@@ -10,7 +10,7 @@ import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLoc
 
 import java.util.Set;
 
-import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.*;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.NECKLACE;
 
 //ItemGolemDecoration:2
 public class GolemBowtieItem extends Item implements IGolemDecorationItem, IGolemSpeedMultiplierModifierItem {

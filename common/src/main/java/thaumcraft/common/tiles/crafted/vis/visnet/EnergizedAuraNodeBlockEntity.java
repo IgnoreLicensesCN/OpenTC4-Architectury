@@ -6,19 +6,22 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.api.aspects.*;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspect.IAspectReducibleToPrimal;
-import thaumcraft.api.aspects.aspectlists.*;
+import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
+import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.visnet.VisNetNodeBlockEntity;
-import thaumcraft.api.nodes.NodeInfo;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
-import static com.linearity.opentc4.Consts.EnergizedAuraNodeBlockEntityTagAccessors.*;
+import static com.linearity.opentc4.Consts.EnergizedAuraNodeBlockEntityTagAccessors.NODE_CENTIVIS_BASE_ACCESSOR;
+import static com.linearity.opentc4.Consts.EnergizedAuraNodeBlockEntityTagAccessors.NODE_INFO;
 
 public class EnergizedAuraNodeBlockEntity extends VisNetNodeBlockEntity {
 

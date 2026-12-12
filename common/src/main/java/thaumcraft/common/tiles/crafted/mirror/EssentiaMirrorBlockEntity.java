@@ -5,8 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.essentiabe.IRemoteEssentiaDrainerBlockEntity;
 import thaumcraft.api.aspects.essentiabe.IRemoteDrainableEssentiaSourceBlockEntity;
+import thaumcraft.api.aspects.essentiabe.IRemoteEssentiaDrainerBlockEntity;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
 import java.util.Set;

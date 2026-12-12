@@ -34,25 +34,6 @@ public class ShimmerLeafBlock extends BushBlock {
         );
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (!(level instanceof ClientLevel clientLevel)) {return;}
-        if (randomSource.nextInt(3) == 0) {
-            float i = blockPos.getX();
-            float j = blockPos.getY();
-            float k = blockPos.getZ();
-            float cr = 0.3F + randomSource.nextFloat() * 0.3F;
-            float cg = 0.7F + randomSource.nextFloat() * 0.3F;
-            float cb = 0.7F + randomSource.nextFloat() * 0.3F;
-            float xr = i + 0.5F + (randomSource.nextFloat() - randomSource.nextFloat()) * 0.1F;
-            float yr = j + 0.5F + (randomSource.nextFloat() - randomSource.nextFloat()) * 0.15F;
-            float zr = k + 0.5F + (randomSource.nextFloat() - randomSource.nextFloat()) * 0.1F;
-            FXWisp ef = new FXWisp(clientLevel, xr, yr, zr, 0.2F, cr, cg, cb);
-            ef.tinkle = false;
-            Minecraft.getInstance().particleEngine.add(ef);
-        }
-    }
-
     protected static final float AABB_OFFSET = 6.0F;
     protected static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
     @Override

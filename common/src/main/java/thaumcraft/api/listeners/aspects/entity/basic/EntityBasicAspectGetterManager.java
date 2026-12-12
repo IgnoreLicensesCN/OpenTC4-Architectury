@@ -4,10 +4,7 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
-import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectView;
-import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 
 public class EntityBasicAspectGetterManager {
 

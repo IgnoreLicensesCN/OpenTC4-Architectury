@@ -1,6 +1,5 @@
 package thaumcraft.api.aspects;
 
-import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -47,12 +46,6 @@ public class Aspects {
     public static final CompoundAspect POISON = new CompoundAspect(AspectResourceLocation.of(OpenTC4.MOD_ID, "venenum"), 0x89f000, CompoundAspectComponent.of(WATER, ENTROPY));
     public static final CompoundAspect ENERGY = new CompoundAspect(AspectResourceLocation.of(OpenTC4.MOD_ID, "potentia"), 0xc0ffff, CompoundAspectComponent.of(ORDER, FIRE));
     public static final CompoundAspect EXCHANGE = new CompoundAspect(AspectResourceLocation.of(OpenTC4.MOD_ID, "permutatio"), 0x578357, CompoundAspectComponent.of(ENTROPY, ORDER));
-//		public static final CompoundAspect ?? = new CompoundAspect("??",0xcdccf4, CompoundAspectComponent.of(AIR, EARTH));
-//		public static final CompoundAspect ?? = new CompoundAspect("??",0xcdccf4, CompoundAspectComponent.of(FIRE, EARTH));
-//		public static final CompoundAspect ?? = new CompoundAspect("??",0xcdccf4, CompoundAspectComponent.of(FIRE, WATER));
-//		public static final CompoundAspect ?? = new CompoundAspect("??",0xcdccf4, CompoundAspectComponent.of(ORDER, WATER));
-//		public static final CompoundAspect ?? = new CompoundAspect("??",0xcdccf4, CompoundAspectComponent.of(EARTH, ENTROPY));
-
     //TERTIARY  			
     public static final CompoundAspect METAL = new CompoundAspect(AspectResourceLocation.of(OpenTC4.MOD_ID, "metallum"), 0xb5b5cd, CompoundAspectComponent.of(EARTH, CRYSTAL));
     public static final CompoundAspect DEATH = new CompoundAspect(AspectResourceLocation.of(OpenTC4.MOD_ID, "mortuus"), 0x887788, CompoundAspectComponent.of(LIFE, ENTROPY));

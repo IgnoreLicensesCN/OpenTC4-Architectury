@@ -5,10 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.nodes.NodeModifier;
-
-import org.jetbrains.annotations.Nullable;
 
 public abstract class NodeModifierPicker implements Comparable<NodeModifierPicker> {
     public NodeModifierPicker(int priority) {

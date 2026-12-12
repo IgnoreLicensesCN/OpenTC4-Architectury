@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.client.fx.migrated.particles.FXDrop;
-import thaumcraft.client.fx.migrated.particles.FXGeneric;
 
 import java.io.IOException;
 import java.io.InputStream;

@@ -1,16 +1,15 @@
 package thaumcraft.api.listeners.wandconsumption.consts;
 
-import thaumcraft.common.items.abstracts.wandabstraction.component.IArcaneCraftingVisDiscountOwnerItem;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.IArcaneCraftingVisMultiplierProviderItem;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.IVisCostModifierOwnerItem;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
-import thaumcraft.common.items.abstracts.IVisDiscountGearItem;
-import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.effects.VisCostAddEffectWithCategory;
 import thaumcraft.api.listeners.wandconsumption.ConsumptionModifierCalculationContext;
 import thaumcraft.api.listeners.wandconsumption.listeners.CalculateWandConsumptionListener;
-import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes;
+import thaumcraft.common.items.abstracts.IVisDiscountGearItem;
+import thaumcraft.common.items.abstracts.wandabstraction.component.IArcaneCraftingVisDiscountOwnerItem;
+import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IArcaneCraftingVisMultiplierProviderItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IVisCostModifierOwnerItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
 
 import java.util.HashMap;
 import java.util.Map;

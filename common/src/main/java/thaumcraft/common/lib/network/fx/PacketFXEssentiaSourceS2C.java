@@ -1,11 +1,11 @@
 package thaumcraft.common.lib.network.fx;
 
 import dev.architectury.networking.NetworkManager;
+import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
-import dev.architectury.networking.simple.MessageType;
-import net.minecraft.network.FriendlyByteBuf;
 
 public class PacketFXEssentiaSourceS2C extends ThaumcraftBaseS2CMessage {
 

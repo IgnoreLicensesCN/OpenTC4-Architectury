@@ -10,11 +10,11 @@ import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.IAspectDisplayItem;
+import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.nodes.INodeInfoProviderItem;
-import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.api.nodes.NodeInfo;
+import thaumcraft.common.blocks.ThaumcraftBlocks;
 
 import java.util.Map;
 

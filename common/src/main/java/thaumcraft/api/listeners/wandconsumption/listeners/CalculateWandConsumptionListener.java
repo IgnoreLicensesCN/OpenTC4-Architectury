@@ -1,11 +1,6 @@
 package thaumcraft.api.listeners.wandconsumption.listeners;
 
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.listeners.wandconsumption.ConsumptionModifierCalculationContext;
 
 public abstract class CalculateWandConsumptionListener implements Comparable<CalculateWandConsumptionListener> {

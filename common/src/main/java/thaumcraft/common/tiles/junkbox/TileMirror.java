@@ -243,7 +243,7 @@ public class TileMirror /*extends TileThaumcraft implements IInventory*/ {
 //               var21.motionY = (double)face.offsetY * 0.05;
 //               var21.motionZ = (double)face.offsetZ * 0.05;
 //               var21.setAlphaF(0.5F);
-//               var21.setRBGColorF(0.0F, 0.0F, 0.0F);
+//               var21.setRGBColorF(0.0F, 0.0F, 0.0F);
 //               Minecraft.getMinecraft().effectRenderer.addEffect(var21);
 //            }
 //         }

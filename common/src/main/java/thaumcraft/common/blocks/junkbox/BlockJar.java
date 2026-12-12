@@ -300,7 +300,7 @@ public class BlockJar /*extends BlockContainer*/ {
 //         double zz = (double) z + 0.3 + (double) (rand.nextFloat() * 0.4F);
 //         EntitySpellParticleFX var21 = new EntitySpellParticleFX(world, xx, yy, zz, 0.0F, 0.0F, 0.0F);
 //         var21.setAlphaF(0.5F);
-//         var21.setRBGColorF(0.0F, 0.4F + world.getRandom().nextFloat() * 0.1F, 0.3F + world.getRandom().nextFloat() * 0.2F);
+//         var21.setRGBColorF(0.0F, 0.4F + world.getRandom().nextFloat() * 0.1F, 0.3F + world.getRandom().nextFloat() * 0.2F);
 //         Minecraft.getMinecraft().effectRenderer.addEffect(var21);
 //      }
 //

@@ -5,7 +5,6 @@ import com.google.common.collect.MutableClassToInstanceMap;
 import com.linearity.opentc4.mixin.client.accessors.ItemRendererAccessor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.BakedModel;

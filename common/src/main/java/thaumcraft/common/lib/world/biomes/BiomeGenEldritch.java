@@ -2,12 +2,6 @@ package thaumcraft.common.lib.world.biomes;
 
 
 import com.linearity.colorannotation.annotation.RGBColor;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.biome.BiomeSpecialEffects;
-import net.minecraft.world.level.biome.MobSpawnSettings;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 
 //it's for outer
 @Deprecated(forRemoval = true)

@@ -1,16 +1,15 @@
 package thaumcraft.common.lib.network.playerdata.syncdata;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
-import thaumcraft.api.aspects.aspectlists.baseimpl.ArrayAspectList;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
+import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
+import thaumcraft.api.aspects.aspectlists.baseimpl.ArrayAspectList;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
+import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
@@ -38,6 +37,7 @@ public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
         Object2IntArrayMap<Aspect> dataMap = new Object2IntArrayMap<>(mapSize);
         for (int i = 0; i < mapSize; i++) {
             var aspLoc = buf.readResourceLocation();
+            //TODO:Find out why "minecraft:xxx" written(only for new saves)
             var aspect = Aspect.getAspect(AspectResourceLocation.of(aspLoc));
             if (aspect == null) {
                 throw new IllegalArgumentException("Invalid aspect resource location: " + aspLoc);

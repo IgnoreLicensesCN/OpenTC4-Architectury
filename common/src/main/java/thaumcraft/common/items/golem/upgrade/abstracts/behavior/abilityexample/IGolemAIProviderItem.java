@@ -40,7 +40,6 @@ import java.util.Set;
 import java.util.function.Function;
 
 import static thaumcraft.common.entities.golems.configuration.GolemConfigurationKey.Default.*;
-import static thaumcraft.common.entities.golems.configuration.GolemConfigurationKey.Default.TARGET_SELECTOR_PLAYER_CONFIG_KEY;
 import static thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemAIProviderItem.DefaultGoalsAndIDs.*;
 
 public interface IGolemAIProviderItem extends IGolemAbilityModifierItem {

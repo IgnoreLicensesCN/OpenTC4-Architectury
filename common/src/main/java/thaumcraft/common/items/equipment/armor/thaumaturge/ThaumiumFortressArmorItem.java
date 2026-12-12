@@ -1,20 +1,18 @@
 package thaumcraft.common.items.equipment.armor.thaumaturge;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import thaumcraft.common.items.ThaumcraftToolAndArmorMaterial;
 import thaumcraft.common.items.abstracts.ISpecialDamageCalculationEquipmentItem;
 import thaumcraft.common.items.abstracts.armorcomponents.IArmorComponentsOwnerItem;
 import thaumcraft.common.items.abstracts.armorcomponents.IArmorDamageDecreaseMultiplierComponentItem;
 import thaumcraft.common.runicshield.IAugmentationRunicShieldProviderItem;
-
-import java.util.List;
 
 public class ThaumiumFortressArmorItem extends ArmorItem implements IAugmentationRunicShieldProviderItem, ISpecialDamageCalculationEquipmentItem {
     public ThaumiumFortressArmorItem(ArmorMaterial armorMaterial, Type type, Properties properties) {

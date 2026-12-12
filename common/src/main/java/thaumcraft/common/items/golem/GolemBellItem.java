@@ -27,7 +27,7 @@ import thaumcraft.common.items.golem.upgrade.abstracts.behavior.filters.IGolemCo
 import java.util.Objects;
 
 import static com.linearity.opentc4.Consts.BaseGolemEntityTagAccessors.*;
-import static com.linearity.opentc4.Consts.GolemBellTagAccessors.*;
+import static com.linearity.opentc4.Consts.GolemBellTagAccessors.GOLEM_ID;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static thaumcraft.common.entities.golems.Marker.INVALID_MARKER_COLOR;
 import static thaumcraft.common.entities.golems.Marker.MARKER_COLOR_MAX;

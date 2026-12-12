@@ -1,6 +1,7 @@
 package thaumcraft.client.fx.migrated.beams;
 
 
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -188,7 +189,7 @@ public class FXBeam extends ThaumcraftParticle {
 //      tessellator.draw();
 //      GL11.glPushMatrix();
       float var9 = 1.0F;
-      var player = Minecraft.getInstance().player;
+      var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
       float slide = player == null?0:player.tickCount;
       float rot = (float)(this.level.getDayTime() % (long)(360 / this.rotationspeed) * (long) this.rotationspeed) + (float) this.rotationspeed * f;
       float size = this.width;

@@ -1,5 +1,6 @@
 package thaumcraft.client.fx.migrated.bolt;
 
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -111,7 +112,7 @@ public class FXLightningBolt extends ThaumcraftParticle {
     }
 
     private static WRVector3 getRelativeViewVector(WRVector3 pos) {
-        Player renderentity = Minecraft.getInstance().player;
+        Player renderentity = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         var playerPos = renderentity.position();
         return new WRVector3((float) playerPos.x - pos.x, (float) playerPos.y - pos.y,
                 (float) playerPos.z - pos.z

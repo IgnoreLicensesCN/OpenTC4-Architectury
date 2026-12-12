@@ -318,7 +318,7 @@ public class CommonProxy /*implements IGuiHandler*/ {
 //
 //   private void addDummyCategories(int amount, String categoryPrefix) {
 //      for (int i = 0; i < amount; i++) {
-//         ResearchCategory.registerCategory(categoryPrefix + i, new ResourceLocation("thaumcraft", "textures/items/thaumonomiconcheat.png"), new ResourceLocation("thaumcraft", "textures/gui/gui_researchback.png"));
+//         ResearchCategory.registerCategory(categoryPrefix + i, new ResourceLocation("thaumcraft", "textures/item/thaumonomiconcheat.png"), new ResourceLocation("thaumcraft", "textures/gui/gui_researchback.png"));
 //      }
 //   }
 //

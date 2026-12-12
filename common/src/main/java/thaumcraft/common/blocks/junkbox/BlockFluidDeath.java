@@ -40,7 +40,7 @@ public class BlockFluidDeath /*extends BlockFluidFinite*/ {
 //      FXSlimyBubble ef = new FXSlimyBubble(
 //              world, (float)x + rand.nextFloat(), (float)y + 0.1F + 0.225F * (float)meta, (float)z + rand.nextFloat(), 0.075F + h);
 //      ef.setAlphaF(0.8F);
-//      ef.setRBGColorF(0.3F - rand.nextFloat() * 0.1F, 0.0F, 0.4F + rand.nextFloat() * 0.1F);
+//      ef.setRGBColorF(0.3F - rand.nextFloat() * 0.1F, 0.0F, 0.4F + rand.nextFloat() * 0.1F);
 //      Minecraft.getInstance().particleEngine.add(ef);
 //
 //      if (rand.nextInt(50) == 0) {

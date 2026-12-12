@@ -14,7 +14,8 @@ import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLoc
 import java.util.*;
 import java.util.function.Supplier;
 
-import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.*;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.ARM_LEFT;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.HAND_LEFT;
 
 //ItemGolemDecoration:7
 public class GolemMaceItem extends Item implements IGolemDecorationItem {

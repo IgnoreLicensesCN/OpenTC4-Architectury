@@ -6,12 +6,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.lib.utils.Utils;
-import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
+import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.lib.world.dim.cell.CellState;
 
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.FIBROUS_TAINT;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.TAINTED_GRASS;
+
 //13
 public class FibrePassage extends CellFeature {
     public static final FibrePassage INSTANCE = new FibrePassage(false);

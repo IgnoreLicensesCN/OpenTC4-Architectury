@@ -15,19 +15,19 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.abstracts.IDropFollowingUserTool;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.Set;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static thaumcraft.common.items.ThaumcraftToolAndArmorMaterial.TOOL_THAUMIUM_ELEMENTAL;
 import static thaumcraft.common.items.equipment.specialtool.PrimalCrusherItem.blockPosOffsetsOfDirection;
 

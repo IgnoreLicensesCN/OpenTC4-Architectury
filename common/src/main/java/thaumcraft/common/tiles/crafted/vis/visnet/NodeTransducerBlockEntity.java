@@ -10,15 +10,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.nodes.*;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.crafted.noderelated.visnet.EnergizedAuraNodeBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraft;
 
 import static com.linearity.opentc4.Consts.NodeTransducerBlockEntityTagAccessors.TRANSDUCER_STATUS_CODE;
 import static com.linearity.opentc4.Consts.NodeTransducerBlockEntityTagAccessors.TRANSDUCER_TICK_COUNT;
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 public class NodeTransducerBlockEntity extends TileThaumcraft {
     public NodeTransducerBlockEntity(BlockEntityType<? extends NodeTransducerBlockEntity> blockEntityType, BlockPos blockPos, BlockState blockState) {

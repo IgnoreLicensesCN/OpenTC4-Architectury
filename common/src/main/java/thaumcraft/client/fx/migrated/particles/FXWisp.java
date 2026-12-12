@@ -4,11 +4,12 @@ import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
+
+import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXWisp extends ThaumcraftParticle {
 
@@ -164,29 +165,10 @@ public class FXWisp extends ThaumcraftParticle {
         float var10 = 0.875F;
         float var11 = 1.0F;
 
-        consumer.vertex(f11 - f1 * f10 - f4 * f10, f12 - f2 * f10, f13 - f3 * f10 - f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 - f1 * f10 + f4 * f10, f12 + f2 * f10, f13 - f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 + f4 * f10, f12 + f2 * f10, f13 + f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 - f4 * f10, f12 - f2 * f10, f13 + f3 * f10 - f5 * f10)
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(consumer,f11 - f1 * f10 - f4 * f10, f12 - f2 * f10, f13 - f3 * f10 - f5 * f10,var9, var11,this.rCol, this.gCol, this.bCol, 0.5F);
+        vertexSubmitPart(consumer,f11 - f1 * f10 + f4 * f10, f12 + f2 * f10, f13 - f3 * f10 + f5 * f10,var9, var10,this.rCol, this.gCol, this.bCol, 0.5F);
+        vertexSubmitPart(consumer,f11 + f1 * f10 + f4 * f10, f12 + f2 * f10, f13 + f3 * f10 + f5 * f10,var8, var10,this.rCol, this.gCol, this.bCol, 0.5F);
+        vertexSubmitPart(consumer,f11 + f1 * f10 - f4 * f10, f12 - f2 * f10, f13 + f3 * f10 - f5 * f10,var8, var11,this.rCol, this.gCol, this.bCol, 0.5F);
     }
 
     public int getFXLayer() {

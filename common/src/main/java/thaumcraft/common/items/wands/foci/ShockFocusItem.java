@@ -22,19 +22,22 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
 import thaumcraft.client.fx.migrated.bolt.FXLightningBolt;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.projectile.shockfocus.ShockOrbEntity;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.wands.WandCooldownManager;
 import thaumcraft.common.items.wands.render.waveanimations.AbstractWandWaveAnimation;
 import thaumcraft.common.items.wands.render.waveanimations.ThaumcraftWandWaveAnimations;
 import thaumcraft.common.lib.network.fx.PacketFXZapS2C;
 import thaumcraft.common.lib.utils.EntityUtils;
 
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.LIVING_TEST;
 import static thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes.*;

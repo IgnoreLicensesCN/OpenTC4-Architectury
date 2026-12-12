@@ -1,12 +1,10 @@
 package thaumcraft.common.items.equipment.armor.cultist;
 
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.Rarity;
 import thaumcraft.common.runicshield.IAugmentationRunicShieldProviderItem;
-
-import java.util.List;
 
 public class CultistPlateArmorItem extends ArmorItem implements IAugmentationRunicShieldProviderItem {
     public CultistPlateArmorItem(ArmorMaterial armorMaterial, Type type, Properties properties) {

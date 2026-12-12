@@ -221,14 +221,14 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
 
 
     public UnmodifiableCentiVisList<Asp> addAllAsNew(CentiVisList<Asp> aspects) {
-        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size(),1);
+        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
         aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         return new UnmodifiableCentiVisList<>(resultMap);
     }
 
     public UnmodifiableCentiVisList<Asp> multiplyAsNew(int multiplier) {
-        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size(),1);
+        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
         this.forEach((aspect, amount) -> resultMap.put(aspect, amount*multiplier));
         return new UnmodifiableCentiVisList<>(resultMap);
     }
@@ -236,7 +236,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         if (divisor == 0){
             throw new IllegalArgumentException("divided by zero!");
         }
-        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size(),1);
+        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
         this.forEach((aspect, amount) -> resultMap.put(aspect, (amount + divisor - 1)/divisor));
         return new UnmodifiableCentiVisList<>(resultMap);
     }
@@ -248,7 +248,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         if (aspectsB == null) {
             return new UnmodifiableCentiVisList<>(aspectsA);
         }
-        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size(),1);
+        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
         aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         return new UnmodifiableCentiVisList<>(resultMap);

@@ -11,7 +11,8 @@ import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.entities.golems.GolemGoalSelector;
 import thaumcraft.common.items.golem.upgrade.abstracts.behavior.IGolemAdditionalDataProviderItem;
 
-import static com.linearity.opentc4.Consts.EssentiaCoreTagAccessors.*;
+import static com.linearity.opentc4.Consts.EssentiaCoreTagAccessors.HOLDING_ESSENTIA_AMOUNT;
+import static com.linearity.opentc4.Consts.EssentiaCoreTagAccessors.HOLDING_ESSENTIA_TYPE;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static thaumcraft.common.items.golem.upgrade.abstracts.behavior.abilityexample.IGolemAIProviderItem.DefaultGoalsAndIDs.*;
 

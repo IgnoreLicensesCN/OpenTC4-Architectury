@@ -24,7 +24,6 @@ import java.util.List;
 import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.LINKED_DIM;
 import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.LINKED_POS;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 
 //bundle item like interaction
 public class HandMirrorItem extends Item {

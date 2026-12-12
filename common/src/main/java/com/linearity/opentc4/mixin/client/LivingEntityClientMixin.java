@@ -37,7 +37,7 @@ public abstract class LivingEntityClientMixin implements IItemStackBreakAnimatio
                     (ignoredA,ignoredB) -> true,
                     IClientTickableChampionModifier.class
             ).forEach(
-                    clientTickable -> clientTickable.onClientTick(entity)
+                    clientTickable -> clientTickable.opentc4$onClientTick(entity)
             );
         }
     }

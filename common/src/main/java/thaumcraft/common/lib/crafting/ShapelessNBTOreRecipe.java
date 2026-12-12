@@ -8,7 +8,6 @@ package thaumcraft.common.lib.crafting;
 //import net.minecraftforge.oredict.OreDictionary;
 //import net.minecraftforge.oredict.ShapelessOreRecipe;
 
-import java.util.ArrayList;
 @Deprecated(forRemoval = true,since = "we have RecipeItemMatcher and impls you can define")
 public class ShapelessNBTOreRecipe /*extends ShapelessOreRecipe*/ {
 //   private ItemStack output;

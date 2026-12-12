@@ -1,7 +1,6 @@
 package thaumcraft.api.listeners.worldgen.node.consts;
 
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import thaumcraft.api.listeners.worldgen.node.listeners.DoGenerateCondition;
 import thaumcraft.common.config.Config;

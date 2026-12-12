@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.ChestList;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.visnet.VisNetHandler;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
@@ -26,6 +25,7 @@ import thaumcraft.common.blocks.abstracts.AbstractMultipartComponentBlock;
 import thaumcraft.common.blocks.abstracts.IInfernalFurnaceTickDiscounter;
 import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraft;
 
 import java.util.ArrayList;
 import java.util.List;

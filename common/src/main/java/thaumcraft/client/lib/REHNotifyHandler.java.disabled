@@ -167,7 +167,7 @@ public class REHNotifyHandler {
       if (mainAlpha > 0.0F) {
          try {
             GL11.glPushMatrix();
-            UtilsFX.bindTexture("textures/items/thaumonomicon.png");
+            UtilsFX.bindTexture("textures/item/thaumonomicon.png");
             GL11.glColor4f(1.0F, 1.0F, 1.0F, mainAlpha);
             GL11.glTranslated(k - 16, 0.0F, 0.0F);
             GL11.glScaled(0.0625F, 0.0625F, 0.0625F);

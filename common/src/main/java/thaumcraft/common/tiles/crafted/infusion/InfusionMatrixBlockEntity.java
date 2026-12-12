@@ -1,10 +1,10 @@
 package thaumcraft.common.tiles.crafted.infusion;
 
 import com.google.common.collect.MapMaker;
-import com.linearity.colorannotation.annotation.RGBColor;
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.annotations.Modifiable;
 import com.linearity.annotations.UtilityLikeAbstraction;
+import com.linearity.colorannotation.annotation.RGBColor;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import com.linearity.opentc4.mixinattachments.client.clientbe.InfusionMatrixBlockEntityClientAccessor;
@@ -36,22 +36,22 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.IAspectDisplayBlockEntity;
-import thaumcraft.api.aspects.essentiabe.IEssentiaForceInBlockEntity;
-import thaumcraft.api.aspects.essentiabe.IRemoteEssentiaDrainerBlockEntity;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectView;
+import thaumcraft.api.aspects.essentiabe.IEssentiaForceInBlockEntity;
+import thaumcraft.api.aspects.essentiabe.IRemoteEssentiaDrainerBlockEntity;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 import thaumcraft.api.listeners.infusion.instabilityevent.InfusionInstabilityEventListener;
 import thaumcraft.api.listeners.infusion.instabilityevent.InfusionInstabilityEventManager;
-import thaumcraft.common.tiles.TileThaumcraft;
-import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.blocks.abstracts.IInfusionStabilizerBlock;
+import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
 import thaumcraft.common.lib.network.fx.PacketFXInfusionSourceS2C;
 import thaumcraft.common.lib.resourcelocations.InfusionRecipeResourceLocation;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.tiles.abstracts.IInfusionCenterItemStackProvider;
 import thaumcraft.common.tiles.abstracts.IInfusionComponentStackProvider;
 
@@ -59,7 +59,7 @@ import java.util.*;
 import java.util.function.Consumer;
 
 import static com.linearity.opentc4.Consts.InfusionMatrixBlockEntityTagAccessors.*;
-import static thaumcraft.api.crafting.infusion.InfusionRecipe.*;
+import static thaumcraft.api.crafting.infusion.InfusionRecipe.INFUSION_RECIPES_VIEW;
 import static thaumcraft.common.blocks.crafted.infusion.InfusionMatrixBlock.LIT;
 import static thaumcraft.common.tiles.crafted.infusion.ArcanePedestalBlockEntity.COORD_LOOKUP_KEY_FOR_INFUSION_COMPONENT_PROVIDER;
 

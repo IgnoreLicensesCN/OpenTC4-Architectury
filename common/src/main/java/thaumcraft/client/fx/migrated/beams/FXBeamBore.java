@@ -3,13 +3,11 @@ package thaumcraft.client.fx.migrated.beams;
 
 import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;

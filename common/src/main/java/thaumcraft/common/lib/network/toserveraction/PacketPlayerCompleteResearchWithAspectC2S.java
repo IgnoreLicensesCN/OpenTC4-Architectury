@@ -1,16 +1,15 @@
 package thaumcraft.common.lib.network.toserveraction;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IAspectUnlockableResearch;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketResearchCompleteS2C;
 import thaumcraft.common.lib.resourcelocations.ResearchItemResourceLocation;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 public class PacketPlayerCompleteResearchWithAspectC2S extends BaseC2SMessage {
     public static MessageType messageType;

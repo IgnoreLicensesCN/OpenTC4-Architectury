@@ -1,6 +1,7 @@
 package thaumcraft.common.items.mateiral;
 
 
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ public class PrimalCharmItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag){
         super.appendHoverText(stack, world, tooltip, flag);
-        var player = Minecraft.getInstance().player;
+        var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         if (player == null) return;
 
         Random rand = new Random(stack.hashCode() + player.tickCount / 120);

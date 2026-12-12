@@ -6,9 +6,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.items.placeableentity.AbstractUpgradeApplicableGolemPlacerItem;
 
-import java.util.Arrays;
-
-import static com.linearity.opentc4.Consts.BaseGolemEntityTagAccessors.*;
+import static com.linearity.opentc4.Consts.BaseGolemEntityTagAccessors.INVENTORY_SIZE;
+import static com.linearity.opentc4.Consts.BaseGolemEntityTagAccessors.MARKERS;
 
 public abstract class BaseGolemPlacerItem<GolemClass extends BaseGolemEntity> extends AbstractUpgradeApplicableGolemPlacerItem<GolemClass> {
     public BaseGolemPlacerItem(Properties properties) {

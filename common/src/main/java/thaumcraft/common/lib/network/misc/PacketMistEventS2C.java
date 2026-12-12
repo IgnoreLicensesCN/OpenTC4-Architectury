@@ -1,16 +1,17 @@
 package thaumcraft.common.lib.network.misc;
 
-import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
-//import thaumcraft.client.lib.RenderEventHandler;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.lib.effects.DeathGazeEffect;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
+
+//import thaumcraft.client.lib.RenderEventHandler;
 
 //TODO:Mist
 public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
@@ -47,7 +48,7 @@ public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Player p = Minecraft.getInstance().player;
+        Player p = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         switch (type) {
             case 0:
                 DeathGazeEffect.warpVignette = 100;

@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspect.IAspectReducibleToPrimal;
-import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.menu.menu.DeconstructionTableMenu;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.tiles.abstracts.IDefaultWorldlyContainer;
 
 import static com.linearity.opentc4.Consts.DeconstructionTableBlockEntityTagAccessors.BREAK_TIME_ACCESSOR;

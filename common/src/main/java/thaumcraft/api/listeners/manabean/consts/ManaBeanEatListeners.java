@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.level.Level;
 import thaumcraft.api.listeners.manabean.ManaBeanEatContext;
 import thaumcraft.api.listeners.manabean.listeners.ManaBeanEatListener;
 import thaumcraft.api.research.ResearchAndScannedInfo;

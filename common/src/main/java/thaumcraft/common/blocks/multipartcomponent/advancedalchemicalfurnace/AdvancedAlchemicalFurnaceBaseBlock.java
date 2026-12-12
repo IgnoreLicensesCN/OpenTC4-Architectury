@@ -1,13 +1,8 @@
 package thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace;
 
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.BlockGetter;
@@ -24,7 +19,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.client.fx.migrated.particles.FXSlimyBubble;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 import thaumcraft.common.tiles.crafted.essentiabe.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceBlockEntity;
@@ -89,54 +83,4 @@ public class AdvancedAlchemicalFurnaceBaseBlock extends AbstractAdvancedAlchemic
         }
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource rand) {
-        if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof AdvancedAlchemicalFurnaceBlockEntity furnace && furnace.aspects.visSize() > 0 && level.isClientSide) {
-            if (level instanceof ClientLevel clientLevel) {
-                var x = blockPos.getX();
-                var y = blockPos.getY();
-                var z = blockPos.getZ();
-                FXSlimyBubble ef = new FXSlimyBubble(
-                        clientLevel,
-                        (float) x + rand.nextFloat(),
-                        y + 1,
-                        (float) z + rand.nextFloat(),
-                        0.06F + rand.nextFloat() * 0.06F
-                );
-                ef.setAlphaF(0.8F);
-                ef.setRBGColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
-                Minecraft.getInstance().particleEngine.add(ef);
-
-                if (rand.nextInt(50) == 0) {
-                    double var21 = (float) x + rand.nextFloat();
-                    double var22 = (double) y + 1;
-                    double var23 = (float) z + rand.nextFloat();
-                    level.playSound(
-                            null,
-                            var21,
-                            var22,
-                            var23,
-                            SoundEvents.LAVA_POP,
-                            SoundSource.BLOCKS,
-                            0.1F + rand.nextFloat() * 0.1F,
-                            0.9F + rand.nextFloat() * 0.15F
-                    );
-                }
-
-                int q = rand.nextInt(2);
-                int w = rand.nextInt(2);
-                FXSlimyBubble ef2 = new FXSlimyBubble(
-                        clientLevel,
-                        (double) x - 0.6 + (double) rand.nextFloat() * 0.2 + (double) (q * 2),
-                        y + 2,
-                        (double) z - 0.6 + (double) rand.nextFloat() * 0.2 + (double) (w * 2),
-                        0.06F + rand.nextFloat() * 0.06F
-                );
-                ef2.setAlphaF(0.8F);
-                ef2.setRBGColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
-                Minecraft.getInstance().particleEngine.add(ef2);
-            }
-
-        }
-    }
 }

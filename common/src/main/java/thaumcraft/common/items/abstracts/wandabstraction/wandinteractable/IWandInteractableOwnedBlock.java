@@ -21,8 +21,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.tiles.abstracts.owned.OwnedBlockEntity;
 
-import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
-
 @UtilityLikeAbstraction(reason = "it's harmful to write the same logic in every place but it's also not suitable to make it static")
 public interface IWandInteractableOwnedBlock extends IWandInteractableBlockOrBlockEntity, EntityBlock {
     @Override

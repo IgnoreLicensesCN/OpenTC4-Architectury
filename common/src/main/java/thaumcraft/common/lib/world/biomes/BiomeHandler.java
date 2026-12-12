@@ -3,20 +3,16 @@ package thaumcraft.common.lib.world.biomes;
 import com.linearity.opentc4.utils.vanilla1710.BiomeType;
 import dev.architectury.registry.level.biome.BiomeModifications;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static com.linearity.opentc4.OpenTC4.platformUtils;
-import static com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes.*;
+import static com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes.getBiomeTypes;
 
 public class BiomeHandler {
 

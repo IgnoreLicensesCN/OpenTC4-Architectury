@@ -2,23 +2,15 @@ package thaumcraft.common.items.golem.upgrade.primal;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.common.entities.golems.BaseGolemEntity;
 import thaumcraft.common.entities.golems.TravelingTrunkEntity;
 import thaumcraft.common.items.golem.upgrade.abstracts.IGolemBasicUpgradeItem;
 
 import java.util.List;
-
-import static thaumcraft.common.entities.golems.BaseGolemEntity.*;
 
 //GolemUpgrade:4
 public class OrderGolemUpgradeItem extends GolemBasicUpgradeItem implements

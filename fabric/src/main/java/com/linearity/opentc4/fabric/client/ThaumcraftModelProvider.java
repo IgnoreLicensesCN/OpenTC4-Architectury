@@ -1,12 +1,17 @@
 package com.linearity.opentc4.fabric.client;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import dev.felnull.specialmodelloader.api.data.SpecialModelDataGenHelper;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.data.models.blockstates.BlockStateGenerator;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import thaumcraft.common.blocks.ThaumcraftBlocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +38,48 @@ public class ThaumcraftModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         //TODO?
+        for (var rs : ThaumcraftBlocks.Registry.BLOCKS) {
+            Block b = rs.get();
+            if (b.getStateDefinition().getPossibleStates().size() == 1) {
+                ResourceLocation blockId = rs.getId();
+                ResourceLocation blockModelId = new ResourceLocation(
+                        blockId.getNamespace(),
+                        "block/" + blockId.getPath()
+                );
+                ResourceLocation itemModelId = new ResourceLocation(
+                        blockId.getNamespace(),
+                        "item/" + blockId.getPath()
+                );
+
+                // 1. 生成固定的单变体 blockstate JSON
+                blockModelGenerators.blockStateOutput.accept(new BlockStateGenerator() {
+                    @Override
+                    public Block getBlock() {
+                        return b;
+                    }
+
+                    @Override
+                    public JsonElement get() {
+                        JsonObject variant = new JsonObject();
+                        variant.addProperty("model", blockModelId.toString());
+
+                        JsonObject variants = new JsonObject();
+                        variants.add("", variant);
+
+                        JsonObject root = new JsonObject();
+                        root.add("variants", variants);
+                        return root;
+                    }
+                });
+
+                // 2. 生成物品模型，parent 指向对应的 block 模型（继承 block 里的材质与结构）
+                blockModelGenerators.modelOutput.accept(itemModelId, () -> {
+                    JsonObject itemModel = new JsonObject();
+                    itemModel.addProperty("parent", blockModelId.toString());
+                    return itemModel;
+                });
+            }
+        }
     }
     public static ItemModelGenerators itemModelGeneratorInstance;
     @Override

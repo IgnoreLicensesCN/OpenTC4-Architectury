@@ -1,5 +1,6 @@
 package thaumcraft.common.items.wands.foci;
 
+import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -38,7 +39,7 @@ public abstract class BasicFocusItem extends Item implements IWandFocusItem<Aspe
 
     @Override
     public void appendHoverText(ItemStack focusStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        AspectList<Aspect>al = this.getCentiVisCost(focusStack,null);
+        AspectList<Aspect>al = this.getCentiVisCost(focusStack, Object2IntMaps.emptyMap());
         if (al!=null && !al.isEmpty()) {
             list.add(Component.translatable(isCentiVisCostPerTick(focusStack,ItemStack.EMPTY)?"item.Focus.cost2":"item.Focus.cost1"));
             for (var aspect:al.getAspectsSorted()) {

@@ -1,12 +1,24 @@
 package com.linearity.opentc4;
 
 import com.linearity.opentc4.chatcomponent.ComponentRendering;
+import com.linearity.opentc4.utils.CacheInstanceSupplier;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
+import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
+import dev.architectury.registry.registries.DeferredRegister;
 import net.minecraft.client.renderer.entity.*;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import thaumcraft.api.crafting.ThaumcraftRecipes;
@@ -54,9 +66,17 @@ import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
+
+import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_CAP_ACCESSOR;
+import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_ROD_ACCESSOR;
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
 import static thaumcraft.common.entities.ThaumcraftEntities.Registry.*;
+import static thaumcraft.common.items.ThaumcraftItemInstances.*;
 
 public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
@@ -85,10 +105,12 @@ public final class OpenTC4 {
 
     }
 
+
+
     public static void onInitialize() {
 
 
-        Aspects.init();//not related to any item/block/entity or anything else.it's suitable
+        Aspects.init();
         //oh i can see someone want it "Da---ta---Dri---ven" cause of lazy to write researchItem in java
         //but i wont provide all Json2ResearchItem parser,you have to make it yourself
         //and i dont recommend json loads aspect since there could be typo easily
@@ -126,12 +148,14 @@ public final class OpenTC4 {
         CoordLookup.Default.init();
         PacketHandler.init();
         ThaumcraftEffects.init();
+        ThaumcraftCreativeTab.init();
 
         platformUtils.init();
         PLAYER_JOIN.register(player -> {
             new PacketSyncPaletteS2C().opentc4$sendTo(player);
             new PacketSyncRecipesS2C().sendTo(player);
         });
+
     }
     public static void onInitializeClient() {
         Particles.init();

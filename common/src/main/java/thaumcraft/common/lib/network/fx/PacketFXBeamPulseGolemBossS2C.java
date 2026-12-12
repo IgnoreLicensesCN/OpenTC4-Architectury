@@ -1,8 +1,6 @@
 package thaumcraft.common.lib.network.fx;
 
-import com.linearity.opentc4.OpenTC4;
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -10,6 +8,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.client.fx.migrated.beams.FXBeamGolemBoss;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 public class PacketFXBeamPulseGolemBossS2C extends ThaumcraftBaseS2CMessage {
 

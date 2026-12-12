@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.listeners.researchtable.RemoveAspectContext;
 import thaumcraft.api.listeners.researchtable.WriteAspectContext;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.api.research.ResearchItem;
 import thaumcraft.api.research.interfaces.IResearchNoteCopyable;
 import thaumcraft.api.research.interfaces.IResearchableResearch;
@@ -26,7 +27,6 @@ import thaumcraft.common.lib.research.HexEntry;
 import thaumcraft.common.lib.research.HexType;
 import thaumcraft.common.lib.research.ResearchNoteData;
 import thaumcraft.common.lib.utils.HexCoord;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.function.Predicate;
 

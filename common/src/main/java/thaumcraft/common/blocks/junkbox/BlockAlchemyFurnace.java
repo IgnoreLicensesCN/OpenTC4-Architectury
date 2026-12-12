@@ -219,7 +219,7 @@ public class BlockAlchemyFurnace /*extends BlockContainer*/ {
 //            if (tile != null && tile.visSize > 0) {
 //                FXSlimyBubble ef = new FXSlimyBubble(world, (float) x + rand.nextFloat(), y + 1, (float) z + rand.nextFloat(), 0.06F + rand.nextFloat() * 0.06F);
 //                ef.setAlphaF(0.8F);
-//                ef.setRBGColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
+//                ef.setRGBColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
 //                Minecraft.getInstance().particleEngine.add(ef);
 //
 //                if (rand.nextInt(50) == 0) {
@@ -233,7 +233,7 @@ public class BlockAlchemyFurnace /*extends BlockContainer*/ {
 //                int w = rand.nextInt(2);
 //                FXSlimyBubble ef2 = new FXSlimyBubble(world, (double) x - 0.6 + (double) rand.nextFloat() * 0.2 + (double) (q * 2), y + 2, (double) z - 0.6 + (double) rand.nextFloat() * 0.2 + (double) (w * 2), 0.06F + rand.nextFloat() * 0.06F);
 //                ef2.setAlphaF(0.8F);
-//                ef2.setRBGColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
+//                ef2.setRGBColorF(0.6F - rand.nextFloat() * 0.2F, 0.0F, 0.6F + rand.nextFloat() * 0.2F);
 //                Minecraft.getInstance().particleEngine.add(ef2);
 //
 //            }

@@ -9,7 +9,7 @@ architectury {
 
 repositories {
 
-    maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
+//    maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
     maven {
         name = "TerraformersMC"
         url = "https://maven.terraformersmc.com/"
@@ -93,4 +93,18 @@ shadowJar {
 
 remapJar {
     input.set shadowJar.archiveFile
+}
+
+loom {
+    runs {
+        datagen {
+            inherit server
+            name "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
+            vmArg "-Dfabric-api.datagen.modid=thaumcraft"
+
+            runDir "build/datagen"
+        }
+    }
 }

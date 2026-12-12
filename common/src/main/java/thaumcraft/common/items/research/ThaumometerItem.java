@@ -1,5 +1,6 @@
 package thaumcraft.common.items.research;
 
+import com.linearity.opentc4.OpenTC4CommonProxy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -16,11 +17,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedBlockPosC2S;
 import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedEntityC2S;
 import thaumcraft.common.lib.utils.EntityUtils;
-import thaumcraft.api.research.ResearchAndScannedInfo;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -67,7 +68,7 @@ public class ThaumometerItem extends Item {
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int useRemainingCount) {
         if (livingEntity instanceof Player player && level.isClientSide) {
             var count = counter.decrementAndGet();
-            var localPlayer = Minecraft.getInstance().player;
+            var localPlayer = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
             if (localPlayer == player) {
                 if (count % 2 == 0) {
                     player.level().playSound(

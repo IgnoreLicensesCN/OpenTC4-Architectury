@@ -1,12 +1,12 @@
 package thaumcraft.common.lib.network.fx;
 
 import dev.architectury.networking.NetworkManager;
-import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import thaumcraft.common.ClientFXUtils;
+import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 
 import static thaumcraft.common.ThaumcraftSounds.ZAP;
 

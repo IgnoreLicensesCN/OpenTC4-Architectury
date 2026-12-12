@@ -28,7 +28,7 @@ public class BlockPosScanManager {
                     }
                 }
             }catch (Exception e){
-                OpenTC4.LOGGER.error("Error while trying to scan blockPos for living {} {} {} {}", living.getUUID(), living.position(), e, living.getName());
+                OpenTC4.LOGGER.error("Error while trying to scan blockPos for living {} {} {}", living.getUUID(), living.position(), living.getName(), e);
             }
             info.infoOwnerScanning = false;
         }

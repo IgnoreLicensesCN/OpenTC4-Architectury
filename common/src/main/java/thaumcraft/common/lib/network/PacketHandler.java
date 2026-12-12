@@ -6,22 +6,24 @@ import dev.architectury.networking.simple.SimpleNetworkManager;
 import thaumcraft.common.lib.network.fx.*;
 import thaumcraft.common.lib.network.gamedata.*;
 import thaumcraft.common.lib.network.misc.*;
-import thaumcraft.common.lib.network.playerdata.updatedata.*;
-import thaumcraft.common.lib.network.toserveraction.*;
-import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedBlockPosC2S;
-import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedEntityC2S;
-import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedItemStackC2S;
 import thaumcraft.common.lib.network.playerdata.syncdata.*;
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncAllScannedS2C;
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedEntitiesS2C;
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedItemsS2C;
 import thaumcraft.common.lib.network.playerdata.syncdata.scan.PacketSyncScannedVisNodeS2C;
+import thaumcraft.common.lib.network.playerdata.updatedata.*;
+import thaumcraft.common.lib.network.toserveraction.*;
+import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedBlockPosC2S;
+import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedEntityC2S;
+import thaumcraft.common.lib.network.toserveraction.scan.PacketScannedItemStackC2S;
 
 public class PacketHandler {
     public static final SimpleNetworkManager INSTANCE = SimpleNetworkManager.create(OpenTC4.MOD_ID);
 
 
     public static void init() {
+        PacketPlayerNotificationS2C.messageType = INSTANCE.registerS2C(PacketPlayerNotificationS2C.ID,PacketPlayerNotificationS2C::read);
+
         PacketSyncWipeS2C.messageType = INSTANCE.registerS2C(PacketSyncWipeS2C.ID, PacketSyncWipeS2C::decode);
         PacketSyncWarpS2C.messageType = INSTANCE.registerS2C(PacketSyncWarpS2C.ID, PacketSyncWarpS2C::decode);
         PacketSyncResearchCompletedS2C.messageType = INSTANCE.registerS2C(PacketSyncResearchCompletedS2C.ID, PacketSyncResearchCompletedS2C::decode);

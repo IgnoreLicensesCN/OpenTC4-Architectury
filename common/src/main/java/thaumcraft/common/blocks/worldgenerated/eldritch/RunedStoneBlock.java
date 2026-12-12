@@ -44,21 +44,6 @@ public class RunedStoneBlock extends DropExperienceBlock implements EntityBlock 
         super(properties, intProvider);
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (!level.isClientSide) {return;}
-        if (!(level instanceof ClientLevel clientLevel)) {
-            return;
-        }
-        var randomOffsetPos = blockPos.offset(randomSource.nextInt(3)-1, randomSource.nextInt(3)-1, randomSource.nextInt(3)-1);
-        if (level.getBlockState(randomOffsetPos).isAir()) {
-            ClientFXUtils.blockRunes(clientLevel,
-                    randomOffsetPos.getX() + randomSource.nextFloat(),
-                    randomOffsetPos.getY() + randomSource.nextFloat(),
-                    randomOffsetPos.getZ() + randomSource.nextFloat(),
-                    0.5F + randomSource.nextFloat() * 0.5F, randomSource.nextFloat() * 0.3F, 0.9F + randomSource.nextFloat() * 0.1F, 16 + randomSource.nextInt(4), 0.0F);
-        }
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {

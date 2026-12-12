@@ -57,33 +57,6 @@ public class StaticFieldBlock extends SuppressedWarningBlock {
         return SHAPE;
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource random) {
-        if (!level.isClientSide) {return;}
-        if (!(level instanceof ClientLevel clientLevel)) {return;}
-        var x = blockPos.getX();
-        var y = blockPos.getY();
-        var z = blockPos.getZ();
-        float h = random.nextFloat() * 0.33F;
-        FXSpark ef = new FXSpark(clientLevel,
-                (float)x + clientLevel.random.nextFloat(),
-                (float)y + 0.1515F + h / 2.0F,
-                (float)z + clientLevel.random.nextFloat(), 0.33F + h);
-        ef.setRBGColorF(0.65F + clientLevel.random.nextFloat() * 0.1F, 1.0F, 1.0F);
-        ef.setAlphaF(0.8F);
-        Minecraft.getInstance().particleEngine.add(ef);
-
-        if (random.nextInt(50) == 0) {
-            clientLevel.playLocalSound(
-                    blockPos,
-                    ThaumcraftSounds.JACOBS,
-                    SoundSource.BLOCKS,
-                    0.5F,
-                    1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F,
-                    false
-            );
-        }
-    }
 
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {

@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
-import net.fabricmc.api.EnvType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -135,7 +134,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         return true;
     }
     private void renderScanScreen(PoseStack poseStack, VertexConsumer consumer, int light, int overlay) {
-        var player = Minecraft.getInstance().player;
+        var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         if (player == null) {
             return;
         }

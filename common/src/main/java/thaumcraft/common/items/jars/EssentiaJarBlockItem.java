@@ -2,7 +2,6 @@ package thaumcraft.common.items.jars;
 
 import com.linearity.opentc4.annotations.SoftImplement;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +15,10 @@ import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
-import thaumcraft.api.aspects.*;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
+import thaumcraft.api.aspects.IAspectDisplayItem;
+import thaumcraft.api.aspects.IEssentiaContainerItem;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
@@ -127,14 +129,12 @@ public class EssentiaJarBlockItem extends BlockItem implements IEssentiaFuelProv
             return;
         }
         var filterAspect = ASPECT_FILTER.readFromCompoundTag(tag);
-        var player = Minecraft.getInstance().player;
         if (!filterAspect.isEmpty()) {
-            Component filterComponent = filterAspect.getNameFor(player)
+            Component filterComponent = filterAspect.getNameFor(null)
                     .copy()
                     .withStyle(ChatFormatting.DARK_PURPLE);
             list.add(filterComponent);
         }
-
     }
 
     @Override

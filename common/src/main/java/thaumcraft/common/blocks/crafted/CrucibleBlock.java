@@ -107,63 +107,6 @@ public class CrucibleBlock
     }
 
     @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (randomSource.nextInt(10) == 0) {
-            if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof CrucibleBlockEntity crucible
-                    && crucible.getFluidAmount() > 0
-                    && crucible.boiled()) {
-                level.playSound(
-                        null,
-                        blockPos,
-                        SoundEvents.LAVA_POP,
-                        SoundSource.BLOCKS,
-                        0.1F + randomSource.nextFloat() * 0.1F,
-                        1.2F + randomSource.nextFloat() * 0.2F);
-            }
-        }
-    }
-
-    @Override
-    public boolean triggerEvent(BlockState blockState, Level level, BlockPos blockPos, int i, int j) {
-        if (level.isClientSide){
-            if (level instanceof ClientLevel clientLevel) {
-                if (i == 1){
-                    ClientFXUtils.blockSparkle(
-                            clientLevel,
-                            blockPos.getX(),
-                            blockPos.getY(),
-                            blockPos.getZ(),
-                            -9999,
-                            5
-                    );
-                    return true;
-                } else if (i == 2) {
-                    ClientFXUtils.crucibleBoilSound(
-                            clientLevel,
-                            blockPos.getX(),
-                            blockPos.getY(),
-                            blockPos.getZ()
-                    );
-
-                    if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof CrucibleBlockEntity crucible) {
-                        for(int q = 0; q < 10; ++q) {
-                            ClientFXUtils.crucibleBoil(clientLevel,
-                                    blockPos.getX(),
-                                    blockPos.getY(),
-                                    blockPos.getZ(),
-                                    crucible,
-                                    j);
-                        }
-                    }
-                    return true;
-                }
-            }
-        }
-
-        return super.triggerEvent(blockState, level, blockPos, i, j);
-    }
-
-    @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!level.isClientSide) {
             if (LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof CrucibleBlockEntity crucible) {

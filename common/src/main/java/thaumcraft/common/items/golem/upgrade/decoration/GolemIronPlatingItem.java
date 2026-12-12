@@ -15,7 +15,8 @@ import thaumcraft.common.lib.resourcelocations.DecorationOccupiedTypeResourceLoc
 import java.util.*;
 import java.util.function.Supplier;
 
-import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.*;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.CHESTPLATE;
+import static thaumcraft.common.items.golem.upgrade.abstracts.IGolemDecorationItem.DefaultDecorationTypes.NECKLACE;
 
 //ItemGolemDecoration:6
 public class GolemIronPlatingItem extends Item implements IGolemDecorationItem, IGolemSpeedMultiplierModifierItem {

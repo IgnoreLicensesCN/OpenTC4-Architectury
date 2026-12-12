@@ -4,9 +4,7 @@ import com.google.common.collect.MapMaker;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.WorldGenLevel;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

@@ -3,8 +3,8 @@ package thaumcraft.common.tiles.node;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
 public class NodeBlockEntity extends AbstractNodeBlockEntity {
     public NodeBlockEntity(BlockPos blockPos, BlockState blockState) {

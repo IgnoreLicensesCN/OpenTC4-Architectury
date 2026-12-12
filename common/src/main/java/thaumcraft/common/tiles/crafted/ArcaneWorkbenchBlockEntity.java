@@ -17,13 +17,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
-import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.api.visnet.IVisNetChargeRelayChargeableContainer;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IArcaneCraftingWandItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.lib.resourcelocations.AbstractArcaneRecipeResourceLocation;
 import thaumcraft.common.menu.menu.ArcaneWorkbenchMenu;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.tiles.abstracts.IArcaneWorkbenchContainer;
 import thaumcraft.common.tiles.abstracts.IDefaultWorldlyContainer;
 

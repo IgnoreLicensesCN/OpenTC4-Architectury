@@ -18,13 +18,13 @@ import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisLi
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.visnet.VisNetHandler;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
-import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.ThaumcraftSounds;
+import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.lib.resourcelocations.FocusUpgradeTypeResourceLocation;
-import thaumcraft.common.tiles.IThaumcraftBEWithMenu;
-import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.menu.menu.FocalManipulatorMenu;
+import thaumcraft.common.tiles.IThaumcraftBEWithMenu;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraftWithMenu;
 import thaumcraft.common.tiles.abstracts.IDefaultWorldlyContainer;
 
 import static com.linearity.opentc4.Consts.FocalManipulatorBlockEntityTagAccessors.*;

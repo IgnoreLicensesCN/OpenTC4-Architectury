@@ -1,23 +1,17 @@
 package thaumcraft.common.lib.events;
 
-import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.common.items.abstracts.IRepairableItem;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
+import thaumcraft.common.items.abstracts.IRepairableItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IEnchantmentRepairVisProviderItem;
 import thaumcraft.common.items.wands.WandManager;
-import thaumcraft.common.lib.effects.effectshaderhandlers.BlurredVisionShaderHandler;
-import thaumcraft.common.lib.effects.effectshaderhandlers.DeathGazeShaderHandler;
-import thaumcraft.common.lib.effects.effectshaderhandlers.SunScornedShaderHandler;
-import thaumcraft.common.lib.effects.effectshaderhandlers.UnnaturalHungerShaderHandler;
 import thaumcraft.common.lib.enchantment.ThaumcraftEnchantments;
 
-import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -40,14 +34,6 @@ public class EventHandlerEntity {
 //            }
 //            return EventResult.pass();
 //         }));
-         ClientTickEvent.CLIENT_POST.register(mc -> {
-            var player = mc.player;
-            if (player == null){return;}
-            DeathGazeShaderHandler.INSTANCE.tick(player);
-            BlurredVisionShaderHandler.INSTANCE.tick(player);
-            SunScornedShaderHandler.INSTANCE.tick(player);
-            UnnaturalHungerShaderHandler.INSTANCE.tick(player);
-         });
 
 //         EntityEvent.ADD.register((entity, world) -> {
 //            if (entity instanceof LivingEntity livingEntity

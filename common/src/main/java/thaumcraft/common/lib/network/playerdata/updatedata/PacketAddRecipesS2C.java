@@ -1,10 +1,8 @@
 package thaumcraft.common.lib.network.playerdata.updatedata;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixin.client.accessors.ClientPacketListenerAccessor;
 import com.linearity.opentc4.mixinattachments.RecipeManagerAccessor;
 import dev.architectury.networking.NetworkManager;
-import dev.architectury.networking.simple.BaseS2CMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;

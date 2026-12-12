@@ -10,9 +10,9 @@ import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.blocks.crafted.ArcaneEarBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
+import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.common.tiles.abstracts.ICoordLookupOwnerBlockEntity;
 
 import static com.linearity.opentc4.Consts.ArcaneEarTagAccessors.SHOULD_TICK_MASKS;

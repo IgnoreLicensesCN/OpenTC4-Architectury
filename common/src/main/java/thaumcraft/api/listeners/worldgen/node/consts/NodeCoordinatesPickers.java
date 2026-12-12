@@ -4,7 +4,6 @@ import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
@@ -13,7 +12,6 @@ import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.PickNodeCoordinateContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.PickNodeCoordinatesListener;
 import thaumcraft.common.lib.utils.Utils;
-
 
 import static net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG;
 

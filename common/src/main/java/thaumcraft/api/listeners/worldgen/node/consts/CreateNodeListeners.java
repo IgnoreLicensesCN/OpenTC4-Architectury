@@ -1,16 +1,14 @@
 package thaumcraft.api.listeners.worldgen.node.consts;
 
-import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.Level;
 import thaumcraft.api.listeners.worldgen.node.CreateNodeContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.CreateNodeListener;
 import thaumcraft.api.nodes.INodeBlockEntity;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
-import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 

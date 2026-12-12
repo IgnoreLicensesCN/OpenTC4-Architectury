@@ -4,12 +4,11 @@ import com.google.common.collect.ClassToInstanceMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.NodeModifierPicker;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.common.config.Config;
-
-import org.jetbrains.annotations.Nullable;
 
 public class NodeModifierPickers {
 

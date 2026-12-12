@@ -53,28 +53,4 @@ public class GlimmerOfLightBlock extends SuppressedWarningBlock {
         return true;
     }
 
-    @Override
-    public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (level instanceof ClientLevel clientLevel &&  randomSource.nextInt(500) == 0){
-            var fromPos = blockPos.offset(
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2
-            );
-            var toPos = fromPos.offset(
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2
-            );
-            ClientFXUtils.wispFX3(clientLevel,
-                    fromPos,
-                    toPos,
-                    0.1F + randomSource.nextFloat() * 0.1F,
-                    7,
-                    false,
-                    randomSource.nextBoolean() ? -0.033F : 0.033F
-            );
-        }
-    }
-
 }
