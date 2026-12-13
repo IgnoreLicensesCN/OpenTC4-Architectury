@@ -2,11 +2,14 @@ package thaumcraft.api.aspects;
 
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
-import com.linearity.opentc4.chatcomponent.AspectChatComponent;
+import com.linearity.opentc4.chatcomponent.componentcontent.AspectChatComponent;
+import com.linearity.opentc4.chatcomponent.componentcontent.StyleAttachedChatComponent;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
@@ -145,9 +148,16 @@ public abstract class Aspect {
 		return localizedDescription;
 	}
 	protected Component imageComponent;
+	protected StyleAttachedChatComponent  componentContents;
+	public StyleAttachedChatComponent getComponentContents() {
+		if (componentContents == null) {
+			componentContents = new AspectChatComponent(this.aspectKey);
+		}
+		return componentContents;
+	}
 	public Component getImageComponent(){
 		if (imageComponent == null) {
-			imageComponent = MutableComponent.create(new AspectChatComponent(this.aspectKey));
+			imageComponent = MutableComponent.create(getComponentContents()).withStyle(componentContents.getStyle());
 		}
 		return imageComponent;
 	}
@@ -219,5 +229,13 @@ public abstract class Aspect {
 			return UNKNOWN_ASPECT_COMPONENT;
 		}
 		return getLatinNameColored();
+	}
+
+	private ResourceLocation textureLoc = null;
+	public ResourceLocation getTextureLoc() {
+		if (textureLoc == null) {
+			textureLoc = new ResourceLocation(getAspectKey().getNamespace(), "textures/gui/aspects_colored/" + getAspectKey().getPath() + ".png");
+		}
+		return textureLoc;
 	}
 }

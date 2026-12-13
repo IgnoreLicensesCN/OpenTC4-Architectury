@@ -1,6 +1,6 @@
 package com.linearity.opentc4;
 
-import com.linearity.opentc4.chatcomponent.ComponentRendering;
+import com.linearity.opentc4.chatcomponent.ComponentParsing;
 import com.linearity.opentc4.utils.CacheInstanceSupplier;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
@@ -159,6 +159,8 @@ public final class OpenTC4 {
             new PacketSyncRecipesS2C().sendTo(player);
         });
 
+        ComponentParsing.init();
+
     }
     public static void onInitializeClient() {
         Particles.init();
@@ -166,7 +168,6 @@ public final class OpenTC4 {
         RenderUtils.init();
         ThaumcraftBlockAndItemColors.init();
         ThaumcraftRenderers.init();
-        ComponentRendering.init();
         registerRecipesClient();
         EntityRendererRegistry.register(
                 SUPPLIER_THAUMIC_SLIME, SlimeRenderer::new

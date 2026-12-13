@@ -3,10 +3,11 @@ package thaumcraft.client.fx.migrated.particles;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
+
+import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 /**
  * mapping from chatGPT(part)
@@ -41,10 +42,10 @@ public class FXBubble extends ThaumcraftParticle {
         this.setSize(0.02F, 0.02F);
         this.hasPhysics = false;
         this.quadSize *= this.random.nextFloat() * 0.3F + 0.2F;
-        this.xd = dx * (double)0.2F + (double)((float)(Math.random() * (double)2.0F - (double)1.0F) * 0.02F);
-        this.yd = dy * (double)0.2F + (double)((float)Math.random() * 0.02F);
-        this.zd = dz * (double)0.2F + (double)((float)(Math.random() * (double)2.0F - (double)1.0F) * 0.02F);
-        this.lifetime = (int)((double)(age + 2) + (double)8.0F / (Math.random() * 0.8 + 0.2));
+        this.xd = dx * (double) 0.2F + (double) ((float) (Math.random() * (double) 2.0F - (double) 1.0F) * 0.02F);
+        this.yd = dy * (double) 0.2F + (double) ((float) Math.random() * 0.02F);
+        this.zd = dz * (double) 0.2F + (double) ((float) (Math.random() * (double) 2.0F - (double) 1.0F) * 0.02F);
+        this.lifetime = (int) ((double) (age + 2) + (double) 8.0F / (Math.random() * 0.8 + 0.2));
         removeIfTooFar();
 
         this.xo = this.x;
@@ -76,7 +77,7 @@ public class FXBubble extends ThaumcraftParticle {
         this.yo = this.y;
         this.zo = this.z;
         this.yd += this.bubblespeed;
-        if (this.bubblespeed > (double)0.0F) {
+        if (this.bubblespeed > (double) 0.0F) {
             this.xd += (this.level.random.nextFloat() - this.level.random.nextFloat()) * 0.01F;
             this.zd += (this.level.random.nextFloat() - this.level.random.nextFloat()) * 0.01F;
         }
@@ -106,55 +107,56 @@ public class FXBubble extends ThaumcraftParticle {
         double camX = camera.getPosition().x();
         double camY = camera.getPosition().y();
         double camZ = camera.getPosition().z();
-        float x0 = (float)(px - camX);
-        float y0 = (float)(py - camY);
-        float z0 = (float)(pz - camZ);
+        float x0 = (float) (px - camX);
+        float y0 = (float) (py - camY);
+        float z0 = (float) (pz - camZ);
 
         // 2️⃣ 缩放
         float scale = 0.1f * quadSize;
 
         // 3️⃣ 计算 atlas UV
-        float u0 = (float)(particle % 16) / 16.0f;
+        float u0 = (float) (particle % 16) / 16.0f;
         float u1 = u0 + 1.0f / 16.0f;   // 0.0625f, 原 0.0624375f 可以直接用 1/16
-        float v0 = (float)(particle / 16) / 16.0f;
+        float v0 = (float) (particle / 16) / 16.0f;
         float v1 = v0 + 1.0f / 16.0f;
 
         // 4️⃣ 相机左右/上向量
         Vector3f left = camera.getLeftVector();
         Vector3f up = camera.getUpVector();
 
+
         // 5️⃣ 顶点顺序
-        buffer.vertex(x0 - left.x() * scale - up.x() * scale,
-                        y0 - left.y() * scale - up.y() * scale,
-                        z0 - left.z() * scale - up.z() * scale)
-                .color(rCol, gCol, bCol, alpha)
-                .uv(u1, v1)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(
+                buffer, x0 - left.x() * scale - up.x() * scale,
+                y0 - left.y() * scale - up.y() * scale,
+                z0 - left.z() * scale - up.z() * scale,
+                u1, v1,
+                rCol, gCol, bCol, alpha
+        );
 
-        buffer.vertex(x0 - left.x() * scale + up.x() * scale,
-                        y0 - left.y() * scale + up.y() * scale,
-                        z0 - left.z() * scale + up.z() * scale)
-                .color(rCol, gCol, bCol, alpha)
-                .uv(u1, v0)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(
+                buffer, x0 - left.x() * scale + up.x() * scale,
+                y0 - left.y() * scale + up.y() * scale,
+                z0 - left.z() * scale + up.z() * scale,
+                u1, v0,
+                rCol, gCol, bCol, alpha
+        );
 
-        buffer.vertex(x0 + left.x() * scale + up.x() * scale,
-                        y0 + left.y() * scale + up.y() * scale,
-                        z0 + left.z() * scale + up.z() * scale)
-                .color(rCol, gCol, bCol, alpha)
-                .uv(u0, v0)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(
+                buffer, x0 + left.x() * scale + up.x() * scale,
+                y0 + left.y() * scale + up.y() * scale,
+                z0 + left.z() * scale + up.z() * scale,
+                u0, v0,
+                rCol, gCol, bCol, alpha
+        );
 
-        buffer.vertex(x0 + left.x() * scale - up.x() * scale,
-                        y0 + left.y() * scale - up.y() * scale,
-                        z0 + left.z() * scale - up.z() * scale)
-                .color(rCol, gCol, bCol, alpha)
-                .uv(u0, v1)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(
+                buffer, x0 + left.x() * scale - up.x() * scale,
+                y0 + left.y() * scale - up.y() * scale,
+                z0 + left.z() * scale - up.z() * scale,
+                u0, v1,
+                rCol, gCol, bCol, alpha
+        );
     }
 
 }
