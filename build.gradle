@@ -53,10 +53,18 @@ import com.mojang.serialization.DataResult;
         return mapToReferredResourceLocation.computeIfAbsent(resourceLocation, ${className}::new);
     }
 
-    public static ${className} of(String namespace, String path) {
-        return mapFromNamespaceAndPathToResourceLocation
-                .computeIfAbsent(namespace, n -> new ConcurrentHashMap<>())
-                .computeIfAbsent(path, p -> new ${className}(namespace, path));
+    public static AspectResourceLocation of(String namespace, String path) {
+        if ("tc".equals(namespace)) {
+            namespace = "thaumcraft";//type aspect easily
+        }
+        var innerMap = mapFromNamespaceAndPathToResourceLocation
+                .computeIfAbsent(namespace, n -> new ConcurrentHashMap<>());
+        var r = innerMap.get(path);
+        if (r == null) {
+            r = new ${className}(namespace,path);
+            innerMap.put(path, r);
+        }
+        return r;
     }
 
     public static ${className} of(String namespaceAndPath) {

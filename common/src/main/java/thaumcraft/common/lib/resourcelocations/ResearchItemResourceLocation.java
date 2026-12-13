@@ -48,10 +48,18 @@ public class ResearchItemResourceLocation extends VariedResourceLocation<Researc
         return mapToReferredResourceLocation.computeIfAbsent(resourceLocation, ResearchItemResourceLocation::new);
     }
 
-    public static ResearchItemResourceLocation of(String namespace, String path) {
-        return mapFromNamespaceAndPathToResourceLocation
-                .computeIfAbsent(namespace, n -> new ConcurrentHashMap<>())
-                .computeIfAbsent(path, p -> new ResearchItemResourceLocation(namespace, path));
+    public static AspectResourceLocation of(String namespace, String path) {
+        if ("tc".equals(namespace)) {
+            namespace = "thaumcraft";//type aspect easily
+        }
+        var innerMap = mapFromNamespaceAndPathToResourceLocation
+                .computeIfAbsent(namespace, n -> new ConcurrentHashMap<>());
+        var r = innerMap.get(path);
+        if (r == null) {
+            r = new ResearchItemResourceLocation(namespace,path);
+            innerMap.put(path, r);
+        }
+        return r;
     }
 
     public static ResearchItemResourceLocation of(String namespaceAndPath) {
