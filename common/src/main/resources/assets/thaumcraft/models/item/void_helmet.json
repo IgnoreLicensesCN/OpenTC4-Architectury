@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/void_helmet"
+    "layer0": "thaumcraft:item/equipment/armor/void/void_helmet"
   }
 }

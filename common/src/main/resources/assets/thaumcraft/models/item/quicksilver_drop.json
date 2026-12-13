@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/quicksilver_drop"
+    "layer0": "thaumcraft:item/material/nugget/quicksilver_drop"
   }
 }

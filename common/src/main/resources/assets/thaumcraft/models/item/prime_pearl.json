@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/prime_pearl"
+    "layer0": "thaumcraft:item/material/prime_pearl"
   }
 }

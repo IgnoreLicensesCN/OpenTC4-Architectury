@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/reinforced_vis_amulet"
+    "layer0": "thaumcraft:item/equipment/tool/special/reinforced_vis_amulet"
   }
 }

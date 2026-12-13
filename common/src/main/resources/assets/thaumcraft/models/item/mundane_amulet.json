@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/mundane_amulet"
+    "layer0": "thaumcraft:item/material/bauble/mundane_amulet"
   }
 }

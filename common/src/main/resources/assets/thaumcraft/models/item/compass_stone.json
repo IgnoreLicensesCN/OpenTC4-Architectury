@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/compass_stone"
+    "layer0": "thaumcraft:item/equipment/tool/special/compass_stone"
   }
 }

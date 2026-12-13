@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/taint_bottle"
+    "layer0": "thaumcraft:item/consumable/taint_bottle"
   }
 }

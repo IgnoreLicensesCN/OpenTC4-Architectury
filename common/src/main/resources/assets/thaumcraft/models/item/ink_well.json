@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/ink_well"
+    "layer0": "thaumcraft:item/equipment/tool/special/ink_well"
   }
 }

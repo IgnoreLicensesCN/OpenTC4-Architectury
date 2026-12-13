@@ -118,7 +118,9 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
             method = "onEffectRemoved",at=@At("HEAD"),cancellable = true
     )
     public void opentc4$preventMilkRemoveEffect(MobEffectInstance mobEffectInstance, CallbackInfo ci) {
-        if (!opentc4$isInMilkContext.get()) {return;}
+        Boolean isInContext = opentc4$isInMilkContext.get();
+
+        if (isInContext == null || !isInContext) {return;}
         opentc4$storedEffectsToPreventRemove.put(mobEffectInstance.getEffect(), mobEffectInstance);
         ci.cancel();
     }

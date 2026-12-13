@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/void_seed"
+    "layer0": "thaumcraft:item/material/void_seed"
   }
 }

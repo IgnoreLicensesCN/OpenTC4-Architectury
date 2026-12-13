@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/copper_nugget"
+    "layer0": "thaumcraft:item/material/nugget/copper_nugget"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/hand_mirror"
+    "layer0": "thaumcraft:item/equipment/tool/special/hand_mirror"
   }
 }

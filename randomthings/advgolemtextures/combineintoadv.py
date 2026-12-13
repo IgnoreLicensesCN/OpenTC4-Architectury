@@ -6,7 +6,7 @@ def main() -> None:
     base_dir = Path(__file__).resolve().parent
     basic_dir = base_dir / "basic"
     output_dir = base_dir / "advanced"
-    overlay_path = base_dir / "golem_over_adv.png"
+    overlay_path = base_dir / "hell_bat_focus.png"#"golem_over_adv.png"
 
     output_dir.mkdir(parents=True, exist_ok=True)
 

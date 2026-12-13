@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/sano"
+    "layer0": "thaumcraft:item/aspects_colored/sano"
   }
 }

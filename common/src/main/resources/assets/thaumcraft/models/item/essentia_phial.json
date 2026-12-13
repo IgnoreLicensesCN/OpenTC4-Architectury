@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/essentia_phial"
+    "layer0": "thaumcraft:item/consumable/essentia_phial"
   }
 }

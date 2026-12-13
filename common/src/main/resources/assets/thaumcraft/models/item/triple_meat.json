@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/triple_meat"
+    "layer0": "thaumcraft:item/food/triple_meat"
   }
 }

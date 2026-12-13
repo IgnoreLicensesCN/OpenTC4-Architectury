@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/sanity_soap"
+    "layer0": "thaumcraft:item/consumable/sanity_soap"
   }
 }

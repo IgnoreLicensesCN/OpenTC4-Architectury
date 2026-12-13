@@ -3,18 +3,14 @@ package thaumcraft.api.aspects;
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.chatcomponent.AspectChatComponent;
-import dev.architectury.platform.Platform;
-import dev.architectury.utils.Env;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
@@ -169,6 +165,22 @@ public abstract class Aspect {
 		return Aspects.ALL_ASPECTS.get(tag);
 	}
 
+	private Component latinName = null;
+	public Component getLatinName(){
+		if (latinName == null){
+			latinName = Component.literal(StringUtils.capitalize(getAspectKey().getPath()));
+		}
+		return latinName;
+	}
+
+	private Component latinNameColored = null;
+	public Component getLatinNameColored(){
+		if (latinNameColored == null){
+			latinNameColored = getLatinName().copy().withStyle(getNameColored().getStyle());
+		}
+		return latinNameColored;
+	}
+
 
 	@Override
 	public String toString() {
@@ -199,6 +211,13 @@ public abstract class Aspect {
 		if (!hasDiscoveredBy(living)) {
 			return UNKNOWN_ASPECT_COMPONENT;
 		}
-		return getName();
+		return getNameColored();
+	}
+
+	public Component getLatinNameColoredFor(LivingEntity living){
+		if (!hasDiscoveredBy(living)) {
+			return UNKNOWN_ASPECT_COMPONENT;
+		}
+		return getLatinNameColored();
 	}
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/emergency_runic_amulet"
+    "layer0": "thaumcraft:item/equipment/runic/emergency_runic_amulet"
   }
 }

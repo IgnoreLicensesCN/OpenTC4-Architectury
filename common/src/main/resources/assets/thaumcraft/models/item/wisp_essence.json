@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/wisp_essence"
+    "layer0": "thaumcraft:item/material/wisp_essence"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/cultist_leader_plate_helmet"
+    "layer0": "thaumcraft:item/equipment/armor/cultist_leader_plate/cultist_leader_plate_helmet"
   }
 }

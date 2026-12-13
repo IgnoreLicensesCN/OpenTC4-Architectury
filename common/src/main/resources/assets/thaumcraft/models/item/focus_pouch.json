@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/focus_pouch"
+    "layer0": "thaumcraft:item/equipment/baubles/focus_pouch"
   }
 }

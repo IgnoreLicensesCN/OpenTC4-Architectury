@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/taint_tendril"
+    "layer0": "thaumcraft:item/material/taint/taint_tendril"
   }
 }

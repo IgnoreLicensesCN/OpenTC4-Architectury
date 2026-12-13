@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/aer"
+    "layer0": "thaumcraft:item/aspects_colored/aer"
   }
 }

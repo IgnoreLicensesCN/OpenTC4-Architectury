@@ -37,16 +37,6 @@ public class SceptreCastingItem extends WandCastingItem implements IArcaneCrafti
     }
 
 
-    @Override
-    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
-        if (equipmentSlot.equals(EquipmentSlot.OFFHAND)) {
-            return ImmutableMultimap.of();
-        }
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", 6.0, AttributeModifier.Operation.ADDITION));
-        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -3, AttributeModifier.Operation.ADDITION));
-        return builder.build();
-    }
 
     private static final Map<CentiVisList<Aspect>,CentiVisList<Aspect>> convertedCapacity = new MapMaker().weakKeys().makeMap();
     @Override

@@ -86,7 +86,6 @@ public class Aspects {
     public static final Map<ResourceLocation, RegistrySupplier<AspectItem>> ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP = new HashMap<>();
 
     public static void init() {
-        //you can surly call it many times.
         for (var aspectResAndInstanceLoc : ALL_ASPECTS.entrySet()) {
             var aspectResLoc = aspectResAndInstanceLoc.getKey();
             if (!aspectResLoc.getNamespace().equals(OpenTC4.MOD_ID)) {

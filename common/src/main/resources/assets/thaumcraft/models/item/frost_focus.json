@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/frost_focus"
+    "layer0": "thaumcraft:item/wandcomponents/focus/frost_focus"
   }
 }

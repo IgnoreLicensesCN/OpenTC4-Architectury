@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/protection_ring"
+    "layer0": "thaumcraft:item/equipment/runic/protection_ring"
   }
 }

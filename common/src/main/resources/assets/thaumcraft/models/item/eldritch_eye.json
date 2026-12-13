@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/eldritch_eye"
+    "layer0": "thaumcraft:item/consumable/eldritch_eye"
   }
 }

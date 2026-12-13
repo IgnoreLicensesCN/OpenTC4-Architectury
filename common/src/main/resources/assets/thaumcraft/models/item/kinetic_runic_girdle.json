@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/kinetic_runic_girdle"
+    "layer0": "thaumcraft:item/equipment/runic/kinetic_runic_girdle"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/pure_fluid_bucket"
+    "layer0": "thaumcraft:item/consumable/pure_fluid_bucket"
   }
 }

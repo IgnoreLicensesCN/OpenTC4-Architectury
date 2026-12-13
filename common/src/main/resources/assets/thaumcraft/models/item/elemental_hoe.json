@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/elemental_hoe"
+    "layer0": "thaumcraft:item/equipment/tool/elemental/elemental_hoe"
   }
 }

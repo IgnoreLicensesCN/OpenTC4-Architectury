@@ -120,7 +120,7 @@ public class WandUtils {
         }
         if (shiftKeyDownFlag) {
             list.add(
-                    aspect.getName().copy()
+                    aspect.getLatinNameColored().copy()
                     .withStyle(style -> style.withColor(TextColor.fromRgb(aspect.getColor())))
                     .append(Component.literal(" x "+amountString + "/" + capacityString).withStyle(style -> Style.EMPTY))
                     .append(Component.literal(" ,").withStyle(style -> Style.EMPTY))
@@ -136,7 +136,10 @@ public class WandUtils {
             if (!tt.copy().getString().isEmpty()) {
                 tt.append(" | ");
             }
-            tt.append(Component.literal(amountString).withStyle(style -> style.withColor(TextColor.fromRgb(aspect.color))));
+            tt.append(
+                    Component.literal(amountString)
+                            .withStyle(aspect.getLatinNameColored().getStyle())
+            );
         }
     }
 

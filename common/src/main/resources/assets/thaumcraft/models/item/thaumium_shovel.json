@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/thaumium_shovel"
+    "layer0": "thaumcraft:item/equipment/tool/thaumium/thaumium_shovel"
   }
 }

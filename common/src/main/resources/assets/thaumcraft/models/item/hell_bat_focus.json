@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/hell_bat_focus"
+    "layer0": "thaumcraft:item/wandcomponents/focus/hell_bat_focus"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/mirrored_glass"
+    "layer0": "thaumcraft:item/material/mirrored_glass"
   }
 }

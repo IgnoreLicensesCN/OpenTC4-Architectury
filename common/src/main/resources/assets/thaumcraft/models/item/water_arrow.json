@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/water_arrow"
+    "layer0": "thaumcraft:item/equipment/arrow/water_arrow"
   }
 }

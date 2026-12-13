@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/vinculum"
+    "layer0": "thaumcraft:item/aspects_colored/vinculum"
   }
 }

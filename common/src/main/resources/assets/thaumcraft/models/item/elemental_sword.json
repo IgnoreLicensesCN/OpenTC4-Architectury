@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/elemental_sword"
+    "layer0": "thaumcraft:item/equipment/tool/elemental/elemental_sword"
   }
 }

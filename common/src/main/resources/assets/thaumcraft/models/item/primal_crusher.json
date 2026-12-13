@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/primal_crusher"
+    "layer0": "thaumcraft:item/equipment/tool/special/primal_crusher"
   }
 }

@@ -7,7 +7,6 @@ import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,12 +17,24 @@ import thaumcraft.api.aspects.Aspect;
 public class AspectMixin {
 
     @WrapMethod(
-            method = "getNameFor"
+            method = "getNameFor",
+            remap = false
     )
     private Component opentc4$getNameFor(LivingEntity living, Operation<Component> original){
         if (living == null && Platform.getEnvironment() == Env.CLIENT) {
             living = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
-        };
+        }
+        return original.call(living);
+    }
+
+    @WrapMethod(
+            method = "getLatinNameColoredFor",
+            remap = false
+    )
+    private Component opentc4$getLatinNameFor(LivingEntity living, Operation<Component> original){
+        if (living == null && Platform.getEnvironment() == Env.CLIENT) {
+            living = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
+        }
         return original.call(living);
     }
 }

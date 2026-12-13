@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/mortuus"
+    "layer0": "thaumcraft:item/aspects_colored/mortuus"
   }
 }

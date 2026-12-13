@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/thaumium_ingot"
+    "layer0": "thaumcraft:item/material/ingot/thaumium_ingot"
   }
 }

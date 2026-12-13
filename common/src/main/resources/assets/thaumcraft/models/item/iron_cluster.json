@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/iron_cluster"
+    "layer0": "thaumcraft:item/material/cluster/iron_cluster"
   }
 }

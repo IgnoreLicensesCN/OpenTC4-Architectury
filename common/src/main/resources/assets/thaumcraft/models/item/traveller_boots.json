@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/traveller_boots"
+    "layer0": "thaumcraft:item/equipment/armor/special/traveller_boots"
   }
 }

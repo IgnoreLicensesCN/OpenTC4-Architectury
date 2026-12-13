@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/harvest_log_golem_core"
+    "layer0": "thaumcraft:item/golem/core/harvest_log_golem_core"
   }
 }

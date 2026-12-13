@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/bath_salts"
+    "layer0": "thaumcraft:item/consumable/bath_salts"
   }
 }

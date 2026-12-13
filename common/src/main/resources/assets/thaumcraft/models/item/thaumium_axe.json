@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/thaumium_axe"
+    "layer0": "thaumcraft:item/equipment/tool/thaumium/thaumium_axe"
   }
 }

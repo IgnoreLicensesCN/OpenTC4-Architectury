@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/entropy_arrow"
+    "layer0": "thaumcraft:item/equipment/arrow/entropy_arrow"
   }
 }

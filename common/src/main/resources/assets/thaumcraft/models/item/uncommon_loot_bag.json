@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/uncommon_loot_bag"
+    "layer0": "thaumcraft:item/consumable/uncommon_loot_bag"
   }
 }

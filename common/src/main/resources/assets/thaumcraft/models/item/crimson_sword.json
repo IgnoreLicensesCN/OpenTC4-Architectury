@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/crimson_sword"
+    "layer0": "thaumcraft:item/equipment/weapon/crimson_sword"
   }
 }

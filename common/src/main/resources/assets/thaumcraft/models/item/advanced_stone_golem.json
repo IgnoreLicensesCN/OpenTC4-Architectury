@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/advanced_stone_golem"
+    "layer0": "thaumcraft:item/golem/advanced/advanced_stone_golem"
   }
 }

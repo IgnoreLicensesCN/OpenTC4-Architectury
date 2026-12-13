@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/void_axe"
+    "layer0": "thaumcraft:item/equipment/tool/void/void_axe"
   }
 }

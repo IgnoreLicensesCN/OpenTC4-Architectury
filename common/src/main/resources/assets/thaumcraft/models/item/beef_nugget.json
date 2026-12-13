@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/beef_nugget"
+    "layer0": "thaumcraft:item/food/beef_nugget"
   }
 }
