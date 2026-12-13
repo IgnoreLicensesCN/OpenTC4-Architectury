@@ -328,7 +328,7 @@ public class InfusionRecipes {
 //        new SimpleInfusionRecipe(
 //                InfusionRecipeResourceLocation.of(OpenTC4.MOD_ID,"focus_warding"),
 //                ItemMatcher.of(Items.NETHER_STAR),
-//                List.of(ItemMatcher.of(QUICK_SILVER()), EARTH_SHARD_MATCHER, QUARTZ_MATCHER, ORDER_SHARD_MATCHER, ItemMatcher.of(QUICK_SILVER()), EARTH_SHARD_MATCHER, QUARTZ_MATCHER, ORDER_SHARD_MATCHER),
+//                List.of(ItemMatcher.of(QUICKSILVER()), EARTH_SHARD_MATCHER, QUARTZ_MATCHER, ORDER_SHARD_MATCHER, ItemMatcher.of(QUICKSILVER()), EARTH_SHARD_MATCHER, QUARTZ_MATCHER, ORDER_SHARD_MATCHER),
 //                new ItemStack(WARDING_FOCUS()),
 //                UnmodifiableAspectList.of( Aspects.EARTH,25,Aspects.ARMOR,25,Aspects.ORDER,25,Aspects.MIND,10 ),
 //                ThaumcraftResearches.FOCUSWARDING,

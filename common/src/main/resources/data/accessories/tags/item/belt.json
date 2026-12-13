@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:mundane_belt",
-    "thaumcraft:hover_girdle",
-    "thaumcraft:runic_girdle",
-    "thaumcraft:kinetic_runic_girdle",
-    "thaumcraft:focus_pouch"
+    {
+      "required": false,
+      "id":"thaumcraft:mundane_belt"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:hover_girdle"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:runic_girdle"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:kinetic_runic_girdle"
+    },
+    {
+      "required": false,
+      "id": "thaumcraft:focus_pouch"
+    }
   ]
 }

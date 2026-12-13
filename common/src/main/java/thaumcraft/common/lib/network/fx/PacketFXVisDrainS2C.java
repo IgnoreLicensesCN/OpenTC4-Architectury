@@ -56,24 +56,5 @@ public class PacketFXVisDrainS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Minecraft mc = Minecraft.getInstance();
-      ClientLevel world = mc.level;
-      if (world == null) return;
-
-      Random rand = new Random();
-      FXVisSparkle fb = new FXVisSparkle(
-              world,
-              dx + 0.4 + rand.nextFloat() * 0.2f,
-              dy + 0.4 + rand.nextFloat() * 0.2f,
-              dz + 0.4 + rand.nextFloat() * 0.2f,
-              x + rand.nextFloat(),
-              y + rand.nextFloat(),
-              z + rand.nextFloat()
-      );
-
-      Color c = new Color(color);
-      fb.setRGBColorF(c.getRed() / 255f, c.getGreen() / 255f, c.getBlue() / 255f);
-
-      mc.particleEngine.add(fb);
    }
 }

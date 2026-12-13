@@ -40,34 +40,5 @@ public class PacketFXBeamPulseGolemBossS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Minecraft mc = Minecraft.getInstance();
-      ClientLevel world = mc.level;
-      if (world == null) return;
-
-      Entity src = world.getEntity(source);
-      Entity dst = world.getEntity(target);
-
-      if (!(src instanceof LivingEntity s)) return;
-      if (!(dst instanceof LivingEntity t)) return;
-
-      // Beam 1
-      FXBeamGolemBoss beam1 = new FXBeamGolemBoss(world, s, t,
-              0.07F, 0.376F, 0.325F, 20);
-      beam1.blendmode = 1;
-      beam1.width = 3.0F;
-      beam1.setType(2);
-      beam1.setReverse(false);
-      beam1.setPulse(true);
-      mc.particleEngine.add(beam1);
-
-      // Beam 2
-      FXBeamGolemBoss beam2 = new FXBeamGolemBoss(world, s, t,
-              1.0F, 0.5F, 0.5F, 20);
-      beam2.blendmode = 1;
-      beam2.width = 1.5F;
-      beam2.setType(1);
-      beam2.setReverse(false);
-      beam2.setPulse(true);
-      mc.particleEngine.add(beam2);
    }
 }

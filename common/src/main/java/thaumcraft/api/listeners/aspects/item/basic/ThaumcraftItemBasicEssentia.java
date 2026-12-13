@@ -461,7 +461,7 @@ public class ThaumcraftItemBasicEssentia {
                 UnmodifiableAspectList.of(Aspects.GREED, 1)
         );
         registerItemBasicAspects(
-                (QUICK_SILVER()),
+                (QUICKSILVER()),
                 UnmodifiableAspectList.of(Aspects.METAL, 3,Aspects.POISON, 1, Aspects.EXCHANGE, 2)
         );
         registerItemBasicAspects(

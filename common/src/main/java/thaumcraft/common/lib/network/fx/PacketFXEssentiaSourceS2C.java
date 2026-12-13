@@ -69,15 +69,5 @@ public class PacketFXEssentiaSourceS2C extends ThaumcraftBaseS2CMessage {
    }
 
    @Override
-   public void handle(NetworkManager.PacketContext context) {
-      int tx = this.x - this.dx;
-      int ty = this.y - this.dy;
-      int tz = this.z - this.dz;
-      var level = Minecraft.getInstance().level;
-      if (level == null) {
-         return;
-      }
-
-      ClientFXUtils.essentiaTrailFx(level, tx, ty, tz,x, y + mod, z, color);
-   }
+   public void handle(NetworkManager.PacketContext context) {}
 }

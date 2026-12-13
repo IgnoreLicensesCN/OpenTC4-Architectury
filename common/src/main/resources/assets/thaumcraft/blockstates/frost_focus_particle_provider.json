@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thaumcraft:block/frost_focus_particle_provider"
+    }
+  }
+}

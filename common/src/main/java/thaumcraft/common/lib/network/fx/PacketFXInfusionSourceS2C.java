@@ -66,37 +66,5 @@ public class PacketFXInfusionSourceS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      var level = Minecraft.getInstance().level;
-      if (level == null) return;
-
-      int tx = x - dx;
-      int ty = y - dy;
-      int tz = z - dz;
-
-      ObjectIntPair<BlockPos> key = new ObjectIntPair<>(new BlockPos(tx,ty,tz),color);
-
-       BlockEntity be = LevelBlockEntityAccessing.getExistingBlockEntity(level, new BlockPos(x, y, z));
-      if (!(be instanceof InfusionMatrixBlockEntity matrix)) return;
-
-      int count = 15;
-
-       BlockEntity srcTile = LevelBlockEntityAccessing.getExistingBlockEntity(level, new BlockPos(tx, ty, tz));
-      if (srcTile instanceof IInfusionComponentStackProvider) {
-         count = 60;
-      }
-
-      // SourceFX 更新或新建
-      var map = ((InfusionMatrixBlockEntityClientAccessor)matrix).opentc4$getClientTickContext().sourceFX;
-      if (map.containsKey(key)) {
-         InfusionMatrixBlockEntity.ClientTickContext.SourceFX fx = map.get(key);
-         fx.ticks = count;
-         map.put(key, fx);
-      } else {
-         map.put(key, new InfusionMatrixBlockEntity.ClientTickContext.SourceFX(
-                 new BlockPos(tx,ty, tz),
-                 count,
-                 color
-         ));
-      }
    }
 }

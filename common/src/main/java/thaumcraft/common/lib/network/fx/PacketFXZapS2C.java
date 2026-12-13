@@ -69,37 +69,6 @@ public class PacketFXZapS2C extends ThaumcraftSendNextTickS2CMessage<PacketFXZap
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      // 只在客户端执行
-      Minecraft mc = Minecraft.getInstance();
-      ClientLevel world = mc.level;
-      if (world == null) return;
-      var iter = sourcesAndTargets.iterator();
-      if (!iter.hasNext()) {
-         return;
-      }
-      int sourceId = -1;
-      while (iter.hasNext()) {
-         if (sourceId == -1){
-            sourceId = iter.nextInt();
-            continue;
-         }
-         var targetId = iter.nextInt();
-         Entity source = world.getEntity(sourceId);
-         Entity target = world.getEntity(targetId);
-         if (source != null && target != null) {
-            double y1 = source.getY() + source.getBbHeight() / 2.0;
-            double y2 = target.getY() + target.getBbHeight() / 2.0;
 
-            FXLightningBolt bolt = new FXLightningBolt(world,
-                    source.getX(), y1, source.getZ(),
-                    target.getX(), y2, target.getZ(),
-                    world.getRandom().nextLong(),
-                    6, 0.5f, 8);
-            bolt.defaultFractal();
-            bolt.setType(2);
-            bolt.setWidth(0.125f);
-            bolt.finalizeBolt();
-         }
-      }
    }
 }

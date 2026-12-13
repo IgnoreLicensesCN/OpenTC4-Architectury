@@ -47,34 +47,6 @@ public class PacketFXBeamPulseS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Minecraft mc = Minecraft.getInstance();
-      ClientLevel world = mc.level;
-      if (world == null) return;
 
-      Entity src = world.getEntity(sourceId);
-      Entity dst = world.getEntity(targetId);
-      if (src == null || dst == null) return;
-
-      Color c = new Color(color);
-
-      FXBeam beam = new FXBeam(
-              world,
-              src.getX(),
-              src.getY() + src.getEyeHeight(),
-              src.getZ(),
-              dst,
-              c.getRed() / 255f,
-              c.getGreen() / 255f,
-              c.getBlue() / 255f,
-              20
-      );
-
-      beam.blendmode = 771;
-      beam.width = 2.5F;
-      beam.setType(1);
-      beam.setReverse(true);
-      beam.setPulse(true);
-
-      mc.particleEngine.add(beam);
    }
 }

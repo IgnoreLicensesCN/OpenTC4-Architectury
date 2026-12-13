@@ -10,12 +10,16 @@ import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.blockstates.BlockStateGenerator;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
+import thaumcraft.common.items.ThaumcraftItemsRegistry;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+
+import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMOMETER;
 
 
 public class ThaumcraftModelProvider extends FabricModelProvider {
@@ -38,6 +42,24 @@ public class ThaumcraftModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         //TODO?
+        for (var rs: ThaumcraftItemsRegistry.ITEMS) {
+            var i = rs.get();
+            var itemID = rs.getId();
+            if (!(i instanceof BlockItem) && i != THAUMOMETER()){
+                ResourceLocation itemModelId = new ResourceLocation(
+                        itemID.getNamespace(),
+                        "item/" + itemID.getPath()
+                );
+                blockModelGenerators.modelOutput.accept(itemModelId, () -> {
+                    JsonObject itemModel = new JsonObject();
+                    itemModel.addProperty("parent", "minecraft:item/generated");
+                    var layerJson = new JsonObject();
+                    layerJson.addProperty("layer0",itemModelId.toString());
+                    itemModel.add("textures", layerJson);
+                    return itemModel;
+                });
+            }
+        }
         for (var rs : ThaumcraftBlocks.Registry.BLOCKS) {
             Block b = rs.get();
             if (b.getStateDefinition().getPossibleStates().size() == 1) {

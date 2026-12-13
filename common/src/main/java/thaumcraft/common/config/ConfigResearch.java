@@ -490,7 +490,7 @@ public class ConfigResearch {
 //              .setPages(new ResearchPage("tc.research_page.JARBRAIN.1"),
 //                      new ResearchPage((InfusionRecipe)recipes.get("JarBrain")))
 //              .setParents("INFUSION").setHidden()
-//              .setItemTriggers(new ItemStack(QUICK_SILVER))
+//              .setItemTriggers(new ItemStack(QUICKSILVER))
 //              .setEntityTriggers("Thaumcraft.BrainyZombie", "Thaumcraft.GiantBrainyZombie")
 //              .registerResearchItem();
 //      ThaumcraftApi.addWarpToResearch("JARBRAIN", 3);

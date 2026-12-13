@@ -443,7 +443,7 @@ public class ShapedRecipes {
         );
                 /*new SimpleShapedArcaneRecipe(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"focus_trade"),ThaumcraftResearches.TRADE_FOCUS,new ItemStack(ThaumcraftItemInstances.TRADE_FOCUS()),UnmodifiableCentiVisList.of( Aspects.ORDER,15,Aspects.ENTROPY,15,Aspects.EARTH,10 ),new RecipeItemMatcher[][]{
 {ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD()), ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD())}, 
-{ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(QUICK_SILVER()), ItemMatcher.of(Items.QUARTZ)}, 
+{ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(QUICKSILVER()), ItemMatcher.of(Items.QUARTZ)}, 
 {ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD()), ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD())}
 },
 3,3);*/

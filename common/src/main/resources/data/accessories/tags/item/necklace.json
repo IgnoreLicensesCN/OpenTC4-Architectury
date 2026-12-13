@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:vis_amulet",
-    "thaumcraft:reinforced_vis_amulet",
-    "thaumcraft:mundane_amulet",
-    "thaumcraft:runic_amulet",
-    "thaumcraft:emergency_runic_amulet"
+    {
+      "required": false,
+      "id":"thaumcraft:vis_amulet"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:reinforced_vis_amulet"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:mundane_amulet"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:runic_amulet"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:emergency_runic_amulet"
+    }
   ]
 }

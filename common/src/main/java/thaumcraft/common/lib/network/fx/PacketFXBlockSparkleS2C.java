@@ -83,13 +83,5 @@ public class PacketFXBlockSparkleS2C extends ThaumcraftSendNextTickS2CMessage<Pa
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      context.queue(() -> {
-         for (var p:pos){
-            var world = Minecraft.getInstance().level;
-            if (world != null) {
-               ClientFXUtils.blockSparkle(world, p.getX(),p.getY(),p.getZ(), color, 7);
-            }
-         }
-      });
    }
 }

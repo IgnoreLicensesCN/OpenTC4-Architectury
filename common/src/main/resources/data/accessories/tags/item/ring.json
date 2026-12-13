@@ -1,16 +1,49 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:mundane_ring",
-    "thaumcraft:air_apprentices_ring",
-    "thaumcraft:water_apprentices_ring",
-    "thaumcraft:fire_apprentices_ring",
-    "thaumcraft:earth_apprentices_ring",
-    "thaumcraft:order_apprentices_ring",
-    "thaumcraft:entropy_apprentices_ring",
-    "thaumcraft:protection_ring",
-    "thaumcraft:runic_shield_ring",
-    "thaumcraft:charged_runic_shield_ring",
-    "thaumcraft:revitalizing_runic_shield_ring"
+    {
+      "required": false,
+      "id":"thaumcraft:mundane_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:air_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:water_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:fire_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:earth_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:order_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:entropy_apprentices_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:protection_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:runic_shield_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:charged_runic_shield_ring"
+    },
+    {
+      "required": false,
+      "id":"thaumcraft:revitalizing_runic_shield_ring"
+    }
   ]
 }

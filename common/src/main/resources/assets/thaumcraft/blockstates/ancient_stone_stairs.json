@@ -1,1 +1,209 @@
-{"variants": {"type=outer_stairs": [{"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_28_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_128_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_246_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_313_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_528_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_584_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_589_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_620_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_644_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_672_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_681_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_760_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_794_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_839_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_898_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_980_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_993_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1152_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1169_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1189_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1193_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1200_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1362_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1488_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1503_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1599_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1655_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1719_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1721_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1756_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1953_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2095_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2100_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2114_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2351_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2596_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2633_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2637_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2683_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2686_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2834_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2859_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2871_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2907_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2982_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3041_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3105_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3144_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3153_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3223_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3259_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3283_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3415_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3549_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3559_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3571_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3576_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3611_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3623_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3791_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3848_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3924_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4059_outer_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4088_outer_stairs"}], "type=inner_stairs": [{"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_28_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_128_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_246_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_313_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_528_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_584_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_589_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_620_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_644_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_672_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_681_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_760_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_794_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_839_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_898_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_980_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_993_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1152_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1169_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1189_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1193_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1200_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1362_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1488_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1503_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1599_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1655_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1719_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1721_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1756_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1953_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2095_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2100_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2114_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2351_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2596_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2633_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2637_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2683_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2686_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2834_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2859_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2871_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2907_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2982_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3041_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3105_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3144_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3153_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3223_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3259_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3283_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3415_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3549_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3559_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3571_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3576_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3611_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3623_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3791_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3848_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3924_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4059_inner_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4088_inner_stairs"}], "type=stairs": [{"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_28_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_128_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_246_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_313_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_528_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_584_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_589_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_620_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_644_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_672_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_681_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_760_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_794_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_839_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_898_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_980_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_993_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1152_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1169_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1189_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1193_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1200_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1362_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1488_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1503_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1599_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1655_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1719_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1721_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1756_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_1953_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2095_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2100_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2114_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2351_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2596_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2633_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2637_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2683_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2686_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2834_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2859_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2871_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2907_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_2982_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3041_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3105_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3144_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3153_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3223_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3259_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3283_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3415_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3549_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3559_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3571_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3576_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3611_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3623_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3791_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3848_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_3924_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4059_stairs"}, {"model": "thaumcraft:block/random_faces/ancient_stone_stairs/ancient_stone_stairs_4088_stairs"}]}}
+{
+  "variants": {
+    "facing=east,half=bottom,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner"
+    },
+    "facing=east,half=bottom,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer"
+    },
+    "facing=east,half=bottom,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs"
+    },
+    "facing=east,half=top,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=bottom,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=top,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=south,half=bottom,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner"
+    },
+    "facing=south,half=bottom,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer"
+    },
+    "facing=south,half=bottom,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=top,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,half=bottom,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=top,shape=inner_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,shape=inner_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,shape=outer_left": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,shape=outer_right": {
+      "model": "thaumcraft:block/ancient_stone_stairs_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,shape=straight": {
+      "model": "thaumcraft:block/ancient_stone_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    }
+  }
+}

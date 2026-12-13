@@ -46,7 +46,7 @@ public interface IVisDiscountGearItem {
 	default void addVisDiscountToolTipFor(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag flag, @Nullable LivingEntity livingWatchingThis, @Nullable Aspect aspect) {
 		var costDecrease = this.getVisCostPercentDecrease(stack, livingWatchingThis, aspect);
 		if (costDecrease != 0){
-			var componentToAdd = Component.translatable("tc.visdiscount",
+			var componentToAdd = Component.translatable("tc.visdiscount").append(
 							": " + costDecrease + "%")
 					.withStyle(ChatFormatting.DARK_PURPLE);
 			if (aspect != null) {

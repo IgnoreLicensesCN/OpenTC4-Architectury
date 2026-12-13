@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "group": "quick_silver",
+  "group": "quicksilver",
   "key": {
     "#": {
       "item": "thaumcraft:quicksilver_drop"
@@ -13,7 +13,7 @@
     "###"
   ],
   "result": {
-    "item": "thaumcraft:quick_silver"
+    "item": "thaumcraft:quicksilver"
   },
   "show_notification": true
 }

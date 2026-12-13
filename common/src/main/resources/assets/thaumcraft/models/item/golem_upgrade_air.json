@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumcraft:item/golem/basic_upgrade/golem_upgrade_air"
+  }
+}

@@ -72,46 +72,6 @@ public class PacketFXBlockDigS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Item item = BuiltInRegistries.ITEM.get(this.item);
-        var level = Minecraft.getInstance().level;
-        if (level == null) {
-            return;
-        }
-        if (item instanceof BlockItem blockItem) {
-            Block block = blockItem.getBlock();
-            var soundType = block.getSoundType(block.defaultBlockState());
-            for (int a = 0; a < ClientFXUtils.particleCount(20); ++a) {
-                FXBoreParticles fb = (new FXBoreParticles(
-                        level, (float) xd + level.random.nextFloat(),
-                        (float) yd + level.random.nextFloat(),
-                        (float) zd + level.random.nextFloat(),
-                        (double) x + (double) 0.5F, (double) y + (double) 0.5F,
-                        (double) z + (double) 0.5F, block, Direction.values()[level.random.nextInt(6)]
-                )).applyColourMultiplier(x, y, z);
-                Minecraft.getInstance().particleEngine.add(fb);
-            }
 
-            level.playSound(
-                    null, (float) xd + 0.5F, (float) yd + 0.5F, (float) zd + 0.5F,
-                    soundType.getBreakSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F,
-                    soundType.getPitch() * 0.8F
-            );
-        } else {
-            var soundType = Blocks.STONE.getSoundType(Blocks.STONE.defaultBlockState());
-            for (int a = 0; a < ClientFXUtils.particleCount(20); ++a) {
-                FXBoreParticles fb = (new FXBoreParticles(
-                        level, (float) xd + level.random.nextFloat(), (float) yd + level.random.nextFloat(),
-                        (float) zd + level.random.nextFloat(), (double) x + (double) 0.5F, (double) y + (double) 0.5F,
-                        (double) z + (double) 0.5F, item, Direction.values()[level.random.nextInt(6)]
-                )).applyColourMultiplier(x, y, z);
-                Minecraft.getInstance().particleEngine.add(fb);
-            }
-
-            level.playSound(
-                    null, (float) xd + 0.5F, (float) yd + 0.5F, (float) zd + 0.5F,
-                    soundType.getBreakSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F,
-                    soundType.getPitch() * 0.8F
-            );
-        }
     }
 }

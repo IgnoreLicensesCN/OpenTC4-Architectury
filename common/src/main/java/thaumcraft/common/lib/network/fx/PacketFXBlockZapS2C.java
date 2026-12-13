@@ -62,20 +62,5 @@ public class PacketFXBlockZapS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      var world = Minecraft.getInstance().level;
-      if (world == null) return;
-
-      // bolt effect
-      ClientFXUtils.nodeBolt(world, x, y, z, dx, dy, dz);
-
-      // play sound
-      world.playLocalSound(
-              x, y, z,
-              ZAP,      // 推荐提前做 SoundEvent
-              SoundSource.BLOCKS,
-              0.1F,
-              1.0F + world.random.nextFloat() * 0.2F,
-              false
-      );
    }
 }

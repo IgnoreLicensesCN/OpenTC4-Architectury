@@ -39,13 +39,5 @@ public class PacketFXSonicS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Minecraft mc = Minecraft.getInstance();
-      Entity e = mc.level.getEntity(this.source);
-      if (e != null) {
-         FXSonic fx = new FXSonic(mc.level,
-                 e.getX(), e.getY(), e.getZ(),
-                 e, 10);
-         mc.particleEngine.add(fx);
-      }
    }
 }

@@ -111,7 +111,7 @@ public abstract class AbstractArcaneRecipe
                 null,
                 MIRRORED_GLASS().getDefaultInstance(),
                 UnmodifiableCentiVisList.of(Aspects.FIRE, 10, Aspects.EARTH, 10),
-                new RecipeItemMatcher[] {ItemMatcher.of(QUICK_SILVER()),ItemMatcher.of(Items.GLASS_PANE)}
+                new RecipeItemMatcher[] {ItemMatcher.of(QUICKSILVER()),ItemMatcher.of(Items.GLASS_PANE)}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_valve"),

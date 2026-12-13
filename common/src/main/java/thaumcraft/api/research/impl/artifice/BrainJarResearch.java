@@ -17,7 +17,7 @@ import java.util.Set;
 import static thaumcraft.api.research.ThaumcraftResearches.*;
 import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.BRAINY_ZOMBIE;
 import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.GIANT_BRAINY_ZOMBIE;
-import static thaumcraft.common.items.ThaumcraftItemInstances.QUICK_SILVER;
+import static thaumcraft.common.items.ThaumcraftItemInstances.QUICKSILVER;
 
 public final class BrainJarResearch extends ResearchNoteUnlockedAndCopyableResearchAndThemedAndOwnedWarpAndTriggersWithParents {
     public static final ResearchItemResourceLocation ID = ResearchItemResourceLocation.of(OpenTC4.MOD_ID,"brain_jar");
@@ -28,7 +28,7 @@ public final class BrainJarResearch extends ResearchNoteUnlockedAndCopyableResea
                 3,
                 () -> Set.of(BRAINY_ZOMBIE().arch$registryName(),GIANT_BRAINY_ZOMBIE().arch$registryName()),
                 Set::of,
-                () -> Set.of(QUICK_SILVER().arch$registryName())
+                () -> Set.of(QUICKSILVER().arch$registryName())
         );
     }
     private static final @Unmodifiable AspectList<Aspect> GIVEN_ASPECTS = UnmodifiableAspectList.of(Aspects.HUNGER, 3, Aspects.MIND, 3, Aspects.UNDEAD, 3, Aspects.GREED, 3);

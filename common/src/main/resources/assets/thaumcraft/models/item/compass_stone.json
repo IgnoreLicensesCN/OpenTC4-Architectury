@@ -1,14 +1,6 @@
 {
-    "parent": "item/generated",
-    "textures": {
-        "layer0": "item/compass_stone"
-    },
-    "overrides": [
-        {
-            "predicate": {
-                "near_node": 1
-            },
-            "model": "item/compass_stone_found"
-        }
-    ]
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumcraft:item/compass_stone"
+  }
 }

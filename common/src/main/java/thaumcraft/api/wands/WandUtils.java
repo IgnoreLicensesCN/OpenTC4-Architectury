@@ -65,7 +65,7 @@ public class WandUtils {
             );
 
             if (!shiftKeyDownFlag){
-                list.add(Component.literal(tt.toString()));
+                list.add(Component.literal(tt.getString()));
             }
         }
 
@@ -74,7 +74,7 @@ public class WandUtils {
             var focusItem = focus.getItem();
             if (focusItem instanceof IWandFocusItem<?> wandFocusItem) {
 
-                list.add(Component.literal(ChatFormatting.BOLD + "" + ChatFormatting.ITALIC + ChatFormatting.GREEN + focusItem.getName(focus)));
+                list.add(focusItem.getName(focus).copy().withStyle(ChatFormatting.BOLD , ChatFormatting.ITALIC , ChatFormatting.GREEN));
                 if (OpenTC4CommonProxy.INSTANCE.isShiftKeyDown()){
                     addFocusInformation(wandFocusItem,focus,list,flag);
                 }

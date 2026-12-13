@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumcraft:item/wandcomponents/wandcap/void_wand_cap"
+  }
+}

@@ -3,9 +3,9 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 1,
-  "group": "quick_silver",
+  "group": "quicksilver",
   "ingredient": {
     "item": "thaumcraft:cinnabar_ore"
   },
-  "result": "thaumcraft:quick_silver"
+  "result": "thaumcraft:quicksilver"
 }

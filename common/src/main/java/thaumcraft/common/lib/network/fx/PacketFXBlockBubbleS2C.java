@@ -50,41 +50,6 @@ public class PacketFXBlockBubbleS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      context.queue(() -> {
-         var world = Minecraft.getInstance().level;
-         if (world == null) return;
 
-         Color c = new Color(color);
-         float r = c.getRed() / 255f;
-         float g = c.getGreen() / 255f;
-         float b = c.getBlue() / 255f;
-
-         for (int a = 0; a < ClientFXUtils.particleCount(1); ++a) {
-
-            ClientFXUtils.crucibleBubble(world,
-                    x,
-                    y + world.random.nextFloat(),
-                    z + world.random.nextFloat(),
-                    r, g, b);
-
-            ClientFXUtils.crucibleBubble(world,
-                    x + 1,
-                    y + world.random.nextFloat(),
-                    z + world.random.nextFloat(),
-                    r, g, b);
-
-            ClientFXUtils.crucibleBubble(world,
-                    x + world.random.nextFloat(),
-                    y + world.random.nextFloat(),
-                    z,
-                    r, g, b);
-
-            ClientFXUtils.crucibleBubble(world,
-                    x + world.random.nextFloat(),
-                    y + world.random.nextFloat(),
-                    z + 1,
-                    r, g, b);
-         }
-      });
    }
 }

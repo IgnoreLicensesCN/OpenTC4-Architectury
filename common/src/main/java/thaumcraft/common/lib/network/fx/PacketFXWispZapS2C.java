@@ -39,14 +39,5 @@ public class PacketFXWispZapS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Minecraft mc = Minecraft.getInstance();
-        ClientLevel world = mc.level;
-        if (world == null) return;
-
-        Entity source = world.getEntity(sourceId);
-        Entity target = world.getEntity(targetId);
-        if (source != null && target != null) {
-            ClientFXUtils.bolt(world, source, target);
-        }
     }
 }

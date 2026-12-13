@@ -51,36 +51,6 @@ public class PacketFXBlockArcS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Minecraft mc = Minecraft.getInstance();
-      ClientLevel level = mc.level;
-      if (level == null) return;
 
-      Entity source = level.getEntity(sourceId);
-      if (source == null) return;
-
-      // arc 颜色
-      float r = 0.3F - level.random.nextFloat() * 0.1F;
-      float g = 0.0F;
-      float b = 0.5F + level.random.nextFloat() * 0.2F;
-
-      if (source instanceof CultistPortalEntity) {
-         r = 0.5F + level.random.nextFloat() * 0.2F;
-         g = 0.0F;
-         b = 0.0F;
-      }
-
-      double height = source.getBbHeight();
-
-      ClientFXUtils.arcLightning(
-              level,
-              source.getX(),
-              source.getBoundingBox().minY + (height / 2.0),
-              source.getZ(),
-              x + 0.5,
-              y + 1,
-              z + 0.5,
-              r, g, b,
-              0.5F
-      );
    }
 }

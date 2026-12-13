@@ -85,8 +85,8 @@ public class ThaumcraftItemInstances {
         return SUPPLIER_THAUMIUM_INGOT.get();
     }//itemResource:2 Thaumium Ingot
 
-    public static Item QUICK_SILVER() {
-        return SUPPLIER_QUICK_SILVER.get();
+    public static Item QUICKSILVER() {
+        return SUPPLIER_QUICKSILVER.get();
     }//itemResource:3
 
     public static Item MAGIC_TALLOW() {

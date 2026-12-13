@@ -105,8 +105,8 @@ public class ThaumcraftItemsRegistry {
             "nitor", () -> new BlockItem(ThaumcraftBlocks.ThaumcraftBlockInstances.NITOR_BLOCK(), new Item.Properties()));
     public static final RegistrySupplier<Item> SUPPLIER_THAUMIUM_INGOT = ITEMS.register(
             "thaumium_ingot", () -> new Item(new Item.Properties()));
-    public static final RegistrySupplier<Item> SUPPLIER_QUICK_SILVER = ITEMS.register(
-            "quick_silver", () -> new Item(new Item.Properties()));
+    public static final RegistrySupplier<Item> SUPPLIER_QUICKSILVER = ITEMS.register(
+            "quicksilver", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> SUPPLIER_MAGIC_TALLOW = ITEMS.register(
             "magic_tallow", () -> new Item(new Item.Properties()));
     //        public static final RegistrySupplier<Item> SUPPLIER_ZOMBIE_BRAIN_REMOVED = ITEMS.register("zombie_brain_removed", () -> new Item(new Item.Properties()));
@@ -1566,7 +1566,7 @@ public class ThaumcraftItemsRegistry {
         var cinnabarRegistrySupplier = ITEMS.register(
                 "cinnabar_cluster",
                 () -> new ClusterItem(getOreTags("cinnabar"),
-                        () -> new ItemStack(SUPPLIER_QUICK_SILVER.get(),2),
+                        () -> new ItemStack(SUPPLIER_QUICKSILVER.get(),2),
                         () -> new ItemStack(SUPPLIER_QUICKSILVER_DROP.get(),1)
                 )
         );
