@@ -258,7 +258,7 @@ public class CommonProxy /*implements IGuiHandler*/ {
 
 
 //   public CommonProxy() {
-//      FMLCommonHandler.instance().bus().register(this);
+//      FMLCommonHandler.instance().bus().opentc4$register(this);
 //   }
 //
 //   public void preInit(FMLPreInitializationEvent e) {

@@ -1,7 +1,7 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.utility.collection;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 
@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ModifiableConcurrentMapAccessor<K,V> extends CompoundTagAccessor<Map<K,V>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<K> keyAccessor;
     protected final CompoundTagAccessor<V> valueAccessor;
 
@@ -17,7 +17,7 @@ public class ModifiableConcurrentMapAccessor<K,V> extends CompoundTagAccessor<Ma
         super(tagKey);
         this.keyAccessor = keyAccessor;
         this.valueAccessor = valueAccessor;
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/order_apprentices_ring"
+    "layer0": "thaumcraft:item/equipment/baubles/apprentices_ring/order_apprentices_ring"
   }
 }

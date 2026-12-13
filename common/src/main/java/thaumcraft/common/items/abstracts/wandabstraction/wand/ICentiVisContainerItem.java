@@ -39,7 +39,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
      */
     void storeCentiVisOwning(ItemStack itemStack, CentiVisList<? extends Asp> aspects);
     default void storeCentiVisOwning(ItemStack itemStack, Asp aspect, int vis){
-        var centiVisList = new LinkedHashCentiVisList<Asp>();
+        var centiVisList = getAllCentiVisOwning(itemStack);
         centiVisList.put(aspect,vis);
         storeCentiVisOwning(itemStack,centiVisList);
     }
@@ -114,7 +114,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         var allVis = getAllCentiVisOwning(wandstack);
         var capacity = getAllCentiVisCapacity(wandstack);
 
-        CentiVisList<Asp> res = new LinkedHashCentiVisList<>(allVis.size(),1.F);
+        CentiVisList<Asp> res = new LinkedHashCentiVisList<>(allVis.size());
 
         allVis.forEach((aspect,vis)->{
             var remainingRoom = capacity.getOrDefault(aspect,0) - vis;

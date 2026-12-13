@@ -23,13 +23,13 @@ public final class OpenTC4Forge {
 
     @SuppressWarnings("for removal")//fk u forge
     public OpenTC4Forge() {
-        // Submit our event bus to let Architectury API register our content on the right time.
+        // Submit our event bus to let Architectury API opentc4$register our content on the right time.
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         EventBuses.registerModEventBus(
                 OpenTC4.MOD_ID,
                 bus
         );
-//        MinecraftForge.EVENT_BUS.register(ForgeCapabilityEvents.class);
+//        MinecraftForge.EVENT_BUS.opentc4$register(ForgeCapabilityEvents.class);
         bus.addListener(OpenTC4Forge::onCommonSetup);
         bus.addListener(OpenTC4Forge::onSetupClient);
 

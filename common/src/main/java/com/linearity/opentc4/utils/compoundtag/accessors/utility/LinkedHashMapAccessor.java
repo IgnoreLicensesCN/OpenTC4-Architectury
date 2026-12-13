@@ -1,7 +1,7 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.utility;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 
@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 
 //'d better not used if k or v is basic type
 public class LinkedHashMapAccessor<K,V> extends CompoundTagAccessor<LinkedHashMap<K,V>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<K> keyAccessor;
     protected final CompoundTagAccessor<V> valueAccessor;
 
@@ -17,7 +17,7 @@ public class LinkedHashMapAccessor<K,V> extends CompoundTagAccessor<LinkedHashMa
         super(tagKey);
         this.keyAccessor = keyAccessor;
         this.valueAccessor = valueAccessor;
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override

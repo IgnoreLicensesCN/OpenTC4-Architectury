@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/angry_ghost_mask"
+    "layer0": "thaumcraft:item/equipment/armor/fortress_mask/angry_ghost_mask"
   }
 }

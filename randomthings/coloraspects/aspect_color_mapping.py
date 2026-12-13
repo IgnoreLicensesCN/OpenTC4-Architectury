@@ -76,6 +76,10 @@
 #
 # print(color_dict)
 #
+PRIMAL_ASPECTS_TO_COLORS = {
+    'aer': (255, 255, 126), 'terra': (86, 192, 0), 'ignis': (255, 90, 1), 'aqua': (60, 212, 252),
+    'ordo': (213, 212, 236), 'perditio': (64, 64, 64)
+}
 ASPECTS_TO_COLORS = {'aer': (255, 255, 126), 'terra': (86, 192, 0), 'ignis': (255, 90, 1), 'aqua': (60, 212, 252),
                      'ordo': (213, 212, 236), 'perditio': (64, 64, 64), 'vacuos': (136, 136, 136),
                      'lux': (255, 246, 99), 'tempestas': (255, 255, 255), 'motus': (205, 204, 244),

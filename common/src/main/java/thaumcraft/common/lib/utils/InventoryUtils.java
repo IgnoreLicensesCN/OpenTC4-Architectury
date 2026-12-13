@@ -480,7 +480,7 @@ public class InventoryUtils {
 
 
    public static List<ItemStack> stackOfAmount(ItemStack stack, int amount) {
-      List<ItemStack> list = new ArrayList<>(Math.ceilDiv(stack.getMaxStackSize(), amount));
+      List<ItemStack> list = new ArrayList<>(amount == 0 ? 0 : Math.ceilDiv(amount, stack.getMaxStackSize()));
       while (amount > stack.getMaxStackSize()) {
          list.add(stack.copyWithCount(stack.getMaxStackSize()));
          amount -= stack.getMaxStackSize();

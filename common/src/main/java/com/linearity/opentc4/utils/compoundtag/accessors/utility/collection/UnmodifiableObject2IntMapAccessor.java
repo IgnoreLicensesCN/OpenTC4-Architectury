@@ -4,7 +4,7 @@ import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
 import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
@@ -14,7 +14,7 @@ import net.minecraft.nbt.ListTag;
 import java.util.function.Consumer;
 
 public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAccessor<Object2IntMap<K>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<K> keyAccessor;
     protected final IntTagAccessor valueAccessor;
 
@@ -22,7 +22,7 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
         super(tagKey);
         this.keyAccessor = keyAccessor;
         this.valueAccessor = new IntTagAccessor(tagKey + "_value");
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override
@@ -73,5 +73,6 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
     @Override
     public void removeFromCompoundTag(CompoundTag tag) {
         listTagAccessorInternal.removeFromCompoundTag(tag);
+        removeCache((IAccessorCacheableTag)tag);
     }
 }

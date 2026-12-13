@@ -60,7 +60,7 @@ public enum ConfigurationHandler {
 //    private final TObjectDoubleMap<UUID> championMods = new TObjectDoubleHashMap<>();
 //
 //    ConfigurationHandler() {
-//        FMLCommonHandler.instance().bus().register(this);
+//        FMLCommonHandler.instance().bus().opentc4$register(this);
 //    }
 //
 //    public void init(File f) {

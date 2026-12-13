@@ -1,5 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.mc;
 
+import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
 import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import net.minecraft.core.BlockPos;
@@ -42,6 +43,7 @@ public class BlockPosAccessor extends CacheableCompoundTagAccessor<BlockPos> {
         xAccessor.removeFromCompoundTag(tag);
         yAccessor.removeFromCompoundTag(tag);
         zAccessor.removeFromCompoundTag(tag);
+        removeCache((IAccessorCacheableTag)tag);
     }
 
     @Override

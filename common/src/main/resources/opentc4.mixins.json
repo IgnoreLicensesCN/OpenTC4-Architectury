@@ -86,7 +86,8 @@
     "client.packets.PacketFXZapS2CMixin",
     "client.render.ItemPropertiesMixin",
     "client.render.ItemRendererMixin",
-    "client.render.ModelPredicateProviderRegistryAccessor"
+    "client.render.ModelPredicateProviderRegistryAccessor",
+    "client.render.ModelPredicateProviderRegistryAccessor$ItemPropertiesMixin"
   ],
   "mixins": [
     "CompoundTagMixin",

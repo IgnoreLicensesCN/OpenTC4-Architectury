@@ -115,8 +115,9 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                     new PacketFXBlockSparkleS2C(pos, -9999).sendToAllAround(serverLevel,pos,32*32);
                 }
                 level.playSound(wandUser,pos,ThaumcraftSounds.WAND, SoundSource.BLOCKS, 1.0F, 1.0F);
+                return true;
             }
-            return true;
+            return false;
         }
         public static boolean createCrucible(Level level, ItemStack wand,@Nullable LivingEntity wandUser, BlockPos pos, Direction side) {
             if (wandHasCore(wand)) {

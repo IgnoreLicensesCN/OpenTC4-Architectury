@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/entropy_apprentices_ring"
+    "layer0": "thaumcraft:item/equipment/baubles/apprentices_ring/entropy_apprentices_ring"
   }
 }

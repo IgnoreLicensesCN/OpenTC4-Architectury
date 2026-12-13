@@ -5,6 +5,7 @@ import com.linearity.opentc4.utils.CacheInstanceSupplier;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import com.linearity.opentc4.utils.collectionlike.coordlookups.CoordLookup;
 import com.linearity.opentc4.utils.vanilla1710.BiomeWithTypes;
+import dev.architectury.event.events.common.LifecycleEvent;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
@@ -14,6 +15,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.CreativeModeTab;
@@ -73,6 +75,7 @@ import java.util.function.Supplier;
 
 import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_CAP_ACCESSOR;
 import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_ROD_ACCESSOR;
+import static dev.architectury.event.events.common.LifecycleEvent.SERVER_STARTED;
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
 import static thaumcraft.common.entities.ThaumcraftEntities.Registry.*;
@@ -109,7 +112,7 @@ public final class OpenTC4 {
 
     public static void onInitialize() {
 
-
+        SERVER_STARTED.register(instance -> onDatapackReload());
         Aspects.init();
         //oh i can see someone want it "Da---ta---Dri---ven" cause of lazy to write researchItem in java
         //but i wont provide all Json2ResearchItem parser,you have to make it yourself

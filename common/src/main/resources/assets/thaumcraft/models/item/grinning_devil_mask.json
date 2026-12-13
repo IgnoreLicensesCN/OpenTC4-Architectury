@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/grinning_devil_mask"
+    "layer0": "thaumcraft:item/equipment/armor/fortress_mask/grinning_devil_mask"
   }
 }

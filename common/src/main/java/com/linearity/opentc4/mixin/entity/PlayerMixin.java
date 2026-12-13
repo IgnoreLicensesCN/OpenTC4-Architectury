@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.api.warp.IWarpInfoOwnerLivingEntity;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.items.wands.WandCooldownManager;
 import thaumcraft.common.runicshield.IRunicShieldInfoOwnerLivingEntity;
@@ -31,7 +32,7 @@ import static thaumcraft.common.entities.ThaumcraftEntityEvents.updateFishingHoo
 public abstract class PlayerMixin
         implements
         IRunicShieldInfoOwnerLivingEntity,
-        PlayerWarpInfoMixinAccessor,
+        IWarpInfoOwnerLivingEntity,
         PlayerResearchAndScannedInfoAccessor,
         PlayerWandCooldownManagerMixinAccessor,
         ILuckOwnerEntity,
@@ -96,12 +97,12 @@ public abstract class PlayerMixin
     private @NotNull WarpInfo openc4$warpInfo = new WarpInfo();
 
     @Override
-    public WarpInfo opentc4$getWarpInfo() {
+    public @Nullable WarpInfo opentc4$getWarpInfo() {
         return openc4$warpInfo;
     }
 
     @Override
-    public void opentc4$setWarpInfo(WarpInfo warpInfo) {
+    public void opentc4$setWarpInfo(@NotNull WarpInfo warpInfo) {
         this.openc4$warpInfo = warpInfo;
     }
 

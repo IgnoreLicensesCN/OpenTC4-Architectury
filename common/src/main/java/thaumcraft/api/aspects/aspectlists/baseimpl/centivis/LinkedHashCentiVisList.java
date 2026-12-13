@@ -30,7 +30,7 @@ public class LinkedHashCentiVisList<Asp extends Aspect>
         super(aspects);
     }
 
-    public LinkedHashCentiVisList(int size, float loadFactor) {
+    public LinkedHashCentiVisList(int size) {
         super(size);
     }
 
@@ -71,5 +71,6 @@ public class LinkedHashCentiVisList<Asp extends Aspect>
         out.addAll(aspect2,amount2);
         return out;
     }
+
 
 }

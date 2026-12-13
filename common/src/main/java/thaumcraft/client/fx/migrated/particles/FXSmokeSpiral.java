@@ -4,11 +4,10 @@ import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
-import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXSmokeSpiral extends ThaumcraftParticle {
     private final float radius;
@@ -35,7 +34,7 @@ public class FXSmokeSpiral extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.66F * this.alpha);
+//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.66F * this.alpha);
         int particle = (int)(1.0F + (float) this.age / (float) this.lifetime * 4.0F);
         float r1 = (float) this.start + 720.0F * (((float) this.age + partialTicks) / (float) this.lifetime);
         float r2 = 90.0F - 180.0F * (((float) this.age + partialTicks) / (float) this.lifetime);
@@ -64,35 +63,30 @@ public class FXSmokeSpiral extends ThaumcraftParticle {
         var f5 = upVec.z;
 
 
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.66F * this.alpha)
-                .uv(u0, v1)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.66F * this.alpha)
-                .uv(u1, v1)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.66F * this.alpha)
-                .uv(u1, v0)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(rCol, gCol, bCol, 0.66F * this.alpha)
-                .uv(u0, v0)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        vertexSubmitPart(consumer,
+                var13 - f1 * var12 - f4 * var12,
+                var14 - f2 * var12,
+                var15 - f3 * var12 - f5 * var12,
+                u0, v1,
+                rCol, gCol, bCol, 0.66F * this.alpha);
+        vertexSubmitPart(consumer,
+                var13 - f1 * var12 + f4 * var12,
+                var14 + f2 * var12,
+                var15 - f3 * var12 + f5 * var12,
+                u1, v1,
+                rCol, gCol, bCol, 0.66F * this.alpha);
+        vertexSubmitPart(consumer,
+                var13 + f1 * var12 + f4 * var12,
+                var14 + f2 * var12,
+                var15 + f3 * var12 + f5 * var12,
+                u1, v0,
+                rCol, gCol, bCol, 0.66F * this.alpha);
+        vertexSubmitPart(consumer,
+                var13 + f1 * var12 - f4 * var12,
+                var14 - f2 * var12,
+                var15 + f3 * var12 - f5 * var12,
+                u0,v0,
+                rCol, gCol, bCol, 0.66F * this.alpha);
     }
 
     public int getFXLayer() {

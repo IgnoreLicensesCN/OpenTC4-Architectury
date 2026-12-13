@@ -21,6 +21,7 @@ public class ClusterItem extends Item implements InfernalFurnaceLavaBlock.IInfer
         this.forTags = forTags;
         this.willBurnInto = willBurnInto;
         this.infernalFurnaceBonus = infernalFurnaceBonus;
+        registerDowsing();
     }
     public ClusterItem(Set<TagKey<Item>> forTags, Supplier<@NotNull ItemStack> willBurnInto, Supplier<@NotNull ItemStack> infernalFurnaceBonus) {
         this(new Properties(), forTags, willBurnInto,infernalFurnaceBonus);

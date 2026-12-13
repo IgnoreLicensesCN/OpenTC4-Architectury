@@ -103,7 +103,7 @@ public class FocalManipulatorBlockEntity
                 return;
             }
             //drain centivis
-            CentiVisList<Aspect> drained = new LinkedHashCentiVisList<>(this.centiVisRequiring.size(),1);
+            CentiVisList<Aspect> drained = new LinkedHashCentiVisList<>(this.centiVisRequiring.size());
             this.centiVisRequiring.forEach(
                     (aspectRequiring,amountRequiring) -> {
                         int amountDrained =

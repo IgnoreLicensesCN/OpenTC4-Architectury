@@ -28,14 +28,14 @@ public class EventHandlerEntity {
    public static void init() {
       {
          //wdym we have architectury
-//         PlayerEvent.DROP_ITEM.register(((player, entity) -> {
+//         PlayerEvent.DROP_ITEM.opentc4$register(((player, entity) -> {
 //            if (player instanceof ServerPlayer) {
 //               itemDropByPlayer.put(entity,player);
 //            }
 //            return EventResult.pass();
 //         }));
 
-//         EntityEvent.ADD.register((entity, world) -> {
+//         EntityEvent.ADD.opentc4$register((entity, world) -> {
 //            if (entity instanceof LivingEntity livingEntity
 //                    && !livingEntity.isDeadOrDying()
 //            ) {

@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@UtilityLikeAbstraction(reason = "register something to my weak lookup")
+@UtilityLikeAbstraction(reason = "opentc4$register something to my weak lookup")
 public interface ICoordLookupOwnerBlockEntity<StoredItemClass extends ICoordLookupOwnerBlockEntity<StoredItemClass>> {
     //call before BlockEntity(.super.)#setLevel
     default void registerToCubeLookup(@Nullable Level level, @Nullable Level levelBefore){

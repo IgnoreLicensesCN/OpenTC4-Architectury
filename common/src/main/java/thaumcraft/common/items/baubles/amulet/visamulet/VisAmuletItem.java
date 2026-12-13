@@ -84,7 +84,7 @@ public class VisAmuletItem extends AccessoryItem implements
                     var currentCapacityString = new BigDecimal(amount).movePointLeft(2).toPlainString();
 
                     var displayAmountString = currentOwningString + "/" + currentCapacityString;
-                    list.add(aspect.getNameColored().copy().append(
+                    list.add(aspect.getLatinNameColored().copy().append(
                             Component.literal(" x " + displayAmountString).withStyle(s -> s.withColor(aspect.getColor()))
                     ));
                 }
@@ -160,7 +160,7 @@ public class VisAmuletItem extends AccessoryItem implements
         var allVisToSaveForFilling = containerToFill.getAllCentiVisOwning(holdingStack);
         var capacity = containerToFill.getAllCentiVisCapacity(holdingStack);
 
-        CentiVisList<Aspect> centiVisListNeededToFill = new LinkedHashCentiVisList<>(allVisToSaveForFilling.size(),1.F);
+        CentiVisList<Aspect> centiVisListNeededToFill = new LinkedHashCentiVisList<>(allVisToSaveForFilling.size());
 
         allVisToSaveForFilling.forEach((aspect,vis)->{
             var remainingRoom = capacity.getOrDefault(aspect,0) - vis;

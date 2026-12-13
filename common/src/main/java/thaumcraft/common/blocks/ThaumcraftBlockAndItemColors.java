@@ -6,14 +6,15 @@ import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixin.client.render.ModelPredicateProviderRegistryAccessor;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GrassColor;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.warp.WarpInfo;
 import thaumcraft.common.blocks.abstracts.AbstractCrystalBlock;
+import thaumcraft.common.blocks.crafted.TallowCandleBlock;
 import thaumcraft.common.blocks.worldgenerated.ores.AbstractInfusedStoneBlock;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.items.abstracts.IGoggles;
@@ -22,8 +23,7 @@ import thaumcraft.common.lib.utils.EntityUtils;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static thaumcraft.common.items.ThaumcraftItemInstances.COMPASS_STONE;
-import static thaumcraft.common.items.ThaumcraftItemInstances.SANITY_CHECKER;
+import static thaumcraft.common.items.ThaumcraftItemInstances.*;
 import static thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity.COORD_LOOKUP_KEY_FOR_NODE;
 
 public class ThaumcraftBlockAndItemColors {
@@ -60,9 +60,37 @@ public class ThaumcraftBlockAndItemColors {
                 ThaumcraftItemInstances.ENTROPY_SHARD()
         );
 
+    }
+
+    private static final Map<LivingEntity, Integer> mappingCache = new MapMaker().weakKeys().makeMap();//TODO:[maybe wont finished]insert to livingEntity(client mixin,since this texture is client-side logic) as a field
+
+    public static void registerModelPredicateProviders() {
+
+        ModelPredicateProviderRegistryAccessor.opentc4$register(
+                SANITY_CHECKER(),
+                new ResourceLocation(OpenTC4.MOD_ID, "warp_index"),
+                (itemStack, clientLevel, livingEntity, i) ->
+                        calculateWarpProgressKindStateForLiving(livingEntity)
+        );
+        ModelPredicateProviderRegistryAccessor.opentc4$register(BONE_BOW(), new ResourceLocation("pulling"), (itemStack, clientLevel, livingEntity, i) -> livingEntity != null && livingEntity.isUsingItem() && livingEntity.getUseItem() == itemStack ? 1.0F : 0.0F);
+        ModelPredicateProviderRegistryAccessor.opentc4$register(
+                BONE_BOW(), new ResourceLocation("pull"), (itemStack, clientLevel, livingEntity, i) -> {
+
+                    if (livingEntity == null) {
+                        return 0.0F;
+                    }
+
+                    return livingEntity.getUseItem() != itemStack
+                            ? 0.0F
+                            : (itemStack.getUseDuration() - livingEntity.getUseItemRemainingTicks())
+                            / 20.0F;
+
+                }
+        );
+
 
         //TODO:[maybe wont finished]rotate the compass stone like compass(wtf)
-        ModelPredicateProviderRegistryAccessor.register(
+        ModelPredicateProviderRegistryAccessor.opentc4$register(
                 COMPASS_STONE(),
                 new ResourceLocation(OpenTC4.MOD_ID, "near_node"), (itemStack, clientLevel, livingEntity, i) -> {
                     if (livingEntity == null) {
@@ -109,15 +137,15 @@ public class ThaumcraftBlockAndItemColors {
                         }
                     }
                     return 0.0F;
-                });
-        ModelPredicateProviderRegistryAccessor.register(
+                }
+        );
+        ModelPredicateProviderRegistryAccessor.opentc4$register(
                 SANITY_CHECKER(),
                 new ResourceLocation(OpenTC4.MOD_ID, "warp_index"),
-                (itemStack, clientLevel, livingEntity, i) -> calculateWarpProgressKindStateForLiving(livingEntity)
+                (itemStack, clientLevel, livingEntity, i) ->
+                        calculateWarpProgressKindStateForLiving(livingEntity)
         );
     }
-
-    private static final Map<LivingEntity, Integer> mappingCache = new MapMaker().weakKeys().makeMap();//TODO:[maybe wont finished]insert to livingEntity(client mixin,since this texture is client-side logic) as a field
 
     public static int calculateWarpProgressKindStateForLiving(LivingEntity livingEntity) {
         var info = WarpInfo.getFromLivingEntity(livingEntity);
@@ -180,41 +208,23 @@ public class ThaumcraftBlockAndItemColors {
     }
 
     public static void handleBlockColors(BlockColors blockColors) {
-
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_CRYSTAL()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_CRYSTAL()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_CRYSTAL()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_CRYSTAL()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_CRYSTAL()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_CRYSTAL().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_CRYSTAL()
+        registerCrystalColor(
+                blockColors,
+                ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_CRYSTAL(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_CRYSTAL(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_CRYSTAL(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.EARTH_CRYSTAL(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.ORDER_CRYSTAL(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.ENTROPY_CRYSTAL()
         );
         blockColors.register(
                 (blockState, blockAndTintGetter, pos, i)
                         -> ThaumcraftBlocks.ThaumcraftBlockInstances.MIXED_CRYSTAL().particleColors[(int) (((pos == null ? 0x39c5bb : pos.asLong() * 3129871L) ^ 0xBADC0FFEEL) % ThaumcraftBlocks.ThaumcraftBlockInstances.MIXED_CRYSTAL().particleColors.length)],
                 ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS()
         );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i)
-                        -> ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS().particleColors[0], ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS()
-        );
-        AbstractInfusedStoneBlock[] INFUSED_STONES = new AbstractInfusedStoneBlock[]{
+        registerCrystalColor(blockColors, ThaumcraftBlocks.ThaumcraftBlockInstances.STRANGE_CRYSTALS());
+        registerForInfusedStone(
+                blockColors,
                 ThaumcraftBlocks.ThaumcraftBlockInstances.AIR_INFUSED_STONE(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.FIRE_INFUSED_STONE(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.WATER_INFUSED_STONE(),
@@ -227,82 +237,25 @@ public class ThaumcraftBlockAndItemColors {
                 ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_EARTH_INFUSED_STONE(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ORDER_INFUSED_STONE(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.DEEPSLATE_ENTROPY_INFUSED_STONE()
-        };
-        for (var infStone : INFUSED_STONES) {
-            blockColors.register(
-                    (blockState, blockAndTintGetter, blockPos, i)
-                            -> {
-                        if (i == 0) {
-                            return infStone.rgbColor;
-                        }
-                        return 0xFFFFFF;
-                    }, infStone
-            );
-        }
+        );
 
-
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.WHITE_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.WHITE_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.ORANGE_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.ORANGE_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.MAGENTA_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.MAGENTA_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_BLUE_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_BLUE_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.YELLOW_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.YELLOW_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.LIME_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.LIME_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.PINK_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.PINK_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.GRAY_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.GRAY_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_GRAY_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_GRAY_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.CYAN_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.CYAN_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.PURPLE_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.PURPLE_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.BLUE_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.BLUE_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.BROWN_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.BROWN_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.GREEN_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.GREEN_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.RED_TALLOW_CANDLE().color,
-                ThaumcraftBlocks.ThaumcraftBlockInstances.RED_TALLOW_CANDLE()
-        );
-        blockColors.register(
-                (blockState, blockAndTintGetter, blockPos, i) -> ThaumcraftBlocks.ThaumcraftBlockInstances.BLACK_TALLOW_CANDLE().color,
+        registerColorForTallowCandle(
+                blockColors,
+                ThaumcraftBlocks.ThaumcraftBlockInstances.WHITE_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.ORANGE_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.MAGENTA_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_BLUE_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.YELLOW_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.LIME_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.PINK_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.GRAY_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.LIGHT_GRAY_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.CYAN_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.PURPLE_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.BLUE_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.BROWN_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.GREEN_TALLOW_CANDLE(),
+                ThaumcraftBlocks.ThaumcraftBlockInstances.RED_TALLOW_CANDLE(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.BLACK_TALLOW_CANDLE()
         );
 
@@ -315,6 +268,32 @@ public class ThaumcraftBlockAndItemColors {
                 },
                 ThaumcraftBlocks.ThaumcraftBlockInstances.CRUSTED_TAINT(),
                 ThaumcraftBlocks.ThaumcraftBlockInstances.TAINTED_GRASS()
+        );
+    }
+
+    private static void registerCrystalColor(BlockColors blockColors, AbstractCrystalBlock... crystal) {
+        blockColors.register(
+                (blockState, blockAndTintGetter, blockPos, i)
+                        -> ((AbstractCrystalBlock) blockState.getBlock()).particleColors[0], crystal
+        );
+    }
+
+    private static void registerColorForTallowCandle(BlockColors blockColors, TallowCandleBlock... candle) {
+        blockColors.register(
+                (blockState, blockAndTintGetter, blockPos, i) -> ((TallowCandleBlock) blockState.getBlock()).color,
+                candle
+        );
+    }
+
+    public static void registerForInfusedStone(BlockColors blockColors, AbstractInfusedStoneBlock... infStone) {
+        blockColors.register(
+                (blockState, blockAndTintGetter, blockPos, i)
+                        -> {
+                    if (i == 0) {
+                        return ((AbstractInfusedStoneBlock) blockState.getBlock()).rgbColor;
+                    }
+                    return 0xFFFFFF;
+                }, infStone
         );
     }
 }

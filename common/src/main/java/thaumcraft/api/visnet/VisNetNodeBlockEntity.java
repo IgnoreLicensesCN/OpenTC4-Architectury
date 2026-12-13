@@ -257,7 +257,7 @@ public abstract class VisNetNodeBlockEntity extends TileThaumcraft implements IC
         for (var result:((CoordLookupOwnerLevel)level).opentc4$getCoordLookupsForType(getVisNetNodeType())){
             return result;
         }
-        throw new IllegalStateException("Cannot get self lookup for type " + getVisNetNodeType().id + " in level " + level + " ,maybe you need to register a default one");
+        throw new IllegalStateException("Cannot get self lookup for type " + getVisNetNodeType().id + " in level " + level + " ,maybe you need to opentc4$register a default one");
     }
 
     @Override

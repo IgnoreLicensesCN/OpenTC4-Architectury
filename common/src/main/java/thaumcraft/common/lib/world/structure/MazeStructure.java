@@ -100,7 +100,7 @@ public class MazeStructure extends Structure {
 
 
     public static class MazeStructurePiece extends StructurePiece {
-//        public static final StructurePieceType TYPE = register("maze_piece", EldritchRingStructure.EldritchRingStructurePiece::new);
+//        public static final StructurePieceType TYPE = opentc4$register("maze_piece", EldritchRingStructure.EldritchRingStructurePiece::new);
 
         protected final int width;
         protected final int height;

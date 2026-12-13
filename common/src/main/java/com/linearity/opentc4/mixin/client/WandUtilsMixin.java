@@ -24,10 +24,11 @@ public class WandUtilsMixin {
     @WrapMethod(
             method = "appendWandHoverText"
     )
-    private static void opentc4$appendWandHoverText(Item wandItem, ItemStack wandStack, @Nullable Level level, List<Component> list, TooltipFlag flag, LivingEntity livingEntity, Operation<Void> original){
+    private static void opentc4$appendWandHoverText(Item wandItem, ItemStack wandStack, @Nullable Level level, List<Component> list, TooltipFlag flag, LivingEntity livingEntity,boolean keyShiftDown, Operation<Void> original){
         if (livingEntity == null){
             livingEntity = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         }
-        original.call(wandItem, wandStack, level, list, flag, livingEntity);
+        keyShiftDown = Minecraft.getInstance().options.keyShift.isDown();
+        original.call(wandItem, wandStack, level, list, flag, livingEntity,keyShiftDown);
     }
 }

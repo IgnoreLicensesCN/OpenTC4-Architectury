@@ -3,7 +3,7 @@ package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -12,14 +12,14 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 
 public class HashAspectListAccessor extends CompoundTagAccessor<AspectList<Aspect>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<Aspect> keyAccessor;
     protected final IntTagAccessor valueAccessor;
     public HashAspectListAccessor(String tagKey) {
         super(tagKey);
         this.keyAccessor = new AspectAccessor(tagKey + "_aspect");
         this.valueAccessor = new IntTagAccessor(tagKey + "_amount");
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override

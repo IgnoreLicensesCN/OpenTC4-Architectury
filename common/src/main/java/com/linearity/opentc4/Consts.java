@@ -94,7 +94,7 @@ public class Consts {
 
     public static class MazeHandlerCompoundTagAccessors {
         private static final String MAZE_HANDLER_CELLS = "cells";
-        public static final ListTagAccessor MAZE_HANDLER_CELLS_ACCESSOR = new ListTagAccessor(MAZE_HANDLER_CELLS);
+        public static final ListCompoundTagAccessor MAZE_HANDLER_CELLS_ACCESSOR = new ListCompoundTagAccessor(MAZE_HANDLER_CELLS);
         private static final String MAZE_HANDLER_CELL_LOC_X = "x";
         private static final String MAZE_HANDLER_CELL_LOC_Z = "z";
         private static final String MAZE_HANDLER_CELL_ID = "cell";

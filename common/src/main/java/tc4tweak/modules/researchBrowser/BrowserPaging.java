@@ -76,8 +76,8 @@ public class BrowserPaging {
 //
 //    public static void init() {
 //        EventHandler eventHandler = new EventHandler();
-//        FMLCommonHandler.instance().bus().register(eventHandler);
-//        MinecraftForge.EVENT_BUS.register(eventHandler);
+//        FMLCommonHandler.instance().bus().opentc4$register(eventHandler);
+//        MinecraftForge.EVENT_BUS.opentc4$register(eventHandler);
 //    }
 //
 //    public static void flushCache() {

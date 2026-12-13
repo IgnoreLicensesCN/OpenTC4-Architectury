@@ -20,11 +20,11 @@ public class ThaumcraftBiomes{
     public static class Registry{
         //chatgpt go fuck off,bootstrap couldn't be used!
 //        public static final DeferredRegister<Biome> BIOMES = DeferredRegister.create(Thaumcraft.MOD_ID, Registries.BIOME);
-//        public static final RegistrySupplier<Biome> SUPPLIER_ELDRITCH = BIOMES.register("eldritch", BiomeGenEldritch::createEldritch);
-//        public static final RegistrySupplier<Biome> SUPPLIER_TAINT = BIOMES.register("taint", BiomeGenTaint::createTaint);
-//        public static final RegistrySupplier<Biome> SUPPLIER_MAGICAL_FOREST = BIOMES.register("magical_forest", BiomeGenMagicalForest::createMagicalForest);
+//        public static final RegistrySupplier<Biome> SUPPLIER_ELDRITCH = BIOMES.opentc4$register("eldritch", BiomeGenEldritch::createEldritch);
+//        public static final RegistrySupplier<Biome> SUPPLIER_TAINT = BIOMES.opentc4$register("taint", BiomeGenTaint::createTaint);
+//        public static final RegistrySupplier<Biome> SUPPLIER_MAGICAL_FOREST = BIOMES.opentc4$register("magical_forest", BiomeGenMagicalForest::createMagicalForest);
 //        static{
-//            Registry.BIOMES.register();
+//            Registry.BIOMES.opentc4$register();
 //        }
     }
     public static final ResourceLocation EERIE_ID = Objects.requireNonNull(ResourceLocation.tryBuild(OpenTC4.MOD_ID, "eerie"));//done

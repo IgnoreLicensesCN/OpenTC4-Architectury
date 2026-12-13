@@ -2,7 +2,7 @@ package com.linearity.opentc4.utils.compoundtag.accessors.utility.collection;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.nbt.CompoundTag;
@@ -10,7 +10,7 @@ import net.minecraft.nbt.ListTag;
 
 //Obviously designed for AspectList
 public class Object2IntLinkedOpenHashMapAccessor<K> extends CompoundTagAccessor<Object2IntLinkedOpenHashMap<K>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<K> keyAccessor;
     protected final IntTagAccessor valueAccessor;
 
@@ -18,7 +18,7 @@ public class Object2IntLinkedOpenHashMapAccessor<K> extends CompoundTagAccessor<
         super(tagKey);
         this.keyAccessor = keyAccessor;
         this.valueAccessor = valueAccessor;
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override

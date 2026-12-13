@@ -3,7 +3,7 @@ package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect;
 import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -12,14 +12,14 @@ import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
 public class CentiVisListAccessor extends CompoundTagAccessor<CentiVisList<Aspect>> {
-    protected final ListTagAccessor listTagAccessorInternal;
+    protected final ListCompoundTagAccessor listTagAccessorInternal;
     protected final CompoundTagAccessor<Aspect> keyAccessor;
     protected final IntTagAccessor valueAccessor;
     public CentiVisListAccessor(String tagKey) {
         super(tagKey);
         this.keyAccessor = new AspectAccessor(tagKey + "_aspect");
         this.valueAccessor = new IntTagAccessor(tagKey + "_amount");
-        this.listTagAccessorInternal = new ListTagAccessor(tagKey);
+        this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
     }
 
     @Override
@@ -74,7 +74,7 @@ public class CentiVisListAccessor extends CompoundTagAccessor<CentiVisList<Aspec
 
         @Override
         public CentiVisList<Aspect> copyResult(CentiVisList<Aspect> toCopy) {
-            var result = new LinkedHashCentiVisList<>(toCopy.size(),1);
+            var result = new LinkedHashCentiVisList<>(toCopy.size());
             result.addAll(toCopy);
             return result;
         }

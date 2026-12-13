@@ -19,8 +19,8 @@ public class ThaumonomiconIndexSearcher {
 //
 //    public static void init() {
 //        instance = new ThaumonomiconIndexSearcher();
-//        MinecraftForge.EVENT_BUS.register(instance);
-//        FMLCommonHandler.instance().bus().register(instance);
+//        MinecraftForge.EVENT_BUS.opentc4$register(instance);
+//        FMLCommonHandler.instance().bus().opentc4$register(instance);
 //        f_mouseBuffer = CommonUtils.getField(Mouse.class, "readBuffer", mouseBufferIdent);
 //    }
 //

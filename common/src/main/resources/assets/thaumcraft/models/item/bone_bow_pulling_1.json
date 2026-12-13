@@ -1,0 +1,6 @@
+{
+    "parent": "thaumcraft:item/bone_bow",
+    "textures": {
+        "layer0": "thaumcraft:item/equipment/weapon/bone_bow_pulling_1"
+    }
+}

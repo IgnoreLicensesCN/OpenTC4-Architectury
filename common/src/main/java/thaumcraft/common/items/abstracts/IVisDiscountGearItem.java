@@ -50,7 +50,7 @@ public interface IVisDiscountGearItem {
 							": " + costDecrease + "%")
 					.withStyle(ChatFormatting.DARK_PURPLE);
 			if (aspect != null) {
-				componentToAdd = aspect.getImageComponent().copy().append(aspect.getNameColored()).append(componentToAdd);
+				componentToAdd = aspect.getImageComponent().copy().append(aspect.getLatinNameColored()).append(componentToAdd);
 			}
 			tooltip.add(componentToAdd);
 		}

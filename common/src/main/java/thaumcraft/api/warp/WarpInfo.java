@@ -85,13 +85,13 @@ public class WarpInfo {
 
     public static @Nullable WarpInfo getFromLivingEntity(LivingEntity livingEntity){
         if (livingEntity instanceof IWarpInfoOwnerLivingEntity warpInfoOwner){
-            return warpInfoOwner.getWarpInfo();
+            return warpInfoOwner.opentc4$getWarpInfo();
         }
         return null;
     }
     public static void setForLivingEntity(LivingEntity living, WarpInfo info){
         if (living instanceof IWarpInfoOwnerLivingEntity warpInfoOwner){
-            warpInfoOwner.setWarpInfo(info);
+            warpInfoOwner.opentc4$setWarpInfo(info);
         }
     }
 }

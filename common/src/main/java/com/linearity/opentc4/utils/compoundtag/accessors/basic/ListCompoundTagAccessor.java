@@ -5,20 +5,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 
-public class ListTagAccessor extends CompoundTagAccessor<ListTag> {
+public class ListCompoundTagAccessor extends CompoundTagAccessor<ListTag> {
 
-    public ListTagAccessor(String tagKey) {
+    public ListCompoundTagAccessor(String tagKey) {
         super(tagKey);
     }
 
     @Override
     public ListTag readFromCompoundTag(CompoundTag tag) {
-        return tag.getList(tagKey, Tag.TAG_LIST);
+        return tag.getList(tagKey, Tag.TAG_COMPOUND);
     }
 
     @Override
     public void writeToCompoundTag(CompoundTag tag, ListTag value) {
-        tag.put(tagKey, value);
+        tag.put(tagKey, value.copy());
     }
 
     @Override

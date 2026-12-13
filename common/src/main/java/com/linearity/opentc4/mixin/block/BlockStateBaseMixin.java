@@ -15,7 +15,7 @@ import thaumcraft.common.lib.enchantment.ThaumcraftEnchantments;
 import java.util.ArrayList;
 import java.util.List;
 
-@Mixin(BlockBehaviour.BlockStateBase.class)
+@Mixin(value = BlockBehaviour.BlockStateBase.class,priority = 900)
 public class BlockStateBaseMixin {
     @ModifyReturnValue(
             method = "getDrops",
@@ -28,7 +28,7 @@ public class BlockStateBaseMixin {
             return drops;
         }
         var dowsingLevel = EnchantmentHelper.getEnchantments(toolStack).get(ThaumcraftEnchantments.ThaumcraftEnchantmentInstances.DOWSING());
-        if (!(toolStack.getItem() instanceof IDowsingTool && dowsingLevel != null && dowsingLevel > 0)) {
+        if (!(toolStack.getItem() instanceof IDowsingTool || (dowsingLevel != null && dowsingLevel > 0))) {
             return drops;
         }
         var random = RandomSource.createNewThreadLocalInstance();

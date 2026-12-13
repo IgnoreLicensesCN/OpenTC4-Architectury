@@ -8,7 +8,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -50,10 +49,8 @@ public class WandUtils {
         );
     }
     public static final DecimalFormat CENTIVIS_DECIMAL_FORMAT = new DecimalFormat("#######.##");
-    public static void appendWandHoverText(Item wandItem, ItemStack wandStack, @Nullable Level level, List<Component> list, TooltipFlag flag, LivingEntity livingEntity) {
-        int pos = list.size();
-        String tt2 = "";
-        boolean shiftKeyDownFlag = OpenTC4CommonProxy.INSTANCE.isShiftKeyDown();
+    public static void appendWandHoverText(Item wandItem, ItemStack wandStack, @Nullable Level level, List<Component> list, TooltipFlag flag, LivingEntity livingEntity, boolean keyShiftDown) {
+
         if (wandItem instanceof ICentiVisContainerItem<?> centiVisContainer) {
             var tt = Component.empty();
             var visOwning = centiVisContainer.getAllCentiVisOwning(wandStack);
@@ -61,12 +58,12 @@ public class WandUtils {
 
             LivingEntity finalLivingEntity = livingEntity;
             visOwning.forEach(
-                    (aspect, value) -> addAspectSpecificText(wandItem, wandStack, list, finalLivingEntity, aspect,value, visCapacity, shiftKeyDownFlag, tt)
+                    (aspect, value) -> addAspectSpecificText(wandItem, wandStack, list, finalLivingEntity, aspect,value, visCapacity, tt)
             );
 
-            if (!shiftKeyDownFlag){
-                list.add(Component.literal(tt.getString()));
-            }
+//            if (!shiftKeyDownFlag){
+            list.add(tt);
+//            }
         }
 
         if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
@@ -91,7 +88,6 @@ public class WandUtils {
             Aspect aspect,
             int aspectAmount,
             CentiVisList<? extends Aspect> visCapacity,
-            boolean shiftKeyDownFlag,
             MutableComponent tt) {
         String amountString = String.valueOf(((float) aspectAmount) / 100.0F);
         String capacityString = String.valueOf(((float) visCapacity.getOrDefault(aspect,0)) / 100.0F);
@@ -118,10 +114,9 @@ public class WandUtils {
                 }
             }
         }
-        if (shiftKeyDownFlag) {
+        if (OpenTC4CommonProxy.INSTANCE.isShiftKeyDown()) {
             list.add(
                     aspect.getLatinNameColored().copy()
-                    .withStyle(style -> style.withColor(TextColor.fromRgb(aspect.getColor())))
                     .append(Component.literal(" x "+amountString + "/" + capacityString).withStyle(style -> Style.EMPTY))
                     .append(Component.literal(" ,").withStyle(style -> Style.EMPTY))
                     .append(Component.literal("(" + consumptionString + "% ")
@@ -131,9 +126,8 @@ public class WandUtils {
                             .withStyle(style -> Style.EMPTY.withItalic(true))
                             )
             );
-
         } else {
-            if (!tt.copy().getString().isEmpty()) {
+            if (!tt.getString().isEmpty()) {
                 tt.append(" | ");
             }
             tt.append(

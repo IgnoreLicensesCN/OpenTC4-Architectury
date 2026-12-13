@@ -32,7 +32,16 @@ public class ItemStackTagAccessor extends CacheableCompoundTagAccessor<ItemStack
         if (value.isEmpty()) {
             value = ItemStack.EMPTY;
         }
+        value = value.copy();
         tag.put(tagKey, value.save(new CompoundTag()));
+    }
+
+    @Override
+    public void writeToCompoundTag(CompoundTag tag, ItemStack value) {
+        if (value == null || value.isEmpty()) {
+            value = ItemStack.EMPTY;
+        }
+        super.writeToCompoundTag(tag, value.copy());
     }
 
     @Override
@@ -40,4 +49,9 @@ public class ItemStackTagAccessor extends CacheableCompoundTagAccessor<ItemStack
         return tag.contains(tagKey);
     }
 
+    @Override
+    public void removeFromCompoundTag(CompoundTag tag) {
+        super.removeFromCompoundTag(tag);
+        tag.remove(tagKey);
+    }
 }

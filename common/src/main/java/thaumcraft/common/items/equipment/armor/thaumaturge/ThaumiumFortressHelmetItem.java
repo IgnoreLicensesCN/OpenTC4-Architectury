@@ -1,5 +1,6 @@
 package thaumcraft.common.items.equipment.armor.thaumaturge;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.obj2intcalc.CalcCacheableObject2IntMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -189,8 +190,10 @@ public class ThaumiumFortressHelmetItem extends ThaumiumFortressArmorItem
             if (tag != null) {
                 var mask = MASK.readFromCompoundTag(tag);
                 if (!mask.isEmpty()) {
-                    player.drop(mask, false);
-                    MASK.removeFromCompoundTag(tag);
+                    if (!level.isClientSide) {
+                        MASK.removeFromCompoundTag(tag);
+                        player.drop(mask, false);
+                    }
                     return InteractionResultHolder.sidedSuccess(stackInHand,level.isClientSide());
                 }
             }

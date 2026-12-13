@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/sipping_fiend_mask"
+    "layer0": "thaumcraft:item/equipment/armor/fortress_mask/sipping_fiend_mask"
   }
 }

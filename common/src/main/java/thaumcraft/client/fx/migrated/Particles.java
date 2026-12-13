@@ -1,5 +1,6 @@
 package thaumcraft.client.fx.migrated;
 
+import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -14,35 +15,34 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class Particles {
-    public static final TextureAtlasSprite PARTICLE_SPRITE = loadSprite("thaumcraft", "particle/particles.png");
+    public static final TextureAtlasSprite PARTICLE_SPRITE = loadSprite(OpenTC4.MOD_ID, "particle/particles.png");
     public static final TextureAtlasSprite DROP112;
     public static final TextureAtlasSprite DROP113;
     public static final TextureAtlasSprite DROP114;
 
     static {
-        // ResourceLocation 可以随便写，只是标识用
-        DROP112 = loadSprite( "thaumcraft", "particle/drop112.png");
-        DROP113 = loadSprite( "thaumcraft", "particle/drop113.png");
-        DROP114 = loadSprite("thaumcraft", "particle/drop114.png");
+        DROP112 = loadSprite( OpenTC4.MOD_ID, "particle/drop112.png");
+        DROP113 = loadSprite( OpenTC4.MOD_ID, "particle/drop113.png");
+        DROP114 = loadSprite(OpenTC4.MOD_ID, "particle/drop114.png");
     }
 
 //    public static final DeferredRegister<ParticleType<?>> PARTICLES =
-//            DeferredRegister.create("thaumcraft", Registries.PARTICLE_TYPE);
+//            DeferredRegister.create(OpenTC4.MOD_ID, Registries.PARTICLE_TYPE);
 //
 //
 //
 //    public static class ParticleRegistrySuppliers {
 //        public static final RegistrySupplier<SimpleParticleType> BLOCK_RUNES =
-//                PARTICLES.register("block_runes", () -> new SimpleParticleType(false){});
+//                PARTICLES.opentc4$register("block_runes", () -> new SimpleParticleType(false){});
 //        public static final RegistrySupplier<SimpleParticleType> BORE_PARTICLES =
-//                PARTICLES.register("bore_particles", () -> new SimpleParticleType(false){});
+//                PARTICLES.opentc4$register("bore_particles", () -> new SimpleParticleType(false){});
 //        public static final RegistrySupplier<SimpleParticleType> BORE_SPARKLE =
-//                PARTICLES.register("bore_sparkle", () -> new SimpleParticleType(false){});
+//                PARTICLES.opentc4$register("bore_sparkle", () -> new SimpleParticleType(false){});
 //        public static final RegistrySupplier<SimpleParticleType> BREAKING =
-//                PARTICLES.register("breaking", () -> new SimpleParticleType(false){});
+//                PARTICLES.opentc4$register("breaking", () -> new SimpleParticleType(false){});
 //
 //        public static final RegistrySupplier<SimpleParticleType> SPARKLE =
-//                PARTICLES.register("sparkle", () -> new SimpleParticleType(false){});
+//                PARTICLES.opentc4$register("sparkle", () -> new SimpleParticleType(false){});
 //    }
 
 
@@ -65,8 +65,8 @@ public class Particles {
         }
     }
     public static void init() {
-        //register?go f**k off! we new particles then just add to particleEngine.
-//        PARTICLES.register();
+        //opentc4$register?go f**k off! we new particles then just add to particleEngine.
+//        PARTICLES.opentc4$register();
 
     }
 }
