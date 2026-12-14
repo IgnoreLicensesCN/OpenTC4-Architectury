@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "thaumcraft:block/wood/leaves/greatwood_leaves"
+  }
+}

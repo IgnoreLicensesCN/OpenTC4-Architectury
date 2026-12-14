@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thaumcraft:block/wood/log/silverwood_top",
+    "side": "thaumcraft:block/wood/log/silverwood_side"
+  }
+}
