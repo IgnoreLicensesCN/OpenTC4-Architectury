@@ -405,4 +405,10 @@ public class Consts {
         public static final AspectAccessor HOLDING_ESSENTIA_TYPE = new AspectAccessor("holding_essentia_type");
         public static final IntTagAccessor HOLDING_ESSENTIA_AMOUNT = new IntTagAccessor("holding_essentia_amount");
     }
+    public static class SanityCheckerAccessor {
+        public static final FloatTagAccessor SANITY_CHECKER_WARP_INDEX = new FloatTagAccessor("warp_index");
+    }
+    public static class CompassStoneAccessor {
+        public static final FloatTagAccessor COMPASS_STONE_NEAR_NODE = new FloatTagAccessor("near_node");
+    }
 }

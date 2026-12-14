@@ -76,11 +76,13 @@ public class SilverwoodTreeFeature extends Feature<SilverwoodTreeConfiguration> 
 
 
         placeLeaves(worldGenLevel, x, y, z, mutable, random, height, leaveState);
+
         placeCoreLogs(height, mutable, x, y, z, worldGenLevel, random, knotState, logFaceY);
 
         placeRootLogs(worldGenLevel, mutable, x, y, z, logFaceY, random, logFaceX, logFaceZ, height);
 
         placeDecoration(worldGenerated, worldGenLevel,context.chunkGenerator(),context.random(),mutable.set(x,y,z));
+
 
         return true;
 
@@ -241,7 +243,7 @@ public class SilverwoodTreeFeature extends Feature<SilverwoodTreeConfiguration> 
             for (int checkX = x - checkXZRange; checkX <= x + checkXZRange; ++checkX) {
                 for (int checkZ = z - checkXZRange; checkZ <= z + checkXZRange; ++checkZ) {
                     var blockState = worldGenLevel.getBlockState(mutable.set(checkX, checkY, checkZ));
-                    if (blockCanBeReplacedByLeaves(blockState) && checkY > y) {
+                    if (!blockCanBeReplacedByLeaves(blockState) && checkY > y) {
                         return true;
                     }
                 }
@@ -251,7 +253,7 @@ public class SilverwoodTreeFeature extends Feature<SilverwoodTreeConfiguration> 
     }
 
     protected boolean blockCanBeReplacedByLeaves(BlockState blockState) {
-        return !blockState.isAir() && !blockState.is(BlockTags.LEAVES) && !blockState.canBeReplaced();
+        return blockState.isAir() || blockState.is(BlockTags.LEAVES) || blockState.canBeReplaced();
     }
 
 }

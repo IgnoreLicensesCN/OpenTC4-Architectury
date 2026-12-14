@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/consumable/research_note"
+    "layer0": "thaumcraft:item/consumable/research_note",
+    "layer1": "thaumcraft:item/consumable/research_note_overlay"
   }
 }

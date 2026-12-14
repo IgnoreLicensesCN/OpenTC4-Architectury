@@ -37,7 +37,7 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
     private static final BlockState logFaceX = ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
     private static final BlockState logFaceZ = ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z);
 
-    private static final double heightAttenuation = 0.618;
+    private static final double HEIGHT_ATTENUATION = 0.618;
     static final byte[] otherCoordPairs = new byte[]{2, 0, 0, 1, 2, 1};
 //    private static final double branchDensity = 1.0F;
     private static final double branchSlope = 0.38;
@@ -60,12 +60,7 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
     public GreatwoodTreeFeature() {
         this(GreatwoodTreeConfiguration.CODEC);
     }
-    void generateLeafNodeList(PlaceContext placeContext,WorldGenLevel level, RandomSource randomSource) {
-
-        placeContext.height = Math.min(
-                (int)(placeContext.height * heightAttenuation),
-                placeContext.heightLimit - 1//limit height
-        );
+    private void generateLeafNodeList(PlaceContext placeContext,WorldGenLevel level, RandomSource randomSource) {
 
         int numberOfLeafNodes  = (int)
                 (1.382 + Math.pow(leafDensity * (double)placeContext.heightLimit / (double)13.0F, 2.0F));//oh wtf
@@ -154,19 +149,17 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
             while(var13 <= var7) {
                 double var15 = Math.pow((double)Math.abs(var12) + (double)0.5F, 2.0F) + Math.pow((double)Math.abs(var13) + (double)0.5F, 2.0F);
                 if (!(var15 > (double) (par4 * par4))) {
-                    try {
-                        var11[var9] = var10[var9] + var13;
-                        var setBlockPos = new BlockPos(var11[0], var11[1], var11[2]);
-                        BlockState blockState = level.getBlockState(setBlockPos);
-                        boolean canReplace =
-                                blockState.isAir()
-                                        || blockState.is(BlockTags.LEAVES)
-                                        || blockState.is(BlockTags.REPLACEABLE_BY_TREES);
-                        if ((blockState.isAir() || blockState.is(ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LEAVES()))
-                                && canReplace) {
-                            level.setBlock(setBlockPos, par6.defaultBlockState(), 3);
-                        }
-                    } catch (Exception ignored) {
+
+                    var11[var9] = var10[var9] + var13;
+                    var setBlockPos = new BlockPos(var11[0], var11[1], var11[2]);
+                    BlockState blockState = level.getBlockState(setBlockPos);
+                    boolean canReplace =
+                            blockState.isAir()
+                                    || blockState.is(BlockTags.LEAVES)
+                                    || blockState.is(BlockTags.REPLACEABLE_BY_TREES);
+                    if ((blockState.isAir() || blockState.is(ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LEAVES()))
+                            && canReplace) {
+                        level.setBlock(setBlockPos, par6.defaultBlockState(), 3);
                     }
 
                 }
@@ -210,50 +203,56 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
 
     }
 
-    void placeBlockLine(WorldGenLevel level, int[] par1ArrayOfInteger, int[] par2ArrayOfInteger, Block par3) {
-        int[] var4 = new int[]{0, 0, 0};
-        byte var5 = 0;
+    void placeBlockLine(WorldGenLevel level, int[] posMin, int[] posMax) {
+//        OpenTC4.LOGGER.warn("{} {}",Arrays.toString(posMin),Arrays.toString(posMax),new Exception());
+        int[] pickedDimensionSubtraction = new int[]{0, 0, 0};
+        var setAtPos = new BlockPos.MutableBlockPos();
+        byte dimensionIndex = 0;
 
-        byte var6;
-        for(var6 = 0; var5 < 3; ++var5) {
-            var4[var5] = par2ArrayOfInteger[var5] - par1ArrayOfInteger[var5];
-            if (Math.abs(var4[var5]) > Math.abs(var4[var6])) {
-                var6 = var5;
+        byte pickedDimension;
+        for(pickedDimension = 0; dimensionIndex < 3; ++dimensionIndex) {
+
+            pickedDimensionSubtraction[dimensionIndex] = posMax[dimensionIndex] - posMin[dimensionIndex];
+            if (Math.abs(pickedDimensionSubtraction[dimensionIndex]) > Math.abs(pickedDimensionSubtraction[pickedDimension])) {
+                pickedDimension = dimensionIndex;
             }
         }
 
-        if (var4[var6] != 0) {
-            byte var7 = otherCoordPairs[var6];
-            byte var8 = otherCoordPairs[var6 + 3];
-            byte var9;
-            if (var4[var6] > 0) {
-                var9 = 1;
+        if (pickedDimensionSubtraction[pickedDimension] != 0) {
+            byte var7 = otherCoordPairs[pickedDimension];
+            byte var8 = otherCoordPairs[pickedDimension + 3];
+            byte signOfSubtraction;
+            if (pickedDimensionSubtraction[pickedDimension] > 0) {
+                signOfSubtraction = 1;
             } else {
-                var9 = -1;
+                signOfSubtraction = -1;
             }
 
-            double var10 = (double)var4[var7] / (double)var4[var6];
-            double var12 = (double)var4[var8] / (double)var4[var6];
-            int[] var14 = new int[]{0, 0, 0};
-            int var15 = 0;
+            double var10 = (double)pickedDimensionSubtraction[var7] / (double)pickedDimensionSubtraction[pickedDimension];
+            double var12 = (double)pickedDimensionSubtraction[var8] / (double)pickedDimensionSubtraction[pickedDimension];
+            int[] setAt = new int[]{0, 0, 0};
+            int currentOffset = 0;
 
-            for(int var16 = var4[var6] + var9; var15 != var16; var15 += var9) {
-                var14[var6] = MathHelper.floor_double((double)(par1ArrayOfInteger[var6] + var15) + (double)0.5F);
-                var14[var7] = MathHelper.floor_double((double)par1ArrayOfInteger[var7] + (double)var15 * var10 + (double)0.5F);
-                var14[var8] = MathHelper.floor_double((double)par1ArrayOfInteger[var8] + (double)var15 * var12 + (double)0.5F);
+            for(int offset = pickedDimensionSubtraction[pickedDimension] + signOfSubtraction;
+                currentOffset != offset;
+                currentOffset += signOfSubtraction) {
+                setAt[pickedDimension] = MathHelper.floor_double((double)(posMin[pickedDimension] + currentOffset) + (double)0.5F);
+                setAt[var7] = MathHelper.floor_double((double)posMin[var7] + (double)currentOffset * var10 + (double)0.5F);
+                setAt[var8] = MathHelper.floor_double((double)posMin[var8] + (double)currentOffset * var12 + (double)0.5F);
                 BlockState pickLogState = logFaceY;
-                int var18 = Math.abs(var14[0] - par1ArrayOfInteger[0]);
-                int var19 = Math.abs(var14[2] - par1ArrayOfInteger[2]);
+                int var18 = Math.abs(setAt[0] - posMin[0]);
+                int var19 = Math.abs(setAt[2] - posMin[2]);
                 int var20 = Math.max(var18, var19);
                 if (var20 > 0) {
                     if (var18 == var20) {
                         pickLogState = logFaceX;
-                    } else if (var19 == var20) {
+                    } else {
                         pickLogState = logFaceZ;
                     }
                 }
 
-                level.setBlock(new BlockPos(var14[0], var14[1], var14[2]), pickLogState, 3);
+                level.setBlock(setAtPos.set(setAt[0], setAt[1], setAt[2]), pickLogState, 3);
+
             }
         }
 
@@ -276,23 +275,23 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
     }
 
     void generateTrunk(PlaceContext placeContext,WorldGenLevel level) {
-        int var1 = placeContext.basePos[0];
-        int var2 = placeContext.basePos[1];
-        int var3 = placeContext.basePos[1] + placeContext.height;
-        int var4 = placeContext.basePos[2];
-        int[] var5 = new int[]{var1, var2, var4};
-        int[] var6 = new int[]{var1, var3, var4};
-        this.placeBlockLine(level,var5, var6, ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG());
+        int x = placeContext.basePos[0];
+        int yMin = placeContext.basePos[1];
+        int yMax = placeContext.basePos[1] + placeContext.height;
+        int z = placeContext.basePos[2];
+        int[] posMin = new int[]{x, yMin, z};
+        int[] posMax = new int[]{x, yMax, z};
+        this.placeBlockLine(level,posMin, posMax);
         if (trunkSize == 2) {
-            var5[0]++;
-            var6[0]++;
-            this.placeBlockLine(level,var5, var6, ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG());
-            var5[2]++;
-            var6[2]++;
-            this.placeBlockLine(level,var5, var6, ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG());
-            var5[0] -= 1;
-            var6[0] -= 1;
-            this.placeBlockLine(level,var5, var6, ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG());
+            posMin[0]++;
+            posMax[0]++;
+            this.placeBlockLine(level,posMin, posMax);
+            posMin[2]++;
+            posMax[2]++;
+            this.placeBlockLine(level,posMin, posMax);
+            posMin[0] -= 1;
+            posMax[0] -= 1;
+            this.placeBlockLine(level,posMin, posMax);
         }
 
     }
@@ -307,19 +306,19 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
             var3[1] = var4[3];
             int var6 = var3[1] - placeContext.basePos[1];
             if (this.leafNodeNeedsBase(placeContext,var6)) {
-                this.placeBlockLine(level,var3, var5, ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LOG());
+                this.placeBlockLine(level,var3, var5);
             }
         }
 
     }
 
-    int checkBlockLine(BlockGetter level,int[] par1ArrayOfInteger, int[] par2ArrayOfInteger) {
+    private int checkBlockLine(BlockGetter level,int[] posMin, int[] posMax) {
         int[] var3 = new int[]{0, 0, 0};
         byte var4 = 0;
 
         byte var5;
         for(var5 = 0; var4 < 3; ++var4) {
-            var3[var4] = par2ArrayOfInteger[var4] - par1ArrayOfInteger[var4];
+            var3[var4] = posMax[var4] - posMin[var4];
             if (Math.abs(var3[var4]) > Math.abs(var3[var5])) {
                 var5 = var4;
             }
@@ -339,21 +338,19 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
 
             double var9 = (double)var3[var6] / (double)var3[var5];
             double var11 = (double)var3[var7] / (double)var3[var5];
-            int[] var13 = new int[]{0, 0, 0};
+            var toCheck = new BlockPos.MutableBlockPos();
             int var14 = 0;
 
             int var15;
             for(var15 = var3[var5] + var8; var14 != var15; var14 += var8) {
-                var13[var5] = par1ArrayOfInteger[var5] + var14;
-                var13[var6] = MathHelper.floor_double((double)par1ArrayOfInteger[var6] + (double)var14 * var9);
-                var13[var7] = MathHelper.floor_double((double)par1ArrayOfInteger[var7] + (double)var14 * var11);
+                toCheck.set(posMin[var5] + var14,
+                        MathHelper.floor_double((double)posMin[var6] + (double)var14 * var9),
+                        MathHelper.floor_double((double)posMin[var7] + (double)var14 * var11));
 
-                try {
-                    BlockState var16 = level.getBlockState(new BlockPos(var13[0], var13[1], var13[2]));
-                    if (!var16.isAir() && !var16.is(ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LEAVES())) {
-                        break;
-                    }
-                } catch (Exception ignored) {
+
+                BlockState checking = level.getBlockState(toCheck);
+                if (!checking.isAir() && !checking.is(ThaumcraftBlocks.ThaumcraftBlockInstances.GREATWOOD_LEAVES())) {
+                    break;
                 }
             }
 
@@ -361,28 +358,24 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
         }
     }
 
-    boolean validTreeLocation(PlaceContext placeContext,LevelReader level, int x, int z) {
-        int[] var1 = new int[]{placeContext.basePos[0] + x, placeContext.basePos[1], placeContext.basePos[2] + z};
-        int[] var2 = new int[]{placeContext.basePos[0] + x, placeContext.basePos[1] + placeContext.heightLimit - 1, placeContext.basePos[2] + z};
-
-        try {
-            var pos = new BlockPos(placeContext.basePos[0] + x, placeContext.basePos[1], placeContext.basePos[2] + z);
-            boolean isSoil = GREATWOOD_SAPLING().canSurvive(GREATWOOD_SAPLING().defaultBlockState(), level, pos);
-            if (!isSoil) {
+    private boolean validTreeLocation(PlaceContext placeContext,LevelReader level, int xOffset, int zOffset) {
+        int[] posMin = new int[]{placeContext.basePos[0] + xOffset, placeContext.basePos[1], placeContext.basePos[2] + zOffset};
+        int[] posMax = new int[]{placeContext.basePos[0] + xOffset, placeContext.basePos[1] + placeContext.heightLimit - 1, placeContext.basePos[2] + zOffset};
+        var checkPos = new BlockPos.MutableBlockPos();
+        checkPos.set(placeContext.basePos[0] + xOffset, placeContext.basePos[1], placeContext.basePos[2] + zOffset);
+        boolean isSoil = GREATWOOD_SAPLING().canSurvive(GREATWOOD_SAPLING().defaultBlockState(), level, checkPos);
+        if (!isSoil) {
+            return false;
+        } else {
+            int var4 = this.checkBlockLine(level,posMin, posMax);
+            if (var4 == -1) {
+                return true;
+            } else if (var4 < 6) {
                 return false;
             } else {
-                int var4 = this.checkBlockLine(level,var1, var2);
-                if (var4 == -1) {
-                    return true;
-                } else if (var4 < 6) {
-                    return false;
-                } else {
-                    placeContext.heightLimit = var4;
-                    return true;
-                }
+                placeContext.heightLimit = var4;
+                return true;
             }
-        } catch (Exception var8) {
-            return false;
         }
     }
     
@@ -445,6 +438,10 @@ public class GreatwoodTreeFeature extends Feature<GreatwoodTreeConfiguration> {
             return false;
         }
         else {
+            placeContext.height = Math.min(
+                    (int)(placeContext.heightLimit * HEIGHT_ATTENUATION),
+                    placeContext.heightLimit - 1//limit height
+            );
             this.generateLeafNodeList(placeContext,worldGenLevel,random);
             this.generateLeaves(placeContext,worldGenLevel);
             this.generateLeafNodeBases(placeContext,worldGenLevel);

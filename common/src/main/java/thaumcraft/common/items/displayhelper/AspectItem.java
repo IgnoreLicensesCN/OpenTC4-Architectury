@@ -35,4 +35,5 @@ public class AspectItem extends Item {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
         list.add(aspect.getNameFor(null));
     }
+
 }

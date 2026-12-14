@@ -26,7 +26,7 @@ public class AspectChatComponentParser implements ComponentElementParser,StyleAt
     public static AspectResourceLocation unwrapAspectResourceLocation(String wrapped) {
         int start = wrapped.indexOf('{') + 1;
         int end = wrapped.lastIndexOf('}');
-        return AspectResourceLocation.of(wrapped.substring(start, end));
+        return AspectResourceLocation.ofExisting(wrapped.substring(start, end));
     }
 
     @Override

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/greatwood_planks"
+      "model": "thaumcraft:block/wood/plank/greatwood_planks"
     }
   }
 }

@@ -6,991 +6,991 @@
   "overrides": [
     {
       "predicate": {
-        "warp_index": 0
+        "thaumcraft:warp_index": 0.0
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_0"
     },
     {
       "predicate": {
-        "warp_index": 1
+        "thaumcraft:warp_index": 0.006060606060606061
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_1"
     },
     {
       "predicate": {
-        "warp_index": 2
+        "thaumcraft:warp_index": 0.012121212121212121
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_2"
     },
     {
       "predicate": {
-        "warp_index": 3
+        "thaumcraft:warp_index": 0.01818181818181818
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_3"
     },
     {
       "predicate": {
-        "warp_index": 4
+        "thaumcraft:warp_index": 0.024242424242424242
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_4"
     },
     {
       "predicate": {
-        "warp_index": 5
+        "thaumcraft:warp_index": 0.030303030303030304
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_5"
     },
     {
       "predicate": {
-        "warp_index": 6
+        "thaumcraft:warp_index": 0.03636363636363636
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_6"
     },
     {
       "predicate": {
-        "warp_index": 7
+        "thaumcraft:warp_index": 0.04242424242424243
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_7"
     },
     {
       "predicate": {
-        "warp_index": 8
+        "thaumcraft:warp_index": 0.048484848484848485
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_8"
     },
     {
       "predicate": {
-        "warp_index": 9
+        "thaumcraft:warp_index": 0.05454545454545454
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_9"
     },
     {
       "predicate": {
-        "warp_index": 10
+        "thaumcraft:warp_index": 0.06060606060606061
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_10"
     },
     {
       "predicate": {
-        "warp_index": 11
+        "thaumcraft:warp_index": 0.06666666666666667
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_11"
     },
     {
       "predicate": {
-        "warp_index": 12
+        "thaumcraft:warp_index": 0.07272727272727272
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_12"
     },
     {
       "predicate": {
-        "warp_index": 13
+        "thaumcraft:warp_index": 0.07878787878787878
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_13"
     },
     {
       "predicate": {
-        "warp_index": 14
+        "thaumcraft:warp_index": 0.08484848484848485
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_14"
     },
     {
       "predicate": {
-        "warp_index": 15
+        "thaumcraft:warp_index": 0.09090909090909091
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_15"
     },
     {
       "predicate": {
-        "warp_index": 16
+        "thaumcraft:warp_index": 0.09696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_16"
     },
     {
       "predicate": {
-        "warp_index": 17
+        "thaumcraft:warp_index": 0.10303030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_17"
     },
     {
       "predicate": {
-        "warp_index": 18
+        "thaumcraft:warp_index": 0.10909090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_18"
     },
     {
       "predicate": {
-        "warp_index": 19
+        "thaumcraft:warp_index": 0.11515151515151516
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_19"
     },
     {
       "predicate": {
-        "warp_index": 20
+        "thaumcraft:warp_index": 0.12121212121212122
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_20"
     },
     {
       "predicate": {
-        "warp_index": 21
+        "thaumcraft:warp_index": 0.12727272727272726
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_21"
     },
     {
       "predicate": {
-        "warp_index": 22
+        "thaumcraft:warp_index": 0.13333333333333333
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_22"
     },
     {
       "predicate": {
-        "warp_index": 23
+        "thaumcraft:warp_index": 0.1393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_23"
     },
     {
       "predicate": {
-        "warp_index": 24
+        "thaumcraft:warp_index": 0.14545454545454545
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_24"
     },
     {
       "predicate": {
-        "warp_index": 25
+        "thaumcraft:warp_index": 0.15151515151515152
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_25"
     },
     {
       "predicate": {
-        "warp_index": 26
+        "thaumcraft:warp_index": 0.15757575757575756
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_26"
     },
     {
       "predicate": {
-        "warp_index": 27
+        "thaumcraft:warp_index": 0.16363636363636364
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_27"
     },
     {
       "predicate": {
-        "warp_index": 28
+        "thaumcraft:warp_index": 0.1696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_28"
     },
     {
       "predicate": {
-        "warp_index": 29
+        "thaumcraft:warp_index": 0.17575757575757575
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_29"
     },
     {
       "predicate": {
-        "warp_index": 30
+        "thaumcraft:warp_index": 0.18181818181818182
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_30"
     },
     {
       "predicate": {
-        "warp_index": 31
+        "thaumcraft:warp_index": 0.18787878787878787
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_31"
     },
     {
       "predicate": {
-        "warp_index": 32
+        "thaumcraft:warp_index": 0.19393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_32"
     },
     {
       "predicate": {
-        "warp_index": 33
+        "thaumcraft:warp_index": 0.2
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_33"
     },
     {
       "predicate": {
-        "warp_index": 34
+        "thaumcraft:warp_index": 0.20606060606060606
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_34"
     },
     {
       "predicate": {
-        "warp_index": 35
+        "thaumcraft:warp_index": 0.21212121212121213
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_35"
     },
     {
       "predicate": {
-        "warp_index": 36
+        "thaumcraft:warp_index": 0.21818181818181817
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_36"
     },
     {
       "predicate": {
-        "warp_index": 37
+        "thaumcraft:warp_index": 0.22424242424242424
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_37"
     },
     {
       "predicate": {
-        "warp_index": 38
+        "thaumcraft:warp_index": 0.23030303030303031
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_38"
     },
     {
       "predicate": {
-        "warp_index": 39
+        "thaumcraft:warp_index": 0.23636363636363636
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_39"
     },
     {
       "predicate": {
-        "warp_index": 40
+        "thaumcraft:warp_index": 0.24242424242424243
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_40"
     },
     {
       "predicate": {
-        "warp_index": 41
+        "thaumcraft:warp_index": 0.24848484848484848
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_41"
     },
     {
       "predicate": {
-        "warp_index": 42
+        "thaumcraft:warp_index": 0.2545454545454545
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_42"
     },
     {
       "predicate": {
-        "warp_index": 43
+        "thaumcraft:warp_index": 0.2606060606060606
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_43"
     },
     {
       "predicate": {
-        "warp_index": 44
+        "thaumcraft:warp_index": 0.26666666666666666
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_44"
     },
     {
       "predicate": {
-        "warp_index": 45
+        "thaumcraft:warp_index": 0.2727272727272727
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_45"
     },
     {
       "predicate": {
-        "warp_index": 46
+        "thaumcraft:warp_index": 0.2787878787878788
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_46"
     },
     {
       "predicate": {
-        "warp_index": 47
+        "thaumcraft:warp_index": 0.28484848484848485
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_47"
     },
     {
       "predicate": {
-        "warp_index": 48
+        "thaumcraft:warp_index": 0.2909090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_48"
     },
     {
       "predicate": {
-        "warp_index": 49
+        "thaumcraft:warp_index": 0.296969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_49"
     },
     {
       "predicate": {
-        "warp_index": 50
+        "thaumcraft:warp_index": 0.30303030303030304
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_50"
     },
     {
       "predicate": {
-        "warp_index": 51
+        "thaumcraft:warp_index": 0.3090909090909091
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_51"
     },
     {
       "predicate": {
-        "warp_index": 52
+        "thaumcraft:warp_index": 0.3151515151515151
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_52"
     },
     {
       "predicate": {
-        "warp_index": 53
+        "thaumcraft:warp_index": 0.3212121212121212
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_53"
     },
     {
       "predicate": {
-        "warp_index": 54
+        "thaumcraft:warp_index": 0.32727272727272727
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_54"
     },
     {
       "predicate": {
-        "warp_index": 55
+        "thaumcraft:warp_index": 0.3333333333333333
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_55"
     },
     {
       "predicate": {
-        "warp_index": 56
+        "thaumcraft:warp_index": 0.3393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_56"
     },
     {
       "predicate": {
-        "warp_index": 57
+        "thaumcraft:warp_index": 0.34545454545454546
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_57"
     },
     {
       "predicate": {
-        "warp_index": 58
+        "thaumcraft:warp_index": 0.3515151515151515
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_58"
     },
     {
       "predicate": {
-        "warp_index": 59
+        "thaumcraft:warp_index": 0.3575757575757576
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_59"
     },
     {
       "predicate": {
-        "warp_index": 60
+        "thaumcraft:warp_index": 0.36363636363636365
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_60"
     },
     {
       "predicate": {
-        "warp_index": 61
+        "thaumcraft:warp_index": 0.3696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_61"
     },
     {
       "predicate": {
-        "warp_index": 62
+        "thaumcraft:warp_index": 0.37575757575757573
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_62"
     },
     {
       "predicate": {
-        "warp_index": 63
+        "thaumcraft:warp_index": 0.38181818181818183
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_63"
     },
     {
       "predicate": {
-        "warp_index": 64
+        "thaumcraft:warp_index": 0.3878787878787879
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_64"
     },
     {
       "predicate": {
-        "warp_index": 65
+        "thaumcraft:warp_index": 0.3939393939393939
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_65"
     },
     {
       "predicate": {
-        "warp_index": 66
+        "thaumcraft:warp_index": 0.4
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_66"
     },
     {
       "predicate": {
-        "warp_index": 67
+        "thaumcraft:warp_index": 0.40606060606060607
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_67"
     },
     {
       "predicate": {
-        "warp_index": 68
+        "thaumcraft:warp_index": 0.4121212121212121
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_68"
     },
     {
       "predicate": {
-        "warp_index": 69
+        "thaumcraft:warp_index": 0.41818181818181815
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_69"
     },
     {
       "predicate": {
-        "warp_index": 70
+        "thaumcraft:warp_index": 0.42424242424242425
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_70"
     },
     {
       "predicate": {
-        "warp_index": 71
+        "thaumcraft:warp_index": 0.4303030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_71"
     },
     {
       "predicate": {
-        "warp_index": 72
+        "thaumcraft:warp_index": 0.43636363636363634
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_72"
     },
     {
       "predicate": {
-        "warp_index": 73
+        "thaumcraft:warp_index": 0.44242424242424244
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_73"
     },
     {
       "predicate": {
-        "warp_index": 74
+        "thaumcraft:warp_index": 0.4484848484848485
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_74"
     },
     {
       "predicate": {
-        "warp_index": 75
+        "thaumcraft:warp_index": 0.45454545454545453
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_75"
     },
     {
       "predicate": {
-        "warp_index": 76
+        "thaumcraft:warp_index": 0.46060606060606063
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_76"
     },
     {
       "predicate": {
-        "warp_index": 77
+        "thaumcraft:warp_index": 0.4666666666666667
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_77"
     },
     {
       "predicate": {
-        "warp_index": 78
+        "thaumcraft:warp_index": 0.4727272727272727
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_78"
     },
     {
       "predicate": {
-        "warp_index": 79
+        "thaumcraft:warp_index": 0.47878787878787876
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_79"
     },
     {
       "predicate": {
-        "warp_index": 80
+        "thaumcraft:warp_index": 0.48484848484848486
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_80"
     },
     {
       "predicate": {
-        "warp_index": 81
+        "thaumcraft:warp_index": 0.4909090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_81"
     },
     {
       "predicate": {
-        "warp_index": 82
+        "thaumcraft:warp_index": 0.49696969696969695
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_82"
     },
     {
       "predicate": {
-        "warp_index": 83
+        "thaumcraft:warp_index": 0.503030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_83"
     },
     {
       "predicate": {
-        "warp_index": 84
+        "thaumcraft:warp_index": 0.509090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_84"
     },
     {
       "predicate": {
-        "warp_index": 85
+        "thaumcraft:warp_index": 0.5151515151515151
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_85"
     },
     {
       "predicate": {
-        "warp_index": 86
+        "thaumcraft:warp_index": 0.5212121212121212
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_86"
     },
     {
       "predicate": {
-        "warp_index": 87
+        "thaumcraft:warp_index": 0.5272727272727272
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_87"
     },
     {
       "predicate": {
-        "warp_index": 88
+        "thaumcraft:warp_index": 0.5333333333333333
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_88"
     },
     {
       "predicate": {
-        "warp_index": 89
+        "thaumcraft:warp_index": 0.5393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_89"
     },
     {
       "predicate": {
-        "warp_index": 90
+        "thaumcraft:warp_index": 0.5454545454545454
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_90"
     },
     {
       "predicate": {
-        "warp_index": 91
+        "thaumcraft:warp_index": 0.5515151515151515
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_91"
     },
     {
       "predicate": {
-        "warp_index": 92
+        "thaumcraft:warp_index": 0.5575757575757576
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_92"
     },
     {
       "predicate": {
-        "warp_index": 93
+        "thaumcraft:warp_index": 0.5636363636363636
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_93"
     },
     {
       "predicate": {
-        "warp_index": 94
+        "thaumcraft:warp_index": 0.5696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_94"
     },
     {
       "predicate": {
-        "warp_index": 95
+        "thaumcraft:warp_index": 0.5757575757575758
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_95"
     },
     {
       "predicate": {
-        "warp_index": 96
+        "thaumcraft:warp_index": 0.5818181818181818
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_96"
     },
     {
       "predicate": {
-        "warp_index": 97
+        "thaumcraft:warp_index": 0.5878787878787879
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_97"
     },
     {
       "predicate": {
-        "warp_index": 98
+        "thaumcraft:warp_index": 0.593939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_98"
     },
     {
       "predicate": {
-        "warp_index": 99
+        "thaumcraft:warp_index": 0.6
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_99"
     },
     {
       "predicate": {
-        "warp_index": 100
+        "thaumcraft:warp_index": 0.6060606060606061
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_100"
     },
     {
       "predicate": {
-        "warp_index": 101
+        "thaumcraft:warp_index": 0.6121212121212121
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_101"
     },
     {
       "predicate": {
-        "warp_index": 102
+        "thaumcraft:warp_index": 0.6181818181818182
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_102"
     },
     {
       "predicate": {
-        "warp_index": 103
+        "thaumcraft:warp_index": 0.6242424242424243
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_103"
     },
     {
       "predicate": {
-        "warp_index": 104
+        "thaumcraft:warp_index": 0.6303030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_104"
     },
     {
       "predicate": {
-        "warp_index": 105
+        "thaumcraft:warp_index": 0.6363636363636364
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_105"
     },
     {
       "predicate": {
-        "warp_index": 106
+        "thaumcraft:warp_index": 0.6424242424242425
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_106"
     },
     {
       "predicate": {
-        "warp_index": 107
+        "thaumcraft:warp_index": 0.6484848484848484
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_107"
     },
     {
       "predicate": {
-        "warp_index": 108
+        "thaumcraft:warp_index": 0.6545454545454545
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_108"
     },
     {
       "predicate": {
-        "warp_index": 109
+        "thaumcraft:warp_index": 0.6606060606060606
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_109"
     },
     {
       "predicate": {
-        "warp_index": 110
+        "thaumcraft:warp_index": 0.6666666666666666
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_110"
     },
     {
       "predicate": {
-        "warp_index": 111
+        "thaumcraft:warp_index": 0.6727272727272727
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_111"
     },
     {
       "predicate": {
-        "warp_index": 112
+        "thaumcraft:warp_index": 0.6787878787878788
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_112"
     },
     {
       "predicate": {
-        "warp_index": 113
+        "thaumcraft:warp_index": 0.6848484848484848
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_113"
     },
     {
       "predicate": {
-        "warp_index": 114
+        "thaumcraft:warp_index": 0.6909090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_114"
     },
     {
       "predicate": {
-        "warp_index": 115
+        "thaumcraft:warp_index": 0.696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_115"
     },
     {
       "predicate": {
-        "warp_index": 116
+        "thaumcraft:warp_index": 0.703030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_116"
     },
     {
       "predicate": {
-        "warp_index": 117
+        "thaumcraft:warp_index": 0.7090909090909091
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_117"
     },
     {
       "predicate": {
-        "warp_index": 118
+        "thaumcraft:warp_index": 0.7151515151515152
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_118"
     },
     {
       "predicate": {
-        "warp_index": 119
+        "thaumcraft:warp_index": 0.7212121212121212
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_119"
     },
     {
       "predicate": {
-        "warp_index": 120
+        "thaumcraft:warp_index": 0.7272727272727273
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_120"
     },
     {
       "predicate": {
-        "warp_index": 121
+        "thaumcraft:warp_index": 0.7333333333333333
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_121"
     },
     {
       "predicate": {
-        "warp_index": 122
+        "thaumcraft:warp_index": 0.7393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_122"
     },
     {
       "predicate": {
-        "warp_index": 123
+        "thaumcraft:warp_index": 0.7454545454545455
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_123"
     },
     {
       "predicate": {
-        "warp_index": 124
+        "thaumcraft:warp_index": 0.7515151515151515
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_124"
     },
     {
       "predicate": {
-        "warp_index": 125
+        "thaumcraft:warp_index": 0.7575757575757576
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_125"
     },
     {
       "predicate": {
-        "warp_index": 126
+        "thaumcraft:warp_index": 0.7636363636363637
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_126"
     },
     {
       "predicate": {
-        "warp_index": 127
+        "thaumcraft:warp_index": 0.7696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_127"
     },
     {
       "predicate": {
-        "warp_index": 128
+        "thaumcraft:warp_index": 0.7757575757575758
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_128"
     },
     {
       "predicate": {
-        "warp_index": 129
+        "thaumcraft:warp_index": 0.7818181818181819
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_129"
     },
     {
       "predicate": {
-        "warp_index": 130
+        "thaumcraft:warp_index": 0.7878787878787878
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_130"
     },
     {
       "predicate": {
-        "warp_index": 131
+        "thaumcraft:warp_index": 0.793939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_131"
     },
     {
       "predicate": {
-        "warp_index": 132
+        "thaumcraft:warp_index": 0.8
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_132"
     },
     {
       "predicate": {
-        "warp_index": 133
+        "thaumcraft:warp_index": 0.806060606060606
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_133"
     },
     {
       "predicate": {
-        "warp_index": 134
+        "thaumcraft:warp_index": 0.8121212121212121
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_134"
     },
     {
       "predicate": {
-        "warp_index": 135
+        "thaumcraft:warp_index": 0.8181818181818182
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_135"
     },
     {
       "predicate": {
-        "warp_index": 136
+        "thaumcraft:warp_index": 0.8242424242424242
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_136"
     },
     {
       "predicate": {
-        "warp_index": 137
+        "thaumcraft:warp_index": 0.8303030303030303
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_137"
     },
     {
       "predicate": {
-        "warp_index": 138
+        "thaumcraft:warp_index": 0.8363636363636363
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_138"
     },
     {
       "predicate": {
-        "warp_index": 139
+        "thaumcraft:warp_index": 0.8424242424242424
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_139"
     },
     {
       "predicate": {
-        "warp_index": 140
+        "thaumcraft:warp_index": 0.8484848484848485
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_140"
     },
     {
       "predicate": {
-        "warp_index": 141
+        "thaumcraft:warp_index": 0.8545454545454545
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_141"
     },
     {
       "predicate": {
-        "warp_index": 142
+        "thaumcraft:warp_index": 0.8606060606060606
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_142"
     },
     {
       "predicate": {
-        "warp_index": 143
+        "thaumcraft:warp_index": 0.8666666666666667
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_143"
     },
     {
       "predicate": {
-        "warp_index": 144
+        "thaumcraft:warp_index": 0.8727272727272727
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_144"
     },
     {
       "predicate": {
-        "warp_index": 145
+        "thaumcraft:warp_index": 0.8787878787878788
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_145"
     },
     {
       "predicate": {
-        "warp_index": 146
+        "thaumcraft:warp_index": 0.8848484848484849
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_146"
     },
     {
       "predicate": {
-        "warp_index": 147
+        "thaumcraft:warp_index": 0.8909090909090909
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_147"
     },
     {
       "predicate": {
-        "warp_index": 148
+        "thaumcraft:warp_index": 0.896969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_148"
     },
     {
       "predicate": {
-        "warp_index": 149
+        "thaumcraft:warp_index": 0.9030303030303031
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_149"
     },
     {
       "predicate": {
-        "warp_index": 150
+        "thaumcraft:warp_index": 0.9090909090909091
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_150"
     },
     {
       "predicate": {
-        "warp_index": 151
+        "thaumcraft:warp_index": 0.9151515151515152
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_151"
     },
     {
       "predicate": {
-        "warp_index": 152
+        "thaumcraft:warp_index": 0.9212121212121213
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_152"
     },
     {
       "predicate": {
-        "warp_index": 153
+        "thaumcraft:warp_index": 0.9272727272727272
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_153"
     },
     {
       "predicate": {
-        "warp_index": 154
+        "thaumcraft:warp_index": 0.9333333333333333
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_154"
     },
     {
       "predicate": {
-        "warp_index": 155
+        "thaumcraft:warp_index": 0.9393939393939394
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_155"
     },
     {
       "predicate": {
-        "warp_index": 156
+        "thaumcraft:warp_index": 0.9454545454545454
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_156"
     },
     {
       "predicate": {
-        "warp_index": 157
+        "thaumcraft:warp_index": 0.9515151515151515
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_157"
     },
     {
       "predicate": {
-        "warp_index": 158
+        "thaumcraft:warp_index": 0.9575757575757575
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_158"
     },
     {
       "predicate": {
-        "warp_index": 159
+        "thaumcraft:warp_index": 0.9636363636363636
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_159"
     },
     {
       "predicate": {
-        "warp_index": 160
+        "thaumcraft:warp_index": 0.9696969696969697
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_160"
     },
     {
       "predicate": {
-        "warp_index": 161
+        "thaumcraft:warp_index": 0.9757575757575757
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_161"
     },
     {
       "predicate": {
-        "warp_index": 162
+        "thaumcraft:warp_index": 0.9818181818181818
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_162"
     },
     {
       "predicate": {
-        "warp_index": 163
+        "thaumcraft:warp_index": 0.9878787878787879
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_163"
     },
     {
       "predicate": {
-        "warp_index": 164
+        "thaumcraft:warp_index": 0.9939393939393939
       },
       "model": "thaumcraft:item/sanity_checker_states/sanity_checker_164"
     }

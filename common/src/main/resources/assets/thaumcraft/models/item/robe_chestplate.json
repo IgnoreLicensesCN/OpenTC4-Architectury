@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/equipment/armor/robe/robe_chestplate"
+    "layer0": "thaumcraft:item/equipment/armor/robe/robe_chestplate",
+    "layer1": "thaumcraft:item/equipment/armor/robe/robe_chestplate_overlay"
   }
 }

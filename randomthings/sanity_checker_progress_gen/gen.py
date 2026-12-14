@@ -56,7 +56,7 @@ model_data = {
     "overrides": [
         {
             "predicate": {
-                "warp_index": warp_index  # 保持 int/float 类型，不要加引号
+                "thaumcraft:warp_index": warp_index/164  # 保持 int/float 类型，不要加引号
             },
             "model": f"thaumcraft:item/sanity_checker_states/sanity_checker_{warp_index}"
         }

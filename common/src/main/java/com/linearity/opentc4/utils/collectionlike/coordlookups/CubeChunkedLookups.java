@@ -1,5 +1,6 @@
 package com.linearity.opentc4.utils.collectionlike.coordlookups;
 
+import com.linearity.opentc4.OpenTC4;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -168,10 +169,10 @@ public class CubeChunkedLookups<StoreItem> implements CoordLookup<StoreItem> {
                 while (xIndexLast <= xIndexEnd) {
                     while (zIndexLast <= zIndexEnd) {
                         next = lookups.getInChunkBasedCoord(xIndexLast,yIndexLast,zIndexLast);
+                        zIndexLast++;
                         if (next != null) {
                             return true;
                         }
-                        zIndexLast++;
                     }
                     zIndexLast = zIndexStart;
                     xIndexLast += 1;

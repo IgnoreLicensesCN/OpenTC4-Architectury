@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "thaumcraft:item/equipment/tool/special/compass_stone"
-  }
+  },
+  "overrides": [
+        {
+            "predicate": {
+                "thaumcraft:near_node": 0.99
+            },
+            "model": "thaumcraft:item/compass_stone_found"
+        }
+	]
 }

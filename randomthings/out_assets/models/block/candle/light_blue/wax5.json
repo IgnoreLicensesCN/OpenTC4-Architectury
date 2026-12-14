@@ -1,7 +1,7 @@
 {
   "parent": "block/block",
   "textures": {
-    "all": "thaumcraft:block/candle_light_blue"
+    "all": "thaumcraft:block/candle_base"
   },
   "elements": [
     {

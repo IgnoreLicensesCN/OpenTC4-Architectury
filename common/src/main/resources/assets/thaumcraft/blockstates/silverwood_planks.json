@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/silverwood_planks"
+      "model": "thaumcraft:block/wood/plank/silverwood_planks"
     }
   }
 }

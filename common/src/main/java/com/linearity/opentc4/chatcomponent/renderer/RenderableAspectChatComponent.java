@@ -37,7 +37,7 @@ public interface RenderableAspectChatComponent extends RenderableStyleAttachedCh
         consumer.vertex(pose, x0, y0, 0.0f).color(255, 255, 255, 255).uv(0.0f, 0.0f).uv2(packedLightCoords).endVertex();
         consumer.vertex(pose, x0, y1, 0.0f).color(255, 255, 255, 255).uv(0.0f, 1.0f).uv2(packedLightCoords).endVertex();
         consumer.vertex(pose, x1, y1, 0.0f).color(255, 255, 255, 255).uv(1.0f, 1.0f).uv2(packedLightCoords).endVertex();
-        consumer.vertex(pose, x1, y0, 0.0f).color(255, 255, 255, 255).uv(1.0f, 0.0f).uv2(packedLightCoords).endVertex();
+        consumer.vertex(pose, x1, y0, 0.0f).color(255, 255, 255, 255).uv(1.0f, 0.0f).uv2(packedLightCoords).endVertex();//lazy vertex powered by gemini
 
         return size;
     }

@@ -2,6 +2,7 @@ package com.linearity.opentc4.chatcomponent.componentcontent;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
+import com.linearity.opentc4.mixinattachments.IAttachedChatComponentStyle;
 import net.minecraft.ChatFormatting;
 import net.minecraft.ResourceLocationException;
 import net.minecraft.network.chat.ComponentContents;
@@ -10,8 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 
 public interface StyleAttachedChatComponent extends ComponentContents {
-    ResourceLocation getChatComponentType();
-
+    String ONE_CHARACTER_BLANK = "\u3000";
     String CUSTOM_CHAT_COMPONENT_ID_KEY = "opentc4_chat_component_id";
     String CUSTOM_CHAT_COMPONENT_PARSER_DATA_KEY = "opentc4_chat_component_parser_data";
     static ResourceLocation opentc4$getCustomComponentID(JsonObject jsonObject) {
@@ -35,7 +35,11 @@ public interface StyleAttachedChatComponent extends ComponentContents {
         }
     }
 
+    ResourceLocation getChatComponentType();
+
     String getParsingStringForComponentParser();
 
-    Style getStyle();
+    default Style getStyle(){
+        return IAttachedChatComponentStyle.emptyStyleWithChatComponentIDAndData(getChatComponentType(), getParsingStringForComponentParser());
+    }
 }

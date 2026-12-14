@@ -11,6 +11,7 @@ import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
 import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 
+import static thaumcraft.common.lib.network.ByteBufUtil.readAspect;
 import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
 
 public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
@@ -36,13 +37,7 @@ public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
         int mapSize = buf.readInt();
         Object2IntArrayMap<Aspect> dataMap = new Object2IntArrayMap<>(mapSize);
         for (int i = 0; i < mapSize; i++) {
-            var aspLoc = buf.readResourceLocation();
-            //TODO:Find out why "minecraft:xxx" written(only for new saves)
-            var aspect = Aspect.getAspect(AspectResourceLocation.of(aspLoc));
-            if (aspect == null) {
-                throw new IllegalArgumentException("Invalid aspect resource location: " + aspLoc);
-            }
-            dataMap.put(aspect, buf.readInt());
+            dataMap.put(readAspect(buf), buf.readInt());
         }
         return new PacketSyncResearchAspectsS2C(ArrayAspectList.viewOf(dataMap));
     }

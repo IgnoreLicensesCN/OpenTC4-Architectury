@@ -45,7 +45,19 @@ public class ThaumcraftModelProvider extends FabricModelProvider {
         for (var rs: ThaumcraftItemsRegistry.ITEMS) {
             var i = rs.get();
             var itemID = rs.getId();
-            if (!(i instanceof BlockItem) && i != THAUMOMETER()){
+            if (i instanceof BlockItem) {
+
+                ResourceLocation itemModelId = new ResourceLocation(
+                        itemID.getNamespace(),
+                        "item/" + itemID.getPath()
+                );
+                blockModelGenerators.modelOutput.accept(itemModelId, () -> {
+                    JsonObject itemModel = new JsonObject();
+                    itemModel.addProperty("parent", "thaumcraft:block/"+ itemID.getPath());
+                    return itemModel;
+                });
+            }
+            else if(i != THAUMOMETER()){
                 ResourceLocation itemModelId = new ResourceLocation(
                         itemID.getNamespace(),
                         "item/" + itemID.getPath()
@@ -95,11 +107,11 @@ public class ThaumcraftModelProvider extends FabricModelProvider {
                 });
 
                 // 2. 生成物品模型，parent 指向对应的 block 模型（继承 block 里的材质与结构）
-                blockModelGenerators.modelOutput.accept(itemModelId, () -> {
-                    JsonObject itemModel = new JsonObject();
-                    itemModel.addProperty("parent", blockModelId.toString());
-                    return itemModel;
-                });
+//                blockModelGenerators.modelOutput.accept(itemModelId, () -> {
+//                    JsonObject itemModel = new JsonObject();
+//                    itemModel.addProperty("parent", blockModelId.toString());
+//                    return itemModel;
+//                });
             }
         }
     }

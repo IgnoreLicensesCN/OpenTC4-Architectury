@@ -1,6 +1,6 @@
 {
-    "parent": "item/compass_stone",
+    "parent": "thaumcraft:item/compass_stone",
     "textures": {
-        "layer0": "item/compass_stone_found"
+        "layer0": "thaumcraft:item/equipment/tool/special/compass_stone_found"
     }
 }
