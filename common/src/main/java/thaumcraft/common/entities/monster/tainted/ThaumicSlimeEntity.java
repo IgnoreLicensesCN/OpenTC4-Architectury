@@ -35,12 +35,12 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
     }
     public ThaumicSlimeEntity(EntityType<? extends Slime> entityType, Level level) {
         super(entityType, level);
-        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
+//        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
     }
 
     public ThaumicSlimeEntity(Level level, LivingEntity thaumicSlimeFrom, LivingEntity victim) {
         this(level);
-        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
+//        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
         this.setSize(1,true);
         var prevSlimeBoundingBox = thaumicSlimeFrom.getBoundingBox();
         var victimBoundingBox = victim.getBoundingBox();
