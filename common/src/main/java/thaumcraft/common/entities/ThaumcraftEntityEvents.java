@@ -116,8 +116,10 @@ public class ThaumcraftEntityEvents {
 
     }
     public static void convertTaintMobOnRemoved(Entity self, Entity.RemovalReason removalReason) {
-        if (self instanceof LivingEntity){
-            if (removalReason == Entity.RemovalReason.KILLED){
+        if (self instanceof LivingEntity livingEntity){
+            if (removalReason == Entity.RemovalReason.KILLED
+                    && livingEntity.hasEffect(ThaumcraftEffects.Registry.SUPPLIER_FLUX_TAINT.get())
+            ){
                 var level = self.level();
                 if (self instanceof ITaintConvertableEntity taintConvertable && taintConvertable.opentc4$canConvertToTaintedMob() && !level.isClientSide) {
                     taintConvertable.opentc4$convertToTaintedMob();

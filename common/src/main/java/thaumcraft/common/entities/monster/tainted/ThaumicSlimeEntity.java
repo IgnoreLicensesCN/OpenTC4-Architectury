@@ -1,5 +1,6 @@
 package thaumcraft.common.entities.monster.tainted;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.IClearGoalOnRemovedEntity;
 import com.linearity.opentc4.mixinattachments.SlimeAttackGoalAccessorGetter;
 import com.linearity.opentc4.mixinattachments.SlimeMoveControlAccessorGetter;
@@ -21,20 +22,25 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.entities.ThaumcraftEntities;
+import thaumcraft.common.entities.abstracts.ITaintConvertableEntity;
 
 import java.util.EnumSet;
 
-public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEntity {
+import static thaumcraft.common.entities.ThaumcraftEntities.ThaumcraftEntityTypeInstances.THAUMIC_SLIME;
+
+public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEntity, ITaintConvertableEntity {
 
     public ThaumicSlimeEntity(Level level) {
-        this(ThaumcraftEntities.ThaumcraftEntityTypeInstances.THAUMIC_SLIME(), level);
+        this(THAUMIC_SLIME(), level);
     }
     public ThaumicSlimeEntity(EntityType<? extends Slime> entityType, Level level) {
         super(entityType, level);
+        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
     }
 
     public ThaumicSlimeEntity(Level level, LivingEntity thaumicSlimeFrom, LivingEntity victim) {
         this(level);
+        OpenTC4.LOGGER.error("spawning slime",new Exception(""));
         this.setSize(1,true);
         var prevSlimeBoundingBox = thaumicSlimeFrom.getBoundingBox();
         var victimBoundingBox = victim.getBoundingBox();
@@ -95,17 +101,16 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
 
     @Override
     public void remove(RemovalReason removalReason) {
-        int i = this.getSize();
-        if (!this.level().isClientSide && i > 1 && this.isDeadOrDying()) {
+        int i = (int) Math.sqrt(this.getSize());
+        if (!this.level().isClientSide && i > 1 && this.isDeadOrDying() && removalReason == RemovalReason.KILLED) {
             Component component = this.getCustomName();
             boolean bl = this.isNoAi();
             float f = i / 4.0F;
-            int k = (int) Math.sqrt(i);
 
-            for (int l = 0; l < k; l++) {
+            for (int l = 0; l < i; l++) {
                 float g = (l % 2 - 0.5F) * f;
                 float h = (l / 2.F - 0.5F) * f;
-                Slime slime = this.getType().create(this.level());
+                var slime = getType().create(this.level());
                 if (slime != null) {
                     if (this.isPersistenceRequired()) {
                         slime.setPersistenceRequired();
@@ -116,9 +121,9 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
                     slime.setInvulnerable(this.isInvulnerable());
                     slime.setSize(1, true);
                     slime.moveTo(this.getX() + g, this.getY() + 0.5, this.getZ() + h, this.random.nextFloat() * 360.0F, 0.0F);
-                    if (this.level() instanceof ServerLevelAccessor serverLevelAccessor) {
-                        slime.finalizeSpawn(serverLevelAccessor, serverLevelAccessor.getCurrentDifficultyAt(slime.blockPosition()), MobSpawnType.TRIGGERED, null, null);
-                    }
+//                    if (this.level() instanceof ServerLevelAccessor serverLevelAccessor) {
+//                        slime.finalizeSpawn(serverLevelAccessor, serverLevelAccessor.getCurrentDifficultyAt(slime.blockPosition()), MobSpawnType.TRIGGERED, null, null);
+//                    }
                     this.level().addFreshEntity(slime);
                 }
             }
@@ -214,14 +219,15 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
                         slime.spitCounter = 101;
                         if (!level.isClientSide) {
                             var slimeThrown = new ThaumicSlimeEntity(level, slime, livingEntity);
-                            if (level instanceof ServerLevelAccessor serverLevelAccessor) {
-                                slime.finalizeSpawn(serverLevelAccessor, serverLevelAccessor.getCurrentDifficultyAt(slime.blockPosition()), MobSpawnType.TRIGGERED, null, null);
-                            }
+                            slimeThrown.setSize(1,true);
+//                            if (level instanceof ServerLevelAccessor serverLevelAccessor) {
+//                                slimeThrown.finalizeSpawn(serverLevelAccessor, serverLevelAccessor.getCurrentDifficultyAt(slime.blockPosition()), MobSpawnType.TRIGGERED, null, null);
+//                            }
                             level.addFreshEntity(slimeThrown);
                         }
 
                         level.playSound(slime, slime.blockPosition(), ThaumcraftSounds.GORE, SoundSource.HOSTILE, 1.0F, (level.random.nextFloat() * 0.4F + 0.8F) * 0.8F);
-                        slime.setSize(thisSlimeSize - 1,false);
+                        slime.setSize(thisSlimeSize - 1,true);
                     }
                 }
 
@@ -242,8 +248,17 @@ public class ThaumicSlimeEntity extends Slime implements IClearGoalOnRemovedEnti
         var widthTotal = anotherSlime.getBbWidth() + this.getBbWidth();
         if (anotherSlime.position().distanceToSqr(this.position()) < widthTotal*widthTotal) {
             this.setSize(Math.min(100, thisSlimeSize + anotherSlime.getSize()),true);
+            anotherSlime.discard();
         }
-        anotherSlime.discard();
     }
 
+    @Override
+    public boolean opentc4$canConvertToTaintedMob() {
+        return false;
+    }
+
+    @Override
+    public void opentc4$convertToTaintedMob() {
+
+    }
 }

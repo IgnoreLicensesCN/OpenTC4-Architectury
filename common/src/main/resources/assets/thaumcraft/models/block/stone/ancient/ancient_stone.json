@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": [
+      "thaumcraft:block/stone/ancient/ancient_stone_1",
+      "thaumcraft:block/stone/ancient/ancient_stone_2",
+      "thaumcraft:block/stone/ancient/ancient_stone_3",
+      "thaumcraft:block/stone/ancient/ancient_stone_4"
+    ]
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thaumcraft:block/infused_stones/fire_infused_stone"
-  }
-}

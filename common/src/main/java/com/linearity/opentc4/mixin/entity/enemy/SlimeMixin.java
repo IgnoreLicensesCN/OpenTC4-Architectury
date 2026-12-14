@@ -21,7 +21,7 @@ public class SlimeMixin implements SlimeMoveControlAccessorGetter,SlimeAttackGoa
     public SlimeAttackGoalAccessor opentc4$getSlimeAttackGoal() {
         return ((Slime)(Object)this).getMoveControl() instanceof SlimeAttackGoalAccessor attackGoal
                 ? attackGoal
-                :null;
+                : null ;
     }
     @Mixin(targets = "net.minecraft.world.entity.monster.Slime$SlimeAttackGoal")
     public interface SlimeAttackGoalAccessor {
