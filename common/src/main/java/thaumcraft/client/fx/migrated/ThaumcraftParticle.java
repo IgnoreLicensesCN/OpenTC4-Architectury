@@ -1,6 +1,7 @@
 package thaumcraft.client.fx.migrated;
 
 import com.linearity.opentc4.OpenTC4CommonProxy;
+import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -16,6 +17,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -30,6 +33,7 @@ import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
 
 @Environment(EnvType.CLIENT)
 public abstract class ThaumcraftParticle extends TextureSheetParticle {
+    protected static ThreadLocal<RandomSource> PARTICLE_THREAD_LOCAL_RANDOM = ThreadLocal.withInitial(RandomSource::createNewThreadLocalInstance);
 
     public double getXD(){
         return xd;
@@ -131,7 +135,6 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
                 y,
                 z,0,0,0
         );
-        this.setSprite(PARTICLE_SPRITE);
     }
 
     protected ThaumcraftParticle(ClientLevel clientLevel, double x, double y, double z, double dx, double dy, double dz) {
@@ -139,7 +142,14 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
                 clientLevel,
                 x,y,z,dx,dy,dz
         );
+        setSprite();
+    }
+
+    protected void setSprite(){
         this.setSprite(PARTICLE_SPRITE);
+    }
+    protected void switchSprite(ResourceLocation particleLoc){
+        this.setSprite(((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc).get(random));
     }
 
     protected boolean pushOutOfBlocksUnified() {
@@ -349,5 +359,28 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         this.xd = x;
         this.yd = y;
         this.zd = z;
+    }
+
+    protected static float getHorizontalRotationFor(Direction horizontalDirection){
+        return switch (horizontalDirection) {
+            case NORTH -> 0f;
+            case EAST -> 90f;
+            case SOUTH -> 180f;
+            case WEST -> -90f;
+            default -> 0f;//vertical...?well,just dont crush it....
+        };
+    }
+
+    protected static final float DEG_90_RAD = -90f* Mth.DEG_TO_RAD;
+    protected static final float DEG_180_RAD = -90f* Mth.DEG_TO_RAD;
+    protected static final float DEG_N90_RAD = -90f* Mth.DEG_TO_RAD;
+    protected static float getHorizontalRotationRadFor(Direction horizontalDirection){
+        return switch (horizontalDirection) {
+            case NORTH -> 0f* Mth.DEG_TO_RAD;
+            case EAST -> DEG_90_RAD;
+            case SOUTH -> DEG_180_RAD;
+            case WEST -> -DEG_N90_RAD;
+            default -> 0f;//vertical...?well,just dont crush it....
+        };
     }
 }

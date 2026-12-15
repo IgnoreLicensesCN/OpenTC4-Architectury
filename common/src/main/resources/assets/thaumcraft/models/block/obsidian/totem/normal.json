@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumcraft:block/obsidian/totem/obsidian_totem_top",
+    "down": "thaumcraft:block/obsidian/totem/obsidian_totem_top",
+    "up": "thaumcraft:block/obsidian/totem/obsidian_totem_top",
+    "north": [
+      "thaumcraft:block/obsidian/totem/obsidian_totem_1",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_2",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_3",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_4"
+    ],
+    "south": [
+      "thaumcraft:block/obsidian/totem/obsidian_totem_2",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_4",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_1",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_3"
+    ],
+    "west": [
+      "thaumcraft:block/obsidian/totem/obsidian_totem_1",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_3",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_2",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_4"
+    ],
+    "east": [
+      "thaumcraft:block/obsidian/totem/obsidian_totem_3",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_4",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_2",
+      "thaumcraft:block/obsidian/totem/obsidian_totem_1"
+    ]
+  }
+}

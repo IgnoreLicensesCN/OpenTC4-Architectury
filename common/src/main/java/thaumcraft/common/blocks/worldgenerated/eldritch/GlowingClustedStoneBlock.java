@@ -4,15 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -41,32 +38,32 @@ public class GlowingClustedStoneBlock extends SuppressedWarningBlock implements 
     //template
     @Override
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public @NotNull VoxelShape getVisualShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public @NotNull VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public @NotNull VoxelShape getInteractionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override

@@ -24,7 +24,7 @@ public abstract class ItemRenderListener implements Comparable<ItemRenderListene
         public final MultiBufferSource multiBufferSource;
         public final int light;
         public final int overlay;
-        public final BakedModel bakedModel;
+        public @NotNull BakedModel bakedModel;
         public final ClassToInstanceMap<?> additionalInfo = MutableClassToInstanceMap.create(new IdentityHashMap<>());
     }
     public final int weight;

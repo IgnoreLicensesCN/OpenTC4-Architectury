@@ -83,14 +83,16 @@ public class ThaumometerItem extends Item {
                 var scanningEntity = getPointedEntity(itemStack, level, player, useRemainingCount);
                 BlockPos scanningBlockPos = null;
                 if (scanningEntity != null) {
-                    ClientFXUtils.blockRunes(level,
+                    ClientFXUtils.blockRunes(
+                            level,
                             scanningEntity.getX() - (double) 0.5F,
                             scanningEntity.getY() + (double) (scanningEntity.getEyeHeight() / 2.0F),
                             scanningEntity.getZ() - (double) 0.5F, 0.3F + level.getRandom().nextFloat() * 0.7F,
                             0.0F,
                             0.3F + level.getRandom().nextFloat() * 0.7F,
                             (int) (scanningEntity.getBoundingBox().maxY - scanningEntity.getBoundingBox().minY * 15.0F),
-                            0.03F);
+                            0.03F
+                    );
                 } else {
                     scanningBlockPos = getScanningBlockPos(itemStack, level, player, useRemainingCount);
                     if (scanningBlockPos != null) {
@@ -100,9 +102,9 @@ public class ThaumometerItem extends Item {
                             var resLoc = new ResourceLocation("pn",playerName);
                             if(info != null && !info.hasScannedForType(PLAYER,resLoc)){
                                 ClientFXUtils.blockRunes(level,
-                                        player.getX() - (double) 0.5F,
+                                        player.getX(),
                                         player.getY() + (double) (player.getEyeHeight() / 2.0F),
-                                        player.getZ() - (double) 0.5F, 0.3F + level.getRandom().nextFloat() * 0.7F,
+                                        player.getZ(), 0.3F + level.getRandom().nextFloat() * 0.7F,
                                         0.0F,
                                         0.3F + level.getRandom().nextFloat() * 0.7F,
                                         (int) (player.getBoundingBox().maxY - player.getBoundingBox().minY * 15.0F),

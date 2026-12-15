@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thaumcraft:block/wood/plank/greatwood_planks",
+    "side": "thaumcraft:block/wood/plank/greatwood_planks",
+    "top": "thaumcraft:block/wood/plank/greatwood_planks"
+  }
+}

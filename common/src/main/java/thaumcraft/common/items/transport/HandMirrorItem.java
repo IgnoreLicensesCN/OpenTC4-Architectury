@@ -1,6 +1,8 @@
 package thaumcraft.common.items.transport;
 
 import com.linearity.annotations.RecommendedLogicalSide;
+import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
@@ -58,21 +60,20 @@ public class HandMirrorItem extends Item {
     }
 
     @Override
-    public boolean overrideOtherStackedOnMe(ItemStack mirrorStack, ItemStack stackInSlot, Slot slot, ClickAction clickAction, Player player, SlotAccess slotAccess) {
+    public boolean overrideOtherStackedOnMe(ItemStack mirrorStack, ItemStack stackInSlot, Slot mirrorSlot, ClickAction clickAction, Player player, SlotAccess itemSlot) {
         if (clickAction == ClickAction.SECONDARY) {
             if (!stackInSlot.isEmpty()) {
                 if (!player.level().isClientSide) {
-                    var mirror = getMirrorLinked(stackInSlot);
+                    var mirror = getMirrorLinked(mirrorStack);
                     if (mirror != null) {
-                        mirror.addStack(stackInSlot.copy());
-                        stackInSlot.setCount(0);
+                        mirror.addStack(ExtendedItemStack.splitAll(stackInSlot));
                         player.containerMenu.broadcastChanges();
                     }
                 }
             }
             return true;
         }
-        return super.overrideOtherStackedOnMe(mirrorStack, stackInSlot, slot, clickAction, player, slotAccess);
+        return super.overrideOtherStackedOnMe(mirrorStack, stackInSlot, mirrorSlot, clickAction, player, itemSlot);
     }
 
     @Override
@@ -81,10 +82,10 @@ public class HandMirrorItem extends Item {
             ItemStack stackInSlot = slot.getItem();
             if (!stackInSlot.isEmpty()) {
                 if (!player.level().isClientSide) {
-                    var mirror = getMirrorLinked(stackInSlot);
+                    var mirror = getMirrorLinked(mirrorStack);
+                    System.out.println(mirror);
                     if (mirror != null) {
-                        mirror.addStack(stackInSlot.copy());
-                        stackInSlot.setCount(0);
+                        mirror.addStack(ExtendedItemStack.splitAll(stackInSlot));
                         player.containerMenu.broadcastChanges();
                     }
                 }
@@ -102,7 +103,8 @@ public class HandMirrorItem extends Item {
             if (tag != null){
                 if (LINKED_POS.compoundTagHasKey(tag) && LINKED_DIM.compoundTagHasKey(tag)){
                     list.add(Component.translatable("tc.handmirrorlinkedto"));
-                    list.add(Component.literal(LINKED_POS.readFromCompoundTag(tag).toString()));
+                    var pos = LINKED_POS.readFromCompoundTag(tag);
+                    list.add(Component.literal("%d %d %d".formatted(pos.getX(), pos.getY(), pos.getZ())));
                     list.add(Component.literal(LINKED_DIM.readFromCompoundTag(tag).toString()));
                 }
             }
@@ -114,15 +116,12 @@ public class HandMirrorItem extends Item {
         if (tag == null) return null;
         var pos = LINKED_POS.readFromCompoundTag(tag);
         var dimResLoc = LINKED_DIM.readFromCompoundTag(tag);
-        final Level[] levelArr = {null};
-        platformUtils.getServer().registryAccess()//sorry guys i have to use server registry not level(although they should be same in usual)
-                .registry(Registries.DIMENSION).ifPresent(dimRegistry -> {
-                    var level = dimRegistry.get(dimResLoc);
-                    if (level != null) {
-                        levelArr[0] = level;
-                    }
-                });
-        if (levelArr[0] == null) return null;
-        return LevelBlockEntityAccessing.getExistingBlockEntity(levelArr[0], pos) instanceof MirrorBlockEntity mirrorBlockEntity ? mirrorBlockEntity : null;
+        for (var l:platformUtils.getServer().getAllLevels()){
+            if (l.dimension().location().equals(dimResLoc)){
+                return LevelBlockEntityAccessing.getExistingBlockEntity(l, pos)
+                        instanceof MirrorBlockEntity mirrorBlockEntity ? mirrorBlockEntity : null;
+            }
+        }
+        return null;
     }
 }

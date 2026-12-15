@@ -98,6 +98,12 @@ public class Aspects {
                     )
             );
         }
+
+        ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP.computeIfAbsent(Aspect.UNKNOWN.aspectKey,
+                aspResLocation -> ThaumcraftItemsRegistry.ITEMS.register(
+                        aspResLocation, () -> new AspectItem(Aspect.UNKNOWN)
+                )
+        );
     }
 
     /// ////////////////////////////

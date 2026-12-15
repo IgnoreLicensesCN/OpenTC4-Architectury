@@ -41,32 +41,32 @@ public class GlyphedStoneBlock extends DropExperienceBlock implements IShapeConn
 
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public VoxelShape getVisualShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public VoxelShape getBlockSupportShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override
     public VoxelShape getInteractionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return getShapeConnectNear(blockState, blockGetter, blockPos);
+        return getShapeConnectNear(blockState);
     }
 
     @Override

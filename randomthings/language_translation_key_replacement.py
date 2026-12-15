@@ -281,6 +281,8 @@ block_with_item_names = [
     [['%s: %s','item.ItemGolemDecoration.name','item.ItemGolemDecoration.6.name'],'golem_iron_plating'],
     [['%s: %s','item.ItemGolemDecoration.name','item.ItemGolemDecoration.7.name'],'golem_mace'],
 
+    ["item.ItemGoggles.name",'goggles_of_revealing']
+
     # ['tc.research_name.RUNICARMOR',['tc.research_name.RUNICARMOR','runic_shield.thaumcraft.runic_armor']],
     # ['tc.research_name.RUNICCHARGED',['tc.research_name.RUNICCHARGED','runic_shield.thaumcraft.runic_charged']],
     # ['tc.research_name.RUNICEMERGENCY',['tc.research_name.RUNICEMERGENCY','runic_shield.thaumcraft.runic_emergency']],

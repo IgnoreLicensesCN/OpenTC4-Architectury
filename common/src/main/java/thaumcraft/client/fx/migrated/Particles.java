@@ -15,11 +15,14 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class Particles {
+    @Deprecated(/*forRemoval = true,*/since = "wdym minecraft has already cut them")
     public static final TextureAtlasSprite PARTICLE_SPRITE = loadSprite(OpenTC4.MOD_ID, "particle/particles.png");
     public static final TextureAtlasSprite DROP112;
     public static final TextureAtlasSprite DROP113;
     public static final TextureAtlasSprite DROP114;
 
+    public static final ResourceLocation LIGHTING_BOLT_LARGE = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
+    public static final ResourceLocation LIGHTING_BOLT_SMALL = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
     static {
         DROP112 = loadSprite( OpenTC4.MOD_ID, "particle/drop112.png");
         DROP113 = loadSprite( OpenTC4.MOD_ID, "particle/drop113.png");

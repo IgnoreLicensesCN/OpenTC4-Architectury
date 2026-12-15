@@ -84,7 +84,6 @@ public class PavingStoneWardingBlock extends SuppressedWarningBlock implements E
         return state.getValue(LIT);
     }
 
-
     @Override
     public void neighborChanged(BlockState arg, Level arg2, BlockPos arg3, Block arg4, BlockPos arg5, boolean bl) {
         if (!arg2.isClientSide) {

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/obsidian_tile"
+      "model": "thaumcraft:block/obsidian/obsidian_tile"
     }
   }
 }

@@ -97,9 +97,9 @@ for N in [False,True]:
 
                         voxel_shape_consts += f'VoxelShape {varName} = Block.box({shape[0]},{shape[1]},{shape[2]},{shape[3]},{shape[4]},{shape[5]});\n'
                         result_near_blocks_to_offsets_map_put += f'put({intKey},{varName});\n'
-                        variants += f'    "{blockStatePatternFinal}": {{ "model": "thaumcraft:block/shape_connect_default/%bName%_{varName.lower()}" }},\n'
+                        variants += f'    "{blockStatePatternFinal}": {{ "model": "thaumcraft:block/stone/crusted/shape_connect_default/%bName%_{varName.lower()}" }},\n'
 
-                        model_path = mainPath / 'models/block/shape_connect_default'
+                        model_path = mainPath / 'models/block/stone/crusted/shape_connect_default'
                         if not model_path.exists():
                             model_path.mkdir(parents=True)
                         for bName in shape_connect_block_names:
@@ -108,7 +108,8 @@ for N in [False,True]:
                                 model = {
                                     "parent": "block/block",
                                     "textures": {
-                                        "all": f"thaumcraft:block/{bName}"
+                                        "all": f"thaumcraft:block/stone/crusted/{bName}",
+                                        "particle": "#all"
                                     },
                                     "elements": [
                                         {

@@ -1,53 +1,10 @@
 {
-  "multipart": [
-    {
-      "when": {
-        "render_state": 0
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_shaded"
-      }
+  "variants": {
+    "up_has_totem=false": {
+      "model": "thaumcraft:block/obsidian/totem/normal"
     },
-    {
-      "when": {
-        "render_state": 1
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_base"
-      }
-    },
-    {
-      "when": {
-        "render_state": 2
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_rand0"
-      }
-    },
-    {
-      "when": {
-
-        "render_state": 3
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_rand1"
-      }
-    },
-    {
-      "when": {
-        "render_state":4
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_rand2"
-      }
-    },
-    {
-      "when": {
-        "render_state": 5
-      },
-      "apply": {
-        "model": "thaumcraft:block/obsidian_totem_rand3"
-      }
+    "up_has_totem=true": {
+      "model": "thaumcraft:block/obsidian/totem/up_has_totem"
     }
-  ]
+  }
 }

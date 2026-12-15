@@ -23,7 +23,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 //    private static final ResourceLocation SCANNER_OBJ = new ResourceLocation("thaumcraft", "textures/models/scanner.left");//loaded
     private static final ResourceLocation SCAN_SCREEN = new ResourceLocation(OpenTC4.MOD_ID, "textures/item/scanscreen.png");
 
-    public ThaumometerItemRenderer(int weight) {
+    protected ThaumometerItemRenderer(int weight) {
         super(weight);
     }
 

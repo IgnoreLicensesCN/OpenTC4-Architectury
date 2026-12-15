@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "down": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "up": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "north": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "south": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "west": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom",
+    "east": "thaumcraft:block/obsidian/totem/obsidian_totem_bottom"
+  }
+}

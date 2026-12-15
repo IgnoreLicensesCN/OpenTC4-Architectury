@@ -35,7 +35,8 @@ public interface IDefaultEssentiaFueledItem
     }
     @Override
     default boolean canInsertStackToBundle(ItemStack bundleStack, ItemStack stackToInsert) {
-        return stackToInsert.getItem() instanceof IEssentiaFuelProviderItem fuelProviderItem && fuelProviderItem.getFuelEssentiaAmount(stackToInsert,getRequiringAspect()) > 0;
+        return stackToInsert.getItem() instanceof IEssentiaFuelProviderItem fuelProviderItem
+                && fuelProviderItem.getFuelEssentiaAmount(stackToInsert,getRequiringAspect()) > 0;
     }
 
     @Override

@@ -29,7 +29,7 @@ public interface RenderableAspectChatComponent extends RenderableStyleAttachedCh
         }
         var textureLoc = asp.getTextureLoc();
 
-        float size = 8.0f;
+        float size = 9;
         float x1 = x0 + size;
         float y1 = y0 + size;
 

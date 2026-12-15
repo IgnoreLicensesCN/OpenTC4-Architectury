@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "down": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "up": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "north": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "south": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "west": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ],
+    "east": [
+      "thaumcraft:block/stone/ancient/ancient_rock_1",
+      "thaumcraft:block/stone/ancient/ancient_rock_2",
+      "thaumcraft:block/stone/ancient/ancient_rock_3",
+      "thaumcraft:block/stone/ancient/ancient_rock_4"
+    ]
+  }
+}

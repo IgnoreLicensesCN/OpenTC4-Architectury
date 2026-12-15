@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/warding_aura"
+      "model": "minecraft:block/air"
     }
   }
 }

@@ -28,7 +28,7 @@ public class WardingAuraBlock extends SuppressedWarningBlock {
         for(int a = 1; a < 3; ++a) {
             var bState = blockGetter.getBlockState(blockPos.below(a));
             if (bState.getBlock() instanceof PavingStoneWardingBlock pavingStoneWardingBlock) {
-                return !pavingStoneWardingBlock.isCharged(blockState) ? Shapes.block():Shapes.empty();
+                return !pavingStoneWardingBlock.isCharged(bState) ? Shapes.block():Shapes.empty();
             }
         }
 
@@ -42,7 +42,7 @@ public class WardingAuraBlock extends SuppressedWarningBlock {
 
     @Override
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return Shapes.empty();
+        return getCollisionShape(blockState, blockGetter, blockPos, collisionContext);
     }
 
     @Override
@@ -50,7 +50,7 @@ public class WardingAuraBlock extends SuppressedWarningBlock {
         for(int a = 1; a < 3; ++a) {
             var bState = serverLevel.getBlockState(blockPos.below(a));
             if (bState.getBlock() instanceof PavingStoneWardingBlock pavingStoneWardingBlock) {
-                if (pavingStoneWardingBlock.isCharged(blockState)){
+                if (pavingStoneWardingBlock.isCharged(bState)){
                     serverLevel.setBlock(blockPos, Blocks.AIR.defaultBlockState(),3);
                 }
             }

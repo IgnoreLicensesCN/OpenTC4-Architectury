@@ -10,3 +10,6 @@ accessible field net/minecraft/world/level/biome/MobSpawnSettings spawners Ljava
 accessible field net/minecraft/world/level/biome/MobSpawnSettings mobSpawnCosts Ljava/util/Map;
 accessible field net/minecraft/client/resources/model/SimpleBakedModel unculledFaces Ljava/util/List;
 accessible field net/minecraft/client/resources/model/SimpleBakedModel culledFaces Ljava/util/Map;
+
+accessible class net/minecraft/client/particle/ParticleEngine$MutableSpriteSet
+accessible method net/minecraft/client/particle/ParticleEngine$MutableSpriteSet <init> ()V

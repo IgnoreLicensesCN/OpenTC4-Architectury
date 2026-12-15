@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/void_block"
+      "model": "thaumcraft:block/metal/void_block"
     }
   }
 }

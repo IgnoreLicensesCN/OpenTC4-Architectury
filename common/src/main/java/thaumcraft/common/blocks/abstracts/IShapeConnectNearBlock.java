@@ -184,51 +184,55 @@ public interface IShapeConnectNearBlock {
                 .setValue(DOWN_CONNECTED,false);
     }
 
-    default @NotNull VoxelShape getShapeConnectNear(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    default @NotNull VoxelShape getShapeConnectNear(BlockState blockState) {
         int flag = 0;
-        var northState = blockGetter.getBlockState(blockPos.north());
-        var southState = blockGetter.getBlockState(blockPos.south());
-        var eastState = blockGetter.getBlockState(blockPos.east());
-        var westState = blockGetter.getBlockState(blockPos.west());
-        var upState = blockGetter.getBlockState(blockPos.above());
-        var downState = blockGetter.getBlockState(blockPos.below());
-        boolean northConnected = northState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,northState.getShape(blockGetter, blockPos));
-        boolean southConnected = southState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,southState.getShape(blockGetter, blockPos));
-        boolean eastConnected = eastState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,eastState.getShape(blockGetter, blockPos));
-        boolean westConnected = westState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,westState.getShape(blockGetter, blockPos));
-        boolean upConnected = upState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,upState.getShape(blockGetter, blockPos));
-        boolean downConnected = downState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,downState.getShape(blockGetter, blockPos));
+//        var northState = blockGetter.getBlockState(blockPos.north());
+//        var southState = blockGetter.getBlockState(blockPos.south());
+//        var eastState = blockGetter.getBlockState(blockPos.east());
+//        var westState = blockGetter.getBlockState(blockPos.west());
+//        var upState = blockGetter.getBlockState(blockPos.above());
+//        var downState = blockGetter.getBlockState(blockPos.below());
+//        boolean northConnected = northState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,northState.getShape(blockGetter, blockPos));
+//        boolean southConnected = southState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,southState.getShape(blockGetter, blockPos));
+//        boolean eastConnected = eastState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,eastState.getShape(blockGetter, blockPos));
+//        boolean westConnected = westState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,westState.getShape(blockGetter, blockPos));
+//        boolean upConnected = upState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,upState.getShape(blockGetter, blockPos));
+//        boolean downConnected = downState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,downState.getShape(blockGetter, blockPos));
 
-        if (northConnected) {
+        if (blockState.getValue(NORTH_CONNECTED)) {
             flag |= 1;
         }
-        if (southConnected) {
+        if (blockState.getValue(SOUTH_CONNECTED)) {
             flag |= 1<<1;
         }
-        if (westConnected) {
+        if (blockState.getValue(WEST_CONNECTED)) {
             flag |= 1<<2;
         }
-        if (eastConnected) {
+        if (blockState.getValue(EAST_CONNECTED)) {
             flag |= 1<<3;
         }
-        if (upConnected) {
+        if (blockState.getValue(UP_CONNECTED)) {
             flag |= 1<<4;
         }
-        if (downConnected) {
+        if (blockState.getValue(DOWN_CONNECTED)) {
             flag |= 1<<5;
         }
         return voxelShapeMap.get(flag);
     }
 
     default boolean isCovered(VoxelShape beingCovered, VoxelShape coverWithFace) {
-        return !Shapes.joinIsNotEmpty(coverWithFace, beingCovered, BooleanOp.ONLY_FIRST);
+        return Shapes.joinIsNotEmpty(coverWithFace, beingCovered, BooleanOp.ONLY_FIRST);
     }
 
     default BlockState getState(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos){
         for (Direction direction : Direction.values()) {
             var property = DIRECTION_TO_PROPERTY_MAP.get(direction);
             var directionState = blockGetter.getBlockState(blockPos.relative(direction));
-            boolean directionConnected = directionState.is(BlockTags.WALL_POST_OVERRIDE) || isCovered(DEFAULT_SHAPE,directionState.getShape(blockGetter, blockPos));
+            boolean directionConnected =
+                    directionState.is(BlockTags.WALL_POST_OVERRIDE)
+                    || isCovered(
+                            DEFAULT_SHAPE,directionState.getShape(blockGetter, blockPos)
+                    );
             blockState = blockState.setValue(property,directionConnected);
         }
         return blockState;

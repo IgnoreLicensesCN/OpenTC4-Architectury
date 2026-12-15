@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/thaumium_block"
+      "model": "thaumcraft:block/metal/thaumium_block"
     }
   }
 }

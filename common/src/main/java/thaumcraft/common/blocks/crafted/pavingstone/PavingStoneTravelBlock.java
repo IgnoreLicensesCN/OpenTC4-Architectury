@@ -26,15 +26,26 @@ public class PavingStoneTravelBlock extends SuppressedWarningBlock {
 
     @Override
     public void stepOn(Level level, BlockPos blockPos, BlockState blockState, Entity entity) {
-        if (level instanceof ClientLevel clientLevel) {
-            ClientFXUtils.blockSparkle(clientLevel, blockPos, 0x008000, 5);
+        if (entity.tickCount%20 != 0) {
+            return;
+        }
+        if (level.isClientSide) {
+            ClientFXUtils.blockSparkle(level, blockPos, 0x008000, 5);
         }
         else if(entity instanceof LivingEntity livingEntity){
-            MobEffectInstance speedEffect = new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1);
-            MobEffectInstance jumpEffect = new MobEffectInstance(MobEffects.JUMP, 40, 1);
-            livingEntity.addEffect(speedEffect);
-            livingEntity.addEffect(jumpEffect);
+            var existingSpeed = livingEntity.getEffect(MobEffects.MOVEMENT_SPEED);
+            var existingJump = livingEntity.getEffect(MobEffects.JUMP);
+            if (existingSpeed == null || existingSpeed.getDuration() < 20 || existingJump == null || existingJump.getDuration() < 20) {
+                applyEffect(livingEntity);
+            }
         }
 
+    }
+
+    protected void applyEffect(LivingEntity livingEntity) {
+        MobEffectInstance speedEffect = new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1);
+        MobEffectInstance jumpEffect = new MobEffectInstance(MobEffects.JUMP, 40, 1);
+        livingEntity.addEffect(speedEffect);
+        livingEntity.addEffect(jumpEffect);
     }
 }

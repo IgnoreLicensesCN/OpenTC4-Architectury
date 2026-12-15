@@ -4,12 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
-    "SimpleBakedModelMixin",
     "client.AspectMixin",
     "client.BlockColorsAccessor",
     "client.BlockColorsMixin",
-    "client.BlockModelMixin",
-    "client.BlockModelMixin$DeserializerMixin",
     "client.ClientLevelMixin",
     "client.ClientPacketListenerMixin",
     "client.EventHandlerEntityMixin",
@@ -25,6 +22,7 @@
     "client.accessors.ClientChunkCacheStorageAccessor",
     "client.accessors.ClientPacketListenerAccessor",
     "client.accessors.ItemRendererAccessor",
+    "client.accessors.ParticleEngineAccessor",
     "client.block.AbstractCrystalBlockMixin",
     "client.block.AdvancedAlchemicalFurnaceBaseBlockMixin",
     "client.block.AlchemicalFurnaceBlockMixin",
@@ -92,10 +90,14 @@
     "client.packets.PacketFXVisDrainS2CMixin",
     "client.packets.PacketFXWispZapS2CMixin",
     "client.packets.PacketFXZapS2CMixin",
+    "client.render.BlockModelMixin",
+    "client.render.BlockModelMixin$DeserializerMixin",
     "client.render.ItemPropertiesMixin",
     "client.render.ItemRendererMixin",
     "client.render.ModelPredicateProviderRegistryAccessor",
-    "client.render.ModelPredicateProviderRegistryAccessor$ItemPropertiesMixin"
+    "client.render.ModelPredicateProviderRegistryAccessor$ItemPropertiesMixin",
+    "client.render.SimpleBakedModelMixin",
+    "client.render.particle.ParticleEngineMixin"
   ],
   "mixins": [
     "ComponentMixin",

@@ -22,6 +22,7 @@ public class UtilsFXMigrated {
     public static final String[] colorNames = new String[]{"White", "Orange", "Magenta", "Light Blue", "Yellow", "Lime", "Pink", "Gray", "Light Gray", "Cyan", "Purple", "Blue", "Brown", "Green", "Red", "Black"};
 
     private static Map<String,ResourceLocation> boundTextures = new ConcurrentHashMap<>();
+    @Deprecated(since = "use sprite set")
     public static void bindTexture(String texture) {
         ResourceLocation rl = boundTextures.computeIfAbsent(texture, t -> new ResourceLocation("thaumcraft", t));
         RenderSystem.setShaderTexture(0, rl);
@@ -74,9 +75,18 @@ public class UtilsFXMigrated {
         vertexSubmitPart(buffer, quadCoords[2], u1, v1, rCol, gCol, bCol, alpha);
         vertexSubmitPart(buffer, quadCoords[3], u1, v2, rCol, gCol, bCol, alpha);
     }
+    public static void vertexConsumerDrawSimple(VertexConsumer buffer, double[/*4*/][/*3*/] quadCoords,float u1,float u2,float v1,float v2,float rCol,float gCol,float bCol,float alpha) {
+        vertexSubmitPart(buffer, quadCoords[0], u2, v2, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[1], u2, v1, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[2], u1, v1, rCol, gCol, bCol, alpha);
+        vertexSubmitPart(buffer, quadCoords[3], u1, v2, rCol, gCol, bCol, alpha);
+    }
 
     public static void vertexSubmitPart(VertexConsumer buffer, Vec3 coords, float u, float v, float rCol, float gCol, float bCol, float alpha) {
         vertexSubmitPart(buffer,coords.x,coords.y,coords.z,u,v,rCol,gCol,bCol,alpha);
+    }
+    public static void vertexSubmitPart(VertexConsumer buffer, double[/*3*/] coords, float u, float v, float rCol, float gCol, float bCol, float alpha) {
+        vertexSubmitPart(buffer,coords[0],coords[1],coords[2],u,v,rCol,gCol,bCol,alpha);
     }
     public static void vertexSubmitPart(VertexConsumer buffer, double x,double y,double z, float u, float v, float rCol, float gCol, float bCol, float alpha) {
         buffer.vertex(x,y,z)
