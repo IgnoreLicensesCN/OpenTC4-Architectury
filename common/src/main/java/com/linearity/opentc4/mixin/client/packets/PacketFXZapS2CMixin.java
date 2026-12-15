@@ -55,7 +55,6 @@ public abstract class PacketFXZapS2CMixin extends ThaumcraftBaseS2CMessage {
                         target.getX(), y2, target.getZ(),
                         world.getRandom().nextLong(),
                         6, 0.5f, 8);
-                bolt.defaultFractal();
                 bolt.setType(2);
                 bolt.setWidth(0.125f);
                 bolt.finalizeBolt();

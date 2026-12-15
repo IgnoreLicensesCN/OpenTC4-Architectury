@@ -8,8 +8,7 @@ import java.util.*;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static thaumcraft.api.aspects.Aspects.ASPECT_RESOURCE_LOCATION_TO_ITEM_SUPPLIER_MAP;
-import static thaumcraft.client.fx.migrated.Particles.LIGHTING_BOLT_LARGE;
-import static thaumcraft.client.fx.migrated.Particles.LIGHTING_BOLT_SMALL;
+import static thaumcraft.client.fx.migrated.Particles.*;
 import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMOMETER;
 
 public class RenderUtils {
@@ -37,6 +36,7 @@ public class RenderUtils {
                         LIGHTING_BOLT_SMALL
                 )
         );
+        FORCE_LOAD_PARTICLES.addAll(HEMIS);
     }
 
     public static Set<ResourceLocation> FORCE_LOAD_PARTICLES = new HashSet<>();

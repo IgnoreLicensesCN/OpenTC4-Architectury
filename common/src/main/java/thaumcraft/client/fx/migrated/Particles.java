@@ -13,6 +13,8 @@ import thaumcraft.client.fx.migrated.particles.FXDrop;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Particles {
     @Deprecated(/*forRemoval = true,*/since = "wdym minecraft has already cut them")
@@ -21,8 +23,15 @@ public class Particles {
     public static final TextureAtlasSprite DROP113;
     public static final TextureAtlasSprite DROP114;
 
-    public static final ResourceLocation LIGHTING_BOLT_LARGE = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
+    public static final ResourceLocation LIGHTING_BOLT_LARGE = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_large");
     public static final ResourceLocation LIGHTING_BOLT_SMALL = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
+    public static final List<ResourceLocation> HEMIS = new ArrayList<>();
+    static {
+        for (int i=0;i<=15;i++){
+            HEMIS.add(new ResourceLocation(OpenTC4.MOD_ID,"hemis/hemis"+i));
+        }
+    }
+
     static {
         DROP112 = loadSprite( OpenTC4.MOD_ID, "particle/drop112.png");
         DROP113 = loadSprite( OpenTC4.MOD_ID, "particle/drop113.png");
@@ -50,6 +59,7 @@ public class Particles {
 
 
     @Contract("_, _ -> new")
+    @Deprecated(since = "not suggested")
     public static @NotNull TextureAtlasSprite loadSprite(String modid, String path) {
         ResourceLocation rl = new ResourceLocation(modid, path);
         try (InputStream is = FXDrop.class.getClassLoader().getResourceAsStream("assets/"+modid+"/textures/"+path)) {

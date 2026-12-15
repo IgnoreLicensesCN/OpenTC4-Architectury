@@ -13,7 +13,7 @@ public class WRMat4 {
       return this;
    }
 
-   public WRVector3 translate(WRVector3 vec) {
+   public Vector3f translate(Vector3f vec) {
       float x = vec.x * this.mat[0] + vec.y * this.mat[1] + vec.z * this.mat[2] + this.mat[3];
       float y = vec.x * this.mat[4] + vec.y * this.mat[5] + vec.z * this.mat[6] + this.mat[7];
       float z = vec.x * this.mat[8] + vec.y * this.mat[9] + vec.z * this.mat[10] + this.mat[11];
@@ -23,7 +23,7 @@ public class WRMat4 {
       return vec;
    }
 
-   public static WRMat4 rotationMat(double angle, WRVector3 axis) {
+   public static WRMat4 rotationMat(double angle, Vector3f axis) {
       axis = axis.copy().normalize();
       float x = axis.x;
       float y = axis.y;

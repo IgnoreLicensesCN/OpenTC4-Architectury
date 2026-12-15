@@ -4,57 +4,57 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
-public class WRVector3 {
+public class Vector3f {
    public float x;
    public float y;
    public float z;
 
-   public WRVector3(double x, double y, double z) {
+   public Vector3f(double x, double y, double z) {
       this.x = (float)x;
       this.y = (float)y;
       this.z = (float)z;
    }
 
-   public WRVector3(BlockEntity tile) {
+   public Vector3f(BlockEntity tile) {
       var tilePos = tile.getBlockPos();
       this.x = (float)tilePos.getX() + 0.5F;
       this.y = (float)tilePos.getY() + 0.5F;
       this.z = (float)tilePos.getZ() + 0.5F;
    }
 
-   public WRVector3(Entity entity) {
+   public Vector3f(Entity entity) {
       this(entity.getX(), entity.getY(), entity.getZ());
    }
 
-   public WRVector3 add(WRVector3 vec) {
+   public Vector3f add(Vector3f vec) {
       this.x += vec.x;
       this.y += vec.y;
       this.z += vec.z;
       return this;
    }
 
-   public WRVector3 sub(WRVector3 vec) {
+   public Vector3f sub(Vector3f vec) {
       this.x -= vec.x;
       this.y -= vec.y;
       this.z -= vec.z;
       return this;
    }
 
-   public WRVector3 scale(float scale) {
+   public Vector3f scale(float scale) {
       this.x *= scale;
       this.y *= scale;
       this.z *= scale;
       return this;
    }
 
-   public WRVector3 scale(float scalex, float scaley, float scalez) {
+   public Vector3f scale(float scalex, float scaley, float scalez) {
       this.x *= scalex;
       this.y *= scaley;
       this.z *= scalez;
       return this;
    }
 
-   public WRVector3 normalize() {
+   public Vector3f normalize() {
       float length = this.length();
       this.x /= length;
       this.y /= length;
@@ -70,35 +70,37 @@ public class WRVector3 {
       return this.x * this.x + this.y * this.y + this.z * this.z;
    }
 
-   public WRVector3 copy() {
-      return new WRVector3(this.x, this.y, this.z);
+   public Vector3f copy() {
+      return new Vector3f(this.x, this.y, this.z);
    }
 
-   public static WRVector3 crossProduct(WRVector3 vec1, WRVector3 vec2) {
-      return new WRVector3(vec1.y * vec2.z - vec1.z * vec2.y, vec1.z * vec2.x - vec1.x * vec2.z, vec1.x * vec2.y - vec1.y * vec2.x);
+   public static Vector3f crossProduct(Vector3f vec1, Vector3f vec2) {
+      return new Vector3f(vec1.y * vec2.z - vec1.z * vec2.y, vec1.z * vec2.x - vec1.x * vec2.z, vec1.x * vec2.y - vec1.y * vec2.x);
    }
 
-   public static WRVector3 xCrossProduct(WRVector3 vec) {
-      return new WRVector3(0.0F, vec.z, -vec.y);
+   //cross 100
+   public static Vector3f xCrossProduct(Vector3f vec) {
+      return new Vector3f(0.0F, vec.z, -vec.y);
    }
 
-   public static WRVector3 zCrossProduct(WRVector3 vec) {
-      return new WRVector3(-vec.y, vec.x, 0.0F);
+   //cross 001
+   public static Vector3f zCrossProduct(Vector3f vec) {
+      return new Vector3f(-vec.y, vec.x, 0.0F);
    }
 
-   public static float dotProduct(WRVector3 vec1, WRVector3 vec2) {
+   public static float dotProduct(Vector3f vec1, Vector3f vec2) {
       return vec1.x * vec2.x + vec1.y * vec2.y + vec1.z * vec2.z;
    }
 
-   public static float angle(WRVector3 vec1, WRVector3 vec2) {
+   public static float angle(Vector3f vec1, Vector3f vec2) {
       return anglePreNorm(vec1.copy().normalize(), vec2.copy().normalize());
    }
 
-   public static float anglePreNorm(WRVector3 vec1, WRVector3 vec2) {
+   public static float anglePreNorm(Vector3f vec1, Vector3f vec2) {
       return (float)Math.acos(dotProduct(vec1, vec2));
    }
 
-   public WRVector3 rotate(float angle, WRVector3 axis) {
+   public Vector3f rotate(float angle, Vector3f axis) {
       return WRMat4.rotationMat(angle, axis).translate(this);
    }
 
@@ -110,7 +112,7 @@ public class WRVector3 {
       return new Vec3(this.x, this.y, this.z);
    }
 
-   public static WRVector3 getPerpendicular(WRVector3 vec) {
+   public static Vector3f getPerpendicular(Vector3f vec) {
       return vec.z == 0.0F ? zCrossProduct(vec) : xCrossProduct(vec);
    }
 

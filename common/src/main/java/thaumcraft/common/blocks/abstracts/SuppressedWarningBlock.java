@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -303,5 +304,13 @@ public class SuppressedWarningBlock extends Block {
     @SuppressWarnings("deprecation")
     public boolean skipRendering(BlockState blockState, BlockState blockState2, Direction direction) {
         return super.skipRendering(blockState, blockState2, direction);
+    }
+
+    public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+
+    public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos, EntityType<?> entityType) {
+        return false;
     }
 }

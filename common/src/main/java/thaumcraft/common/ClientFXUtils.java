@@ -485,7 +485,6 @@ public class ClientFXUtils {
                 worldObj.getRandom().nextLong(),
                 4
         );
-        bolt.defaultFractal();
         bolt.setType(0);
         bolt.finalizeBolt();
     }
@@ -507,7 +506,6 @@ public class ClientFXUtils {
                 4.0F,
                 5
         );
-        bolt.defaultFractal();
         bolt.setType(3);
         bolt.finalizeBolt();
     }
@@ -529,7 +527,6 @@ public class ClientFXUtils {
                 4.0F,
                 5
         );
-        bolt.defaultFractal();
         bolt.setType(0);
         bolt.finalizeBolt();
     }

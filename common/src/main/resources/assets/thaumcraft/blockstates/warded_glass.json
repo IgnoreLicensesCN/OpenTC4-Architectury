@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/warded_glass"
+      "model": "thaumcraft:block/warded/warded_glass"
     }
   }
 }

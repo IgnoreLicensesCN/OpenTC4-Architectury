@@ -1,0 +1,26 @@
+package com.linearity.opentc4.mixin.client.block;
+
+import com.linearity.opentc4.client.IWardedBlockParticle;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Mixin;
+import thaumcraft.common.blocks.technique.WardedBlock;
+
+@Environment(EnvType.CLIENT)
+@Mixin(WardedBlock.class)
+public class WardedBlockMixin extends Block implements IWardedBlockParticle {
+
+    public WardedBlockMixin(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos blockPos, BlockState blockState) {
+        IWardedBlockParticle.super.opentc4$wardedBlockSpawnDestroyParticles(level, player, blockPos);
+    }
+}

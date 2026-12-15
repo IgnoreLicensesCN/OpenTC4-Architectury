@@ -297,7 +297,6 @@ public class ShockFocusItem extends BasicFocusItem{
                 clientLevel,
                 start.x,start.y,start.z,
                 xx, yy, zz, level.getRandom().nextLong(), 6, 0.5F, 8);
-        bolt.defaultFractal();
         bolt.setType(2);
         bolt.setWidth(0.125F);
         bolt.finalizeBolt();
