@@ -75,16 +75,16 @@ public class MirrorBlockEntity extends AbstractMirrorBlockEntity {
                 this.storedItems.removeFirst();
                 return;
             }
-            var outStack = firstStack.copy();
-            outStack.setCount(1);
+            var outStack = firstStack.split(1);
             if (this.spawnItem(outStack)) {
-                firstStack.setCount(firstStack.getCount() - 1);
                 this.addSelfAndLinkedInstability(1);//TODO:[maybe wont finished]azanor did something strange?Vote in democracy to decide if change to "addSelfInstability"
                 this.level.blockEvent(getBlockPos(), MIRROR(), 1, 0);
                 if (firstStack.isEmpty()) {
                     this.storedItems.removeFirst();
                 }
                 this.setChanged();
+            }else {
+                firstStack.setCount(firstStack.getCount() + 1);
             }
         }
     }
@@ -110,7 +110,8 @@ public class MirrorBlockEntity extends AbstractMirrorBlockEntity {
                 .add(SPAWN_ITEM_POS_OFFSET[face.ordinal()]);
         ItemEntity toDrop = new ItemEntity(
                 this.level,
-                entityPos.x,entityPos.y,entityPos.z, stack);
+                entityPos.x,entityPos.y,entityPos.z, stack
+        );
         toDrop.setDeltaMovement(SPAWN_ITEM_DELTA_MOVEMENT[face.ordinal()]);
         toDrop.setPortalCooldown(20);
         this.level.addFreshEntity(toDrop);

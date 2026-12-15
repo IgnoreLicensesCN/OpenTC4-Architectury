@@ -62,7 +62,7 @@ public abstract class AbstractMirrorBlock extends SuppressedWarningBlock impleme
             Direction.NORTH, Block.box(0, 0, 15, 16, 16, 16),
             Direction.SOUTH, Block.box(0, 0, 0, 16, 16, 1),
             Direction.WEST, Block.box(15, 0, 0, 16, 16, 16),
-            Direction.EAST, Block.box(0, 0, 0, 15, 16, 16)
+            Direction.EAST, Block.box(0, 0, 0, 1, 16, 16)
     );
 
     @Override
@@ -78,7 +78,7 @@ public abstract class AbstractMirrorBlock extends SuppressedWarningBlock impleme
 
     @Override
     public boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {
-        return canSupportCenter(levelReader, blockPos.below(), blockState.getValue(FACING));
+        return canSupportCenter(levelReader, blockPos.relative(blockState.getValue(FACING).getOpposite()), blockState.getValue(FACING));
     }
 
     @Override

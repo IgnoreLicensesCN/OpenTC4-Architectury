@@ -118,45 +118,6 @@ public class FXBlockWard extends ThaumcraftParticle {
 
         pose.popPose();
     }
-//    public void renderParticle(Tessellator tessellator, float f, float f1, float f2, float f3, float f4, float f5) {
-//        tessellator.draw();
-//        GL11.glPushMatrix();
-//        float fade = ((float) this.age + f) / (float) this.lifetime;
-//        int frame = Math.min(15, (int)(15.0F * fade));
-//        UtilsFXMigrated.bindTexture("textures/models/hemis" + frame + ".png");
-//        GL11.glDepthMask(false);
-//        GL11.glEnable(GL11.GL_BLEND);
-//        GL11.glBlendFunc(770, 1);
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, this.alpha / 2.0F);
-//        float var13 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-//        float var14 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-//        float var15 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-//        GL11.glTranslated(var13 + this.sx, var14 + this.sy, var15 + this.sz);
-//        GL11.glRotatef(90.0F, (float) this.side.offsetY, (float)(-this.side.offsetX), (float) this.side.offsetZ);
-//        GL11.glRotatef((float) this.rotation, 0.0F, 0.0F, 1.0F);
-//        if (this.side.offsetZ > 0) {
-//            GL11.glTranslated(0.0F, 0.0F, 0.505F);
-//            GL11.glRotatef(180.0F, 0.0F, -1.0F, 0.0F);
-//        } else {
-//            GL11.glTranslated(0.0F, 0.0F, -0.505F);
-//        }
-//
-//        float var12 = this.quadSize;
-//        float var16 = 1.0F;
-//        tessellator.startDrawingQuads();
-//        tessellator.setBrightness(240);
-//        tessellator.setColorRGBA_F(this.rCol * var16, this.gCol * var16, this.bCol * var16, this.alpha / 2.0F);
-//        tessellator.addVertexWithUV((double)-0.5F * (double)var12, (double)0.5F * (double)var12, 0.0F, 0.0F, 1.0F);
-//        tessellator.addVertexWithUV((double)0.5F * (double)var12, (double)0.5F * (double)var12, 0.0F, 1.0F, 1.0F);
-//        tessellator.addVertexWithUV((double)0.5F * (double)var12, (double)-0.5F * (double)var12, 0.0F, 1.0F, 0.0F);
-//        tessellator.addVertexWithUV((double)-0.5F * (double)var12, (double)-0.5F * (double)var12, 0.0F, 0.0F, 0.0F);
-//        tessellator.draw();
-//        GL11.glDisable(GL11.GL_BLEND);
-//        GL11.glDepthMask(true);
-//        GL11.glPopMatrix();
-//        Minecraft.getMinecraft().renderEngine.bindTexture(UtilsFXMigrated.getParticleTexture());
-//        tessellator.startDrawingQuads();
-//    }
 
     @Override
     public void tick() {

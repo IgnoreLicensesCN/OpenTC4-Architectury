@@ -17,12 +17,14 @@ public class ModifiableSetTagAccessor<T> extends CompoundTagAccessor<Set<T>> {
 
     @Override
     public Set<T> readFromCompoundTag(CompoundTag tag) {
-        return new HashSet<>(accessorInternal.readFromCompoundTag(tag));
+        var r = new HashSet<T>();
+        accessorInternal.readFromCompoundTagInto(tag,r);
+        return r;
     }
 
     @Override
     public void writeToCompoundTag(CompoundTag tag, Set<T> value) {
-        accessorInternal.writeToCompoundTag(tag,value);
+        this.writeToCompoundTag(tag,(Collection<T>) value);
     }
 
     public void writeToCompoundTag(CompoundTag tag, Collection<T> value) {

@@ -25,7 +25,8 @@ public class OwnedBlockEntity extends TileThaumcraft implements IOwnedBlockEntit
 
     @Override
     public void readCustomNBT(CompoundTag compoundTag) {
-        owners.addAll(OWNERS_ACCESSOR.readFromCompoundTag(compoundTag));
+        owners.clear();
+        OWNERS_ACCESSOR.readFromCompoundTagInto(compoundTag, owners);
     }
 
     @Override
@@ -39,11 +40,7 @@ public class OwnedBlockEntity extends TileThaumcraft implements IOwnedBlockEntit
             return false;
         }
         if (owners.isEmpty()){
-            OpenTC4.LOGGER.warn(
-                    "OwnedBE owner is empty:"
-                            + getBlockPos() + " "
-                            + (level == null ? "level:null" : level.dimension().registry().toString())
-            );
+            OpenTC4.LOGGER.warn("OwnedBE owner is empty:{} {}", getBlockPos(), level == null ? "level:null" : level.dimension().location());
             return true;
         }
         return owners.contains(player.getUUID().toString());

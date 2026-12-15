@@ -35,7 +35,7 @@ public class KeyableOwnedBlockEntity extends OwnedBlockEntity implements IKeyAcc
     public void readCustomNBT(CompoundTag compoundTag) {
         super.readCustomNBT(compoundTag);
         users.clear();
-        users.addAll(USERS.readFromCompoundTag(compoundTag));
+        USERS.readFromCompoundTagInto(compoundTag, users);
     }
 
     @Override

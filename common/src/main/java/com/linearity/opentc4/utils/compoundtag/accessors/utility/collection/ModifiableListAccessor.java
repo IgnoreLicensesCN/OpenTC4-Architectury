@@ -20,13 +20,8 @@ public class ModifiableListAccessor<T> extends CompoundTagAccessor<List<T>> {
 
     @Override
     public List<T> readFromCompoundTag(CompoundTag tag) {
-        var listTag = listAccessor.readFromCompoundTag(tag);
-        var len = listTag.size();
-        List<T> list = new ArrayList<>(len);
-        for (int i = 0; i < len; i++) {
-            var compound = listTag.getCompound(i);
-            list.add(listItemAccessor.readFromCompoundTag(compound));
-        }
+        List<T> list = new ArrayList<>();
+        readFromCompoundTagInto(tag, list);
         return list;
     }
 
@@ -35,19 +30,14 @@ public class ModifiableListAccessor<T> extends CompoundTagAccessor<List<T>> {
         var len = listTag.size();
         for (int i = 0; i < len; i++) {
             var compound = listTag.getCompound(i);
-            toAddIn.add(listItemAccessor.readFromCompoundTag(compound));
+            var toAdd = listItemAccessor.readFromCompoundTag(compound);
+            toAddIn.add(toAdd);
         }
     }
 
     @Override
     public void writeToCompoundTag(CompoundTag tag,@Modifiable List<T> value) {
-        var listTag = new ListTag();
-        for (T t : value) {
-            var compound = new CompoundTag();
-            listItemAccessor.writeToCompoundTag(compound,t);
-            listTag.add(compound);
-        }
-        listAccessor.writeToCompoundTag(tag,listTag);
+        writeToCompoundTag(tag,(Collection<T>)value);
     }
 
     public void writeToCompoundTag(CompoundTag tag, Collection<T> collection) {
@@ -55,6 +45,7 @@ public class ModifiableListAccessor<T> extends CompoundTagAccessor<List<T>> {
         for (T t : collection) {
             var compound = new CompoundTag();
             listItemAccessor.writeToCompoundTag(compound,t);
+            listTag.add(compound);
         }
         listAccessor.writeToCompoundTag(tag,listTag);
     }

@@ -83,7 +83,7 @@ public class HandMirrorItem extends Item {
             if (!stackInSlot.isEmpty()) {
                 if (!player.level().isClientSide) {
                     var mirror = getMirrorLinked(mirrorStack);
-                    System.out.println(mirror);
+//                    System.out.println(mirror);
                     if (mirror != null) {
                         mirror.addStack(ExtendedItemStack.splitAll(stackInSlot));
                         player.containerMenu.broadcastChanges();
