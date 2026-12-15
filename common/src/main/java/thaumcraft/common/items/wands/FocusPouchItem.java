@@ -7,6 +7,7 @@ import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import thaumcraft.common.items.abstracts.IBundleLikeItem;
@@ -14,6 +15,7 @@ import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusBagItem
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 
 import java.util.List;
+import java.util.Optional;
 
 public class FocusPouchItem extends AccessoryItem implements IBundleLikeItem, IWandFocusBagItem {
     public FocusPouchItem(Properties properties) {
@@ -61,5 +63,10 @@ public class FocusPouchItem extends AccessoryItem implements IBundleLikeItem, IW
     @Override
     public int getBagSize(ItemStack bagStack) {
         return getBundleMaxItemCount(bagStack);
+    }
+
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack itemStack) {
+        return getBundleTooltipImage(itemStack);
     }
 }

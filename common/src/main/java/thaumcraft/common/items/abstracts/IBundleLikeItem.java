@@ -5,16 +5,21 @@ import com.linearity.annotations.ModifiableCopy;
 import com.linearity.annotations.StoleFrom;
 import com.linearity.annotations.UtilityLikeAbstraction;
 import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
+import com.linearity.opentc4.utils.collectionlike.NonNullListWithConstructor;
+import net.minecraft.core.NonNullList;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.tooltip.BundleTooltip;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static com.linearity.opentc4.Consts.BundleLikeItemTagAccessors.BUNDLE_STACKS;
 
@@ -174,5 +179,12 @@ public interface IBundleLikeItem {
         if (stackInSlot.getCount() != countBeforeInsert){
             this.playInsertToBundleSound(player);
         }
+    }
+
+    default Optional<TooltipComponent> getBundleTooltipImage(ItemStack bundleStack) {
+        var items = getStacksInsideBundle(bundleStack);
+        int emptySlots = Math.toIntExact(items.stream().filter(ItemStack::isEmpty).count());
+        var displayList = new NonNullListWithConstructor<>(items,ItemStack.EMPTY);
+        return Optional.of(new BundleTooltip(displayList, items.isEmpty() ? 0 : 64 * ((items.size()-emptySlots)/items.size())));
     }
 }
