@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thaumcraft:block/stone/arcane/paving_stone_warding"
+    }
+  }
+}
