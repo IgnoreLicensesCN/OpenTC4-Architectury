@@ -35,8 +35,9 @@ public class PacketScannedBlockPosC2S extends BaseC2SMessage {
     public void handle(NetworkManager.PacketContext context) {
         context.queue(() -> {
             var player = context.getPlayer();
+//            System.out.println("scanning block pos " + this.pos);
             if (!(player instanceof ServerPlayer serverPlayer)) {return;}
-
+//            System.out.println("scanning");
             onScanBlockPos(serverPlayer, pos);
         });
     }

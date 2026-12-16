@@ -74,6 +74,7 @@ public class ItemBasicAspectRegistration {
                 }
             }
         }
+//        System.out.println(item + " adding owned: " + aspects);
         REGISTERED_BASIC_ASPECTS_FOR_ITEMS.put(item, (addIntoRegistered && got != null) ? got.addAllAsNew(aspects): UnmodifiableAspectList.of(aspects));
         ITEMS_WITH_REGISTERED_BASIC_ASPECT_INTERNAL.add(item);
     }

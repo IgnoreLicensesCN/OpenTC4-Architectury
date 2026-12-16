@@ -23,7 +23,7 @@ public class ItemRendererMixin {
             var item = itemStack.getItem();
             var rendererList = ITEM_RENDERERS.get(item);
             if (rendererList != null) {
-                var ctx = new ItemRenderListener.Context(itemStack,itemDisplayContext,bl,poseStack,multiBufferSource,i,j,bakedModel);
+                var ctx = new ItemRenderListener.Context(itemStack,itemDisplayContext,bl,poseStack,multiBufferSource,i,j,bakedModel,original);
                 for (var renderer:rendererList.getListeners()){
                     if (renderer != null){
                         if (renderer.render(ctx)){

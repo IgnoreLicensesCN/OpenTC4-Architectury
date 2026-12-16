@@ -21,7 +21,6 @@ import com.linearity.opentc4.mixin.accessors.DefaultAttributesAccessor;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.CommandDispatcher;
 import dev.architectury.fluid.FluidStack;
-import dev.felnull.specialmodelloader.api.data.SpecialModelDataGenHelper;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -129,37 +128,6 @@ public class PlatformUniqueUtilsFabric extends PlatformUniqueUtils {
 //        FabricDefaultAttributeRegistry.opentc4$register(entityType, AttributeSupplier.builder().add(attribute));
 
     }
-
-    //TODO:Make a model loader in fabric
-    @Override
-    public void registerModelForItem(Item item, ResourceLocation modelLocation) {
-        if (modelLocation == null) {
-            throw new IllegalStateException("resource not found " + item);
-        }
-        Consumer<ItemModelGenerators> toApplyModel = (itemModelGenerator) -> {
-            SpecialModelDataGenHelper.generateObjModel(item,
-                    modelLocation,
-                    true,
-                    false,
-                    null,
-                    itemModelGenerator.output);
-        };
-        ThaumcraftModelProvider.itemModelGenerators.add(toApplyModel);
-    }
-    public void registerModel(ResourceLocation modelLocation){
-        if (modelLocation == null) {
-            throw new IllegalStateException("resource not found " + modelLocation);
-        }
-        Consumer<ItemModelGenerators> toApplyModel = (itemModelGenerator) -> {
-            SpecialModelDataGenHelper.generateObjModel(modelLocation.withPath(modelLocation.getPath().replace(".left",".json")),
-                    modelLocation,
-                    true,
-                    false,
-                    null,
-                    itemModelGenerator.output);
-        };
-        ThaumcraftModelProvider.itemModelGenerators.add(toApplyModel);
-    };
 
     @Override
     public void registerOnLeftClickBlockListenerForItem(IAttackBlockListenerItem listener, Item forItem){

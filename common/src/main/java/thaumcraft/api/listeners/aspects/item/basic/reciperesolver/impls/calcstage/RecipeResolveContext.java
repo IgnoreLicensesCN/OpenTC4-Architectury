@@ -11,6 +11,8 @@ public class RecipeResolveContext {
     public final ResolvedAspectGetter resolvedAspectGetter;
     public final ResolvedAspectAdder aspectAdder;
 
+    private final Set<Item> itemsAlreadyResolved = new HashSet<>();
+
     private final Set<Item> itemsResolvedLastTurn;
     public final Set<Item> itemsResolvedLastTurnView;
 
@@ -25,6 +27,7 @@ public class RecipeResolveContext {
         this.itemsResolvedLastTurnView = Collections.unmodifiableSet(this.itemsResolvedLastTurn);
         this.itemsNewlyResolved = new HashSet<>();
         this.itemsNewlyResolvedView = Collections.unmodifiableSet(this.itemsNewlyResolved);
+        this.itemsAlreadyResolved.addAll(itemsResolvedLastTurn);
     }
 
 //    public void addResolvedItem(Item item) {
@@ -37,6 +40,8 @@ public class RecipeResolveContext {
         }
         itemsResolvedLastTurn.clear();
         itemsResolvedLastTurn.addAll(itemsNewlyResolved);
+        itemsAlreadyResolved.addAll(itemsNewlyResolved);
+
         itemsNewlyResolved.clear();
 
         adderCache.forEach(aspectAdder::addResolvedAspectForItem);
@@ -45,6 +50,9 @@ public class RecipeResolveContext {
     }
     public @Nullable UnmodifiableAspectList<Aspect> getAlreadyCalculatedAspectForItem(Item item){
         return resolvedAspectGetter.getAlreadyCalculatedAspectForItem(item);
+    }
+    public boolean isItemCalculated(Item item){
+        return itemsAlreadyResolved.contains(item);
     }
     public void addResolvedAspectForItem(Item item, UnmodifiableAspectList<Aspect> aspects){
         var current = adderCache.getOrDefault(item,UnmodifiableAspectList.EMPTY);

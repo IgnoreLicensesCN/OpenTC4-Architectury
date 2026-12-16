@@ -17,6 +17,7 @@ import thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class ItemBasicAspectGetter {
@@ -30,8 +31,8 @@ public class ItemBasicAspectGetter {
             additionalListeners.registerListener(addListeners.listener);
         }
     }
-    private static final Map<Item,AspectList<Aspect>> CACHE = new HashMap<>();
-    public static final Map<Item, AspectList<Aspect>> CLIENT_CACHE = new HashMap<>();
+    private static final Map<Item,AspectList<Aspect>> CACHE = new ConcurrentHashMap<>();
+    public static final Map<Item, AspectList<Aspect>> CLIENT_CACHE = new ConcurrentHashMap<>();
     public static final AtomicLong REQUESTED_ASPECT_LIST_AT = new AtomicLong(0);
     public static final long REQUEST_ASPECT_LIST_COOLDOWN = 30*1000;//milliseconds
     //expose to outer to get basic aspects

@@ -106,6 +106,10 @@ public abstract class Aspect {
 		public boolean isEmpty() {
 			return true;
 		}
+		@Override
+		public Component getName() {
+			return Component.translatable("aspect.thaumcraft.unknown");
+		}
 	};
 	
 	/**
@@ -194,11 +198,7 @@ public abstract class Aspect {
 
 	@Override
 	public String toString() {
-		return "Aspect{" +
-				"aspectKey=" + aspectKey +
-				", color=" + color +
-				", blend=" + blend +
-				'}';
+		return aspectKey.toString();
 	}
 
 //	@Override

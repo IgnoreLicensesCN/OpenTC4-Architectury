@@ -121,12 +121,6 @@ public class PlatformUniqueUtilsForge extends PlatformUniqueUtils {
         });
 
     }
-
-    @Override
-    public void registerModelForItem(Item item, ResourceLocation modelLocation) {
-        //no need here,but remember to write json :) (see resources/assets/thaumcraft/models/thaumometer.json)
-    }
-
     @Override
     public void registerOnLeftClickBlockListenerForItem(IAttackBlockListenerItem listener, Item forItem) {
         MinecraftForge.EVENT_BUS.addListener(

@@ -3,6 +3,7 @@ package thaumcraft.common.lib.network.playerdata.syncdata.scan;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
@@ -50,7 +51,7 @@ public class PacketSyncAllScannedS2C extends ThaumcraftBaseS2CMessage {
     @Override
     public void write(FriendlyByteBuf buf) {
         buf.writeInt(scanneds.size());
-        for (Map.Entry<ScannedTypeResourceLocation, Set<ResourceLocation>> entry : scanneds.entrySet()) {
+        for (var entry : scanneds.entrySet()) {
             writeOne(buf,entry.getKey(),entry.getValue());
         }
     }
@@ -62,12 +63,13 @@ public class PacketSyncAllScannedS2C extends ThaumcraftBaseS2CMessage {
             var scanned = readOne(buf);
             scanneds.put(scanned.a(),scanned.b());
         }
+//        System.out.println(scanneds);
         return new PacketSyncAllScannedS2C(scanneds);
     }
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        var player = context.getPlayer();
+        var player = Minecraft.getInstance().player;
         if (player != null) {
             var info = ResearchAndScannedInfo.getFromLiving(player);
             info.syncScannedClientSide(scanneds);

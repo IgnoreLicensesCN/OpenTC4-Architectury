@@ -95,15 +95,15 @@ public class CompoundAspect extends Aspect implements
         return components.isCombinedFrom(a,b);
     }
 
-    @Override
-    public String toString() {
-        return "CompoundAspect{" +
-                "aspectKey=" + aspectKey +
-                ", components=" + components +
-                ", color=" + color +
-                ", blend=" + blend +
-                '}';
-    }
+//    @Override
+//    public String toString() {
+//        return "CompoundAspect{" +
+//                "aspectKey=" + aspectKey +
+//                ", components=" + components +
+//                ", color=" + color +
+//                ", blend=" + blend +
+//                '}';
+//    }
     private AspectList<PrimalAspect> reducedToPrimal = null;
     private AspectList<PrimalAspect> mergeReducedToPrimal = null;
     public @Unmodifiable @NotNull AspectList<PrimalAspect> reduceToPrimal(boolean merge){

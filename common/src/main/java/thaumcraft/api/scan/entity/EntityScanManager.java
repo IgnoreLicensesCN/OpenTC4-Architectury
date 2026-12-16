@@ -16,21 +16,20 @@ public class EntityScanManager {
 
     public static void onScanEntity(LivingEntity living, Entity entity) {
         ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(living);
-        if (info == null) return;
-        if (!info.infoOwnerScanning){
-            var context = new EntityScanContext(living,entity);
-            info.infoOwnerScanning = true;
-            try {
-                for (var listener: ENTITY_SCAN_LISTENERS.getListeners()){
-                    listener.onEntityScan(context);
-                    if (context.shouldBreak){
-                        break;
-                    }
+        if (info == null) {
+            return;
+        }
+
+        var context = new EntityScanContext(living,entity);
+        try {
+            for (var listener: ENTITY_SCAN_LISTENERS.getListeners()){
+                listener.onEntityScan(context);
+                if (context.shouldBreak){
+                    break;
                 }
-            }catch (Exception e){
-                OpenTC4.LOGGER.error("Error while trying to scan entity for {} {} {}", living.getName(), living.getUUID(), living.position(), e);
             }
-            info.infoOwnerScanning = false;
+        }catch (Exception e){
+            OpenTC4.LOGGER.error("Error while trying to scan entity for {} {} {}", living.getName(), living.getUUID(), living.position(), e);
         }
 
     }

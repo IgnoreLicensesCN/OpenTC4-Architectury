@@ -111,7 +111,6 @@
     "LevelChunkMixin",
     "LevelMixin",
     "MinecraftServerMixin",
-    "MinecraftServerMixinAfter",
     "MobSpawnSettingsBuilderMixin",
     "PlayerListMixin",
     "RecipeManagerMixin",

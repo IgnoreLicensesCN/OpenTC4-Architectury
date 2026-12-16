@@ -72,15 +72,19 @@ public class PacketRequestSyncItemAspectsC2S extends BaseC2SMessage {
     public void handle(NetworkManager.PacketContext context) {
         if (REALLY_SYNC_ASPECT_TO_CLIENT){
             if (context.getPlayer() instanceof ServerPlayer serverPlayer) {
-                var nextRun = PLAYER_PACKET_COOLDOWN.getOrDefault(serverPlayer, 0);
-                if (serverPlayer.tickCount >= nextRun) {
-                    checkAndRebuildResultToSync();
-                    new PacketSyncItemAspectsS2C().opentc4$sendTo(serverPlayer);
-                    for (var splitPart : resultToSyncSplit) {
-                        new PacketAddItemAspectsS2C(splitPart).opentc4$sendTo(serverPlayer);
-                    }
-                    PLAYER_PACKET_COOLDOWN.put(serverPlayer, serverPlayer.tickCount + PACKET_COOLDOWN);
-                }
+                syncAspectsToPlayer(serverPlayer);
+            }
+        }
+    }
+
+    public static void syncAspectsToPlayer(ServerPlayer serverPlayer) {
+        var nextRun = PLAYER_PACKET_COOLDOWN.getOrDefault(serverPlayer, 0);
+        if (serverPlayer.tickCount >= nextRun) {
+            PLAYER_PACKET_COOLDOWN.put(serverPlayer, serverPlayer.tickCount + PACKET_COOLDOWN);
+            checkAndRebuildResultToSync();
+            new PacketSyncItemAspectsS2C().opentc4$sendTo(serverPlayer);
+            for (var splitPart : resultToSyncSplit) {
+                new PacketAddItemAspectsS2C(splitPart).opentc4$sendTo(serverPlayer);
             }
         }
     }

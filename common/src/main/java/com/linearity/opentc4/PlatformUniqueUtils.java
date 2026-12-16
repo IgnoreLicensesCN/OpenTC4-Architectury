@@ -51,10 +51,6 @@ public abstract class PlatformUniqueUtils {
     public abstract void registerEntityDefaultAttribute(EntityType<? extends LivingEntity> entityType, Attribute attribute);
     public abstract void registerOnLeftClickBlockListenerForItem(IAttackBlockListenerItem listener, Item forItem);
 
-//    @Deprecated(forRemoval = true,since = "i should impl loading like forge")//TODO:Make it like forge
-    public abstract void registerModelForItem(Item item, ResourceLocation modelLocation);
-//    @Deprecated(forRemoval = true,since = "i should impl loading like forge")
-    public void registerModel(ResourceLocation modelLocation){};
     public abstract BakedModel getModel(ResourceLocation modelLocation);
 
     public abstract FluidInteractionManager getFluidInteractionManager();

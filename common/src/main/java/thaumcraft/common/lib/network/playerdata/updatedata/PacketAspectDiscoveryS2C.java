@@ -3,6 +3,7 @@ package thaumcraft.common.lib.network.playerdata.updatedata;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import thaumcraft.api.aspects.Aspect;
@@ -38,9 +39,7 @@ public class PacketAspectDiscoveryS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        if (!context.getPlayer().level().isClientSide) return;
-
-        var player = context.getPlayer();
+        var player = Minecraft.getInstance().player;
         if (player == null) return;
         if (aspect == null) return;
 

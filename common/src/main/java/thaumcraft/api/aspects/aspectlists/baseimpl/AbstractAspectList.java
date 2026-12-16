@@ -23,6 +23,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     private final Object2IntMap<Asp> aspectView;
 
     protected AbstractAspectList(@NotNull MapClass aspects) {
+        aspects.forEach((aspect, value) -> AspectList.checkAspectNullOrEmpty(aspect));
         this.aspects = aspects;
         this.aspectView = Object2IntMaps.unmodifiable(this.aspects);
         recalculateVisSize();
@@ -43,10 +44,12 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 //    }
 
     public int getOrDefault(Aspect aspect, int defaultValue) {
+        AspectList.checkAspectNullOrEmpty(aspect);
         return aspects.getOrDefault(aspect, defaultValue);
     }
 
     public int put(Asp aspect, int amount) {
+        AspectList.checkAspectNullOrEmpty(aspect);
         int decreased = aspects.put(aspect, amount);
         this.visSize += amount;
         this.visSize -= decreased;
@@ -55,8 +58,9 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 
     public AspectList<Asp> copy() {
         var out = new LinkedHashAspectList<Asp>();
-        for (var a : this.keySet())
+        for (var a : this.keySet()) {
             out.addAll(a, this.get(a));
+        }
         return out;
     }
 
@@ -130,15 +134,16 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * Reduces the amount of an aspect in this collection by the given amount.
      *
-     * @param key    to remove
+     * @param aspect    to remove
      * @param amount to remove
      * @return succeed(false if will lead to negative)
      */
-    public boolean tryReduce(Aspect key, int amount) {
-        var currentAmount = this.get(key);
+    public boolean tryReduce(Aspect aspect, int amount) {
+        AspectList.checkAspectNullOrEmpty(aspect);
+        var currentAmount = this.get(aspect);
         if (currentAmount >= amount) {
             int am = currentAmount - amount;
-            aspects.put((Asp) key, am);
+            aspects.put((Asp) aspect, am);
             visSize -= amount;
             return true;
         }
@@ -149,18 +154,19 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * Reduces the amount of an aspect in this collection by the given amount.
      * If reduced to 0 or less the aspect will be removed completely.
      *
-     * @param key    to remove
+     * @param aspect    to remove
      * @param amount to remove
      */
 
-    public void reduceAndRemoveIfNotPositive(Asp key, int amount) {
-        var currentAmount = this.get(key);
+    public void reduceAndRemoveIfNotPositive(Asp aspect, int amount) {
+        AspectList.checkAspectNullOrEmpty(aspect);
+        var currentAmount = this.get(aspect);
         int reducedResult = currentAmount - amount;
         if (reducedResult <= 0) {
-            aspects.removeInt(key);
+            aspects.removeInt(aspect);
             this.visSize -= currentAmount;
         } else {
-            this.aspects.put(key, reducedResult);
+            this.aspects.put(aspect, reducedResult);
             this.visSize -= amount;
         }
     }
@@ -168,12 +174,12 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * Simply removes the aspect from the list
      *
-     * @param key //	 * @param amount
+     * @param aspect to remove
      *
      */
-
-    public int remove(Asp key) {
-        var result = aspects.removeInt(key);
+    public int remove(Asp aspect) {
+        AspectList.checkAspectNullOrEmpty(aspect);
+        var result = aspects.removeInt(aspect);
         this.visSize -= result;
         return result;
     }
@@ -198,17 +204,13 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      */
 
     public void addAll(Asp aspect, int amount) {
-        if (aspect == null || aspect.isEmpty()) {
-            throw new NullPointerException("aspect is null or empty");
-        }
+        AspectList.checkAspectNullOrEmpty(aspect);
         this.aspects.merge(aspect, amount, Integer::sum);
         this.visSize += amount;
     }
 
     public void set(Asp aspect, int amount) {
-        if (aspect == null) {
-            throw new NullPointerException("aspect is null");
-        }
+        AspectList.checkAspectNullOrEmpty(aspect);
         var oldValue = this.aspects.put(aspect, amount);
         this.visSize += amount - oldValue;
 
@@ -216,7 +218,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 
     public void divideAndCeil(int divideBy) {
         if (divideBy == 0) {
-            throw new IllegalArgumentException("division by zero");
+            throw new IllegalArgumentException("divided by zero");
         }
         for (Map.Entry<Asp, Integer> entry : aspects.object2IntEntrySet()) {
             int oldValue = entry.getValue();
@@ -258,6 +260,9 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      */
 
     public void mergeWithHighest(Asp aspect, int amount) {
+        if (aspect == null || aspect.isEmpty()) {
+            throw new NullPointerException("aspect is null or empty");
+        }
         int oldValue = this.aspects.getOrDefault(aspect, 0);
         if (amount < oldValue) {
             amount = oldValue;
@@ -268,6 +273,9 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     }
 
     public int merge(Asp aspect, int amount, IntBinaryOperator chooser) {
+        if (aspect == null || aspect.isEmpty()) {
+            throw new NullPointerException("aspect is null or empty");
+        }
         var oldValue = this.aspects.getOrDefault(aspect, 0);
         int result = this.aspects.mergeInt(aspect, amount, chooser);
         var newValue = this.aspects.getOrDefault(aspect, 0);

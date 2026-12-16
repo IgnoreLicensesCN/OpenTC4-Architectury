@@ -229,6 +229,9 @@ public enum BonusTagForItemListeners {
             @NotNull UnmodifiableAspectList<Aspect> basicAspects,
             @NotNull AspectList<Aspect> currentAspects
     ) {
+        if (!(item instanceof PotionItem potionItem)) {
+            return;
+        }
         currentAspects.mergeWithHighest(Aspects.WATER, 1);
         List<MobEffectInstance> effects = PotionUtils.getMobEffects(itemstack);
         if (!effects.isEmpty()) {

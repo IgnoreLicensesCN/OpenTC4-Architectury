@@ -9,4 +9,9 @@ public class VanillaCraftingRecipeResolver extends VanillaTypedRecipeResolver<Cr
     public VanillaCraftingRecipeResolver(int weight) {
         super(weight, RecipeType.CRAFTING);
     }
+
+    @Override
+    public String toString() {
+        return "CRAFTING";
+    }
 }

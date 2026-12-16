@@ -6,14 +6,18 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.IAspectC
 public class CrucibleRecipeResolver extends IAspectCalculableRecipeResolver {
 
     public CrucibleRecipeResolver(int weight) {
-        super(weight, CrucibleRecipe.CRUCIBLE_RECIPES_VIEW::values,(recipe, aspList) -> {
+        super(weight, CrucibleRecipe.CRUCIBLE_RECIPES_VIEW::values,(recipe, result) -> {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
             aspListAdditional.forEach((asp,amount) ->
-                            aspList.addAll(asp,(int)Math.ceil(Math.sqrt((double) amount /(double) count)))
+                            result.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))))
                     );
-            return aspList;
+            return result;
         });
     }
 
+    @Override
+    public String toString() {
+        return "CRUCIBLE";
+    }
 }

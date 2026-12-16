@@ -13,7 +13,6 @@ import thaumcraft.api.research.ResearchItem;
 import thaumcraft.common.lib.resourcelocations.CrucibleRecipeResourceLocation;
 
 import java.util.List;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class SimpleCrucibleRecipe extends CrucibleRecipe {
@@ -73,7 +72,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
     }
     @Override
     public String toString() {
-        return "CrucibleRecipe{key=" + research + ",catalyst=" + catalyst + ",output=" + outputMatcher + ",aspects=" + aspectsRequiring + "}";
+        return "SimpleCrucibleRecipe{key=" + research + ",catalyst=" + catalyst + ",output=" + outputMatcher + ",aspects=" + aspectsRequiring + "}";
     }
 
     private List<List<ItemStack>> inputsCache = null;
@@ -82,6 +81,7 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
         if (inputsCache == null) {
             inputsCache = List.of(catalyst.opentc4$getAvailableItemStackSample());
         }
+//        System.out.println(inputsCache);
         return inputsCache;
     }
 
@@ -90,13 +90,9 @@ public class SimpleCrucibleRecipe extends CrucibleRecipe {
         return outStack.get();
     }
 
-    private List<List<Function<ItemStack, ItemStack>>> remainingsCache = null;
     @Override
-    public @NotNull List<List<Function<ItemStack, ItemStack>>> getAspectCalculationRemaining() {
-        if (remainingsCache == null) {
-            remainingsCache = List.of(List.of(this::getRecipeOutput));
-        }
-        return remainingsCache;
+    public @NotNull ItemStack getAspectCalculationRemaining(ItemStack from) {
+        return ItemStack.EMPTY;
     }
 
     @Override

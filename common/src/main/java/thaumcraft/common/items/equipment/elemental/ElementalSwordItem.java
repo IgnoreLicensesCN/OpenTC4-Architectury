@@ -1,7 +1,6 @@
 package thaumcraft.common.items.equipment.elemental;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -36,14 +35,17 @@ public class ElementalSwordItem extends SwordItem {
     @Override
     public boolean hurtEnemy(ItemStack itemStack, LivingEntity victim, LivingEntity user) {
         if (victim.isAlive() /*&& !user.level().isClientSide*/ && user instanceof Player player) {
-            var targets = victim.level().getEntitiesOfClass(LivingEntity.class, victim.getBoundingBox().inflate(1.2, 1.1, 1.2), e -> e != user && e != victim);
+            var targets = victim.level().getEntitiesOfClass(
+                    LivingEntity.class,
+                    victim.getBoundingBox().inflate(1.2, 1.1, 1.2),
+                    e -> e != user && e != victim
+            );
             int count = 0;
             if (!targets.isEmpty()) {
                 for (var target : targets) {
                     if (canAttackNearEntity(itemStack, target, user)) {
                         player.resetAttackStrengthTicker();
                         player.attack(target);
-                        player.resetAttackStrengthTicker();
                         ++count;
                     }
                 }

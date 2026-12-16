@@ -68,13 +68,13 @@ public class WandCastingItem extends Item
             Properties properties
     ){
         super(properties);
+        platformUtils.registerOnLeftClickBlockListenerForItem(this, this);
     }
     public WandCastingItem() {
         this(
                 new Properties().stacksTo(1)
                         .rarity(Rarity.UNCOMMON)
         );
-        platformUtils.registerOnLeftClickBlockListenerForItem(this, this);
     }
 
     @Override

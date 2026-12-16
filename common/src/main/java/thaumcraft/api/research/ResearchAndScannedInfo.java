@@ -10,6 +10,7 @@ import org.jetbrains.annotations.*;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.baseimpl.ArrayAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
 import thaumcraft.api.scan.ThaumcraftScannedTypes;
@@ -151,7 +152,7 @@ public class ResearchAndScannedInfo {
     public void syncAllSendPacket(ServerPlayer player){
         syncResearchSendPacket(player);
         syncClueSendPacket(player);
-        syncOwningResearchSendPacket(player);
+        syncOwningAspectSendPacket(player);
         syncScannedSendPacket(player);
     }
     public void syncResearchSendPacket(ServerPlayer player){
@@ -160,7 +161,7 @@ public class ResearchAndScannedInfo {
     public void syncClueSendPacket(ServerPlayer player){
         new PacketSyncResearchCompletedS2C(this).opentc4$sendTo(player);
     }
-    public void syncOwningResearchSendPacket(ServerPlayer player){
+    public void syncOwningAspectSendPacket(ServerPlayer player){
         new PacketSyncResearchAspectsS2C(owningResearchAspect).opentc4$sendTo(player);
     }
     public void syncScannedSendPacket(ServerPlayer player){
@@ -175,7 +176,9 @@ public class ResearchAndScannedInfo {
         this.completedClues.addAll(clueIDs);
     }
     public void syncResearchAspectClientSide(AspectList<Aspect> aspects){
-        this.owningResearchAspect = aspects;
+        AspectList<Aspect> owning = new ArrayAspectList<>();
+        owning.addAll(aspects);
+        this.owningResearchAspect = owning;
     }
     public void syncScannedClientSide(Map<ScannedTypeResourceLocation, Set<ResourceLocation>> things){
         this.scannedThings.clear();

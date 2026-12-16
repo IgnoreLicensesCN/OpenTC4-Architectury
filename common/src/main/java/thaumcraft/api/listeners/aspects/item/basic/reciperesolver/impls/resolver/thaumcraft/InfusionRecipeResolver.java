@@ -10,10 +10,14 @@ public class InfusionRecipeResolver extends IAspectCalculableRecipeResolver {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
             aspListAdditional.forEach((asp,amount) ->
-                    aspList.addAll(asp,(int)Math.ceil(Math.sqrt((double) amount /(double) count)))
+                    aspList.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))))
             );
             return aspList;
         });
     }
 
+    @Override
+    public String toString() {
+        return "INFUSION";
+    }
 }

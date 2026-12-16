@@ -45,7 +45,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
     private final boolean supportsAspectCalculation;
     private final @NotNull List<List<ItemStack>> inputForAspectCalculation;
     private final @NotNull ItemStack outputForAspectCalculation;
-    private final @NotNull List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation;
+//    private final @NotNull List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation;
     private final @NotNull CentiVisList<Aspect> centiVisListForCalculation;
 
     //do not set ItemStack.EMPTY matcher here.
@@ -58,7 +58,6 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
             RecipeItemMatcher outMatcher,
             ItemStack outputForAspectCalculation,
             List<List<ItemStack>> inputForAspectCalculation,
-            List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation,
             CentiVisList<Aspect> centiVisListForCalculation
     ) {
         super(id);
@@ -71,12 +70,10 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
 
         this.supportsAspectCalculation =
                 inputForAspectCalculation != null
-                        && outputForAspectCalculation != null
-                        && remainingForAspectCalculation != null;
+                        && outputForAspectCalculation != null;
         if (!this.supportsAspectCalculation
                 && !(inputForAspectCalculation == null
                 && outputForAspectCalculation == null
-                && remainingForAspectCalculation == null
         )
         ) {
             OpenTC4.LOGGER.warn(
@@ -89,7 +86,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
         }
         this.inputForAspectCalculation = inputForAspectCalculation == null ? List.of() : inputForAspectCalculation;
         this.outputForAspectCalculation = outputForAspectCalculation == null ? ItemStack.EMPTY : outputForAspectCalculation;
-        this.remainingForAspectCalculation = remainingForAspectCalculation == null ? List.of() : remainingForAspectCalculation;
+//        this.remainingForAspectCalculation = remainingForAspectCalculation == null ? List.of() : remainingForAspectCalculation;
         this.centiVisListForCalculation = centiVisListForCalculation == null ? UnmodifiableCentiVisList.EMPTY : centiVisListForCalculation;
     }
 
@@ -101,7 +98,7 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
             RecipeItemMatcher[] recipe,
             RecipeItemMatcher outMatcher
     ) {
-        this(id, research, resultGenerator, aspects, recipe, outMatcher, null, null, null, null);
+        this(id, research, resultGenerator, aspects, recipe, outMatcher, null, null, null);
     }
     public ShapelessArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
@@ -289,11 +286,12 @@ public class ShapelessArcaneRecipe extends AbstractArcaneRecipe {
     }
 
     @Override
-    public @NotNull List<List<Function<ItemStack, ItemStack>>> getAspectCalculationRemaining() {
+    public @NotNull ItemStack getAspectCalculationRemaining(ItemStack from) {
         if (!supportsAspectCalculation) {
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
-        return remainingForAspectCalculation;
+        var i = from.getItem().getCraftingRemainingItem();
+        return i == null ? ItemStack.EMPTY : i.getDefaultInstance();
     }
 
     @Override

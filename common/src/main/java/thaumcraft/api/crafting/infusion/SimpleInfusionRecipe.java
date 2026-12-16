@@ -133,10 +133,10 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
     public @NotNull ItemStack getAspectCalculationOutput() {
         return output;
     }
-
     @Override
-    public @NotNull List<List<Function<ItemStack, ItemStack>>> getAspectCalculationRemaining() {
-        return remainingForAspectCalculation;
+    public @NotNull ItemStack getAspectCalculationRemaining(ItemStack from) {
+        var i = from.getItem().getCraftingRemainingItem();
+        return i == null ? ItemStack.EMPTY : i.getDefaultInstance();
     }
 
     @Override

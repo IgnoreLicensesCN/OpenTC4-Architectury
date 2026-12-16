@@ -9,4 +9,9 @@ public class VanillaStoneCutterRecipeResolver extends VanillaTypedRecipeResolver
     public VanillaStoneCutterRecipeResolver(int weight) {
         super(weight, RecipeType.STONECUTTING);
     }
+
+    @Override
+    public String toString() {
+        return "STONE_CUTTER";
+    }
 }

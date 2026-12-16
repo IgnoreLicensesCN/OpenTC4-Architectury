@@ -29,7 +29,7 @@ public class PacketSyncItemAspectsS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        ItemBasicAspectGetter.CLIENT_CACHE.clear();
+//        ItemBasicAspectGetter.CLIENT_CACHE.clear();
 //        CLIENT_READ_PALETTE = palette;
     }
 }

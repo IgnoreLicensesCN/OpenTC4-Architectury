@@ -3,6 +3,7 @@ package thaumcraft.client.renderers.item;
 import com.google.common.collect.ClassToInstanceMap;
 import com.google.common.collect.MutableClassToInstanceMap;
 import com.linearity.opentc4.mixin.client.accessors.ItemRendererAccessor;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import lombok.AllArgsConstructor;
 import net.minecraft.client.Minecraft;
@@ -25,8 +26,16 @@ public abstract class ItemRenderListener implements Comparable<ItemRenderListene
         public final int light;
         public final int overlay;
         public @NotNull BakedModel bakedModel;
+        public final Operation<Void> original;
         public final ClassToInstanceMap<?> additionalInfo = MutableClassToInstanceMap.create(new IdentityHashMap<>());
     }
+
+    protected void callOriginal(Context ctx){
+        ctx.original.call(
+                ctx.itemStack,ctx.itemDisplayContext,ctx.bl,ctx.poseStack,ctx.multiBufferSource,ctx.light,ctx.overlay,ctx.bakedModel
+        );
+    }
+
     public final int weight;
     public ItemRenderListener(int weight) {
         this.weight = weight;

@@ -3,6 +3,7 @@ package thaumcraft.common.lib.network.misc;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
@@ -45,8 +46,9 @@ public class PacketBoreDigS2C extends ThaumcraftBaseS2CMessage {
 
    @Override
    public void handle(NetworkManager.PacketContext context) {
-      Level world = context.getPlayer().level(); // 客户端玩家世界
-      if (LevelBlockEntityAccessing.getExistingBlockEntity(world, selfPos) instanceof ArcaneBoreBlockEntity bore) {
+      Level level = Minecraft.getInstance().level;
+      if (level == null){return;}
+      if (LevelBlockEntityAccessing.getExistingBlockEntity(level, selfPos) instanceof ArcaneBoreBlockEntity bore) {
          bore.getDigEvent(digPos);
       }
    }

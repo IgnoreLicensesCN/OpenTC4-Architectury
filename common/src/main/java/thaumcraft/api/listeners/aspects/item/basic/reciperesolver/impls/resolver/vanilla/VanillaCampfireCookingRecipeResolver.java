@@ -9,4 +9,9 @@ public class VanillaCampfireCookingRecipeResolver extends VanillaTypedRecipeReso
     public VanillaCampfireCookingRecipeResolver(int weight) {
         super(weight, RecipeType.CAMPFIRE_COOKING);
     }
+
+    @Override
+    public String toString() {
+        return "CAMPFIRE";
+    }
 }

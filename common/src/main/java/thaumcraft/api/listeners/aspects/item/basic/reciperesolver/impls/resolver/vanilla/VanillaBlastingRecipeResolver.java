@@ -9,4 +9,9 @@ public class VanillaBlastingRecipeResolver extends VanillaTypedRecipeResolver<Bl
     public VanillaBlastingRecipeResolver(int weight) {
         super(weight, RecipeType.BLASTING);
     }
+
+    @Override
+    public String toString() {
+        return "BLASTING";
+    }
 }

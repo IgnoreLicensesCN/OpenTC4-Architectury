@@ -42,6 +42,7 @@ public class PacketSyncPaletteS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void write(FriendlyByteBuf buf) {
+//        System.out.println("writing palette" + aspectPalette);
         writePalette(buf, aspectPalette);
         writePalette(buf, shieldPalette);
     }
@@ -55,17 +56,19 @@ public class PacketSyncPaletteS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        CLIENT_READ_ASPECT_PALETTE = aspectPalette;
-        var clientWriteAspect = new Object2IntOpenHashMap<AspectResourceLocation>();
-        CLIENT_READ_ASPECT_PALETTE.forEach((key, value) -> clientWriteAspect.put(value, key));
-        CLIENT_WRITE_ASPECT_PALETTE = clientWriteAspect;
+        context.queue(() -> {
+//            System.out.println("reading palette" + aspectPalette);
+            CLIENT_READ_ASPECT_PALETTE = aspectPalette;
+            var clientWriteAspect = new Object2IntOpenHashMap<AspectResourceLocation>();
+            CLIENT_READ_ASPECT_PALETTE.forEach((key, value) -> clientWriteAspect.put(value, key));
+            CLIENT_WRITE_ASPECT_PALETTE = clientWriteAspect;
 
 
-        CLIENT_READ_RUNIC_SHIELD_PALETTE = shieldPalette;
-        var clientWriteRunicShield = new Object2IntOpenHashMap<RunicShieldTypeResourceLocation>();
-        CLIENT_READ_RUNIC_SHIELD_PALETTE.forEach((key, value) -> clientWriteRunicShield.put(value, key));
-        CLIENT_WRITE_RUNIC_SHIELD_PALETTE = clientWriteRunicShield;
-
+            CLIENT_READ_RUNIC_SHIELD_PALETTE = shieldPalette;
+            var clientWriteRunicShield = new Object2IntOpenHashMap<RunicShieldTypeResourceLocation>();
+            CLIENT_READ_RUNIC_SHIELD_PALETTE.forEach((key, value) -> clientWriteRunicShield.put(value, key));
+            CLIENT_WRITE_RUNIC_SHIELD_PALETTE = clientWriteRunicShield;
+        });
     }
 
     public static void writePalette(FriendlyByteBuf buf, Int2ObjectMap<? extends ResourceLocation> paletteToRead){

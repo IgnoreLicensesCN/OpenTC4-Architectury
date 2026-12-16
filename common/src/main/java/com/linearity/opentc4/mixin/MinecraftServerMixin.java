@@ -15,14 +15,14 @@ import static com.linearity.opentc4.OpenTC4.onDatapackReload;
 
 @Mixin(value = MinecraftServer.class)
 public class MinecraftServerMixin {
-    @Inject(method = "reloadResources", at = @At("TAIL"))
-    private void opentc4$endResourceReload(Collection<String> collection, CallbackInfoReturnable<CompletableFuture<Void>> cir) {
-        cir.getReturnValue().handleAsync((value, throwable) -> {
-            // Hook into fail
-//            ServerLifecycleEvents.END_DATA_PACK_RELOAD.invoker().endDataPackReload((MinecraftServer) (Object) this, this.resourceManagerHolder.resourceManager(), throwable == null);
-            onDatapackReload();
-            return value;
-        }, (MinecraftServer) (Object) this);
-    }
+//    @Inject(method = "reloadResources", at = @At("TAIL"))
+//    private void opentc4$endResourceReload(Collection<String> collection, CallbackInfoReturnable<CompletableFuture<Void>> cir) {
+//        cir.getReturnValue().handleAsync((value, throwable) -> {
+//            // Hook into fail
+////            ServerLifecycleEvents.END_DATA_PACK_RELOAD.invoker().endDataPackReload((MinecraftServer) (Object) this, this.resourceManagerHolder.resourceManager(), throwable == null);
+//            onDatapackReload();
+//            return value;
+//        }, (MinecraftServer) (Object) this);
+//    }
 
 }

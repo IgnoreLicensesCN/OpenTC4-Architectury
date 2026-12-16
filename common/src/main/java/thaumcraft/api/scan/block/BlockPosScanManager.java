@@ -17,20 +17,16 @@ public class BlockPosScanManager {
     public static void onScanBlockPos(LivingEntity living, BlockPos pos) {
         ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(living);
         if (info == null) return;
-        if (!info.infoOwnerScanning){
-            var context = new BlockPosScanContext(living,living.level().getBlockState(pos),pos);
-            info.infoOwnerScanning = true;
-            try {
-                for (var listener: BLOCK_POS_SCAN_LISTENERS.getListeners()){
-                    listener.onBlockScan(context);
-                    if (context.shouldBreak){
-                        break;
-                    }
+        var context = new BlockPosScanContext(living,living.level().getBlockState(pos),pos);
+        try {
+            for (var listener: BLOCK_POS_SCAN_LISTENERS.getListeners()){
+                listener.onBlockScan(context);
+                if (context.shouldBreak){
+                    break;
                 }
-            }catch (Exception e){
-                OpenTC4.LOGGER.error("Error while trying to scan blockPos for living {} {} {}", living.getUUID(), living.position(), living.getName(), e);
             }
-            info.infoOwnerScanning = false;
+        }catch (Exception e){
+            OpenTC4.LOGGER.error("Error while trying to scan blockPos for living {} {} {}", living.getUUID(), living.position(), living.getName(), e);
         }
 
     }

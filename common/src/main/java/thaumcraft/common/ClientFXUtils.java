@@ -27,6 +27,7 @@ import thaumcraft.client.fx.migrated.beams.*;
 import thaumcraft.client.fx.migrated.bolt.FXLightningBolt;
 import thaumcraft.client.fx.migrated.other.FXBlockWard;
 import thaumcraft.client.fx.migrated.particles.*;
+import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.tiles.crafted.CrucibleBlockEntity;
 import thaumcraft.common.tiles.crafted.vis.visnet.VisNetRelayBlockEntity;
 
@@ -880,7 +881,7 @@ public class ClientFXUtils {
                 e.getX() + f2,
                 e.getY() + (e.level().getRandom().nextFloat() * entityHeight),
                 e.getZ() + f3,
-                Items.SLIME_BALL
+                ThaumcraftItemInstances.TAINTED_GOO()
         );
         if (e.level().getRandom().nextBoolean()) {
             fx.setRGBColorF(

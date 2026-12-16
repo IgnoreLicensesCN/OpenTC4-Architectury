@@ -27,7 +27,7 @@ public interface IAspectCalculableRecipe {
         throw new RuntimeException("check supportsAspectCalculation() first!");
     }
     @NotNull
-    default List<List<Function<ItemStack,ItemStack>>> getAspectCalculationRemaining(){
+    default ItemStack getAspectCalculationRemaining(ItemStack from){
         throw new RuntimeException("check supportsAspectCalculation() first!");
     }
 

@@ -14,9 +14,4 @@ import static com.linearity.opentc4.playerdata.AdditionalPlayerDataManager.syncD
 @Mixin(PlayerList.class)
 public class PlayerListMixin {
 
-    @StoleFrom("architectury")
-    @Inject(method = "placeNewPlayer", at = @At("RETURN"))
-    private void opentc4$placeNewPlayer(Connection connection, ServerPlayer serverPlayer, CallbackInfo ci) {
-        syncDataForJoinedPlayer(serverPlayer);
-    }
 }

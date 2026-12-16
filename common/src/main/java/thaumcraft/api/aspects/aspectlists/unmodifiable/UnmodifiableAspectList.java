@@ -73,6 +73,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         }
     }
     protected UnmodifiableAspectList(@NotNull Object2IntLinkedOpenHashMap<A> aspects) {
+        aspects.forEach((aspect,amount) -> AspectList.checkAspectNullOrEmpty(aspect));
         this.internalList = new LinkedHashAspectList<>(aspects).copy();
         //init hash
         {
@@ -99,6 +100,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
     private @NotNull Object2IntLinkedOpenHashMap<A> addWithThisIntoOneMap(AspectList<A> aspects) {
+        aspects.forEach((aspect,amount) -> AspectList.checkAspectNullOrEmpty(aspect));
         Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
         aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
         this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
@@ -284,6 +286,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         var map = new Object2IntLinkedOpenHashMap<Asp>();
         map.put(aspect,value);
         map.put(aspect2,value2);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value,Asp aspect2,int value2,Asp aspect3,int value3){
@@ -292,6 +295,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect,value);
         map.put(aspect2,value2);
         map.put(aspect3,value3);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
@@ -305,6 +309,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect2,value2);
         map.put(aspect3,value3);
         map.put(aspect4,value4);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
@@ -320,6 +325,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect3,value3);
         map.put(aspect4,value4);
         map.put(aspect5,value5);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
@@ -337,6 +343,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect4,value4);
         map.put(aspect5,value5);
         map.put(aspect6,value6);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
@@ -356,6 +363,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect5,value5);
         map.put(aspect6,value6);
         map.put(aspect7,value7);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
@@ -377,6 +385,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         map.put(aspect6,value6);
         map.put(aspect7,value7);
         map.put(aspect8,value8);
+        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
 
@@ -389,6 +398,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             u -> {
                 var result = new Object2IntLinkedOpenHashMap<Aspect>();
                 u.forEach(result::put);
+                result.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
                 return result;
             }
     );

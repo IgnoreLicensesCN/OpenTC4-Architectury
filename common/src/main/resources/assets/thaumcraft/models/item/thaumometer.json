@@ -1,6 +1,6 @@
 {
-  "parent": "special-model-loader:builtin/obj",
+  "loader": "forge:obj",
   "ambientocclusion": false,
   "flip_v": true,
-  "model": "thaumcraft:models/item/scanner.left"
+  "model": "thaumcraft:models/item/scanner.obj"
 }

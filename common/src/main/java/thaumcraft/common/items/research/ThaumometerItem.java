@@ -133,7 +133,7 @@ public class ThaumometerItem extends Item {
                                 ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(player);
                                 var playerName = getSafeStringForResourceLocation(player.getGameProfile().getName());
                                 var resLoc = new ResourceLocation("pn",playerName);
-                                if(info != null && !info.hasScannedForType(PLAYER,resLoc)){
+                                if(!info.hasScannedForType(PLAYER,resLoc)){
                                     new PacketScannedEntityC2S(player.getId()).sendToServer();
                                 }
                             }

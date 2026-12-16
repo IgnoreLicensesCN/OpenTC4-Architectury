@@ -50,11 +50,6 @@ public class SimpleShapedArcaneRecipe extends ShapedArcaneRecipe {
                 new StrictItemStackMatcher(result),
                 result,
                 Arrays.stream(input).map(RecipeItemMatcher::opentc4$getAvailableItemStackSample).toList(),
-                Arrays.stream(input).map(
-                        matcher -> (List<Function<ItemStack,ItemStack>>)
-                                new SameValueList<Function<ItemStack,ItemStack>>(matcher.opentc4$getAvailableItemStackSample().size(),matcher::opentc4$getRemainingStack)
-                        )
-                        .toList(),
                 centiVisCost
         );
     }

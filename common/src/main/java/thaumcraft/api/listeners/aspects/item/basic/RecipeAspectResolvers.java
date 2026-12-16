@@ -5,12 +5,13 @@ import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.thaumcraft.CrucibleRecipeResolver;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.thaumcraft.InfusionRecipeResolver;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.vanilla.VanillaCraftingRecipeResolver;
+import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.vanilla.VanillaSmeltingRecipeResolver;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.vanilla.VanillaSmithingRecipeResolver;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.resolver.vanilla.VanillaStoneCutterRecipeResolver;
 
 public enum RecipeAspectResolvers {
     VANILLA_STONE_CUTTER(new VanillaStoneCutterRecipeResolver(100)),
-//    VANILLA_SMELTING(new VanillaSmeltingRecipeResolver(200)),
+    VANILLA_SMELTING(new VanillaSmeltingRecipeResolver(200)),
 //    VANILLA_BLASTING(new VanillaBlastingRecipeResolver(300)),
 //    VANILLA_SMOKING(new VanillaSmokingRecipeResolver(400)),
 //    VANILLA_CAMPFIRE(new VanillaCampfireCookingRecipeResolver(500)),

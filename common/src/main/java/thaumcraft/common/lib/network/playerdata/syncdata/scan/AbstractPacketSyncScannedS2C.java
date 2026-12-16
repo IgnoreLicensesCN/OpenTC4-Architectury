@@ -1,6 +1,7 @@
 package thaumcraft.common.lib.network.playerdata.syncdata.scan;
 
 import dev.architectury.networking.NetworkManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +43,7 @@ public abstract class AbstractPacketSyncScannedS2C extends ThaumcraftBaseS2CMess
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Player player = context.getPlayer();
+        Player player = Minecraft.getInstance().player;
         if (player != null && player.level().isClientSide) {
             var info = ResearchAndScannedInfo.getFromLiving(player);
             info.syncScannedClientSide(getScannedTypeToSync(),data);

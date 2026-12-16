@@ -20,4 +20,11 @@ public class ListenerManager<T extends Comparable<T>> {
     public List<T> getListeners() {
         return Collections.unmodifiableList(listeners);
     }
+
+    @Override
+    public String toString() {
+        return "ListenerManager{" +
+                "listeners=" + listeners +
+                '}';
+    }
 }

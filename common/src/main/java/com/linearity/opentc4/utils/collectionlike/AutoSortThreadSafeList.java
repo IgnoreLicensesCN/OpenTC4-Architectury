@@ -192,4 +192,9 @@ public class AutoSortThreadSafeList<T/* extends Comparable<T>*/> implements List
     public Stream<T> parallelStream() {
         return wrapped.parallelStream();
     }
+
+    @Override
+    public String toString() {
+        return wrapped.toString();
+    }
 }

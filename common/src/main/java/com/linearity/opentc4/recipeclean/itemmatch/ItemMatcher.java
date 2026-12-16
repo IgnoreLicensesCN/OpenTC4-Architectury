@@ -9,6 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
+
 @InterfaceShouldAttachTo(Item.class)
 public interface ItemMatcher extends RecipeItemMatcher {
     Codec<ItemMatcher> CODEC = BuiltInRegistries.ITEM.byNameCodec()

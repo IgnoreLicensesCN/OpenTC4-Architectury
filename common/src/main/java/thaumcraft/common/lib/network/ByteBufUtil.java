@@ -31,7 +31,9 @@ import static thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C.*;
 import static thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes.*;
 
 public class ByteBufUtil {
-    public static final FriendlyByteBuf.Writer<Item> ITEM_WRITER = (buf,item) -> buf.writeId(BuiltInRegistries.ITEM, item);
+    public static final FriendlyByteBuf.Writer<Item> ITEM_WRITER = (buf,item) -> {
+        buf.writeId(BuiltInRegistries.ITEM, item);
+    };
     public static final FriendlyByteBuf.Reader<Item> ITEM_READER = buf -> buf.readById(BuiltInRegistries.ITEM);
     public static final FriendlyByteBuf.Writer<AspectList<Aspect>> ASPECT_LIST_WRITER = ByteBufUtil::writeAspectList;
 
@@ -53,19 +55,15 @@ public class ByteBufUtil {
                     new UnmodifiableAspectView<>(readAspectListAsObject2IntLinkedOpenHashMap(friendlyByteBuf));
     public static final FriendlyByteBuf.Writer<Map<Item, AspectList<Aspect>>> ITEM_ASPECTS_MAP_WRITER_SERVER_PALETTE = (friendlyByteBuf, map) -> {
 //        writeAspectReadPalette(friendlyByteBuf);
-        friendlyByteBuf.writeVarInt(map.size());
+        friendlyByteBuf.writeInt(map.size());
         for (var entry:map.entrySet()) {
             ITEM_WRITER.accept(friendlyByteBuf, entry.getKey());
-            var aspectList = entry.getValue();
-            writeAspectListWithServerPalette(friendlyByteBuf, aspectList);
+            writeAspectListWithServerPalette(friendlyByteBuf, entry.getValue());
         }
     };
     public static final FriendlyByteBuf.Reader<Map<Item,AspectList<Aspect>>> ITEM_ASPECT_MAP_READER_CLIENT_PALETTE = friendlyByteBuf -> {
-        int size = friendlyByteBuf.readVarInt();
+        int size = friendlyByteBuf.readInt();
         Map<Item, AspectList<Aspect>> result = new HashMap<>(size);
-
-
-
         for (int i = 0; i < size; i++) {
             var item = ITEM_READER.apply(friendlyByteBuf);
             var aspectList = readAspectListWithPalette(friendlyByteBuf, CLIENT_READ_ASPECT_PALETTE);
@@ -74,10 +72,14 @@ public class ByteBufUtil {
         return result;
     };
     public static AspectList<Aspect> readAspectListWithPalette(FriendlyByteBuf friendlyByteBuf, Int2ObjectMap<AspectResourceLocation> palette) {
-        int size = friendlyByteBuf.readVarInt();
+        int size = friendlyByteBuf.readInt();
         Object2IntLinkedOpenHashMap<Aspect> result = new Object2IntLinkedOpenHashMap<>(size);
         for (int i = 0; i < size; i++) {
             int id = friendlyByteBuf.readInt();
+            var aspect = Aspect.getAspect(palette.get(id));
+            if (aspect == null) {
+                throw new IllegalArgumentException("Unknown aspect id " + id);
+            }
             int amount = friendlyByteBuf.readInt();
             result.put(Aspect.getAspect(palette.get(id)),amount);
         }
@@ -136,10 +138,14 @@ public class ByteBufUtil {
     }
 
     public static void writeAspectListWithServerPalette(FriendlyByteBuf friendlyByteBuf, AspectList<Aspect> aspectList) {
-        friendlyByteBuf.writeVarInt(aspectList.size());
+        friendlyByteBuf.writeInt(aspectList.size());
         aspectList.forEach(
                 (aspect, amount) -> {
-                    friendlyByteBuf.writeInt(ASPECT_WRITE_PALETTE_VIEW.getInt(aspect));
+                    var id2write = ASPECT_WRITE_PALETTE_VIEW.getInt(aspect.aspectKey);
+                    if (id2write == 0){
+                        throw new IllegalArgumentException("Unknown aspect id " + aspect.aspectKey + "\n" + ASPECT_WRITE_PALETTE_VIEW);
+                    }
+                    friendlyByteBuf.writeInt(id2write);
                     friendlyByteBuf.writeInt(amount);
                 }
         );

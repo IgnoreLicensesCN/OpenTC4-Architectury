@@ -9,4 +9,8 @@ public class ArcaneCraftingRecipeResolver extends IAspectCalculableRecipeResolve
         super(weight, AbstractArcaneRecipe.ARCANE_RECIPES_VIEW::values);
     }
 
+    @Override
+    public String toString() {
+        return "ARCANE_CRAFTING";
+    }
 }

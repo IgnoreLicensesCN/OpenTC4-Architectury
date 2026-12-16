@@ -39,6 +39,7 @@ repositories {
         name = "Glitchfiend"
         url = "https://maven.minecraftforge.net/"
     }
+    maven { url = "https://mvn.devos.one/releases/" }
 }
 
 configurations {
@@ -75,6 +76,9 @@ dependencies {
     modImplementation("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_version}") {
         exclude(group: "net.fabricmc.fabric-api")
     }
+
+    modImplementation("io.github.fabricators_of_create.Porting-Lib:obj_loader:${project.porting_lib_version}")//thanks a lot
+    include("io.github.fabricators_of_create.Porting-Lib:obj_loader:${project.porting_lib_version}")
 }
 
 def pVer = project.version

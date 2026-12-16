@@ -2,6 +2,7 @@ package thaumcraft.common.lib.network.playerdata.syncdata;
 
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import thaumcraft.api.research.ResearchAndScannedInfo;
@@ -33,7 +34,7 @@ public class PacketSyncClueCompletedS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        Player player = context.getPlayer();
+        Player player = Minecraft.getInstance().player;
         if (player != null) {
             ResearchAndScannedInfo.getFromLiving(player).syncClueClientSide(this.data);
         }

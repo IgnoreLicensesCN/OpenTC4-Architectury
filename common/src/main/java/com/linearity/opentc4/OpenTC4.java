@@ -75,16 +75,18 @@ import java.util.function.Supplier;
 
 import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_CAP_ACCESSOR;
 import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.WAND_ROD_ACCESSOR;
+import static com.linearity.opentc4.playerdata.AdditionalPlayerDataManager.syncDataForJoinedPlayer;
 import static dev.architectury.event.events.common.LifecycleEvent.SERVER_STARTED;
 import static dev.architectury.event.events.common.PlayerEvent.PLAYER_JOIN;
 import static thaumcraft.api.crafting.ThaumcraftRecipes.registerRecipesClient;
 import static thaumcraft.common.entities.ThaumcraftEntities.Registry.*;
 import static thaumcraft.common.items.ThaumcraftItemInstances.*;
+import static thaumcraft.common.lib.network.gamedata.PacketRequestSyncItemAspectsC2S.syncAspectsToPlayer;
 
 public final class OpenTC4 {
     //changed:throw duplicate -> log error(maybe override by kjs so i will need to provide a way)
     //remember to change flag for your need and change it back if possible
-    public static boolean logDuplicate = true;
+    public static boolean logDuplicate = false;
     public static boolean throwDuplicate = false;
 
     public static boolean DEBUG_FLAG = true;
@@ -156,7 +158,9 @@ public final class OpenTC4 {
         platformUtils.init();
         PLAYER_JOIN.register(player -> {
             new PacketSyncPaletteS2C().opentc4$sendTo(player);
+            syncAspectsToPlayer(player);//i mean server (item owned) aspects
             new PacketSyncRecipesS2C().sendTo(player);
+            syncDataForJoinedPlayer(player);
         });
 
         ComponentParsing.init();
@@ -209,11 +213,16 @@ public final class OpenTC4 {
         InfernalFurnaceLavaBlock.InfernalFurnaceSmeltingBonusManager.onDatapackReload();
         BiomeWithTypes.onDatapackReload();
 
+
+        afterOnDatapackReload();
     }
 
     public static void afterOnDatapackReload() {
         PacketRequestSyncItemAspectsC2S.resultToSync.clear();
         ItemBasicAspectCalculator.onDatapackReload();
         ItemBasicAspectGetter.onDatapackReload();
+        platformUtils.getServer().getAllLevels().forEach(level -> {
+            level.players().forEach(PacketRequestSyncItemAspectsC2S::syncAspectsToPlayer);
+        });
     }
 }

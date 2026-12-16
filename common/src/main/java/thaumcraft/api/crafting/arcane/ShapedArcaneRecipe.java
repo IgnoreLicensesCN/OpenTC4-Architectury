@@ -50,7 +50,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     private final boolean supportsAspectCalculation;
     private final @NotNull List<List<ItemStack>> inputForAspectCalculation;
     private final @NotNull ItemStack outputForAspectCalculation;
-    private final @NotNull List<List<Function<ItemStack,ItemStack>>> remainingForAspectCalculation;
+//    private final @NotNull List<List<Function<ItemStack,ItemStack>>> remainingForAspectCalculation;
     private final @NotNull CentiVisList<Aspect> centiVisListForCalculation;
     //since the original is too messy,i should do some cleaning for this.
     public ShapedArcaneRecipe(
@@ -98,7 +98,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
             int height,
             RecipeItemMatcher outMatcher
     ){
-        this(id,research,resultGenerator,aspectsGenerator,input,width,height,outMatcher,null,null,null,null);
+        this(id,research,resultGenerator,aspectsGenerator,input,width,height,outMatcher,null,null, null);
     }
     public ShapedArcaneRecipe(
             AbstractArcaneRecipeResourceLocation id,
@@ -111,7 +111,6 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
             RecipeItemMatcher outMatcher,
             ItemStack outputForAspectCalculation,
             List<List<ItemStack>> inputForAspectCalculation,
-            List<List<Function<ItemStack,ItemStack>>> remainingForAspectCalculation,
             CentiVisList<Aspect> centiVisListForCalculation
     ) {
         super(id);
@@ -137,12 +136,12 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
 
         this.supportsAspectCalculation =
                 inputForAspectCalculation != null
-                        && outputForAspectCalculation != null
-                        && remainingForAspectCalculation != null;
+                        && outputForAspectCalculation != null;
+//                        && remainingForAspectCalculation != null;
         if (!this.supportsAspectCalculation
                 && !(inputForAspectCalculation == null
                 && outputForAspectCalculation == null
-                && remainingForAspectCalculation == null
+//                && remainingForAspectCalculation == null
         )
         ){
             OpenTC4.LOGGER.warn(
@@ -154,7 +153,7 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
         }
         this.inputForAspectCalculation = inputForAspectCalculation == null?List.of():inputForAspectCalculation;
         this.outputForAspectCalculation = outputForAspectCalculation == null?ItemStack.EMPTY:outputForAspectCalculation;
-        this.remainingForAspectCalculation = remainingForAspectCalculation == null?List.of():remainingForAspectCalculation;
+//        this.remainingForAspectCalculation = remainingForAspectCalculation == null?List.of():remainingForAspectCalculation;
         this.centiVisListForCalculation = centiVisListForCalculation == null? UnmodifiableCentiVisList.EMPTY:centiVisListForCalculation;
 
 //        int idx = 0;
@@ -389,11 +388,12 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     }
 
     @Override
-    public @NotNull List<List<Function<ItemStack,ItemStack>>> getAspectCalculationRemaining() {
+    public @NotNull ItemStack getAspectCalculationRemaining(ItemStack from) {
         if (!supportsAspectCalculation){
             throw new RuntimeException("check supportsAspectCalculation() first!");
         }
-        return remainingForAspectCalculation;
+        var i = from.getItem().getCraftingRemainingItem();
+        return i == null ? ItemStack.EMPTY : i.getDefaultInstance();
     }
 
     @Override

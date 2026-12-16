@@ -15,20 +15,21 @@ import org.jetbrains.annotations.Unmodifiable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.HashAspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectView;
+import thaumcraft.api.crafting.crucible.SimpleCrucibleRecipe;
 import thaumcraft.api.listeners.aspects.item.basic.reciperesolver.impls.calcstage.RecipeResolveContext;
 
 import java.util.*;
 import java.util.function.Function;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
-import static thaumcraft.api.listeners.aspects.item.basic.reciperesolver.calculateutils.UtilityConsts.VANILLA_RETURN_ITEMS_LIST_LIST;
+import static thaumcraft.api.listeners.aspects.item.basic.ItemBasicAspectCalculator.TEST_CALCULATOR_FLAG;
 
-public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends Container> extends AbstractRecipeResolver {
+public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>, C extends Container> extends AbstractRecipeResolver {
     private final RecipeType<T> recipeType;
-    public VanillaTypedRecipeResolver(int weight,RecipeType<T> type) {
+
+    public VanillaTypedRecipeResolver(int weight, RecipeType<T> type) {
         super(weight);
         this.recipeType = type;
     }
@@ -38,29 +39,35 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
         var registryAccess = platformUtils.getServer().registryAccess();
 
         ResolveProgressAndRecipeAccessor<Recipe<C>> accessor = new ResolveProgressAndRecipeAccessor<>() {
+
+            @Override
+            public Collection<Recipe<C>> getAllRecipes() {
+                return ALL_RECIPES;
+            }
+
+            @Override
+            public boolean isItemResolved(Item item) {
+                return context.isItemCalculated(item);
+            }
+
             @Override
             public ItemStack getResultStack(Recipe<C> recipe) {
                 return recipe.getResultItem(registryAccess);
             }
 
             @Override
-            public Collection<Item> getItemsToResolve() {
+            public Collection<Item> getItemsResolvedLastTurnView() {
                 return context.itemsResolvedLastTurnView;
             }
 
             @Override
-            public Collection<Recipe<C>> getResolvedRecipes() {
-                return RECIPES_RESOLVED;
+            public Collection<Recipe<C>> getItemsCraftedFromWhatRecipes(Item item) {
+                return ITEM_CRAFTED_FROM_WHAT_RECIPES.get(item);
             }
 
             @Override
-            public Collection<Recipe<C>> getItemsCraftedFromRecipes(Item item) {
-                return ITEM_CRAFTED_FROM_RECIPES.get(item);
-            }
-
-            @Override
-            public Collection<Recipe<C>> getRecipesWhereItemIsInIngredient(Item item) {
-                return ITEM_IN_RECIPES.get(item);
+            public Collection<Recipe<C>> getRecipesWhereItemAsIngredient(Item item) {
+                return ITEM_IN_WHAT_RECIPES_AS_INGREDIENT.get(item);
             }
 
             @Override
@@ -76,8 +83,9 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
             }
 
             @Override
-            public List<List<Function<ItemStack,ItemStack>>> getRemainingItems(Recipe<C> recipe) {
-                return VANILLA_RETURN_ITEMS_LIST_LIST;
+            public ItemStack getRemainingItems(Recipe<C> recipe, ItemStack from) {
+                var i = from.getItem().getCraftingRemainingItem();
+                return i == null ? ItemStack.EMPTY : i.getDefaultInstance();
             }
 
 //            @Override
@@ -102,16 +110,16 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
 
 
     private final Map<Item, Multimap<CompoundTag, Recipe<C>>> ITEM_WITH_NBT_CRAFTED_FROM_RECIPES = new HashMap<>();
-    private final Multimap<Item, Recipe<C>> ITEM_CRAFTED_FROM_RECIPES = HashMultimap.create();
-    private final Multimap<Item, Recipe<C>> ITEM_IN_RECIPES = HashMultimap.create();
-    private final Set<Recipe<C>> RECIPES_RESOLVED = new HashSet<>();
+    private final Multimap<Item, Recipe<C>> ITEM_CRAFTED_FROM_WHAT_RECIPES = HashMultimap.create();
+    private final Multimap<Item, Recipe<C>> ITEM_IN_WHAT_RECIPES_AS_INGREDIENT = HashMultimap.create();
+    private final Set<Recipe<C>> ALL_RECIPES = new HashSet<>();
 
     @Override
     public void reloadRecipes() {
-        ITEM_CRAFTED_FROM_RECIPES.clear();
+        ITEM_CRAFTED_FROM_WHAT_RECIPES.clear();
         ITEM_WITH_NBT_CRAFTED_FROM_RECIPES.clear();
-        ITEM_IN_RECIPES.clear();
-        RECIPES_RESOLVED.clear();
+        ITEM_IN_WHAT_RECIPES_AS_INGREDIENT.clear();
+        ALL_RECIPES.clear();
         var server = platformUtils.getServer();
         var registryAccess = server.registryAccess();
 
@@ -122,28 +130,21 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
                             if (anyRecipeIntputSameAsOutput(recipe, registryAccess)) {
                                 return;
                             }
+                            ALL_RECIPES.add(recipe);
                             var stack = recipe.getResultItem(registryAccess);
                             if (stack.hasTag()) {
                                 ITEM_WITH_NBT_CRAFTED_FROM_RECIPES.computeIfAbsent(stack.getItem(), i -> HashMultimap.create())
                                         .put(stack.getTag(), recipe);
+                            } else {
+                                ITEM_CRAFTED_FROM_WHAT_RECIPES.put(stack.getItem(), recipe);
+                                for (var ingredient : recipe.getIngredients()) {
+                                    for (var ingredientStack : ingredient.getItems()) {
+                                        ITEM_IN_WHAT_RECIPES_AS_INGREDIENT.put(ingredientStack.getItem(), recipe);
+                                    }
+                                }
                             }
-//                            else {
-                                ITEM_CRAFTED_FROM_RECIPES.put(stack.getItem(), recipe);
-//                            }
-                            registerRecipeToMap(recipe, ITEM_CRAFTED_FROM_RECIPES);
                         }
                 );
-    }
-
-    public static <T extends Recipe<C>, C extends Container> void  registerRecipeToMap(T recipe,Multimap<Item,Recipe<C>> ITEM_IN_RECIPES) {
-        for (var ingredient : recipe.getIngredients()) {
-            for (var ingredientStack : ingredient.getItems()) {
-                ITEM_IN_RECIPES.put(ingredientStack.getItem(), recipe);
-                if (ingredientStack.getItem().hasCraftingRemainingItem()){
-                    ITEM_IN_RECIPES.put(ingredientStack.getItem().getCraftingRemainingItem(), recipe);
-                }
-            }
-        }
     }
 
     public static <T extends Recipe<C>, C extends Container> boolean anyRecipeIntputSameAsOutput(T recipe, RegistryAccess.Frozen registryAccess) {
@@ -158,22 +159,38 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
     }
 
     public interface ResolveProgressAndRecipeAccessor<Recipe> {
+        boolean isItemResolved(Item item);
+
         ItemStack getResultStack(Recipe recipe);
-        Collection<Item> getItemsToResolve();
-        Collection<Recipe> getResolvedRecipes();
-        Collection<Recipe> getItemsCraftedFromRecipes(Item item);
-        Collection<Recipe> getRecipesWhereItemIsInIngredient(Item item);
+
+        Collection<Item> getItemsResolvedLastTurnView();
+
+        Collection<Recipe> getAllRecipes();
+
+        Collection<Recipe> getItemsCraftedFromWhatRecipes(Item item);
+
+        Collection<Recipe> getRecipesWhereItemAsIngredient(Item item);
+
         @Nullable UnmodifiableAspectList<Aspect> getAlreadyCalculatedAspectForItem(Item item);
+
         //first index:slot,second index:possible itemstack
         List<List<ItemStack>> getIngredientItems(Recipe recipe);
+
         /* only call get(i) get(j) */
         //should have same structure as above,like arr[A][B] and arr[A][B]
         //at least,we will access them.When accessing please give the correct value
-        List<List<Function<ItemStack,ItemStack>>> getRemainingItems(Recipe recipe);
-//        void addResolvedItem(Item item);
-        void addResolvedAspectForItem(Item item,UnmodifiableAspectList<Aspect> aspects);
+        ItemStack getRemainingItems(Recipe recipe, ItemStack from);
+
+        //        void addResolvedItem(Item item);
+        void addResolvedAspectForItem(Item item, UnmodifiableAspectList<Aspect> aspects);
+
         //you may want to scale 0.75 here?
-        AspectList<Aspect> modifyCalculatedAspect(Recipe recipe,AspectList<Aspect> aspectsNotModified);
+        AspectList<Aspect> modifyCalculatedAspect(Recipe recipe, AspectList<Aspect> aspectsNotModified);
+    }
+
+    public static ItemStack getRemainingCommon(ItemStack from) {
+        var i = from.getItem().getCraftingRemainingItem();
+        return i == null ? ItemStack.EMPTY : i.getDefaultInstance();
     }
 
     public static <Recipe> void resolveItemsCommon(
@@ -182,103 +199,98 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
         //only newly-introduced(newly solved last turn,or what defined before first turn) items
         // can lead us to new recipes that we can resolve for this turn,
         //and those are all we may solve in this turn
-        for (var item:resolveProgressAndRecipeAccessor.getItemsToResolve()){
-            var resolvedRecipes = resolveProgressAndRecipeAccessor.getResolvedRecipes();
-            var itemCraftedFromRecipes = resolveProgressAndRecipeAccessor.getItemsCraftedFromRecipes(item);
-            resolvedRecipes.addAll(itemCraftedFromRecipes);
-            itemCraftedFromRecipes.clear();
-            var recipesToConsider = resolveProgressAndRecipeAccessor.getRecipesWhereItemIsInIngredient(item);
-            List<Recipe> recipesToRemove = new ArrayList<>(recipesToConsider.size());
-            for (var recipe : recipesToConsider){
-                if (resolvedRecipes.contains(recipe)) {
-                    recipesToRemove.add(recipe);
-                    return;
-                }
-                var resultStack = resolveProgressAndRecipeAccessor.getResultStack(recipe);//recipe.getResultItem(registryAccess);
-                if (resultStack.isEmpty()) {
-                    return;
-                }
-                if (checkResultCalculated(
-                        resolveProgressAndRecipeAccessor::getAlreadyCalculatedAspectForItem,
-                        recipe,
-                        resultStack,
-                        resolvedRecipes,
-                        recipesToRemove
-                )) {
-                    return;
-                }
-                AspectList<Aspect> allAdded = new LinkedHashAspectList<>();
-                AspectList<Aspect> remainingItemAspects = new LinkedHashAspectList<>();
-                var ingredientItems = resolveProgressAndRecipeAccessor.getIngredientItems(recipe);//ingredientItemsGetter.apply(recipe);
-                var remainingItemList = resolveProgressAndRecipeAccessor.getRemainingItems(recipe);//ingredientRemainingItemsGetter.apply(recipe);
+//        var resolvedLastTurn = resolveProgressAndRecipeAccessor.getItemsResolvedLastTurnView();
 
-                if (!addCalculatedAspects(
-                        resolveProgressAndRecipeAccessor::getAlreadyCalculatedAspectForItem,
-                        ingredientItems,
-                        remainingItemList,
-                        remainingItemAspects,
-                        allAdded)
-                ) {
-                    return;
+        var recipesToConsider = resolveProgressAndRecipeAccessor.getAllRecipes();
+        List<Recipe> recipesToRemove = new ArrayList<>(recipesToConsider.size());
+        for (var recipe : resolveProgressAndRecipeAccessor.getAllRecipes()) {
+            var resultStack = resolveProgressAndRecipeAccessor.getResultStack(recipe);//recipe.getResultItem(registryAccess);
+            if (resultStack.isEmpty() || resolveProgressAndRecipeAccessor.isItemResolved(resultStack.getItem())) {
+                if (TEST_CALCULATOR_FLAG){
+                    if (recipe instanceof SimpleCrucibleRecipe) {
+                        System.out.println(recipe);
+                    }
                 }
-
-                remainingItemAspects.forEach(allAdded::reduceAndRemoveIfNotPositive);
-//                        resolvedItemAdder.accept(item);
-                allAdded.divideAndCeil(resultStack.getCount());
-                allAdded = resolveProgressAndRecipeAccessor.modifyCalculatedAspect(recipe,allAdded);//resolvedAspectsModifier.apply(recipe,allAdded);
-                allAdded.removeIfNotPositive();
-//                resolveProgressAndRecipeAccessor.addResolvedItem(item);
-                resolveProgressAndRecipeAccessor.addResolvedAspectForItem(item,UnmodifiableAspectList.of(allAdded));
-                resolvedRecipes.add(recipe);
                 recipesToRemove.add(recipe);
+                continue;
             }
-            recipesToConsider.removeAll(recipesToRemove);
+
+            AspectList<Aspect> ingredientAspects = new HashAspectList<>();
+            AspectList<Aspect> remainingItemAspects = new HashAspectList<>();
+            var ingredientItems = resolveProgressAndRecipeAccessor.getIngredientItems(recipe);//ingredientItemsGetter.apply(recipe);
+//                var remainingItemList = resolveProgressAndRecipeAccessor.getRemainingItems(recipe);//ingredientRemainingItemsGetter.apply(recipe);
+
+            if (!addCalculatedAspects(
+                    resolveProgressAndRecipeAccessor::getAlreadyCalculatedAspectForItem,
+                    ingredientItems,
+                    VanillaTypedRecipeResolver::getRemainingCommon,
+                    remainingItemAspects,
+                    ingredientAspects
+            )
+            ) {
+                if (TEST_CALCULATOR_FLAG){
+                    if (recipe instanceof SimpleCrucibleRecipe) {
+                        System.out.println(recipe);
+                    }
+                }
+                continue;
+            }
+
+            remainingItemAspects.forEach(ingredientAspects::reduceAndRemoveIfNotPositive);
+//                        resolvedItemAdder.accept(item);
+            ingredientAspects.divideAndCeil(resultStack.getCount());
+            ingredientAspects = resolveProgressAndRecipeAccessor.modifyCalculatedAspect(recipe, ingredientAspects);//resolvedAspectsModifier.apply(recipe,ingredientAspects);
+            ingredientAspects.removeIfNotPositive();
+//                resolveProgressAndRecipeAccessor.addResolvedItem(item);
+
+            resolveProgressAndRecipeAccessor.addResolvedAspectForItem(resultStack.getItem(), UnmodifiableAspectList.of(ingredientAspects));
+//                recipesToRemove.add(recipe);
         }
+        recipesToConsider.removeAll(recipesToRemove);
     }
 
-    private static boolean addCalculatedAspects(Function<Item,@Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter, List<List<ItemStack>> ingredientItems, List<List<Function<ItemStack, ItemStack>>> remainingItemList, AspectList<Aspect> remainingItemAspects, AspectList<Aspect> allAdded) {
-        for (var possibleItemsIndex = 0; possibleItemsIndex< ingredientItems.size(); possibleItemsIndex++) {
-            var possibleItems = ingredientItems.get(possibleItemsIndex);
-            if (possibleItems == null || possibleItems.isEmpty()){
+    private static boolean addCalculatedAspects(
+            Function<Item, @Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter,
+            List<List<ItemStack>> ingredientItems,
+            Function<ItemStack, ItemStack> remaining,
+            AspectList<Aspect> remainingItemAspects,
+            /*will fill in*/ AspectList<Aspect> ingredientAspectsSum
+    ) {
+        for (List<ItemStack> possibleItems : ingredientItems) {
+            if (possibleItems == null || possibleItems.isEmpty()) {
                 continue;
             }
             AspectList<Aspect> minimizedButNotEmpty = getMinimizedAspectsForItems(
                     alreadyCalculatedAspectGetter,
                     possibleItems,
-                    remainingItemList,
-                    possibleItemsIndex,
+                    remaining,
                     remainingItemAspects
             );
-            if (minimizedButNotEmpty == null) {
+            if (minimizedButNotEmpty == null || minimizedButNotEmpty.isEmpty()) {
                 return false;
             }
-            if (minimizedButNotEmpty.isEmpty()) {
-                return false;
-            }
-            allAdded.addAll(minimizedButNotEmpty);
+            ingredientAspectsSum.addAll(minimizedButNotEmpty);
         }
         return true;
     }
 
     private static @Nullable("if cant find") AspectList<Aspect> getMinimizedAspectsForItems(
-            Function<Item,@Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter, List<ItemStack> possibleItems,
-            List<List<Function<ItemStack, ItemStack>>> remainingItemList,
-            int possibleItemsIndex,
-            AspectList<Aspect> remainingItemAspects
+            Function<Item, @Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter,
+            List<ItemStack> possibleItems,
+            Function<ItemStack, ItemStack> remaining,
+            /*will be filled in*/ AspectList<Aspect> remainingItemAspects
     ) {
         @Unmodifiable AspectList<Aspect> minimizedButNotEmpty = UnmodifiableAspectList.EMPTY;
-        for (var possibleStackIndex = 0; possibleStackIndex< possibleItems.size(); possibleStackIndex++) {
-            var possibleStack = possibleItems.get(possibleStackIndex);
-            if (possibleStack == null || possibleStack.isEmpty()){
+        for (ItemStack possibleStack : possibleItems) {
+            if (possibleStack == null || possibleStack.isEmpty()) {
                 continue;
             }
-            var remainingItem = remainingItemList.get(possibleItemsIndex)
-                    .get(possibleStackIndex)
-                    .apply(possibleStack);
+            var remainingItem = remaining.apply(possibleStack);
             var count = possibleStack.getCount();
-            if (remainingItem != null && !remainingItem.isEmpty()){
+
+            if (remainingItem != null && !remainingItem.isEmpty()) {
                 var aspectRemaining = alreadyCalculatedAspectGetter.apply(possibleStack.getItem());
-                if (aspectRemaining == null){
+                if (aspectRemaining == null) {
                     return null;
                 }
                 remainingItemAspects.addAll(aspectRemaining.multiplyAsNew(remainingItem.getCount()));
@@ -293,7 +305,11 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
             if (!alreadyCalculated.isEmpty()) {
                 if (minimizedButNotEmpty.isEmpty()) {
                     minimizedButNotEmpty = alreadyCalculated;
-                }else if (minimizedButNotEmpty.visSize() > alreadyCalculated.visSize()) {
+                } else if (minimizedButNotEmpty.visSize() > alreadyCalculated.visSize()
+                        || (minimizedButNotEmpty.visSize() == alreadyCalculated.visSize()
+                        && minimizedButNotEmpty.size() < /*on demand*/ alreadyCalculated.size()
+                )
+                ) {
                     minimizedButNotEmpty = alreadyCalculated;
                 }
             }
@@ -313,41 +329,37 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>,C extends C
         return minimizedButNotEmpty;
     }
 
-    private static @NotNull AspectList<Aspect> getAspectsReducedRemaining(AspectList<Aspect> remainingItemAspects, AspectList<Aspect> minimizedButNotEmpty, boolean[] notEnoughAspects) {
+    private static @NotNull AspectList<Aspect> getAspectsReducedRemaining(
+            AspectList<Aspect> remainingItemAspects,
+            AspectList<Aspect> minimizedButNotEmpty,
+            boolean[] notEnoughAspects
+    ) {
         AspectList<Aspect> cached = new HashAspectList<>();
         remainingItemAspects.forEach(
-                (remainingAspect,remaining) -> {
+                (remainingAspect, remaining) -> {
                     int owned = minimizedButNotEmpty.get(remainingAspect);
                     if (owned < remaining) {
                         notEnoughAspects[0] = true;
                         return;
                     }
-                    cached.put(remainingAspect,owned - remaining);
+                    cached.put(remainingAspect, owned - remaining);
                 }
         );
         minimizedButNotEmpty.forEach((owned, ownedAmount) -> {
             if (!cached.containsKey(owned)) {
-                cached.put(owned,ownedAmount);
+                cached.put(owned, ownedAmount);
             }
         });
         return cached;
     }
 
     private static <Recipe> boolean checkResultCalculated(
-            Function<Item,@Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter,
+            Function<Item, @Nullable UnmodifiableAspectList<Aspect>> alreadyCalculatedAspectGetter,
             Recipe recipe,
             ItemStack resultStack,
-            Collection<Recipe> resolvedRecipes,
             List<Recipe> recipesToRemove
     ) {
-        if (
-                alreadyCalculatedAspectGetter.apply(resultStack.getItem()) != null
-                //context.getAlreadyCalculatedAspectForItem(resultStack.getItem()) != null
-        ) {
-            recipesToRemove.add(recipe);
-            resolvedRecipes.add(recipe);
-            return true;
-        }
-        return false;
+        //context.getAlreadyCalculatedAspectForItem(resultStack.getItem()) != null
+        return alreadyCalculatedAspectGetter.apply(resultStack.getItem()) != null;
     }
 }

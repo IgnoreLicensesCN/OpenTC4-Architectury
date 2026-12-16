@@ -53,12 +53,14 @@ public class ItemBasicAspectCalculator {
     public static final ListenerManager<AbstractRecipeResolver> STONE_CUTTER_RESOLVERS = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> VANILLA_CRAFTING_RESOLVER = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> VANILLA_SMITHING_RESOLVER = new ListenerManager<>();
+    public static final ListenerManager<AbstractRecipeResolver> CRUCIBLE_RESOLVER = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> ALL_RESOLVERS = new ListenerManager<>();
     public static final ListenerManager<AbstractRecipeResolver> TRY_DIRECTLY_APPLY_ADDITION = new ListenerManager<>();
     static {
         STONE_CUTTER_RESOLVERS.registerListener(RecipeAspectResolvers.VANILLA_STONE_CUTTER.resolver);
         VANILLA_SMITHING_RESOLVER.registerListener(RecipeAspectResolvers.VANILLA_SMITHING.resolver);
         VANILLA_CRAFTING_RESOLVER.registerListener(RecipeAspectResolvers.VANILLA_CRAFTING.resolver);
+        CRUCIBLE_RESOLVER.registerListener(RecipeAspectResolvers.CRUCIBLE_RECIPE.resolver);
         for (var vanillaResolver:RecipeAspectResolvers.values()) {
             ALL_RESOLVERS.registerListener(vanillaResolver.resolver);
         }
@@ -66,14 +68,18 @@ public class ItemBasicAspectCalculator {
     }
     public static final ListenerManager<RecipeCalculateStage> calculateStages = new ListenerManager<>();
 
-    public static final RecipeCalculateStage STAGE_STONE_CUTTER = new SimpleCalculateStageImpl(
+    public static final RecipeCalculateStage STAGE_VANILLA_STONE_CUTTER = new SimpleCalculateStageImpl(
             100, STONE_CUTTER_RESOLVERS
     );
     public static final RecipeCalculateStage STAGE_VANILLA_SMITHING = new SimpleCalculateStageImpl(
             200, VANILLA_SMITHING_RESOLVER
     );
+
+    public static final RecipeCalculateStage STAGE_CRUCIBLE = new SimpleCalculateStageImpl(
+            600, CRUCIBLE_RESOLVER
+    );
     public static final RecipeCalculateStage STAGE_VANILLA_CRAFTING = new SimpleCalculateStageImpl(
-            300, VANILLA_CRAFTING_RESOLVER
+            800, VANILLA_CRAFTING_RESOLVER
     );
     public static final RecipeCalculateStage STAGE_ALL_RESOLVERS = new SimpleCalculateStageImpl(
             1000, ALL_RESOLVERS
@@ -86,23 +92,27 @@ public class ItemBasicAspectCalculator {
     );
 
     static {
-        calculateStages.registerListener(STAGE_STONE_CUTTER);
+        calculateStages.registerListener(STAGE_VANILLA_STONE_CUTTER);
         calculateStages.registerListener(STAGE_VANILLA_SMITHING);
+        calculateStages.registerListener(STAGE_CRUCIBLE);
         calculateStages.registerListener(STAGE_VANILLA_CRAFTING);
         calculateStages.registerListener(STAGE_ALL_RESOLVERS);
         calculateStages.registerListener(STAGE_TRY_DIRECTLY_APPLY_ADDITION);
         calculateStages.registerListener(STAGE_ALL_RESOLVERS_AGAIN);
     }
 
-
+    public static final boolean TEST_CALCULATOR_FLAG = true;
     public static void onDatapackReload(){
         ITEM_BASIC_ASPECTS_CALCULATED.clear();
         ItemBasicAspectRegistration.onDatapackReload();
-        var context = new RecipeResolveContext(getter,adder,ITEMS_WITH_REGISTERED_BASIC_ASPECTS);
+        Set<Item> calculatedNow = new HashSet<>(ITEMS_WITH_REGISTERED_BASIC_ASPECTS);
+        var context = new RecipeResolveContext(getter,adder,calculatedNow);
         for (RecipeCalculateStage listener : calculateStages.getListeners()) {
+            if (TEST_CALCULATOR_FLAG) {
+                System.out.println(listener);
+            }
             listener.startStage(context);
             //reload for next stage
-            Set<Item> calculatedNow = new HashSet<>(ITEM_BASIC_ASPECTS_CALCULATED.size());
             ITEM_BASIC_ASPECTS_CALCULATED.forEach(
                     (item,aspects) -> {
                         if (!aspects.isEmpty()) {

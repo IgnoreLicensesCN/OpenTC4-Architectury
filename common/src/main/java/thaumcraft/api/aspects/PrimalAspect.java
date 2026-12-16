@@ -51,15 +51,15 @@ public class PrimalAspect extends Aspect implements IAspectReducibleToPrimal {
         this.chatcolor = "0";
     }
 
-    @Override
-    public String toString() {
-        return "PrimalAspect{" +
-                "chatcolor='" + chatcolor + '\'' +
-                ", aspectKey=" + aspectKey +
-                ", color=" + color +
-                ", blend=" + blend +
-                '}';
-    }
+//    @Override
+//    public String toString() {
+//        return "PrimalAspect{" +
+//                "chatcolor='" + chatcolor + '\'' +
+//                ", aspectKey=" + aspectKey +
+//                ", color=" + color +
+//                ", blend=" + blend +
+//                '}';
+//    }
 
     @Override
     public boolean equals(Object o) {

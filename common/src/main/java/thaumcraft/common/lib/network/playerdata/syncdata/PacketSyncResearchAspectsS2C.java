@@ -2,17 +2,15 @@ package thaumcraft.common.lib.network.playerdata.syncdata;
 
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
-import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.baseimpl.ArrayAspectList;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.network.ThaumcraftBaseS2CMessage;
-import thaumcraft.common.lib.resourcelocations.AspectResourceLocation;
 
-import static thaumcraft.common.lib.network.ByteBufUtil.readAspect;
-import static thaumcraft.common.lib.network.ByteBufUtil.writeAspect;
+import static thaumcraft.common.lib.network.ByteBufUtil.*;
+import static thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C.CLIENT_READ_ASPECT_PALETTE;
 
 public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
     public static final String ID = "sync_aspects";
@@ -26,25 +24,16 @@ public class PacketSyncResearchAspectsS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void write(FriendlyByteBuf buf) {
-        buf.writeInt(data.size());
-        data.forEach((aspect,amount) -> {
-            writeAspect(buf,aspect);
-            buf.writeInt(amount);
-        });
+        writeAspectListWithServerPalette(buf,data);
     }
 
     public static PacketSyncResearchAspectsS2C decode(FriendlyByteBuf buf) {
-        int mapSize = buf.readInt();
-        Object2IntArrayMap<Aspect> dataMap = new Object2IntArrayMap<>(mapSize);
-        for (int i = 0; i < mapSize; i++) {
-            dataMap.put(readAspect(buf), buf.readInt());
-        }
-        return new PacketSyncResearchAspectsS2C(ArrayAspectList.viewOf(dataMap));
+        return new PacketSyncResearchAspectsS2C(readAspectListWithPalette(buf,CLIENT_READ_ASPECT_PALETTE));
     }
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        var player = context.getPlayer();
+        var player = Minecraft.getInstance().player;
         if (player != null) {
             ResearchAndScannedInfo.getFromLiving(player).syncResearchAspectClientSide(data);
         }

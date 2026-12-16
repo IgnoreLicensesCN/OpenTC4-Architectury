@@ -2,6 +2,8 @@ package com.linearity.opentc4.forge;
 
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.platform.forge.EventBuses;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -45,6 +47,10 @@ public final class OpenTC4Forge {
     @SubscribeEvent
     public static void onSetupClient(FMLClientSetupEvent event) {
         OpenTC4.onInitializeClient();
+    }
+    @SubscribeEvent
+    public static void onAddReloadListeners(AddReloadListenerEvent event) {
+        event.addListener((ResourceManagerReloadListener) arg -> OpenTC4.onDatapackReload());
     }
 //    @Mod.EventBusSubscriber(modid = Thaumcraft.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 //    public static class ForgeCapabilityEvents {

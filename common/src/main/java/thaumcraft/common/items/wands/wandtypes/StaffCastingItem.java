@@ -25,15 +25,21 @@ public class StaffCastingItem extends WandCastingItem  {
         return Component.translatable("item.Wand.staff.obj");
     }
 
-    @Override
-    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
-        if (equipmentSlot.equals(EquipmentSlot.OFFHAND)) {
-            return ImmutableMultimap.of();
-        }
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+    private static final ImmutableMultimap<Attribute, AttributeModifier> MODIFIER;
+    static {
+        var builder = ImmutableMultimap.<Attribute, AttributeModifier>builder();
         builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", 6.0, AttributeModifier.Operation.ADDITION));
         builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -3, AttributeModifier.Operation.ADDITION));
-        return builder.build();
+        MODIFIER = builder.build();
     }
+
+    @Override
+    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
+        if (!equipmentSlot.equals(EquipmentSlot.MAINHAND)) {
+            return ImmutableMultimap.of();
+        }
+        return MODIFIER;
+    }
+
 
 }

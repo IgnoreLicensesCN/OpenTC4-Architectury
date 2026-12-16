@@ -27,8 +27,8 @@ public class RenderUtils {
             ITEM_RENDERERS.computeIfAbsent(itemSupplier.get(), i -> new ListenerManager<>()).registerListener(AspectItemRenderer.INSTANCE);
         });
 
-        platformUtils.registerModelForItem(THAUMOMETER(), ResourceLocation.tryParse("thaumcraft:models/item/scanner.left"));
-        platformUtils.registerModel(ResourceLocation.tryParse("thaumcraft:models/special/hemis.left"));
+//        platformUtils.registerModelForItem(THAUMOMETER(), ResourceLocation.tryParse("thaumcraft:models/item/scanner.left"));
+//        platformUtils.registerModel(ResourceLocation.tryParse("thaumcraft:models/special/hemis.left"));
 
         FORCE_LOAD_PARTICLES.addAll(
                 List.of(

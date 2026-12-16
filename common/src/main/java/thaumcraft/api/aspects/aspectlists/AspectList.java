@@ -193,6 +193,13 @@ public interface AspectList<Asp extends Aspect> {
 	}
 	boolean containsKey(Aspect aspect);
 	default boolean containsEnough(Aspect aspect,int amount){
+		checkAspectNullOrEmpty(aspect);
 		return getOrDefault(aspect,0) >= amount;
+	}
+
+	static void checkAspectNullOrEmpty(Aspect aspect) {
+		if (aspect == null || aspect.isEmpty()) {
+			throw new IllegalArgumentException("Aspect cannot be null or empty");
+		}
 	}
 }

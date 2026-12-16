@@ -2,6 +2,7 @@ package thaumcraft.common.lib.network.playerdata.updatedata;
 
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.networking.simple.MessageType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.api.research.ResearchAndScannedInfo;
@@ -34,7 +35,7 @@ public class PacketUpdateScannedS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
-        var player = context.getPlayer();
+        var player = Minecraft.getInstance().player;
         if (player != null) {
             var researchInfo = ResearchAndScannedInfo.getFromLiving(player);
             researchInfo.addScannedForType(scannedType, thingsScanned);

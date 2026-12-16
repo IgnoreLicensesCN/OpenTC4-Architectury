@@ -16,6 +16,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static thaumcraft.common.items.ThaumcraftItems.ItemTags.DATAPACK_RELOAD_TIMESTAMP;
+
 public class TagItemMatcher implements RecipeItemMatcher {
     public static final Codec<TagItemMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
@@ -25,6 +27,7 @@ public class TagItemMatcher implements RecipeItemMatcher {
     @Getter
     private final TagKey<Item> tag;
     private List<ItemStack> sampleView;
+    private long lastRefresh = DATAPACK_RELOAD_TIMESTAMP;
 
     private TagItemMatcher(TagKey<Item> tag) {
         this.tag = tag;
@@ -44,6 +47,9 @@ public class TagItemMatcher implements RecipeItemMatcher {
 
     @Override
     public @NotNull List<ItemStack> opentc4$getAvailableItemStackSample() {
+        if (lastRefresh != DATAPACK_RELOAD_TIMESTAMP){
+            refreshSampleView();
+        }
         return sampleView;
     }
 

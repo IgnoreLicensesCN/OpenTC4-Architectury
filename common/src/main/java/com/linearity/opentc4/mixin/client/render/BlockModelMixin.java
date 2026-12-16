@@ -1,8 +1,6 @@
 package com.linearity.opentc4.mixin.client.render;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
-import com.google.gson.JsonPrimitive;
+import com.google.gson.*;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.client.*;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -76,6 +74,7 @@ public class BlockModelMixin {
 
     @Mixin(BlockModel.Deserializer.class)
     public static class DeserializerMixin{
+
         @Shadow
         private static Either<Material, String> parseTextureLocationOrReference(ResourceLocation arg, String string) {
             throw new UnsupportedOperationException("Implemented via mixin");

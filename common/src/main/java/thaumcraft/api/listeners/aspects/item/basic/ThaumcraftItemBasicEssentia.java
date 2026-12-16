@@ -1277,18 +1277,18 @@ public class ThaumcraftItemBasicEssentia {
                 List.of(),
                 getNuggetTags("lead")
         );
-        registerEssentiaForBlockAndItemTags(
-                UnmodifiableAspectList.of(Aspects.METAL, 1),
-                List.of(),
-                getNuggetTags("thaumium"),
-                List.of(THAUMIUM_NUGGET())
-        );
-        registerEssentiaForBlockAndItemTags(
-                UnmodifiableAspectList.of(Aspects.METAL, 1),
-                List.of(),
-                getNuggetTags("void"),
-                List.of(VOID_NUGGET())
-        );
+//        registerEssentiaForBlockAndItemTags(
+//                UnmodifiableAspectList.of(Aspects.METAL, 1),
+//                List.of(),
+//                getNuggetTags("thaumium"),
+//                List.of(THAUMIUM_NUGGET())
+//        );
+//        registerEssentiaForBlockAndItemTags(
+//                UnmodifiableAspectList.of(Aspects.METAL, 1),
+//                List.of(),
+//                getNuggetTags("void"),
+//                List.of(VOID_NUGGET())
+//        );
     }
 
     private static void registerEssentiaForGems() {

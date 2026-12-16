@@ -31,6 +31,7 @@ public class ThaumcraftLootBags {
     public static final WeightedRandomCollection<Function<RandomSource, ItemStack>> LOOT_BAG_RARE_DROPS = new WeightedRandomCollection<>();
 
     private static List<Potion> potions;
+    //TODO migrate to datapack reloading
     public static void init() {
         potions = BuiltInRegistries.POTION.stream().filter(
                 p -> (p != Potions.EMPTY && p != Potions.WATER)

@@ -34,6 +34,13 @@ public class PacketAddItemAspectsS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void write(FriendlyByteBuf bufOuter) {
+//        addResult.forEach((item, aspectList) -> {
+//            aspectList.forEach((a,i) -> {
+//                if (a == null || a.isEmpty()) {
+//                    throw new IllegalArgumentException("aspect list error:" + item + aspectList);
+//                }
+//            });
+//        });
         ITEM_ASPECTS_MAP_WRITER_SERVER_PALETTE.accept(bufOuter, addResult);
     }
 
@@ -43,7 +50,7 @@ public class PacketAddItemAspectsS2C extends ThaumcraftBaseS2CMessage {
 
     @Override
     public void handle(NetworkManager.PacketContext context) {
+//        System.out.println(addResult);
         ItemBasicAspectGetter.CLIENT_CACHE.putAll(addResult);
-
     }
 }

@@ -9,4 +9,9 @@ public class VanillaSmeltingRecipeResolver extends VanillaTypedRecipeResolver<Sm
     public VanillaSmeltingRecipeResolver(int weight) {
         super(weight, RecipeType.SMELTING);
     }
+
+    @Override
+    public String toString() {
+        return "SMELTING";
+    }
 }

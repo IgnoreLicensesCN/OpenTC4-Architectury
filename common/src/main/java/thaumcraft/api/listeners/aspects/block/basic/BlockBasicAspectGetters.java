@@ -26,7 +26,6 @@ public enum BlockBasicAspectGetters {
             }
     ),
     ;
-
     private static UnmodifiableAspectList<Aspect> onBlockBasic(BlockState state, UnmodifiableAspectList<Aspect> aspects) {
         var result = UnmodifiableAspectList.of();
         var fstate = state.getFluidState();
