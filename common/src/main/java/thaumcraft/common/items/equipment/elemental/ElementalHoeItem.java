@@ -75,8 +75,7 @@ public class ElementalHoeItem extends HoeItem {
                         stack.shrink(1);
                     }
                 }
-                level.playSound(user,
-                        pickPos, ThaumcraftSounds.WAND, SoundSource.PLAYERS, 0.75F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+                user.playSound(ThaumcraftSounds.WAND, 0.75F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             } else if (level instanceof ClientLevel clientLevel){
                 ClientFXUtils.blockSparkle(clientLevel, pickPos.getX(),pickPos.getY(),pickPos.getZ(), 0, 2);
             }

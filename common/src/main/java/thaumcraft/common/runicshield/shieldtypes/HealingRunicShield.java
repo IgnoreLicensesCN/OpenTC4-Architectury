@@ -26,11 +26,8 @@ public class HealingRunicShield extends CoolingDownAndTriggerOnShieldDownShieldT
         if (victim instanceof LivingEntity livingVictim){
             var effectInstance = new MobEffectInstance(MobEffects.REGENERATION,240,shieldInfo.getShieldCapacityFor(this));
             livingVictim.addEffect(effectInstance);
-            livingVictim.level().playSound(
-                    livingVictim,
-                    livingVictim.blockPosition(),
-                    ThaumcraftSounds.RUNIC_SHIELD_EFFECT,
-                    SoundSource.PLAYERS, 1.0F, 1.0F
+            livingVictim.playSound(
+                    ThaumcraftSounds.RUNIC_SHIELD_EFFECT, 1.0F, 1.0F
             );
         }
     }

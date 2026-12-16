@@ -1,4 +1,4 @@
-package com.linearity.opentc4.mixin.client.block;
+package com.linearity.opentc4.mixin.client.effectinjection.block;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

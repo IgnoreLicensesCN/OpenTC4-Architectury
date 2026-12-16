@@ -20,7 +20,7 @@ public enum WriteAspectAfterListenerEnums {
                     && ThaumcraftResearches.RESEARCH_EXPERTISE.isLivingEntityCompletedResearch(context.player)) {
                 if (context.atLevel.random.nextDouble() < 0.1) {
                     context.atLevel.playSound(
-                            context.player,
+                            /*context.player*/null,
                             context.tablePos,
                             SoundEvents.EXPERIENCE_ORB_PICKUP,
                             SoundSource.BLOCKS,
@@ -63,7 +63,7 @@ public enum WriteAspectAfterListenerEnums {
         @Override
         public void onEventTriggered(WriteAspectContext context) {
             if (context.noteData.completed){
-                context.atLevel.playSound(context.player,context.tablePos, ThaumcraftSounds.LEARN,SoundSource.BLOCKS, 1.0F, 1.0F);
+                context.player.playSound(ThaumcraftSounds.LEARN, 1.0F, 1.0F);
                 if (LevelBlockEntityAccessing.getExistingBlockEntity(context.atLevel, context.tablePos) instanceof TileThaumcraft tile){
                     tile.markDirtyAndUpdateSelf();
                 };

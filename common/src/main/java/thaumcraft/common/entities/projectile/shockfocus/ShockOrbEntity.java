@@ -84,8 +84,7 @@ public class ShockOrbEntity extends ThrowableProjectile {
         if (kickingEntity != null) {
             var lookVec = kickingEntity.getLookAngle();
             this.setDeltaMovement(lookVec.scale(0.9));
-            this.level().playSound(
-                    null,blockPosition(), ThaumcraftSounds.ZAP, SoundSource.NEUTRAL, 1.0F, 1.0F + (this.random.nextFloat()) * 0.4F - 0.2F);
+            this.playSound( ThaumcraftSounds.ZAP, 1.0F, 1.0F + (this.random.nextFloat()) * 0.4F - 0.2F);
 
             return true;
         }

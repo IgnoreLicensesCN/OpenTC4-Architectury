@@ -1,10 +1,8 @@
 package thaumcraft.client.fx.migrated;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -12,17 +10,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleGroup;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -33,9 +27,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.abstracts.IGoggles;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -270,47 +261,9 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
 
     @Override
     public @NotNull ParticleRenderType getRenderType() {
-        return PARTICLE_SHEET_TRANSLUCENT;
+        return ThaumcraftParticleTypes.PARTICLE_SHEET_TRANSLUCENT;
     }
-    public static class ThaumcraftParticleRenderType implements ParticleRenderType {
-        @Override
-        public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
-            RenderSystem.depthMask(false);
-            RenderSystem.disableCull();
-            RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
-            bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        }
 
-        @Override
-        public void end(Tesselator tesselator) {
-            tesselator.end();
-            RenderSystem.enableCull();
-            RenderSystem.depthMask(true);
-        }
-
-        public String toString() {
-            return "THAUMCRAFT_PARTICLE_SHEET_TRANSLUCENT";
-        }
-    }
-    public static class ThaumcraftRunicOnAttackParticleRenderType extends ThaumcraftParticleRenderType {
-        @Override
-        public void begin(BufferBuilder bufferBuilder, TextureManager textureManager) {
-            super.begin(bufferBuilder, textureManager);
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        }
-        public String toString() {
-            return super.toString()+"_RUNE";
-        }
-    }
-    public static final ParticleRenderType PARTICLE_SHEET_TRANSLUCENT = new ThaumcraftParticleRenderType();
-    public static final ParticleRenderType PARTICLE_SHEET_TRANSLUCENT_RUNE = new ThaumcraftRunicOnAttackParticleRenderType();
-    public static final List<ParticleRenderType> PARTICLE_TYPES = new ArrayList<>();
-    static {
-        PARTICLE_TYPES.add(PARTICLE_SHEET_TRANSLUCENT);
-        PARTICLE_TYPES.add(PARTICLE_SHEET_TRANSLUCENT_RUNE);
-    }
     public void setGravity(float value) {
         this.gravity = value;
     }

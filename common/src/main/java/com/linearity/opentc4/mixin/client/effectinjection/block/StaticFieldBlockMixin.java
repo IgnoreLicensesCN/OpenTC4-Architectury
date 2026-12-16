@@ -1,4 +1,4 @@
-package com.linearity.opentc4.mixin.client.block;
+package com.linearity.opentc4.mixin.client.effectinjection.block;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -14,17 +14,18 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import thaumcraft.client.fx.migrated.particles.FXSpark;
 import thaumcraft.common.ThaumcraftSounds;
-import thaumcraft.common.blocks.technique.SappingFieldBlock;
+import thaumcraft.common.blocks.technique.StaticFieldBlock;
 
 @Environment(EnvType.CLIENT)
-@Mixin(SappingFieldBlock.class)
-public class SappingFieldBlockMixin extends Block {
-    public SappingFieldBlockMixin(Properties properties) {
+@Mixin(StaticFieldBlock.class)
+public class StaticFieldBlockMixin extends Block {
+    public StaticFieldBlockMixin(Properties properties) {
         super(properties);
     }
 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource random) {
+        if (!level.isClientSide) {return;}
         if (!(level instanceof ClientLevel clientLevel)) {return;}
         var x = blockPos.getX();
         var y = blockPos.getY();
@@ -49,6 +50,5 @@ public class SappingFieldBlockMixin extends Block {
             );
         }
     }
-
 }
 

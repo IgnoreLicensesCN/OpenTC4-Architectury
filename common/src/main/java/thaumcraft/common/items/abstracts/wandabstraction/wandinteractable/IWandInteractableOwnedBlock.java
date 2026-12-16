@@ -53,7 +53,7 @@ public interface IWandInteractableOwnedBlock extends IWandInteractableBlockOrBlo
         var blockState = level.getBlockState(clickedPos);
         var player = useOnContext.getPlayer();
         level.destroyBlock(clickedPos, true, player);
-        level.playSound(player,clickedPos, SoundType.STONE.getBreakSound(), SoundSource.BLOCKS);
+        level.playSound(/*player*/null,clickedPos, SoundType.STONE.getBreakSound(), SoundSource.BLOCKS);
         if (level instanceof ServerLevel serverLevel){
             serverLevel.sendParticles(
                     new BlockParticleOption(ParticleTypes.BLOCK, blockState),

@@ -251,7 +251,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
                             probablyInfusionMatrixPos.getX(), probablyInfusionMatrixPos.getY(), probablyInfusionMatrixPos.getZ(),
                             (byte) 0, (byte) 0, (byte) 0,
                             pickColor).sendToAllAround(serverLevel, player.blockPosition(), 32 * 32);
-                    level.playSound(playerBeingTokenXP,
+                    level.playSound(/*playerBeingTokenXP*/null,
                             playerBeingTokenXP.blockPosition(),
                             SoundEvents.LAVA_EXTINGUISH,
                             SoundSource.PLAYERS,

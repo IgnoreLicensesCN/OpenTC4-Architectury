@@ -1,8 +1,5 @@
 package thaumcraft.common.items.equipment.elemental;
 
-import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -15,7 +12,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.items.ThaumcraftToolAndArmorMaterial;
 import thaumcraft.common.lib.utils.Utils;
@@ -39,7 +35,7 @@ public class ElementalSwordItem extends SwordItem {
 
     @Override
     public boolean hurtEnemy(ItemStack itemStack, LivingEntity victim, LivingEntity user) {
-        if (victim.isAlive() && !user.level().isClientSide && user instanceof Player player) {
+        if (victim.isAlive() /*&& !user.level().isClientSide*/ && user instanceof Player player) {
             var targets = victim.level().getEntitiesOfClass(LivingEntity.class, victim.getBoundingBox().inflate(1.2, 1.1, 1.2), e -> e != user && e != victim);
             int count = 0;
             if (!targets.isEmpty()) {
@@ -53,12 +49,7 @@ public class ElementalSwordItem extends SwordItem {
                 }
 
                 if (count > 0) {
-                    user.level().playSound(
-                            user,
-                            user.blockPosition(),
-                            ThaumcraftSounds.SWING,
-                            SoundSource.PLAYERS
-                            , 1.0F, 0.9F + user.level().random.nextFloat() * 0.2F);
+                    user.playSound(ThaumcraftSounds.SWING, 1.0F, 0.9F + user.level().random.nextFloat() * 0.2F);
                 }
             }
         }
@@ -127,32 +118,10 @@ public class ElementalSwordItem extends SwordItem {
         }
 
         if (level.isClientSide) {
-            if (level instanceof ClientLevel clientLevel){
-                var boundingBoxMinY = user.getBoundingBox().minY;
-                int miny = (int) (boundingBoxMinY - (double) 2.0F);
-                if (user.onGround()) {
-                    miny = MathHelper.floor_double(boundingBoxMinY);
-                }
-
-                for (int a = 0; a < 5; ++a) {
-                    ClientFXUtils.smokeSpiral(clientLevel,
-                            user.position().x,
-                            boundingBoxMinY + (double) (user.getEyeHeight() / 2.0F),
-                            user.position().z, 1.5F,
-                            user.level().random.nextInt(360),
-                            miny,
-                            0xdddddd);
-                }
-
-                if (user.onGround()) {
-                    float r1 = user.level().random.nextFloat() * 360.0F;
-                    float mx = -MathHelper.sin(r1 / 180.0F * (float) Math.PI) / 5.0F;
-                    float mz = MathHelper.cos(r1 / 180.0F * (float) Math.PI) / 5.0F;
-                    user.level().addParticle(ParticleTypes.SMOKE, user.position().x, boundingBoxMinY + (double) 0.1F, user.position().z, mx, 0.0F, mz);
-                }
-            }
-        } else if (ticksPassed % 20 == 0) {
-            user.level().playSound(user, user.blockPosition(),ThaumcraftSounds.WIND,SoundSource.PLAYERS, 0.5F, 0.9F + user.level().random.nextFloat() * 0.2F);
+            elementalSwordPlayEffect(level, user);
+        }
+        if (ticksPassed % 20 == 0) {
+            user.playSound(ThaumcraftSounds.WIND, 0.5F, 0.9F + user.getRandom().nextFloat() * 0.2F);
         }
 
         if (!level.isClientSide) {
@@ -161,5 +130,8 @@ public class ElementalSwordItem extends SwordItem {
             }
         }
 
+    }
+
+    private void elementalSwordPlayEffect(Level level, LivingEntity user) {
     }
 }

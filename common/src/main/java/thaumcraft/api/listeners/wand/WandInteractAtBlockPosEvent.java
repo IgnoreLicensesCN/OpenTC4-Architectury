@@ -114,7 +114,7 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
                 if (level instanceof ServerLevel serverLevel){
                     new PacketFXBlockSparkleS2C(pos, -9999).sendToAllAround(serverLevel,pos,32*32);
                 }
-                level.playSound(wandUser,pos,ThaumcraftSounds.WAND, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(/*wandUser*/null,pos,ThaumcraftSounds.WAND, SoundSource.BLOCKS, 1.0F, 1.0F);
                 return true;
             }
             return false;
@@ -130,7 +130,7 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos,CRUCIBLE().defaultBlockState());
                 level.blockEvent(pos, CRUCIBLE(), 1, 1);
-                level.playSound(wandUser,pos,ThaumcraftSounds.WAND, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(/*wandUser*/null,pos,ThaumcraftSounds.WAND, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return true;
         }

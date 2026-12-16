@@ -169,7 +169,7 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
         }
         //consumed
 
-        player.level().playSound(player,player.blockPosition(), ThaumcraftSounds.LEARN, SoundSource.BLOCKS, 1.0F, 1.0F);
+        player.playSound(ThaumcraftSounds.LEARN, 1.0F, 1.0F);
 
         researchData.copiedCount += 1;
         researchData.saveTo(researchNoteStack);
@@ -242,7 +242,7 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
                         new PacketResearchCompleteS2C(researchID).opentc4$sendTo(serverPlayer);
                     }
                     stack.shrink(1);
-                    level.playSound(player,player.blockPosition(),ThaumcraftSounds.LEARN, SoundSource.PLAYERS, 0.75F, 1.0F);
+                    player.playSound(ThaumcraftSounds.LEARN, 0.75F, 1.0F);
                 } else {
                     player.displayClientMessage(Component.translatable("tc.researcherror"),true);
                 }

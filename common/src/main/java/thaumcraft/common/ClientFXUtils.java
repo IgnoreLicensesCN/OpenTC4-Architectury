@@ -30,7 +30,7 @@ import thaumcraft.client.fx.migrated.particles.*;
 import thaumcraft.common.tiles.crafted.CrucibleBlockEntity;
 import thaumcraft.common.tiles.crafted.vis.visnet.VisNetRelayBlockEntity;
 
-import java.awt.*;
+import com.linearity.opentc4.Color;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -174,11 +174,8 @@ public class ClientFXUtils {
 
     }
 
-    public static void smokeSpiral(ClientLevel world, double x, double y, double z, float rad, int start, int miny, int color) {
+    public static void smokeSpiral(ClientLevel world, double x, double y, double z, float rad, int start, int miny,@RGBColor int color) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXSmokeSpiral fx = new FXSmokeSpiral(
                 getClientWorld(),
                 x,

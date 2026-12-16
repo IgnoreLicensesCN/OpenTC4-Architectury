@@ -31,7 +31,7 @@ public enum RemoveAspectAfterListenerEnums {
             if (context.doReturnAspect && !context.aspectToRemove.isEmpty()){
 
                 context.atLevel.playSound(
-                        context.player,
+                        /*context.player*/null,
                         context.tablePos,
                         SoundEvents.EXPERIENCE_ORB_PICKUP,
                         SoundSource.BLOCKS,

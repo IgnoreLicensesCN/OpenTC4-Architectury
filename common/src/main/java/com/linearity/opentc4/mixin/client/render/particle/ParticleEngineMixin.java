@@ -16,13 +16,12 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static thaumcraft.client.fx.migrated.ThaumcraftParticle.PARTICLE_TYPES;
+import static thaumcraft.client.fx.migrated.ThaumcraftParticleTypes.PARTICLE_TYPES;
 import static thaumcraft.client.renderers.item.RenderUtils.FORCE_LOAD_PARTICLES;
 
 @Mixin(ParticleEngine.class)

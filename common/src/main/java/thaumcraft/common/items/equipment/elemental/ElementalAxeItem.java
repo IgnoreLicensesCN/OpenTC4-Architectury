@@ -86,7 +86,7 @@ public class ElementalAxeItem extends AxeItem implements IDropFollowingUserTool,
     public void makeDropItemEntityAtPos(ItemStack usingToolStack, BlockState droppingState, ServerLevel level, BlockPos atPos, Entity entityToFollow, ItemStack stackToDrop) {
         IDropFollowingUserTool.super.makeDropItemEntityAtPos(usingToolStack, droppingState, level, atPos, entityToFollow, stackToDrop);
         new PacketFXBlockBubbleS2C(atPos.getX(),atPos.getY(),atPos.getZ(), 0x5454FF).sendToAllAround(level,atPos,32*32);
-        level.playSound(entityToFollow,entityToFollow.blockPosition(), ThaumcraftSounds.BUBBLE, SoundSource.PLAYERS,0.15F, 1.0F);
+        entityToFollow.playSound(ThaumcraftSounds.BUBBLE,0.15F, 1.0F);
     }
 
     @Override

@@ -52,11 +52,7 @@ public class PacketMistEventS2C extends ThaumcraftBaseS2CMessage {
         switch (type) {
             case 0:
                 DeathGazeEffect.warpVignette = 100;
-                p.level().playSound(
-                        p,
-                        p.getX(), p.getY(), p.getZ(),
-                        ThaumcraftSounds.HEARTBEAT, SoundSource.AMBIENT,
-                        1.0F, 1.0F);
+                p.playSound(ThaumcraftSounds.HEARTBEAT, 1.0F, 1.0F);
                 break;
             case 1:
 //                RenderEventHandler.fogFiddled = true;

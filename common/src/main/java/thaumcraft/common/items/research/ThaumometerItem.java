@@ -71,11 +71,8 @@ public class ThaumometerItem extends Item {
             var localPlayer = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
             if (localPlayer == player) {
                 if (count % 2 == 0) {
-                    player.level().playSound(
-                            player,
-                            player.blockPosition(),
+                    player.playSound(
                             CAMERA_TICKS,
-                            SoundSource.PLAYERS,
                             0.2F,
                             0.45F + player.level().getRandom().nextFloat() * 0.1F
                     );

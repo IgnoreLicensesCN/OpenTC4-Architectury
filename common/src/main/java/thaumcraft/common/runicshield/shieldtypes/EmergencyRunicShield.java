@@ -25,8 +25,8 @@ public class EmergencyRunicShield extends CoolingDownAndTriggerOnShieldDownShiel
         int t = 8 * shieldInfo.shieldCapacity.getInt(this);
         shieldInfo.randomCharge(t,victim.level().random);
         shieldInfo.shouldSyncCharge = true;
-        victim.level().playSound(
-                victim,victim.blockPosition(), ThaumcraftSounds.RUNIC_SHIELD_CHARGE, SoundSource.PLAYERS,
+        victim.playSound(
+                ThaumcraftSounds.RUNIC_SHIELD_CHARGE,
                 1,
                 1
         );
