@@ -1,5 +1,9 @@
 package thaumcraft.client.renderers.item;
 
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
+
+import static thaumcraft.common.items.ThaumcraftItemInstances.PRIMAL_STAFF_ROD;
+
 public class StaffCastingItemRenderer extends AbstractWandCastingItemRenderer{
 
     public static final StaffCastingItemRenderer INSTANCE = new StaffCastingItemRenderer();
@@ -22,5 +26,12 @@ public class StaffCastingItemRenderer extends AbstractWandCastingItemRenderer{
     @Override
     protected boolean renderAsLongWand() {
         return true;
+    }
+
+    @Override
+    protected boolean shouldRenderRuneForRod(Context context) {
+        return context.itemStack.getItem() instanceof IWandComponentsOwnerItem componentsOwnerItem && componentsOwnerItem.wandComponentsAnyMatch(
+                context.itemStack,i -> i.getItem() == PRIMAL_STAFF_ROD()
+        );
     }
 }

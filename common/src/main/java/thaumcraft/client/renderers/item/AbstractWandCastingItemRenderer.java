@@ -13,6 +13,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.lwjgl.opengl.GL11;
 import thaumcraft.client.lib.UtilsFXMigrated;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
@@ -203,6 +204,24 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         if (model != null && model != missing) {
             renderer.opentc4$renderModelLists(model, stack, light, overlay, poseStack, consumer);
         }
+        if (shouldRenderRuneForRod(context) && Minecraft.getInstance().player != null) {
+            poseStack.pushPose();
+            for(int rot = 0; rot < 4; ++rot) {
+                float tickCount = Minecraft.getInstance().getFrameTime() + Minecraft.getInstance().player.tickCount + System.identityHashCode(stack);
+                poseStack.mulPose(Axis.YP.rotationDegrees(90));
+
+                for(int a = 0; a < 14; ++a) {
+                    int rune = (a + rot * 3) % 16;
+                    this.drawRune(context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount);
+                }
+            }
+            poseStack.popPose();
+        }
+    }
+
+    //maybe...you can get your idea?
+    protected boolean shouldRenderRuneForRod(Context context){
+        return false;
     }
 
     protected void renderCapTop(
@@ -240,6 +259,8 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
             RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/misc/wandrune/script_"+i+".png")));
         }
     }
+
+
     protected void drawRune(Context context, double x, double y, double z, int rotIndex, float tickCount) {
         var poseStack = context.poseStack;
         poseStack.pushPose();
