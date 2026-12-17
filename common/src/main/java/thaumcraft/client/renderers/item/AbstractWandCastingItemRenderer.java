@@ -207,12 +207,12 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         if (shouldRenderRuneForRod(context) && Minecraft.getInstance().player != null) {
             poseStack.pushPose();
             for(int rot = 0; rot < 4; ++rot) {
-                float tickCount = Minecraft.getInstance().getFrameTime() + Minecraft.getInstance().player.tickCount + System.identityHashCode(stack);
+                float tickCount = Minecraft.getInstance().getFrameTime() + Minecraft.getInstance().player.tickCount +  (System.identityHashCode(stack)%16);
                 poseStack.mulPose(Axis.YP.rotationDegrees(90));
 
                 for(int a = 0; a < 14; ++a) {
                     int rune = (a + rot * 3) % 16;
-                    this.drawRune(context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount);
+                    this.drawRune(context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount*1.5F);
                 }
             }
             poseStack.popPose();

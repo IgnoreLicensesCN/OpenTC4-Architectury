@@ -29,7 +29,7 @@ public class SceptreCastingItemRenderer extends AbstractWandCastingItemRenderer{
         if (player != null){
             poseStack.pushPose();
             for(int rot = 0; rot < 10; ++rot) {
-                float tickCount = player.tickCount + Minecraft.getInstance().getFrameTime() + System.identityHashCode(stack);
+                float tickCount = player.tickCount + Minecraft.getInstance().getFrameTime()+(System.identityHashCode(stack)%16);
                 var rotQf = Axis.YP.rotationDegrees(36 * rot + tickCount);
                 poseStack.mulPose(rotQf);
                 this.drawRune(context,0.16, -0.01F, -0.125F, rot, tickCount);

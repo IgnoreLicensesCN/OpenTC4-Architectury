@@ -12,9 +12,8 @@ import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
 import thaumcraft.api.crafting.crucible.CrucibleRecipe;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
-import thaumcraft.api.crafting.vanillarecipes.AspectDyeableRecipe;
-import thaumcraft.api.crafting.vanillarecipes.IronCapWoodWandRodRecipe;
-import thaumcraft.api.crafting.vanillarecipes.RepairWithIngredientRecipe;
+import thaumcraft.api.crafting.vanillarecipes.*;
+import thaumcraft.common.items.clusters.ClusterItem;
 import thaumcraft.common.lib.network.gamedata.PacketSyncRecipesS2C;
 
 import static com.linearity.opentc4.OpenTC4.platformUtils;
@@ -29,6 +28,8 @@ public class ThaumcraftRecipes {
         public static final RegistrySupplier<SimpleCraftingRecipeSerializer<AspectDyeableRecipe>> ASPECT_DYEABLE_RECIPE = RECIPE_SERIALIZERS.register("aspect_dyeable",() -> new SimpleCraftingRecipeSerializer<>(AspectDyeableRecipe::new));
         public static final RegistrySupplier<SimpleCraftingRecipeSerializer<RepairWithIngredientRecipe>> REPAIR_WITH_INGREDIENT_RECIPE = RECIPE_SERIALIZERS.register("repair_with_ingredient", () -> new SimpleCraftingRecipeSerializer<>(RepairWithIngredientRecipe::new));
         public static final RegistrySupplier<SimpleCraftingRecipeSerializer<IronCapWoodWandRodRecipe>> IRON_CAP_WOOD_ROD = RECIPE_SERIALIZERS.register("iron_cap_wood_rod",() -> new SimpleCraftingRecipeSerializer<>(IronCapWoodWandRodRecipe::new));
+        public static final RegistrySupplier<RecipeSerializer<ClusterSmeltRecipe>> CLUSTER_SMELT_RECIPE = RECIPE_SERIALIZERS.register("cluster_smelt",() -> new ClusterSmeltRecipe.SimplerCookingSerializer<>(ClusterSmeltRecipe::new));
+        public static final RegistrySupplier<RecipeSerializer<ClusterBlastRecipe>> CLUSTER_BLAST_RECIPE = RECIPE_SERIALIZERS.register("cluster_blast",() -> new ClusterSmeltRecipe.SimplerCookingSerializer<>(ClusterBlastRecipe::new));
     }
 
 

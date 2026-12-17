@@ -3,6 +3,7 @@ package thaumcraft.common.items;
 import com.linearity.opentc4.OpenTC4;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -1510,6 +1511,9 @@ public class ThaumcraftItemsRegistry {
             );
         }
     };
+
+    //TODO:Vote to change into crafting recipe(mojang does not support furnace multi-burn and fabric doesnt change it...
+    // maybe we need to goto (neo)forge?
     public static final Map<TagKey<Item>,RegistrySupplier<ClusterItem>> CLUSTER_ITEMS = new HashMap<>();
     public record ClusterRegistrationArgs(String orePrefix){
         public void registerToClusterItems(DeferredRegister<Item> items){
@@ -1522,6 +1526,7 @@ public class ThaumcraftItemsRegistry {
             }
         }
     }
+
     public static void onDatapackReload(){
         ThaumcraftItems.ItemTags.onDatapackReload();
         CLUSTER_ITEMS.values().forEach(supplier -> supplier.get().registerDowsing());
@@ -1531,16 +1536,18 @@ public class ThaumcraftItemsRegistry {
             var clusterItem = clusterSupplier.get();
             var clusterResult = clusterItem.willBurnInto.get();
             if (!clusterResult.isEmpty()){
-                Set<Item> itemsForTags = new HashSet<>();
-                clusterItem.forTags.forEach(
-                        tag -> itemsForTags.addAll(BuiltInRegistries.ITEM.stream().filter(i -> i.builtInRegistryHolder().is(tag)).collect(Collectors.toSet()))
-                );
+//                Set<Item> itemsForTags = new HashSet<>();
+//                clusterItem.forTags.forEach(
+//                        tag -> itemsForTags.addAll(BuiltInRegistries.ITEM.getTag(tag)
+//                                .map(n -> n.stream().map(Holder::value).toList())
+//                                .orElse(List.of())
+//                ));
 
                 recipesToAdd.add(new SmeltingRecipe(
                         new ResourceLocation(OpenTC4.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting"),
                         "thaumcraft_ore_clusters",
                         CookingBookCategory.BLOCKS,
-                        Ingredient.of(itemsForTags.toArray(emptyItemArr)),
+                        Ingredient.of(clusterItem),
                         clusterResult,
                         1.4F,200
                         ));
@@ -1548,7 +1555,7 @@ public class ThaumcraftItemsRegistry {
                         new ResourceLocation(OpenTC4.MOD_ID,clusterItem.arch$registryName().getPath() + "_smelting_blast"),
                         "thaumcraft_ore_clusters_blast",
                         CookingBookCategory.BLOCKS,
-                        Ingredient.of(itemsForTags.toArray(emptyItemArr)),
+                        Ingredient.of(clusterItem),
                         clusterResult,
                         1.4F,100
                 ));

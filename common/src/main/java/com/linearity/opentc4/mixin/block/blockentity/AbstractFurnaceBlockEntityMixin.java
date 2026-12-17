@@ -1,16 +1,20 @@
 package com.linearity.opentc4.mixin.block.blockentity;
 
 import com.linearity.opentc4.mixinattachments.client.clientbe.AbstractFurnaceBlockEntityAccessor;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.common.blocks.abstracts.IVanillaFurnaceAttachmentBlock;
 
@@ -114,6 +118,35 @@ public abstract class AbstractFurnaceBlockEntityMixin implements AbstractFurnace
             }
         }
         accessor.opentc4$decrementAndGetDirectionLoopingCounter();
+    }
+
+    @Mixin(value = AbstractFurnaceBlockEntity.class,priority = Integer.MIN_VALUE / 2/*not a good idea*/)
+    public static class FurnaceMultiBurnMixin{
+
+        @ModifyArg(
+                method = "burn",
+                at = @At(
+                        value = "INVOKE",
+                        target = "Lnet/minecraft/world/item/ItemStack;grow(I)V"
+                )
+        )
+        private static int opentc4$fixMultiOutputBurnCount(int originalOne,
+                                                           @Local(argsOnly = true) RegistryAccess registryAccess,
+                                                           @Local(argsOnly = true) @Nullable Recipe<?> recipe) {
+            return recipe == null ? originalOne : recipe.getResultItem(registryAccess).getCount();
+        }
+        @ModifyConstant(
+                method = "canBurn",
+                constant = @Constant(intValue = 1),
+                require = 0
+        )
+        private static int opentc4$fixMultiOutputMaxStackCheck(
+                int originalOne,
+                @Local(argsOnly = true) RegistryAccess registryAccess,
+                @Local(argsOnly = true) @Nullable Recipe<?> recipe
+        ) {
+            return recipe != null ? recipe.getResultItem(registryAccess).getCount() : originalOne;
+        }
     }
 }
 
