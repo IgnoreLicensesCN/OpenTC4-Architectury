@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/wand_caps/copper_wand_cap/wand_cap_top.obj",
+  "porting_lib:obj_marker": "_idk"
+}

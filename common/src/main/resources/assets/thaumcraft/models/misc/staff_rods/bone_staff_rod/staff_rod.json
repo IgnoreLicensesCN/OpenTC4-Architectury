@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/staff_rods/bone_staff_rod/staff_rod.obj",
+  "porting_lib:obj_marker": "_idk"
+}

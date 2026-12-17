@@ -3,11 +3,11 @@ package thaumcraft.api.aspects;
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.chatcomponent.componentcontent.AspectChatComponent;
+import com.linearity.opentc4.chatcomponent.componentcontent.AspectWithMarkChatComponent;
 import com.linearity.opentc4.chatcomponent.componentcontent.StyleAttachedChatComponent;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -159,11 +159,18 @@ public abstract class Aspect {
 		}
 		return componentContents;
 	}
+	public StyleAttachedChatComponent getComponentContentsWithMark(String mark) {
+		return new AspectWithMarkChatComponent(this.aspectKey, mark);
+	}
 	public Component getImageComponent(){
 		if (imageComponent == null) {
 			imageComponent = MutableComponent.create(getComponentContents()).withStyle(componentContents.getStyle());
 		}
 		return imageComponent;
+	}
+	public Component getImageComponentWithMark(String mark) {
+		var usingComponent = getComponentContentsWithMark(mark);
+		return MutableComponent.create(usingComponent).withStyle(usingComponent.getStyle());
 	}
 	
 	public @NotNull AspectResourceLocation getAspectKey() {

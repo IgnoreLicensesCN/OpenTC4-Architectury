@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/wand_rods/reed_wand_rod/wand_rod.obj",
+  "porting_lib:obj_marker": "_idk"
+}

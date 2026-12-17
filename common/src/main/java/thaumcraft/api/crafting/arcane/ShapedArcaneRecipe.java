@@ -139,7 +139,8 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
                         && outputForAspectCalculation != null;
 //                        && remainingForAspectCalculation != null;
         if (!this.supportsAspectCalculation
-                && !(inputForAspectCalculation == null
+                && !(
+                        inputForAspectCalculation == null
                 && outputForAspectCalculation == null
 //                && remainingForAspectCalculation == null
         )
@@ -151,7 +152,14 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
                             using researchItem:{}
                             """,research,new Exception());
         }
-        this.inputForAspectCalculation = inputForAspectCalculation == null?List.of():inputForAspectCalculation;
+        if (inputForAspectCalculation != null && !inputForAspectCalculation.isEmpty()) {
+            this.inputForAspectCalculation = inputForAspectCalculation.stream().filter(l -> l != null && !l.isEmpty())
+                    .map(l -> l.stream().filter(_l -> _l != null && !_l.isEmpty()).toList())
+                    .filter(l -> !l.isEmpty())
+                    .toList();
+        }else {
+            this.inputForAspectCalculation = List.of();
+        }
         this.outputForAspectCalculation = outputForAspectCalculation == null?ItemStack.EMPTY:outputForAspectCalculation;
 //        this.remainingForAspectCalculation = remainingForAspectCalculation == null?List.of():remainingForAspectCalculation;
         this.centiVisListForCalculation = centiVisListForCalculation == null? UnmodifiableCentiVisList.EMPTY:centiVisListForCalculation;

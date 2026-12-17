@@ -23,9 +23,12 @@ public class AspectChatComponentParser implements ComponentElementParser,StyleAt
         return "[AspRL]{" + aspectResourceLocation + "}";
     }
 
-    public static AspectResourceLocation unwrapAspectResourceLocation(String wrapped) {
+    public static @Nullable AspectResourceLocation unwrapAspectResourceLocation(String wrapped) {
         int start = wrapped.indexOf('{') + 1;
         int end = wrapped.lastIndexOf('}');
+        if (start == 0 || end == -1){
+            return null;
+        }
         return AspectResourceLocation.ofExisting(wrapped.substring(start, end));
     }
 

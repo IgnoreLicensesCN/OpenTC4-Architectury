@@ -2,6 +2,7 @@ package com.linearity.opentc4.chatcomponent;
 
 import com.linearity.opentc4.chatcomponent.componentcontent.StyleAttachedChatComponent;
 import com.linearity.opentc4.chatcomponent.parsers.AspectChatComponentParser;
+import com.linearity.opentc4.chatcomponent.parsers.AspectWithMarkChatComponentParser;
 import com.linearity.opentc4.chatcomponent.parsers.ComponentElementParser;
 import com.linearity.opentc4.chatcomponent.parsers.StyleAttachedChatComponentParser;
 import com.linearity.opentc4.utils.collectionlike.ListenerManager;
@@ -19,8 +20,10 @@ public class ComponentParsing {
     public static final ListenerManager<ComponentElementParser> INJECT_LITERAL_PARSERS = new ListenerManager<>();
     public static void init(){
         INJECT_LITERAL_PARSERS.registerListener(AspectChatComponentParser.INSTANCE);
+        INJECT_LITERAL_PARSERS.registerListener(AspectWithMarkChatComponentParser.INSTANCE);
 
         registerChatComponentParser(AspectChatComponentParser.INSTANCE);
+        registerChatComponentParser(AspectWithMarkChatComponentParser.INSTANCE);
     }
     public static MutableComponent literal(String s, Operation<MutableComponent> original){
         ComponentElementParser.ParsedComponentElementGroup group = null;

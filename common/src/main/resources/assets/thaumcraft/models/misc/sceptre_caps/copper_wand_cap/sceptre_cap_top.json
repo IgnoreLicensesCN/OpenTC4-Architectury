@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/sceptre_caps/copper_wand_cap/sceptre_cap_top.obj",
+  "porting_lib:obj_marker": "_idk"
+}

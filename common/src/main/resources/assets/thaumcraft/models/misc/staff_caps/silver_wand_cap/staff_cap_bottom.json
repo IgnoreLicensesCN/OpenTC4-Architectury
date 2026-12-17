@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/staff_caps/silver_wand_cap/staff_cap_bottom.obj",
+  "porting_lib:obj_marker": "_idk"
+}

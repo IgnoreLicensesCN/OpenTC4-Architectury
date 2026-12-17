@@ -65,7 +65,7 @@ model_data = {
 }
 
 # 直接序列化为合法 JSON 字符串（或直接 json.dump 写入文件）
-gen_json = json.dumps(model_data, indent=2)
+gen_json = json.dumps(model_data1)
 
 with open("sanity_checker/jsons/sanity_checker.json", "w+") as outfile:
     # json.dump(gen_json, outfile)

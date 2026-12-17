@@ -1,5 +1,4 @@
 {
-
   "loader": "forge:obj",
   "flip-v": true,
   "comment": "forge additional part,forge loads model automatically i dont need to register XD.",

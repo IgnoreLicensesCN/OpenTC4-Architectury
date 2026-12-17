@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.entity;
 
 import com.linearity.opentc4.mixinattachments.InMilkContextAccessor;
+import com.linearity.opentc4.mixinattachments.SelfWeakReferenceOwner;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -30,6 +31,7 @@ import thaumcraft.common.entities.ThaumcraftEntityEvents;
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifierOwnerLivingEntity;
 import thaumcraft.common.lib.utils.EntityUtils;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -40,7 +42,15 @@ import static thaumcraft.common.entities.ThaumcraftEntityEvents.wrapMethodForMod
 import static thaumcraft.common.lib.utils.EntityUtils.ThaumcraftAttributeCategoryInstances.*;
 
 @Mixin(value=LivingEntity.class,priority = 214748)
-public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingEntity, InMilkContextAccessor {
+public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingEntity, InMilkContextAccessor, SelfWeakReferenceOwner {
+    @Unique
+    private final WeakReference opentc4$selfWeakRef = new WeakReference<>(this);
+
+    @Override
+    public WeakReference opentc4$getSelfWeakRef() {
+        return opentc4$selfWeakRef;
+    }
+
     @Unique
     private final Object2LongMap<InvulnerableTimeCategory> opentc4$specialInvulnerableTimes = new Object2LongOpenHashMap<>();
     @Unique
@@ -95,7 +105,7 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
     }
 
     @Inject(method = "tick",at=@At("RETURN"))
-    public void opentc4$livingTickBefore(CallbackInfo ci) {
+    public void opentc4$livingTickAfter(CallbackInfo ci) {
         ThaumcraftEntityEvents.TickEvents.onLivingTickAfter((LivingEntity)(Object)this);
     }
     @ModifyReturnValue(

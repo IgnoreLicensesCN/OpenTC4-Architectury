@@ -22,26 +22,35 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters;
 import thaumcraft.api.nodes.INodeBlockEntity;
 import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.utils.EntityUtils;
 
+import java.lang.ref.WeakReference;
+
+import static com.linearity.opentc4.Consts.getEmptyWeakRef;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static thaumcraft.api.listeners.aspects.block.basic.BlockBasicAspectGetterManager.getAspectsForBlock;
 import static thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator.getBonusAspects;
+import static thaumcraft.api.scan.ThaumcraftScannedTypes.*;
 
 public class ThaumometerItemRenderer extends ItemRenderListener {
 
@@ -172,7 +181,10 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         }
         return null;
     }
-    private static class PlayerScanInfoFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<Entity> {
+    public static class ItemStackHeldByEntityFakeField implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack>{
+        public @NotNull WeakReference<LivingEntity> holderRef = getEmptyWeakRef();
+    }
+    private static class ScanInfoFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<Entity> {
         public int lastUpdatedTickCount = 0;
         public @Nullable Component nameToRender = null;
         public @Nullable MutableComponent additionalToRender = null;
@@ -196,50 +208,76 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             aspects.forEach(
                     (asp,amt) -> {
                         assert aspectComponentsToRender != null;
-                        aspectComponentsToRender.append(asp.getImageComponent());
-                        aspectAmountsToRender.add(amt);
+                        aspectComponentsToRender.append(asp.getImageComponentWithMark(String.valueOf(amt)));
                     }
             );
         }
+        public void setUnknownAspectToRender(){
+            aspectComponentsToRender = Aspect.UNKNOWN.getImageComponent().copy();
+        }
     }
-    protected void updateComponentsForRendering(){
-        var level = Minecraft.getInstance().level;
-        var player = Minecraft.getInstance().player;
-        if (player == null || level == null){
-            return;
-        }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,PlayerScanInfoFakeFields.class,PlayerScanInfoFakeFields::new);
-        if (fakeField.lastUpdatedTickCount == player.tickCount){
-            return;
-        }
-        fakeField.reset();
-        fakeField.lastUpdatedTickCount = player.tickCount;
 
-        var scanningEntity = getPointedEntity(player);
+
+    protected void updateComponentsForRendering(LivingEntity pointerProvider, ScanInfoFakeFields fakeField){
+        var level = Minecraft.getInstance().level;
+//        var player = Minecraft.getInstance().player;
+        if (level == null){
+            return;
+        }
+
+//        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,ScanInfoFakeFields.class,ScanInfoFakeFields::new);
+        if (fakeField.lastUpdatedTickCount == pointerProvider.tickCount){
+            return;
+        }
+
+        fakeField.reset();
+        fakeField.lastUpdatedTickCount = pointerProvider.tickCount;
+
+        var info = ResearchAndScannedInfo.getFromLiving(pointerProvider);
+
+        var scanningEntity = getPointedEntity(pointerProvider);
         if (scanningEntity != null){
             if (scanningEntity instanceof ItemEntity itemEntity){
-                fakeField.nameToRender = itemEntity.getItem().getDisplayName();
-                fakeField.setAspectsToRender(getBonusAspects(itemEntity.getItem(),false));
+                var stack = itemEntity.getItem();
+                fakeField.nameToRender = stack.getDisplayName();
+                var aspects = getBonusAspects(stack,false);
+                if (info != null && info.hasScannedForType(ITEM,stack.getItem().arch$registryName())){
+                    fakeField.setAspectsToRender(aspects);
+                } else if (!aspects.isEmpty()){
+                    fakeField.setUnknownAspectToRender();
+                }
                 return;
             }
             var entityBasicAspects = EntityBasicAspectGetters.getBasicAspectsForEntityType(scanningEntity.getType());
             fakeField.nameToRender = scanningEntity.getName();
-            fakeField.setAspectsToRender(entityBasicAspects);
+
+            if (info != null && info.hasScannedForType(ENTITY,scanningEntity.getType().arch$registryName())){
+                fakeField.setAspectsToRender(entityBasicAspects);
+            } else if (!entityBasicAspects.isEmpty()){
+                fakeField.setUnknownAspectToRender();
+            }
             return;
         }
-        BlockPos scanningBlockPos = getScanningBlockPos(player);
+        BlockPos scanningBlockPos = getScanningBlockPos(pointerProvider);
         if (scanningBlockPos != null){
             var state = level.getBlockState(scanningBlockPos);
-            AspectList<?> toDisplay = getAspectsForBlock(state);
+            var toDisplay = getAspectsForBlock(state);
 
 
             if (state.getBlock().asItem() instanceof Item item){
                 fakeField.nameToRender = state.getBlock().getName();
-                fakeField.setAspectsToRender(getBonusAspects(item.getDefaultInstance(),false));
+                var aspects = getBonusAspects(item.getDefaultInstance(),false);
+                if (info != null && info.hasScannedForType(ITEM,item.arch$registryName())){
+                    fakeField.setAspectsToRender(aspects);
+                } else if (!aspects.isEmpty()){
+                    fakeField.setUnknownAspectToRender();
+                }
                 return;
             }
-            if (LevelBlockEntityAccessing.getExistingBlockEntity(level,scanningBlockPos) instanceof INodeBlockEntity nodeBlockEntity){
-                toDisplay = nodeBlockEntity.getAspects();
+            if (info != null && LevelBlockEntityAccessing.getExistingBlockEntity(level,scanningBlockPos)
+                    instanceof INodeBlockEntity nodeBlockEntity
+                    && info.hasScannedForType(VIS_NODE,nodeBlockEntity.getId())){
+                toDisplay = toDisplay.addAllAsNew(nodeBlockEntity.getAspects());
                 var type = nodeBlockEntity.getNodeType();
                 var modifier = nodeBlockEntity.getNodeModifier();
                 var nodeInfoComponent = Component.empty();
@@ -257,29 +295,35 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                 }
                 fakeField.additionalToRender = nodeInfoComponent;
             }//TODO:[maybe wont finished]block bonus aspect API
+            //TODO:[maybe wont finished]new scan api returns scannedType and scanned resourcelocation and aspectlist
 
             fakeField.nameToRender = state.getBlock().getName();
-            fakeField.setAspectsToRender(toDisplay);
+            if (info.hasScannedForType(BLOCK,state.getBlock().arch$registryName())){
+                fakeField.setAspectsToRender(toDisplay);
+            } else if (!toDisplay.isEmpty()){
+                fakeField.setUnknownAspectToRender();
+            }
         }
     }
 
     protected void renderPointingThings(Context context) {
 //        var stack = context.itemStack;
         var level = Minecraft.getInstance().level;
-        var player = Minecraft.getInstance().player;
-        if (player == null){
+//        var player = Minecraft.getInstance().player;
+        LivingEntity pointerProvider = opentc4$getOrCreateCachedObjectFrom(context.itemStack,ItemStackHeldByEntityFakeField.class,ItemStackHeldByEntityFakeField::new).holderRef.get();
+        if (pointerProvider == null){
             return;
         }
 
-        if (player.getMainHandItem() != context.itemStack && player.getOffhandItem() != context.itemStack) {
+        if (pointerProvider.getItemInHand(InteractionHand.MAIN_HAND) != context.itemStack && pointerProvider.getItemInHand(InteractionHand.OFF_HAND) != context.itemStack) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,PlayerScanInfoFakeFields.class,PlayerScanInfoFakeFields::new);
-        updateComponentsForRendering();
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(pointerProvider, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
+        updateComponentsForRendering(pointerProvider,fakeField);
         renderContents(context,fakeField.nameToRender,fakeField.additionalToRender, fakeField.getAspectsToRender());
     }
-    private static final float SCREEN_TEXT_BASE_SCALE = 0.005f;
-    private static final float SCREEN_ADDITIONAL_Y_OFFSET = 0.24f;
+    private static final float SCREEN_TEXT_BASE_SCALE = 0.01f;
+    private static final float BASE_LINE_HEIGHT_OFFSET = -0.5F;
 
     private static final float SCREEN_ASPECT_AMOUNT_TEXT_SCALE = 0.5F;
     protected void renderContents(
@@ -293,7 +337,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         if (player == null) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,PlayerScanInfoFakeFields.class,PlayerScanInfoFakeFields::new);
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(player, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
         int lines = 0;
         int aspectLines = 0;
 
@@ -309,12 +353,13 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             additionalLineAt = lines;
         }
         if (!aspects.isEmpty()){
+            lines++;
             aspectLines++;
             aspectLineStart = lines;
         }
 
         var font = mc.font;
-        var lineHeight = font.lineHeight * 10;
+        var lineHeight = font.lineHeight;
         var poseStack = context.poseStack;
 
         poseStack.pushPose();
@@ -324,18 +369,24 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 //            scale *= SCREEN_TEXT_MAX_WIDTH / width;
 //        }
 
-        poseStack.translate(0.0f, SCREEN_ADDITIONAL_Y_OFFSET, 0);
         poseStack.scale(scale, scale, scale);
 
         poseStack.mulPose(Axis.XP.rotationDegrees(90));
         poseStack.mulPose(Axis.ZP.rotationDegrees(30));
+        poseStack.scale(1.0f, 1.0f, -1.0f);
+
+//        Vector3f rotAxis = new Vector3f(1f, -1f, 0f).normalize();
+//        poseStack.mulPose(new Quaternionf().fromAxisAngleDeg(rotAxis, 180f));
+//        poseStack.mulPose(Axis.XP.rotationDegrees(-90));
+//        poseStack.mulPose(Axis.ZP.rotationDegrees(-30));
+
 //        poseStack.pushPose();
         if (name != null){
             int width = font.width(name);
             font.drawInBatch(
                     name,
                     -width / 2.0f,
-                    -lineHeight*(nameLineAt - ((aspectLines + lines)/2.F)),
+                    lineHeight*(nameLineAt - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -350,7 +401,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             font.drawInBatch(
                     additional,
                     -width / 2.0f,
-                    -lineHeight*(additionalLineAt - ((aspectLines + lines)/2.F)),
+                    lineHeight*(additionalLineAt - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -360,13 +411,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     0xF000F0
             );
         }
-        if (fakeField.aspectComponentsToRender != null && !aspects.isEmpty()){
+        if (fakeField.aspectComponentsToRender != null){
             int width = font.width(fakeField.aspectComponentsToRender);
-            int perWidth = width / aspects.size();
             font.drawInBatch(
                     fakeField.aspectComponentsToRender,
                     -width / 2.0f,
-                    -lineHeight*(aspectLineStart - ((aspectLines + lines)/2.F)),
+                    lineHeight*(aspectLineStart - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -375,40 +425,9 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     0,
                     0xF000F0
             );
-            poseStack.scale(SCREEN_ASPECT_AMOUNT_TEXT_SCALE, SCREEN_ASPECT_AMOUNT_TEXT_SCALE, SCREEN_ASPECT_AMOUNT_TEXT_SCALE);
-            for (int i:fakeField.aspectAmountsToRender){
-                font.drawInBatch(
-                        Component.literal(String.valueOf(i)),
-                        perWidth+(-width / 2.0f),
-                        -lineHeight*(additionalLineAt - ((aspectLines + lines)/2.F)),
-                        0xFFFFFFFF,
-                        false,
-                        poseStack.last().pose(),
-                        context.multiBufferSource,
-                        Font.DisplayMode.NORMAL,
-                        0,
-                        0xF000F0
-                );
-            }
-            poseStack.scale(1/SCREEN_ASPECT_AMOUNT_TEXT_SCALE, 1/SCREEN_ASPECT_AMOUNT_TEXT_SCALE, 1/SCREEN_ASPECT_AMOUNT_TEXT_SCALE);
-
         }
 //        poseStack.popPose();
         poseStack.popPose();
-    }
-
-    protected void renderAspects(Context context,AspectList<?> asps){
-        var player = Minecraft.getInstance().player;
-        if (player == null){
-            return;
-        }
-        if (asps.isEmpty()){
-            return;
-        }
-        if (asps.forEachWithBreak((asp,amt) -> !asp.hasDiscoveredBy(player))){
-            return;
-        }
-        //TODO
     }
 
     protected @Nullable Entity getPointedEntity(Entity p) {

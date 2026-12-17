@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import thaumcraft.client.fx.migrated.particles.FXSparkle;
 import thaumcraft.common.ClientFXUtils;
 
@@ -22,9 +23,9 @@ public class UtilsFXMigrated {
     public static final String[] colorNames = new String[]{"White", "Orange", "Magenta", "Light Blue", "Yellow", "Lime", "Pink", "Gray", "Light Gray", "Cyan", "Purple", "Blue", "Brown", "Green", "Red", "Black"};
 
     private static Map<String,ResourceLocation> boundTextures = new ConcurrentHashMap<>();
-    @Deprecated(since = "use sprite set")
+
     public static void bindTexture(String texture) {
-        ResourceLocation rl = boundTextures.computeIfAbsent(texture, t -> new ResourceLocation("thaumcraft", t));
+        ResourceLocation rl = boundTextures.computeIfAbsent(texture, t -> new ResourceLocation(OpenTC4.MOD_ID, t));
         RenderSystem.setShaderTexture(0, rl);
     }
     public static ResourceLocation getParticleTexture() {
@@ -95,6 +96,50 @@ public class UtilsFXMigrated {
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(LightTexture.FULL_BRIGHT)
 //                .normal(0,0,0)
+                .endVertex();
+    }
+    public static void vertexSubmitPartBlock(VertexConsumer buffer,
+                                             double x,double y,double z,
+                                             float u, float v,
+                                             float rCol, float gCol, float bCol,
+                                             float alpha,
+                                             float normalX,float normalY,float normalZ
+    ) {
+        buffer.vertex(x,y,z)
+                .color(rCol, gCol, bCol, alpha)
+                .uv(u, v)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(normalX,normalY,normalZ)
+//                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .endVertex();
+    }
+    public static void vertexSubmitPartNewEntity(VertexConsumer buffer,
+                                                 Matrix4f matrix,
+                                                 float x,float y,float z,
+                                                 float u, float v,
+                                                 float rCol, float gCol, float bCol,
+                                                 float alpha,
+                                                 float normalX,float normalY,float normalZ
+    ){
+        vertexSubmitPartNewEntity(buffer,matrix, x, y, z, u, v, rCol, gCol, bCol, alpha, normalX, normalY, normalZ,
+                OverlayTexture.NO_OVERLAY,
+                LightTexture.FULL_BRIGHT);
+    }
+    public static void vertexSubmitPartNewEntity(VertexConsumer buffer,
+                                                 Matrix4f matrix,
+                                             float x,float y,float z,
+                                             float u, float v,
+                                             float rCol, float gCol, float bCol,
+                                             float alpha,
+                                             float normalX,float normalY,float normalZ,
+                                             int overlayTexture, int lightTexture
+    ) {
+        buffer.vertex(matrix,x,y,z)
+                .color(rCol, gCol, bCol, alpha)
+                .uv(u, v)
+                .overlayCoords(overlayTexture)
+                .uv2(lightTexture)
+                .normal(normalX,normalY,normalZ)
                 .endVertex();
     }
 }

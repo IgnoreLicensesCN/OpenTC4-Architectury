@@ -101,7 +101,7 @@ public class ItemBasicAspectCalculator {
         calculateStages.registerListener(STAGE_ALL_RESOLVERS_AGAIN);
     }
 
-    public static final boolean TEST_CALCULATOR_FLAG = true;
+    public static final boolean TEST_CALCULATOR_FLAG = false;
     public static void onDatapackReload(){
         ITEM_BASIC_ASPECTS_CALCULATED.clear();
         ItemBasicAspectRegistration.onDatapackReload();
