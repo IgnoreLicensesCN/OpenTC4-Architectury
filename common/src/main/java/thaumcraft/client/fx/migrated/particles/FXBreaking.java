@@ -6,9 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
-import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 
@@ -36,68 +34,33 @@ public class FXBreaking extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
-        // 1. 插值位置
-        double px = Mth.lerp(partialTicks, xo, x);
-        double py = Mth.lerp(partialTicks, yo, y);
-        double pz = Mth.lerp(partialTicks, zo, z);
-
-        // 相机偏移
-        double camX = camera.getPosition().x();
-        double camY = camera.getPosition().y();
-        double camZ = camera.getPosition().z();
-        float x0 = (float)(px - camX);
-        float y0 = (float)(py - camY);
-        float z0 = (float)(pz - camZ);
-
-        // 2. Fade / 缩放
-        float fade = 1.0f - ((float)age / (float)lifetime);
+        float fade = 1.0f - ((age + partialTicks) / lifetime);
+        this.alpha = fade;
         float scale = 0.1f * quadSize * fade;
-
-        // 3. 获取 sprite UV（保留 jitter 逻辑）
-        float u0, u1, v0, v1;
-        var particleTextureJitterX = random.nextFloat() * 4.f;
-        var particleTextureJitterY = random.nextFloat() * 4.f;
-        float jitterX = particleTextureJitterX / 4.0f;
-        float jitterY = particleTextureJitterY / 4.0f;
-        u0 = sprite.getU(jitterX);
-        u1 = sprite.getU(jitterX + 1.0f / 4.0f);
-        v0 = sprite.getV(jitterY);
-        v1 = sprite.getV(jitterY + 1.0f / 4.0f);
-
-        // 4. 相机左右/上向量
-        Vector3f left = camera.getLeftVector();
-        Vector3f up = camera.getUpVector();
-
-        // 5. 四边形顶点
-        // 顶点顺序保持和原来一致
-        buffer.vertex(x0 - left.x() * scale - up.x() * scale,
-                        y0 - left.y() * scale - up.y() * scale,
-                        z0 - left.z() * scale - up.z() * scale)
-                .color(rCol, gCol, bCol, fade)
-                .uv(u1, v1)
-                .endVertex();
-
-        buffer.vertex(x0 - left.x() * scale + up.x() * scale,
-                        y0 - left.y() * scale + up.y() * scale,
-                        z0 - left.z() * scale + up.z() * scale)
-                .color(rCol, gCol, bCol, fade)
-                .uv(u1, v0)
-                .endVertex();
-
-        buffer.vertex(x0 + left.x() * scale + up.x() * scale,
-                        y0 + left.y() * scale + up.y() * scale,
-                        z0 + left.z() * scale + up.z() * scale)
-                .color(rCol, gCol, bCol, fade)
-                .uv(u0, v0)
-                .endVertex();
-
-        buffer.vertex(x0 + left.x() * scale - up.x() * scale,
-                        y0 + left.y() * scale - up.y() * scale,
-                        z0 + left.z() * scale - up.z() * scale)
-                .color(rCol, gCol, bCol, fade)
-                .uv(u0, v1)
-                .endVertex();
+        uv[0] = sprite.getU(random.nextFloat());
+        uv[1] = sprite.getV(random.nextFloat());
+        renderAtCurrentPos(buffer, camera, partialTicks, scale);
     }
 
+    private final float[] uv = {0, 0};
 
+    @Override
+    protected float getU0() {
+        return uv[0];
+    }
+
+    @Override
+    protected float getU1() {
+        return uv[0] + 0.25F;
+    }
+
+    @Override
+    protected float getV0() {
+        return uv[1];
+    }
+
+    @Override
+    protected float getV1() {
+        return uv[1] + 0.25F;
+    }
 }

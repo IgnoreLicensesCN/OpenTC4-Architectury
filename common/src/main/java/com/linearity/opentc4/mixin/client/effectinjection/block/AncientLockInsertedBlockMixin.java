@@ -25,7 +25,7 @@ public abstract class AncientLockInsertedBlockMixin extends Block {
 
     @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
+        if (!level.isClientSide) {
             return;
         }
         if (!(level instanceof ClientLevel clientLevel)){

@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.abstracts.IGoggles;
 
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
@@ -185,7 +186,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
     }
 
     protected boolean pushOutOfBlocksUnified() {
-        return pushOutOfBlocksUnified(pos -> {
+        return pushOutOfBlocksUnified((level,pos) -> {
             var state = level.getBlockState(pos);
             boolean airFlag = state.isAir();
             boolean fluidFlag = state.getFluidState().isEmpty();
@@ -193,7 +194,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         });
     }
 
-    protected boolean pushOutOfBlocksUnified(@NotNull Predicate<BlockPos> shouldPush) {
+    protected boolean pushOutOfBlocksUnified(@NotNull BiPredicate<Level,BlockPos> shouldPush) {
         int bx = MathHelper.floor_double(this.x);
         int by = MathHelper.floor_double(this.y);
         int bz = MathHelper.floor_double(this.z);
@@ -203,7 +204,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         double dz = this.z - bz;
 
         BlockPos pos = new BlockPos(bx, by, bz);
-        if (!shouldPush.test(pos)) {
+        if (!shouldPush.test(this.level,pos)) {
             return false;
         }
 
@@ -417,7 +418,6 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
     }
 
     protected void renderAtCurrentPos(VertexConsumer consumer, Camera camera, float partialTicks, float size){
-
         var cameraPos = camera.getPosition();
         var cameraX = cameraPos.x;
         var cameraY = cameraPos.y;

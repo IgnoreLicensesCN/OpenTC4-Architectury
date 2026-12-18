@@ -4,14 +4,14 @@ import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
-import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.VIS_SPARKLE;
+
 public class FXVisSparkle extends ThaumcraftParticle {
-    private double targetX;
-    private double targetY;
-    private double targetZ;
+    private final double targetX;
+    private final double targetY;
+    private final double targetZ;
     float sizeMod = 0.0F;
 
     public FXVisSparkle(ClientLevel par1World, double par2, double par4, double par6, double tx, double ty, double tz) {
@@ -37,60 +37,11 @@ public class FXVisSparkle extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
-
-        float bob = MathHelper.sin((float)this.age / 3.0F) * 0.3F + 6.0F;
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F);
-        int part = this.age % 16;
-        float var8 = (float)part / 16.0F;
-        float var9 = var8 + 0.0624375F;
-        float var10 = 0.5F;
-        float var11 = var10 + 0.0624375F;
+        float bob = MathHelper.sin((this.age + partialTicks) / 3.0F) * 0.3F + 6.0F;
+        switchSpriteWithPercent(VIS_SPARKLE,(this.age + partialTicks)/16);
         float var12 = 0.1F * this.quadSize * bob;
-        float var13 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float var14 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float var15 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-        float var16 = 1.0F;
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        this.alpha = 0.5F;
+        renderAtCurrentPos(consumer,camera,partialTicks,var12);
     }
 
     @Override

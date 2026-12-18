@@ -3,8 +3,9 @@ package thaumcraft.client.fx.migrated.particles;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
+
+import static thaumcraft.client.fx.migrated.Particles.SPARK;
 
 public class FXSpark extends ThaumcraftParticle {
 
@@ -28,68 +29,28 @@ public class FXSpark extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
+        var age = this.age + partialTicks;
+        switchSpriteWithPercent(SPARK,( age / (float) this.lifetime * 7.0F)%1);
+        float size = this.quadSize;
 
+        renderAtCurrentPos(consumer,camera,partialTicks,size);
 
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
+    }
 
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, this.alpha);
-        int part = this.particle + (int)((float) this.age / (float) this.lifetime * 7.0F);
-        float var8 = (float)(part % 8) / 8.0F;
-        float var9 = var8 + 0.125F;
-        float var10 = (float)(part / 8) / 8.0F;
-        float var11 = var10 + 0.125F;
-        float var12 = this.quadSize;
-        if (this.flip) {
-            float t = var8;
-            var8 = var9;
-            var9 = t;
+    @Override
+    protected float getU0() {
+        if (this.flip){
+            return super.getU1();
         }
+        return super.getU0();
+    }
 
-        float var13 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float var14 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float var15 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-
-
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .uv(var9, var11)
-                .color(rCol, gCol, bCol, alpha)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .uv(var9, var10)
-                .color(rCol, gCol, bCol, alpha)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .uv(var8, var10)
-                .color(rCol, gCol, bCol, alpha)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .uv(var8, var11)
-                .color(rCol, gCol, bCol, alpha)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+    @Override
+    protected float getU1() {
+        if (this.flip){
+            return super.getU0();
+        }
+        return super.getU1();
     }
 
     @Override

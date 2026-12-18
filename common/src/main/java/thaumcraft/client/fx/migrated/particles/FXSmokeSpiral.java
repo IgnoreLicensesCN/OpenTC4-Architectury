@@ -1,20 +1,13 @@
 package thaumcraft.client.fx.migrated.particles;
 
-import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.ParticleEngine;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
-import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
 import static thaumcraft.client.fx.migrated.Particles.SMOKE_SPIRAL;
-import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXSmokeSpiral extends ThaumcraftParticle {
     private final float radius;

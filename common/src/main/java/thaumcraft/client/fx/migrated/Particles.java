@@ -30,6 +30,14 @@ public class Particles {
     public static final ResourceLocation SMOKE_SPIRAL = new ResourceLocation(OpenTC4.MOD_ID,"spark");
     public static final ResourceLocation WISP = new ResourceLocation(OpenTC4.MOD_ID,"wisp");
     public static final ResourceLocation SPARKLE = new ResourceLocation(OpenTC4.MOD_ID,"sparkle");
+    public static final ResourceLocation SCORCH = new ResourceLocation(OpenTC4.MOD_ID,"scorch");
+    public static final ResourceLocation BUBBLE = new ResourceLocation(OpenTC4.MOD_ID,"bubble");
+    public static final ResourceLocation NODE_BURST = new ResourceLocation(OpenTC4.MOD_ID,"node_burst");
+    public static final ResourceLocation ESSENTIA_TRIAL = new ResourceLocation(OpenTC4.MOD_ID,"essentia_trial");
+    public static final ResourceLocation SMOKE_TRAIL = new ResourceLocation(OpenTC4.MOD_ID,"smoke_trial");
+    public static final ResourceLocation SWARM = new ResourceLocation(OpenTC4.MOD_ID,"swarm");
+    public static final ResourceLocation VIS_SPARKLE = new ResourceLocation(OpenTC4.MOD_ID,"vis_sparkle");
+    public static final ResourceLocation WISP_EG = new ResourceLocation(OpenTC4.MOD_ID,"wisp_eg");
     public static final List<ResourceLocation> PARTICLES;
     static {
         PARTICLES = List.of(
@@ -39,7 +47,15 @@ public class Particles {
                 SPARK,
                 SMOKE_SPIRAL,
                 WISP,
-                SPARKLE
+                SPARKLE,
+                SCORCH,
+                BUBBLE,
+                NODE_BURST,
+                ESSENTIA_TRIAL,
+                SMOKE_TRAIL,
+                SWARM,
+                VIS_SPARKLE,
+                WISP_EG
         );
     }
     public static final List<ResourceLocation> HEMIS = new ArrayList<>();

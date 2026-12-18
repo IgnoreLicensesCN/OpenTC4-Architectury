@@ -10,7 +10,6 @@ import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.WISP;
-import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXWisp extends ThaumcraftParticle {
 
@@ -175,7 +174,7 @@ public class FXWisp extends ThaumcraftParticle {
 
         this.yd -= 0.04 * (double) this.gravity;
         if (this.hasPhysics) {
-            this.pushOutOfBlocksUnified(pos -> {
+            this.pushOutOfBlocksUnified((level,pos) -> {
 
                 var state = level.getBlockState(pos);
                 boolean airFlag = state.isAir();

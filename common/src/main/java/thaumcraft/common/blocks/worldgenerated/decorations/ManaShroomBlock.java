@@ -43,7 +43,7 @@ public class ManaShroomBlock extends BushBlock {
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         //inspired by cobweb
-        if (Platform.getEnvironment() == Env.SERVER && entity instanceof LivingEntity livingEntity){
+        if (!level.isClientSide && entity instanceof LivingEntity livingEntity){
             livingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 1));
         }
     }

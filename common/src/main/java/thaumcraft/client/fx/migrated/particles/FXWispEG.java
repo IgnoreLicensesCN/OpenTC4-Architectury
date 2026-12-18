@@ -8,11 +8,10 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.WISP_EG;
+
 public class FXWispEG extends ThaumcraftParticle {
     Entity target = null;
-    double rx = 0.0F;
-    double ry = 0.0F;
-    double rz = 0.0F;
     public int blendmode = 1;
 
     public FXWispEG(ClientLevel worldObj, double posX, double posY, double posZ, Entity target2) {
@@ -38,64 +37,17 @@ public class FXWispEG extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
-
         Entity e = Minecraft.getInstance().getCameraEntity();
         if (e == null){return;}
         float agescale = 1.0F - (float)this.age / (float)this.lifetime;
         float d6 = 1024.0F;
-
         var distSq = (x-e.getX())*(x-e.getX()) + (y-e.getY())*(y-e.getY()) + (z-e.getZ())*(z-e.getZ());
-
         float base = (float)((double)1.0F - Math.min(d6, distSq) / (double)d6);
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F * base);
         float f10 = 0.5F * this.quadSize;
-        float f11 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float f12 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float f13 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
+        switchSpriteWithPercent(WISP_EG,(this.age+partialTicks)/lifetime);
+        this.alpha = 0.2F * agescale * base;
+        renderAtCurrentPos(consumer,camera,partialTicks,f10);
 
-        float var8 = (float)(this.age % 13) / 16.0F;
-        float var9 = var8 + 0.0624375F;
-        float var10 = 0.1875F;
-        float var11 = var10 + 0.0624375F;
-
-        var alpha = 0.2F * agescale * base;
-
-
-        consumer.vertex(f11 - f1 * f10 - f4 * f10, f12 - f2 * f10, f13 - f3 * f10 - f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, alpha)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 - f1 * f10 + f4 * f10, f12 + f2 * f10, f13 - f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, alpha)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 + f4 * f10, f12 + f2 * f10, f13 + f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, alpha)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 - f4 * f10, f12 - f2 * f10, f13 + f3 * f10 - f5 * f10)
-                .color(this.rCol, this.gCol, this.bCol, alpha)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
     }
 
 //    public int getFXLayer() {
@@ -113,7 +65,7 @@ public class FXWispEG extends ThaumcraftParticle {
         }
 
         if (hasPhysics){
-            this.pushOutOfBlocksUnified(pos -> {
+            this.pushOutOfBlocksUnified((level,pos) -> {
                 var state = level.getBlockState(pos);
                 boolean airFlag = state.isAir();
                 boolean fluidFlag = state.getFluidState()

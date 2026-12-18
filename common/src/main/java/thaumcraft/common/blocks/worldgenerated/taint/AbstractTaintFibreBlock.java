@@ -63,7 +63,7 @@ public abstract class AbstractTaintFibreBlock extends AbstractTaintBlock {
 
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
-        if (Platform.getEnvironment() == Env.SERVER) {
+        if (!level.isClientSide) {
             if (entity instanceof LivingEntity living &&
                     (
                             living.getMobType() != MobType.UNDEAD
@@ -81,7 +81,7 @@ public abstract class AbstractTaintFibreBlock extends AbstractTaintBlock {
 
     @Override
     public boolean triggerEvent(BlockState blockState, Level level, BlockPos blockPos, int i, int j) {
-        if (i == 1 && Platform.getEnvironment() == Env.CLIENT) {
+        if (i == 1 && level.isClientSide) {
             level.playSound(
                     null, blockPos,
                     ThaumcraftSounds.ROOTS,
@@ -124,20 +124,18 @@ public abstract class AbstractTaintFibreBlock extends AbstractTaintBlock {
 
     @Override
     public void randomTick(BlockState blockState, ServerLevel world, BlockPos blockPos, RandomSource random) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            BiomeUtils.taintBiomeSpread(world, blockPos, random);
+        BiomeUtils.taintBiomeSpread(world, blockPos, random);
 
-            if (cancelRandomTickAfterSpread(blockState, world, blockPos, random)) {
-                return;
-            }
+        if (cancelRandomTickAfterSpread(blockState, world, blockPos, random)) {
+            return;
+        }
 
-            var pickPos = blockPos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
-            if (world.getBiome(pickPos).is(ThaumcraftBiomeTags.TAINTED)) {
-                var pickState = world.getBlockState(pickPos);
-                if (!spreadFibres(world, pickPos)) {
-                    spreadSoil(world, pickPos, pickState);
-                    onSpreadFibresFailed(blockState, world, blockPos, random);
-                }
+        var pickPos = blockPos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
+        if (world.getBiome(pickPos).is(ThaumcraftBiomeTags.TAINTED)) {
+            var pickState = world.getBlockState(pickPos);
+            if (!spreadFibres(world, pickPos)) {
+                spreadSoil(world, pickPos, pickState);
+                onSpreadFibresFailed(blockState, world, blockPos, random);
             }
         }
     }

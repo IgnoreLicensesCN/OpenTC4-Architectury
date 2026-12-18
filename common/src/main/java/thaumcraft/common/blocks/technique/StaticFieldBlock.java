@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,7 +34,6 @@ public class StaticFieldBlock extends SuppressedWarningBlock {
         this(
                 BlockBehaviour.Properties.of()
                         .noCollission()
-                        .air()
                         .replaceable()
                         .randomTicks()
                         .strength(100.0F,50)
@@ -47,26 +47,15 @@ public class StaticFieldBlock extends SuppressedWarningBlock {
         return SHAPE;
     }
 
-    @Override
-    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return SHAPE;
-    }
-
-    @Override
-    public @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return SHAPE;
-    }
-
-
+    public static final Vec3 SPEED_MULTIPLIER = new Vec3(0.8,1,0.8);
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
-        if (Platform.getEnvironment() != Env.SERVER){
+        if (level.isClientSide) {
             return;
         }
+        entity.makeStuckInBlock(blockState,SPEED_MULTIPLIER);
         if (entity instanceof LivingEntity living && ShockOrbEntity.canEarthShockHurt(living)) {
             living.hurt(level.damageSources().magic(),1 + level.random.nextInt(2));
-            var currentVelocity = living.getDeltaMovement();
-            living.setDeltaMovement(currentVelocity.x * 0.8,currentVelocity.y,currentVelocity.z * 0.8);
             if (level.random.nextInt(100) == 0) {
                 level.setBlockAndUpdate(blockPos, Blocks.AIR.defaultBlockState());
             }

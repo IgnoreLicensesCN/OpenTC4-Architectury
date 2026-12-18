@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+//TODO:Split
 public class FXGeneric extends ThaumcraftParticle {
 
     @Setter

@@ -5,7 +5,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-
+/*not used...*/
 public class FXWispArcing extends ThaumcraftParticle {
     private double field_70568_aq;
     private double field_70567_ar;
@@ -53,64 +53,23 @@ public class FXWispArcing extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
 
         float agescale;
-        agescale = (float) this.age / (float) this.moteHalfLife;
+        agescale =  (this.age + partialTicks) /  this.moteHalfLife;
         if (agescale > 1.0F) {
             agescale = 2.0F - agescale;
         }
 
         this.quadSize = this.moteParticleScale * agescale;
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F);
         float f10 = 0.5F * this.quadSize;
-        float f11 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float f12 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float f13 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
         float var8 = 0.0F;
         float var9 = 0.0F;
         float var10 = 0.875F;
         float var11 = 1.0F;
+        this.alpha = 0.5F;
+        renderAtCurrentPos(consumer,camera,partialTicks,f10);
 
-        consumer.vertex(f11 - f1 * f10 - f4 * f10, f12 - f2 * f10, f13 - f3 * f10 - f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 - f1 * f10 + f4 * f10, f12 + f2 * f10, f13 - f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 + f4 * f10, f12 + f2 * f10, f13 + f3 * f10 + f5 * f10
-                )
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(f11 + f1 * f10 - f4 * f10, f12 - f2 * f10, f13 + f3 * f10 - f5 * f10)
-                .color(this.rCol, this.gCol, this.bCol, 0.5F)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
     }
-
-//    public int getFXLayer() {
-//        return this.blendmode == 1 ? 0 : 1;
-//    }
 
     @Override
     public void tick() {
@@ -128,6 +87,5 @@ public class FXWispArcing extends ThaumcraftParticle {
         if (this.age++ >= this.lifetime) {
             this.setDead();
         }
-
     }
 }

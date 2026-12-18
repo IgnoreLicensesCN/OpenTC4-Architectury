@@ -86,7 +86,7 @@ public class EldritchAltarBlock extends SuppressedWarningBlock implements Entity
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level0, BlockState blockState0, BlockEntityType<T> blockEntityType) {
         if (blockEntityType == ThaumcraftBlockEntities.BlockEntityTypeInstances.ELDRITCH_ALTAR() && !level0.isClientSide) {
             return (level, blockPos, blockState, blockEntity) -> {
-                if (blockEntity instanceof EldritchAltarBlockEntity eldritchAltarBlockEntity && Platform.getEnvironment() == Env.SERVER) {
+                if (blockEntity instanceof EldritchAltarBlockEntity eldritchAltarBlockEntity && !level.isClientSide) {
                     eldritchAltarBlockEntity.serverTick();
                 }
             };

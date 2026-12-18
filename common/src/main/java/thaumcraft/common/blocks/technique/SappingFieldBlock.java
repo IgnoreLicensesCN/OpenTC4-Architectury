@@ -50,20 +50,7 @@ public class SappingFieldBlock extends SuppressedWarningBlock {
     }
 
     @Override
-    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return SHAPE;
-    }
-
-    @Override
-    public @NotNull VoxelShape getOcclusionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return SHAPE;
-    }
-
-    @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
-        if (Platform.getEnvironment() != Env.SERVER){
-            return;
-        }
         if (!(entity.getType().is(ELDRITCH))) {
             if (level.getRandom().nextInt(100) == 0) {
                 entity.hurt(level.damageSources().wither(),1.F);

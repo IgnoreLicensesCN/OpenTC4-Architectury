@@ -32,7 +32,7 @@ public class DeathGazeEffect extends MobEffect implements IPreventMilkRemoveEffe
         if (livingWatcher == null) {
             return;
         }
-        if (Platform.getEnvironment() == Env.SERVER) {
+        if (!livingWatcher.level().isClientSide) {
             MobEffectInstance pe = livingWatcher.getEffect(this);
             if (pe != null) {
                 int level = pe.getAmplifier();

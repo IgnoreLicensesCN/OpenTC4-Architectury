@@ -58,7 +58,7 @@ public abstract class AbstractTaintBlock extends SuppressedWarningBlock implemen
     @Override
     public void randomTick(BlockState blockState, ServerLevel world, BlockPos blockPos, RandomSource random) {
         super.randomTick(blockState, world, blockPos, random);
-        if (Platform.getEnvironment() != Env.CLIENT) {
+        /*if (Platform.getEnvironment() != Env.CLIENT)*/ {
             BiomeUtils.taintBiomeSpread(world, blockPos, random);
             beforeSpreadingFibres(blockState, world, blockPos, random);
 
@@ -129,7 +129,7 @@ public abstract class AbstractTaintBlock extends SuppressedWarningBlock implemen
             var savedState = level.getBlockState(blockToCopyFrom);
             byte b0 = 32;
             if (level.hasChunksAt(fallingPos.offset(-b0,-b0,-b0),fallingPos.offset(b0,b0,b0))) {
-                if (!(Platform.getEnvironment() == Env.CLIENT)) {
+                if (!(level.isClientSide)) {
                     var entityfalling = new TaintFallingBlockEntity(
                             level,
                             (float)fallingPos.getX() + 0.5F,
@@ -162,7 +162,7 @@ public abstract class AbstractTaintBlock extends SuppressedWarningBlock implemen
     }
     @Override
     public void stepOn(Level level, BlockPos blockPos, BlockState blockState, Entity entity) {
-        if (Platform.getEnvironment() == Env.SERVER) {
+        if (!entity.level().isClientSide) {
             if (entity instanceof LivingEntity living &&
                     (
                             living.getMobType() != MobType.UNDEAD
@@ -186,7 +186,7 @@ public abstract class AbstractTaintBlock extends SuppressedWarningBlock implemen
             return super.triggerEvent(blockState, level, blockPos, i, j);
         }
 
-        if ((Platform.getEnvironment() == Env.CLIENT)) {
+        if ((level.isClientSide)) {
             level.playSound(null,blockPos, ThaumcraftSounds.ROOTS, SoundSource.BLOCKS, 0.1F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         }
         return true;

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.fx.migrated.Particles.SMOKE_TRAIL;
 
 public class FXSmokeTrail extends ThaumcraftParticle {
 
@@ -43,61 +44,11 @@ public class FXSmokeTrail extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
-
-        float bob = MathHelper.sin((float) this.age / 3.0F) * 0.33F + 0.66F;
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.33F);
-        int part = (int)(1.0F + (float) this.age / (float) this.lifetime * 4.0F);
-        float var8 = (float)(part % 16) / 16.0F;
-        float var9 = var8 + 0.0624375F;
-        float var10 = (float)(part / 16) / 16.0F;
-        float var11 = var10 + 0.0624375F;
+        float bob = MathHelper.sin( (this.age+partialTicks) / 3.0F) * 0.33F + 0.66F;
         float var12 = 0.3F * this.quadSize * bob;
-        float var13 = (float)(this.xo + (this.x - this.xo) * (double) f - interpPosX);
-        float var14 = (float)(this.yo + (this.y - this.yo) * (double) f - interpPosY);
-        float var15 = (float)(this.zo + (this.z - this.zo) * (double) f - interpPosZ);
-
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.33F)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.33F)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.33F)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(rCol, gCol, bCol, 0.33F)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        switchSpriteWithPercent(SMOKE_TRAIL,(this.age+partialTicks) / this.lifetime);
+        this.alpha = 0.33F;
+        renderAtCurrentPos(consumer,camera,partialTicks,var12);
     }
 
     public int getFXLayer() {
@@ -113,7 +64,7 @@ public class FXSmokeTrail extends ThaumcraftParticle {
 
         if (this.age++ < this.lifetime && !(this.getDistanceSqToEntity(this.target) < (double)1.0F)) {
             if (this.hasPhysics) {
-                this.pushOutOfBlocksUnified(pos -> {
+                this.pushOutOfBlocksUnified((level,pos) -> {
                     var state = level.getBlockState(pos);
                     boolean airFlag = state.isAir();
                     boolean fluidFlag = state.getFluidState().isEmpty();

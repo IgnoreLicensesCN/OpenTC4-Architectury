@@ -11,7 +11,9 @@ import net.minecraft.world.phys.Vec3;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.fx.migrated.Particles.SCORCH;
 
+/*not used...*/
 public class FXScorch extends ThaumcraftParticle {
     public boolean pvp = true;
     public boolean mobs = true;
@@ -49,7 +51,6 @@ public class FXScorch extends ThaumcraftParticle {
 
         this.lifetime = 50;
         this.setSize(0.1F, 0.1F);
-        this.setParticleTextureIndex(151);
         this.hasPhysics = true;
         this.xo = this.x;
         this.yo = this.y;
@@ -95,7 +96,7 @@ public class FXScorch extends ThaumcraftParticle {
             this.age += 10;
         }
 
-        pushOutOfBlocksUnified(pos -> {
+        pushOutOfBlocksUnified((level,pos) -> {
             BlockState state = level.getBlockState(pos);
             return state.isCollisionShapeFullBlock(level, pos);
         });
@@ -109,11 +110,10 @@ public class FXScorch extends ThaumcraftParticle {
 
         float fs = (float)this.age / (float)(this.lifetime - 9);
         if (fs <= 1.0F) {
-            this.setParticleTextureIndex((int)(151.0F + fs * 6.0F));
+            switchSpriteWithPercent(SCORCH,(fs * 6.0F)%1);
         } else {
-            this.setParticleTextureIndex(159 - (this.lifetime - this.age) / 3);
+            switchSpriteWithPercent(SCORCH,(1+(this.lifetime - this.age) / 3F)%1);
         }
-
     }
 
     //Right = ( f1,  0, f3 )
@@ -130,50 +130,9 @@ public class FXScorch extends ThaumcraftParticle {
         this.rCol = this.gCol = fc;
         this.bCol = 1.0F;
 
-        var index = this.particleTextureIndex;
-        int spriteSize = 8; // 单个子粒子大小
-        int atlasSize = 128; // 整张大图大小
-        int cols = atlasSize / spriteSize;
+        renderAtCurrentPos(consumer,camera,partialTicks,this.quadSize);
 
-
-        int row = index / cols;
-        int col = index % cols;
-
-        float u0 = (float) col * spriteSize / atlasSize;
-        float u1 = (float) (col + 1) * spriteSize / atlasSize;
-        float v0 = (float) row * spriteSize / atlasSize;
-        float v1 = (float) (row + 1) * spriteSize / atlasSize;
-        // 渲染 quad（billboard）
-        float px = (float) (this.x + (this.xo - this.x) * (1.0F - partialTicks));
-        float py = (float) (this.y + (this.yo - this.y) * (1.0F - partialTicks));
-        float pz = (float) (this.z + (this.zo - this.z) * (1.0F - partialTicks));
-        float scale = this.quadSize;
-
-        // 顶点偏移量
-        float half = 0.5F * scale;
-        // 简单 billboard，顶点顺序可按需要调整
-        consumer.vertex(px - half, py - half, pz)
-                .uv(u0, v1)
-                .color(rCol, gCol, bCol, this.alpha)
-                .endVertex();
-        consumer.vertex(px - half, py + half, pz)
-                .uv(u0, v0)
-                .color(rCol, gCol, bCol, this.alpha)
-                .endVertex();
-        consumer.vertex(px + half, py + half, pz)
-                .uv(u1, v0)
-                .color(rCol, gCol, bCol, this.alpha)
-                .endVertex();
-        consumer.vertex(px + half, py - half, pz)
-                .uv(u1, v1)
-                .color(rCol, gCol, bCol, this.alpha)
-                .endVertex();
-//        super.render(consumer, camera, partialTicks);
     }
 
 
-    public void setParticleTextureIndex(int particleTextureIndex) {
-        this.particleTextureIndex = particleTextureIndex;
-    }
-    protected int particleTextureIndex = 0;
 }

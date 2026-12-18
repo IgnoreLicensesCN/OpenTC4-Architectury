@@ -43,13 +43,6 @@ public class FXSparkleTrail extends ThaumcraftParticle {
         var age = this.age + partialTicks;
         float bob = MathHelper.sin(age / 3.0F) * 0.5F + 1.0F;
         float size = 0.1F * this.quadSize * bob;
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F);
-//        int part = this.particle + age % 16;
-//        float var8 = (float)(part % 8) / 8.0F;
-//        float var9 = var8 + 0.124875F;
-//        float var10 = (float)(part / 8) / 8.0F;
-//        float var11 = var10 + 0.124875F;
-
         this.alpha = 0.75F;
         renderAtCurrentPos(consumer,camera,partialTicks,size);
     }

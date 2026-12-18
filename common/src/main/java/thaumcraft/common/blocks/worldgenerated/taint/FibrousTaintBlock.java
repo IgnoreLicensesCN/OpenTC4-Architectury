@@ -63,13 +63,11 @@ public class FibrousTaintBlock extends AbstractTaintFibreBlock{
 
     @Override
     public void randomTick(BlockState blockState, ServerLevel world, BlockPos blockPos, RandomSource random) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
-            BiomeUtils.taintBiomeSpread(world, blockPos, random);
-            if (isOnlyAdjacentToTaint(world, blockPos) || !world.getBiome(blockPos).is(ThaumcraftBiomeTags.TAINTED)) {
-                world.setBlock(blockPos, Blocks.AIR.defaultBlockState(),3);
-                return;
-            }
-            super.randomTick(blockState, world, blockPos, random);
+        BiomeUtils.taintBiomeSpread(world, blockPos, random);
+        if (isOnlyAdjacentToTaint(world, blockPos) || !world.getBiome(blockPos).is(ThaumcraftBiomeTags.TAINTED)) {
+            world.setBlock(blockPos, Blocks.AIR.defaultBlockState(),3);
+            return;
         }
+        super.randomTick(blockState, world, blockPos, random);
     }
 }

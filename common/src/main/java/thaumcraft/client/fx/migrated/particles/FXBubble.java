@@ -7,28 +7,9 @@ import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.BUBBLE;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
-/**
- * mapping from chatGPT(part)
- * | 1.7.10           | 1.20.x     |
- * | ---------------- | ---------- |
- * | `posX`           | `x`        |
- * | `prevPosX`       | `xo`       |
- * | `motionX`        | `xd`       |
- * | `particleAge`    | `age`      |
- * | `particleMaxAge` | `lifetime` |
- * | `setDead()`      | `remove()` |
- * | 1.7.10 (`EntityFX`) | 1.20.x (`Particle`) | 含义    |
- * | ------------------- | ------------------- | ----- |
- * | `motionX`           | `xd`                | X 轴速度 |
- * | `motionY`           | `yd`                | Y 轴速度 |
- * | `motionZ`           | `zd`                | Z 轴速度 |
- * | `posX`              | `x`                 | 当前坐标  |
- * | `prevPosX`          | `xo`                | 上一帧坐标 |
- * | `particleGravity`   | `gravity`           | 重力系数  |
- * | `particleMaxAge`    | `lifetime`          | 生命周期  |
- */
 public class FXBubble extends ThaumcraftParticle {
     public int particle = 16;
     public double bubblespeed = 0.002;
@@ -97,66 +78,9 @@ public class FXBubble extends ThaumcraftParticle {
     }
 
     @Override
-    public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
-        // 1️⃣ 粒子位置插值
-        double px = Mth.lerp(partialTicks, xo, x);
-        double py = Mth.lerp(partialTicks, yo, y);
-        double pz = Mth.lerp(partialTicks, zo, z);
-
-        // 相机位置偏移
-        double camX = camera.getPosition().x();
-        double camY = camera.getPosition().y();
-        double camZ = camera.getPosition().z();
-        float x0 = (float) (px - camX);
-        float y0 = (float) (py - camY);
-        float z0 = (float) (pz - camZ);
-
-        // 2️⃣ 缩放
-        float scale = 0.1f * quadSize;
-
-        // 3️⃣ 计算 atlas UV
-        float u0 = (float) (particle % 16) / 16.0f;
-        float u1 = u0 + 1.0f / 16.0f;   // 0.0625f, 原 0.0624375f 可以直接用 1/16
-        float v0 = (float) (particle / 16) / 16.0f;
-        float v1 = v0 + 1.0f / 16.0f;
-
-        // 4️⃣ 相机左右/上向量
-        Vector3f left = camera.getLeftVector();
-        Vector3f up = camera.getUpVector();
-
-
-        // 5️⃣ 顶点顺序
-        vertexSubmitPart(
-                buffer, x0 - left.x() * scale - up.x() * scale,
-                y0 - left.y() * scale - up.y() * scale,
-                z0 - left.z() * scale - up.z() * scale,
-                u1, v1,
-                rCol, gCol, bCol, alpha
-        );
-
-        vertexSubmitPart(
-                buffer, x0 - left.x() * scale + up.x() * scale,
-                y0 - left.y() * scale + up.y() * scale,
-                z0 - left.z() * scale + up.z() * scale,
-                u1, v0,
-                rCol, gCol, bCol, alpha
-        );
-
-        vertexSubmitPart(
-                buffer, x0 + left.x() * scale + up.x() * scale,
-                y0 + left.y() * scale + up.y() * scale,
-                z0 + left.z() * scale + up.z() * scale,
-                u0, v0,
-                rCol, gCol, bCol, alpha
-        );
-
-        vertexSubmitPart(
-                buffer, x0 + left.x() * scale - up.x() * scale,
-                y0 + left.y() * scale - up.y() * scale,
-                z0 + left.z() * scale - up.z() * scale,
-                u0, v1,
-                rCol, gCol, bCol, alpha
-        );
+    public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
+        switchSpriteWithIndex(BUBBLE,3);
+        renderAtCurrentPos(consumer,camera,partialTicks,0.1f * quadSize);
     }
 
 }

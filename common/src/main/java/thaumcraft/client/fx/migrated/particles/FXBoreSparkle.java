@@ -8,6 +8,8 @@ import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.SPARKLE;
+
 public class FXBoreSparkle extends ThaumcraftParticle {
 
     private final double targetX, targetY, targetZ;
@@ -82,7 +84,7 @@ public class FXBoreSparkle extends ThaumcraftParticle {
         // 推出方块（noClip = false）
         if (!this.hasPhysics) {
             // 这里可以调用你实现的 pushOutOfBlocksUnified 或类似方法
-            pushOutOfBlocksUnified(pos -> {
+            pushOutOfBlocksUnified((level,pos) -> {
                 // pos 是 BlockPos
                 boolean notAir = !level.getBlockState(pos).isAir();
                 boolean noLiquid = level.getFluidState(pos).isEmpty();
@@ -126,30 +128,12 @@ public class FXBoreSparkle extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
-        // 位置插值
-        double x = Mth.lerp(partialTicks, xo, this.x) - camera.getPosition().x();
-        double y = Mth.lerp(partialTicks, yo, this.y) - camera.getPosition().y();
-        double z = Mth.lerp(partialTicks, zo, this.z) - camera.getPosition().z();
-
-        // bob 缩放
-        float bob = (float)Math.sin((float)age / 3.0f) * 0.5f + 1.0f;
+        float bob = (float)Math.sin((age+partialTicks) / 3.0f) * 0.5f + 1.0f;
         float size = 0.1f * quadSize * bob;
+        switchSpriteWithIndex(SPARKLE, (int) (age+partialTicks));
 
-        // UV
-        int part = age % 4;
-        float u0 = (float)part / 16f;
-        float u1 = u0 + 0.0624375f;
-        float v0 = 0.25f;
-        float v1 = v0 + 0.0624375f;
-
-        // alpha
-        float alpha = 0.75f;
-
-        // 四个角顶点
-        buffer.vertex(x - size, y + size, z - size).color(rCol, gCol, bCol, alpha).uv(u1, v1).endVertex();
-        buffer.vertex(x - size, y - size, z - size).color(rCol, gCol, bCol, alpha).uv(u1, v0).endVertex();
-        buffer.vertex(x + size, y - size, z + size).color(rCol, gCol, bCol, alpha).uv(u0, v0).endVertex();
-        buffer.vertex(x + size, y + size, z + size).color(rCol, gCol, bCol, alpha).uv(u0, v1).endVertex();
+        this.alpha = 0.75F;
+        renderAtCurrentPos(buffer,camera,partialTicks,size);
     }
 
 

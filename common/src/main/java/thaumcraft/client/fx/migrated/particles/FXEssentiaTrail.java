@@ -9,6 +9,8 @@ import net.minecraft.client.renderer.LightTexture;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.common.ClientFXUtils;
 
+import static thaumcraft.client.fx.migrated.Particles.ESSENTIA_TRIAL;
+
 
 public class FXEssentiaTrail extends ThaumcraftParticle {
     private final double targetX;
@@ -44,7 +46,7 @@ public class FXEssentiaTrail extends ThaumcraftParticle {
         this.startY = par4;
         this.startZ = par6;
         long count = level.getGameTime() + countOffset;
-        this.quadSize = (float) ((MathHelper.getPeriodic( count * 41) * 0.1F + 1.0F) * scale);//TODO:Change 41 to performance-friendly value
+        this.quadSize = (float) ((MathHelper.getPeriodic( count * 41) * 0.1F + 1.0F) * scale);//TODO:[maybe wont finished]Change 41 to performance-friendly value
         this.rCol = this.gCol = this.bCol = 0.6F;
         this.count = count;
         this.targetX = tx;
@@ -84,7 +86,7 @@ public class FXEssentiaTrail extends ThaumcraftParticle {
         } else {
             this.yd += 0.01 * (double) this.gravity;
             if (this.hasPhysics) {
-                this.pushOutOfBlocksUnified(pos -> {
+                this.pushOutOfBlocksUnified((level,pos) -> {
                     var state = level.getBlockState(pos);
                     if (state.isAir()) {
                         return false;
@@ -141,53 +143,14 @@ public class FXEssentiaTrail extends ThaumcraftParticle {
 //   //Up    = ( f4, f2, f5 )
 
     @Override
-    public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        float t2 = 0.5625F;
-        float t3 = 0.625F;
-        float t4 = 0.0625F;
-        float t5 = 0.125F;
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        float s = (float) (MathHelper.getPeriodic( (this.age - this.count) *16) * 0.25F + 1.0F);
-        float var12 = 0.1F * this.quadSize * s;
-        var cameraPos = camera.getPosition();
-        float var13 = (float) (this.xo + (this.x - this.xo) * (double) partialTicks - cameraPos.x);
-        float var14 = (float) (this.yo + (this.y - this.yo) * (double) partialTicks - cameraPos.y);
-        float var15 = (float) (this.zo + (this.z - this.zo) * (double) partialTicks - cameraPos.z);
+    protected void setSprite() {
+        switchSprite(ESSENTIA_TRIAL);
+    }
 
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.5f)
-                .uv(t2, t5)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(
-                var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.5f)
-                .uv(t3, t5)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(rCol, gCol, bCol, 0.5f)
-                .uv(t3, t4)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(rCol, gCol, bCol, 0.5f)
-                .uv(t2, t4)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+    @Override
+    public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
+        float s = (float) (MathHelper.getPeriodic( (this.age + (int)partialTicks - this.count) *16) * 0.25F + 1.0F);
+        float var12 = 0.1F * this.quadSize * s;
+        renderAtCurrentPos(consumer,camera,partialTicks,var12);
     }
 }

@@ -17,7 +17,7 @@ public class SunScornedEffect extends MobEffect implements IPreventMilkRemoveEff
 
     @Override
     public void applyEffectTick(LivingEntity target, int par2) {
-        if (Platform.getEnvironment() != Env.CLIENT) {
+        if (!target.level().isClientSide) {
             var blockPos = target.blockPosition();
             var level = target.level();
             float f = (level.getBrightness(LightLayer.SKY,blockPos) + level.getBrightness(LightLayer.BLOCK,blockPos)) / 15.0F;

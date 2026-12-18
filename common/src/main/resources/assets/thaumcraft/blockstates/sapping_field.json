@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/sapping_field"
+      "model": "minecraft:block/air"
     }
   }
 }

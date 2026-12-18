@@ -53,68 +53,26 @@ public class FXSwarm extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
 
-        float bob = MathHelper.sin((float)this.age / 3.0F) * 0.25F + 1.0F;
 //        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F);
         int part = 7 + this.age % 8;
         float var8 = (float)part / 16.0F;
         float var9 = var8 + 0.0624375F;
         float var10 = 0.25F;
         float var11 = var10 + 0.0624375F;
+
+        float bob = MathHelper.sin((this.age+partialTicks) / 3.0F) * 0.25F + 1.0F;
         float var12 = 0.1F * this.quadSize * bob;
-        float var13 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float var14 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float var15 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-        float trans = (50.0F - (float)this.deathtimer) / 50.0F;
-        var r = this.rCol;
-        var g = this.gCol  / 2.0F;
-        var b = this.bCol  / 2.0F;
-        if (this.target instanceof LivingEntity livingEntity && livingEntity.hurtTime <= 0) {
-            r = this.rCol;
-            g = this.gCol;
-            b = this.bCol ;
+        this.alpha = (50.0F - (float)this.deathtimer) / 50.0F;
+        if (!(this.target instanceof LivingEntity livingEntity && livingEntity.hurtTime <= 0)) {
+            this.gCol  /= 2.0F;
+            this.bCol  /= 2.0F;
         }
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(r, g, b, trans)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(r, g, b, trans)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(r, g, b, trans)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(r, g, b, trans)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        renderAtCurrentPos(consumer,camera,partialTicks,var12);
+        if (!(this.target instanceof LivingEntity livingEntity && livingEntity.hurtTime <= 0)) {
+            this.gCol  *= 2.0F;
+            this.bCol  *= 2.0F;
+        }
     }
 
     @Override
@@ -133,7 +91,7 @@ public class FXSwarm extends ThaumcraftParticle {
             this.yd += this.gravity;
         }
 
-        this.pushOutOfBlocksUnified(pos -> {
+        this.pushOutOfBlocksUnified((level,pos) -> {
 
             var state = level.getBlockState(pos);
 //            var block = state.getBlock();

@@ -224,7 +224,7 @@ public class FXSparkle extends ThaumcraftParticle {
         }
 
         if (hasPhysics) {
-            pushOutOfBlocksUnified(pos -> !level.getBlockState(pos).isAir());
+            pushOutOfBlocksUnified((level,pos) -> !level.getBlockState(pos).isAir());
         }
 
         // leyLineEffect

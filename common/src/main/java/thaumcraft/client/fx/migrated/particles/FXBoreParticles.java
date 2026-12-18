@@ -68,6 +68,8 @@ public class FXBoreParticles extends ThaumcraftParticle {
 
         if (sprites != null) {
             this.pickSprite(sprites);
+        }else {
+            setSprite();
         }
         removeIfTooFar();
     }
@@ -107,6 +109,8 @@ public class FXBoreParticles extends ThaumcraftParticle {
 
         if (sprites != null) {
             this.pickSprite(sprites);
+        }else {
+            setSprite();
         }
         removeIfTooFar();
     }
@@ -130,7 +134,7 @@ public class FXBoreParticles extends ThaumcraftParticle {
         // 推出方块（noClip = false）
         if (!this.hasPhysics) {
             // 这里可以调用你实现的 pushOutOfBlocksUnified 或类似方法
-            pushOutOfBlocksUnified(pos -> {
+            pushOutOfBlocksUnified((level,pos) -> {
                 // pos 是 BlockPos
                 boolean notAir = !level.getBlockState(pos).isAir();
                 boolean noLiquid = level.getFluidState(pos).isEmpty();
@@ -194,49 +198,29 @@ public class FXBoreParticles extends ThaumcraftParticle {
     }
 
     @Override
-    public @NotNull ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    protected void setSprite() {
+        if (this.blockInstance != null) {
+            var texture = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getBlockModel(blockInstance.defaultBlockState()).getParticleIcon();
+            setSprite(texture);
+        } else if (this.itemInstance != null) {
+            var itemModel = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(this.itemInstance);
+            if (itemModel != null) {
+                this.setSprite(itemModel.getParticleIcon());
+            }
+        }
     }
+
+    //    @Override
+//    public @NotNull ParticleRenderType getRenderType() {
+//        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+//    }
 
     private final Matrix4f cacheMatrix = new Matrix4f();
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
-        // 位置插值
-        double x = Mth.lerp(partialTicks, xo, this.x) - camera.getPosition().x();
-        double y = Mth.lerp(partialTicks, yo, this.y) - camera.getPosition().y();
-        double z = Mth.lerp(partialTicks, zo, this.z) - camera.getPosition().z();
-
-        float alpha = 1.0f;
+        this.alpha = 1;
         float size = 0.1f * quadSize;
-
-        // UV
-        float u0 = sprite != null ? sprite.getU0() : 0f;
-        float u1 = u0 +  (1.f/64.f);
-        float v0 = sprite != null ? sprite.getV0() : 0f;
-        float v1 = v0 + (1.f/64.f);
-
-        // 使用 JOML Matrix4fStack 做旋转朝向
-        Matrix4fStack ms = new Matrix4fStack();
-        ms.identity();
-        ms.translate((float)x, (float)y, (float)z);
-
-// 四边形顶点
-        Vector3f[] corners = {
-                new Vector3f(-size, -size, 0f),
-                new Vector3f(-size, size, 0f),
-                new Vector3f(size, size, 0f),
-                new Vector3f(size, -size, 0f)
-        };
-
-// 将顶点旋转到摄像机朝向
-        Quaternionf rot = camera.rotation();
-        for (Vector3f corner : corners) {
-            rot.transform(corner);
-            buffer.vertex(ms.get(cacheMatrix), corner.x(), corner.y(), corner.z())
-                    .color(rCol, gCol, bCol, alpha)
-                    .uv(u0, v1) // 按需调整
-                    .endVertex();
-        }
+        renderAtCurrentPos(buffer,camera,partialTicks,size);
     }
 
 

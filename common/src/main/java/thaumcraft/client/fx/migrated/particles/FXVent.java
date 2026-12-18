@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.LightTexture;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.fx.migrated.Particles.SMOKE_TRAIL;
 
 public class FXVent extends ThaumcraftParticle {
     float psm = 1.0F;
@@ -66,58 +67,9 @@ public class FXVent extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
 
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.33F);
-        int part = (int)(1.0F + this.quadSize / this.psm * 4.0F);
-        float var8 = (float)(part % 16) / 16.0F;
-        float var9 = var8 + 0.0624375F;
-        float var10 = (float)(part / 16) / 16.0F;
-        float var11 = var10 + 0.0624375F;
+        switchSpriteWithPercent(SMOKE_TRAIL, (float) (Math.clamp(this.quadSize * Math.pow(1.15,partialTicks),0,this.psm) / this.psm));
         float var12 = 0.3F * this.quadSize;
-        float var13 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float var14 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float var15 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-
-        consumer.vertex(
-                        var13 - f1 * var12 - f4 * var12,
-                        var14 - f2 * var12,
-                        var15 - f3 * var12 - f5 * var12
-                )
-                .color(this.rCol,this.gCol,this.bCol, alpha)
-                .uv(var9, var11)
-                .uv2(LightTexture.FULL_BRIGHT)//TODO:[maybe wont finished]Bright
-                .endVertex();
-        consumer.vertex(
-                        var13 - f1 * var12 + f4 * var12,
-                        var14 + f2 * var12,
-                        var15 - f3 * var12 + f5 * var12
-                )
-                .color(this.rCol,this.gCol,this.bCol, alpha)
-                .uv(var9, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 + f4 * var12, var14 + f2 * var12, var15 + f3 * var12 + f5 * var12
-                )
-                .color(this.rCol,this.gCol,this.bCol, alpha)
-                .uv(var8, var10)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
-        consumer.vertex(var13 + f1 * var12 - f4 * var12, var14 - f2 * var12, var15 + f3 * var12 - f5 * var12)
-                .color(this.rCol,this.gCol,this.bCol, alpha)
-                .uv(var8, var11)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .endVertex();
+        renderAtCurrentPos(consumer,camera,partialTicks,var12);
     }
 }

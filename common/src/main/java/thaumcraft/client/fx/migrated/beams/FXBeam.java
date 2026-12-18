@@ -17,6 +17,7 @@ import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.lib.UtilsFXMigrated;
 
+import static net.minecraft.util.Mth.DEG_TO_RAD;
 import static org.lwjgl.opengl.GL11.GL_REPEAT;
 
 public class FXBeam extends ThaumcraftParticle {
@@ -171,19 +172,6 @@ public class FXBeam extends ThaumcraftParticle {
    @Override
    public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
 
-      var rightVec = camera.getLeftVector().negate();
-      var f1 = rightVec.x;
-      var f3 = rightVec.z;
-      var upVec = camera.getUpVector();
-      var f4 = upVec.x;
-      var f2 = upVec.y;
-      var f5 = upVec.z;
-      var f = partialTicks;
-      var cameraPos = camera.getPosition();
-      var interpPosX = cameraPos.x;
-      var interpPosY = cameraPos.y;
-      var interpPosZ = cameraPos.z;
-
       PoseStack stack = new PoseStack();
       stack.pushPose();
 //      tessellator.draw();
@@ -191,11 +179,11 @@ public class FXBeam extends ThaumcraftParticle {
       float var9 = 1.0F;
       var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
       float slide = player == null?0:player.tickCount;
-      float rot = (float)(this.level.getDayTime() % (long)(360 / this.rotationspeed) * (long) this.rotationspeed) + (float) this.rotationspeed * f;
+      float rot = (float)(this.level.getDayTime() % (long)(360 / this.rotationspeed) * (long) this.rotationspeed) + (float) this.rotationspeed * partialTicks;
       float size = this.width;
       if (this.pulse) {
          size = Math.min((float) this.age / 4.0F, this.width);
-         size = (float) ((double) this.prevSize + (double) (size - this.prevSize) * (double) f);
+         size = (float) ((double) this.prevSize + (double) (size - this.prevSize) * (double) partialTicks);
       }
 
       float op = 0.4F;
@@ -217,35 +205,32 @@ public class FXBeam extends ThaumcraftParticle {
             UtilsFXMigrated.bindTexture("textures/misc/beam.png");
       }
 
-      RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL_REPEAT);
-      RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL_REPEAT);
-      RenderSystem.disableCull();
+//      RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL_REPEAT);
+//      RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL_REPEAT);
+//      RenderSystem.disableCull();
 
 //      GL11.glTexParameterf(3553, 10242, 10497.0F);
 //      GL11.glTexParameterf(3553, 10243, 10497.0F);
 //      GL11.glDisable(2884);
-      float var11 = slide + f;
+      float var11 = slide + partialTicks;
       if (this.reverse) {
          var11 *= -1.0F;
       }
 
       float var12 = -var11 * 0.2F - (float)MathHelper.floor_float(-var11 * 0.1F);
 //      GL11.glEnable(GL11.GL_BLEND);
-      RenderSystem.enableBlend();
+//      RenderSystem.enableBlend();
 //      GL11.glBlendFunc(770, this.blendmode);
-      RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA.value, this.blendmode);
+//      RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA.value, this.blendmode);
 //      GL11.glDepthMask(false);
-      RenderSystem.depthMask(false);
-      float xx = (float)(this.xo + (this.x - this.xo) * (double) f - interpPosX);
-      float yy = (float)(this.yo + (this.y - this.yo) * (double) f - interpPosY);
-      float zz = (float)(this.zo + (this.z - this.zo) * (double) f - interpPosZ);
-      stack.translate((float)xx, (float)yy, (float)zz);
+//      RenderSystem.depthMask(false);
+//      stack.translate((float)xx, (float)yy, (float)zz);
 //      GL11.glTranslated(xx, yy, zz);
-      float ry = (float)((double) this.prevYaw + (double)(this.rotYaw - this.prevYaw) * (double)f);
-      float rp = (float)((double) this.prevPitch + (double)(this.rotPitch - this.prevPitch) * (double)f);
-      stack.mulPose(Axis.XP.rotationDegrees(90.0F));
-      stack.mulPose(Axis.ZP.rotationDegrees(180.0F + ry));
-      stack.mulPose(Axis.XP.rotationDegrees(rp));
+      float ry = (float)((double) this.prevYaw + (double)(this.rotYaw - this.prevYaw) * (double)partialTicks);
+      float rp = (float)((double) this.prevPitch + (double)(this.rotPitch - this.prevPitch) * (double)partialTicks);
+      stack.last().pose().rotateX(DEG_90_RAD);
+      stack.last().pose().rotateZ(DEG_180_RAD + ry*DEG_TO_RAD);
+      stack.last().pose().rotateX(rp*DEG_TO_RAD);
 //      GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
 //      GL11.glRotatef(180.0F + ry, 0.0F, 0.0F, -1.0F);
 //      GL11.glRotatef(rp, 1.0F, 0.0F, 0.0F);
@@ -253,46 +238,41 @@ public class FXBeam extends ThaumcraftParticle {
       double var17 = 0.15 * (double)size;
       double var44b = -0.15 * (double)size * (double) this.endMod;
       double var17b = 0.15 * (double)size * (double) this.endMod;
-      stack.mulPose(Axis.YP.rotationDegrees(rot));
+      stack.last().pose().rotateY(rot * DEG_TO_RAD);
 //      GL11.glRotatef(rot, 0.0F, 1.0F, 0.0F);
 
       for(int t = 0; t < 3; ++t) {
          double var29 = this.length * size / this.width * var9;
-         double var31 = 0.0F;
-         double var33 = 1.0F;
-         double var35 = -1.0F + var12 + (float)t / 3.0F;
-         double var37 = (double)(this.length * size / this.width * var9) + var35;
+         double u1 = 0.0F;
+         double u0 = 1.0F;
+         double v0 = -1.0F + var12 + (float)t / 3.0F;
+         double v1 = (double)(this.length * size / this.width * var9) + v0;
 
-         stack.mulPose(Axis.YP.rotationDegrees(60.0F));
+         stack.last().pose().rotateY(60 * DEG_TO_RAD);
 //         GL11.glRotatef(60.0F, 0.0F, 1.0F, 0.0F);
 //         tessellator.startDrawingQuads();
 //         tessellator.setBrightness(200);
 //         tessellator.setColorRGBA_F(this.rCol, this.gCol, this.bCol, op);
          consumer.vertex(var44b, var29, 0.0F)
                  .color(this.rCol, this.gCol, this.bCol, op)
-                 .uv((float) var33, (float) var37)
-                 .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
+                 .uv((float) u0, (float) v1)
+                 .uv2(LightTexture.FULL_BRIGHT)
                  .endVertex();
          consumer.vertex(var44, 0.0F, 0.0F)
                  .color(this.rCol, this.gCol, this.bCol, op)
-                 .uv((float) var33, (float) var35)
-                 .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
+                 .uv((float) u0, (float) v0)
+                 .uv2(LightTexture.FULL_BRIGHT)
                  .endVertex();
          consumer.vertex(var17, 0.0F, 0.0F)
                  .color(this.rCol, this.gCol, this.bCol, op)
-                 .uv((float) var31, (float) var35)
-                 .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
+                 .uv((float) u1, (float) v0)
+                 .uv2(LightTexture.FULL_BRIGHT)
                  .endVertex();
          consumer.vertex(var17b, var29, 0.0F)
                  .color(this.rCol, this.gCol, this.bCol, op)
-                 .uv((float) var31, (float) var37)
-                 .uv2(LightTexture.FULL_BRIGHT)//TODO:Bright
+                 .uv((float) u1, (float) v1)
+                 .uv2(LightTexture.FULL_BRIGHT)
                  .endVertex();
-//         tessellator.addVertexWithUV(var44b, var29, 0.0F, var33, var37);
-//         tessellator.addVertexWithUV(var44, 0.0F, 0.0F, var33, var35);
-//         tessellator.addVertexWithUV(var17, 0.0F, 0.0F, var31, var35);
-//         tessellator.addVertexWithUV(var17b, var29, 0.0F, var31, var37);
-//         tessellator.draw();
       }
 
 //      GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);

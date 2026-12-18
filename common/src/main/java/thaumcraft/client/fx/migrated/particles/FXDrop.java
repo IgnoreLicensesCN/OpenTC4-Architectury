@@ -1,6 +1,8 @@
 package thaumcraft.client.fx.migrated.particles;
 
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
@@ -64,7 +66,12 @@ public class FXDrop extends ThaumcraftParticle {
 
     }
 
-//    go f**k off
+    @Override
+    public void render(VertexConsumer vertexConsumer, Camera camera, float f) {
+        renderAtCurrentPos(vertexConsumer,camera,f,quadSize);
+    }
+
+    //    go f**k off
 //    public void moveEntity(double par1, double par3, double par5) {
 //        int x = MathHelper.floor_double(this.x);
 //        int y = MathHelper.floor_double(this.y);
