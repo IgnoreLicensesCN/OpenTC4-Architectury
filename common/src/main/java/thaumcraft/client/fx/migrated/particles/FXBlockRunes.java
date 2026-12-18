@@ -15,6 +15,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.WAND_RUNE;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexConsumerDrawSimple;
 
 
@@ -86,10 +87,7 @@ public class FXBlockRunes extends ThaumcraftParticle {
 
     @Override
     protected void setSprite(){
-        this.setSprite(((ParticleEngineAccessor) Minecraft.getInstance().particleEngine)
-                .opentc4$getSpriteSets().get(
-                        BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.ENCHANT)
-                ).get(PARTICLE_THREAD_LOCAL_RANDOM.get()));
+        this.switchSprite(WAND_RUNE);
     }
 
     @Override

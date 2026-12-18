@@ -2,13 +2,14 @@ package thaumcraft.common.items.equipment.elemental;
 
 import com.linearity.opentc4.utils.FakeUseOnContext;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.ClientFXUtils;
@@ -36,25 +37,24 @@ public class ElementalHoeItem extends HoeItem {
         var level = useOnContext.getLevel();
         var stack = useOnContext.getItemInHand();
         var user = useOnContext.getPlayer();
+        var fakeUseOnPos = new BlockPos.MutableBlockPos();
         for (var xOffset = -1; xOffset <= 1; xOffset++) {
             for (var zOffset = -1; zOffset <= 1; zOffset++) {
+                fakeUseOnPos.setWithOffset(useOnContext.getClickedPos(),xOffset,0,zOffset);
                 var newUseOnContext = new FakeUseOnContext(
                         useOnContext.getLevel(),
                         useOnContext.getPlayer(),
                         useOnContext.getHand(),
                         stack,
                         new BlockHitResult(
-                                useOnContext.getClickLocation(),
+                                fakeUseOnPos.getCenter(),
                                 useOnContext.getClickedFace(),
-                                useOnContext.getClickedPos(),
+                                fakeUseOnPos,
                                 useOnContext.isInside()
                         )
                 );
                 if (super.useOn(newUseOnContext) != InteractionResult.PASS){
-                    if (level instanceof ClientLevel clientLevel){
-                        var pos = newUseOnContext.getClickedPos();
-                        ClientFXUtils.blockSparkle(clientLevel, pos.getX(),pos.getY(),pos.getZ(), 0x803200, 2);
-                    }
+                    playClientSideHoeEffect(level, newUseOnContext);
                     affectedLand = true;
                 }
             }
@@ -76,11 +76,19 @@ public class ElementalHoeItem extends HoeItem {
                     }
                 }
                 user.playSound(ThaumcraftSounds.WAND, 0.75F, 0.9F + level.getRandom().nextFloat() * 0.2F);
-            } else if (level instanceof ClientLevel clientLevel){
-                ClientFXUtils.blockSparkle(clientLevel, pickPos.getX(),pickPos.getY(),pickPos.getZ(), 0, 2);
+            } else {
+                playClientSideBoneMealEffect(level, pickPos);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    private static void playClientSideBoneMealEffect(Level level, BlockPos pickPos) {
+
+    }
+
+    protected void playClientSideHoeEffect(Level level, UseOnContext newUseOnContext) {
+
     }
 }

@@ -72,6 +72,7 @@
     "client.effectinjection.block.TallowCandleBlockMixin",
     "client.effectinjection.block.WardedBlockMixin",
     "client.effectinjection.block.WardedGlassBlockMixin",
+    "client.effectinjection.item.ElementalHoeItemMixin",
     "client.effectinjection.item.ElementalSwordItemMixin",
     "client.entity.BaseGolemEntityMixin",
     "client.entity.EldritchGuardianEntityMixin",

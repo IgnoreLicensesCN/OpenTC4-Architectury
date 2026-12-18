@@ -84,7 +84,7 @@ public class ClientFXUtils {
                 b = 0.33F + world.getRandom().nextFloat() * 0.67F;
             }
 
-            drawGenericParticles(
+            drawThaumcraftSparkParticles(
                     world,
                     (float) x - 0.1F + world.getRandom().nextFloat() * 1.2F,
                     (float) y - 0.1F + world.getRandom().nextFloat() * 1.2F,
@@ -97,9 +97,6 @@ public class ClientFXUtils {
                     b - 0.2F + world.getRandom().nextFloat() * 0.4F,
                     0.9F,
                     false,
-                    112,
-                    9,
-                    1,
                     5 + world.getRandom().nextInt(8),
                     world.getRandom().nextInt(10),
                     0.7F + world.getRandom().nextFloat() * 0.4F
@@ -107,6 +104,7 @@ public class ClientFXUtils {
         }
 
     }
+
 
     public static void sparkle(float x, float y, float z, float size, int color, float gravity) {
         if (!checkPlatformClient()) {
@@ -1258,8 +1256,55 @@ public class ClientFXUtils {
         Minecraft.getInstance().particleEngine.add(fb);
 
     }
+    public static void drawGeneric(
+            FXGeneric fb,
+            float r, float g, float b,
+            float alpha,
+            boolean loop,
+            int age, int delay, float scale){
+        fb.setMaxAge(
+                age,
+                delay
+        );
+        fb.setRGBColorF(
+                r,
+                g,
+                b
+        );
+        fb.setAlphaF(alpha);
+        fb.setLoop(loop);
+        fb.setScale(scale);
+        Minecraft.getInstance().particleEngine.add(fb);
+    }
+    public static void drawThaumcraftSparkParticles(
+            ClientLevel worldObj,
+            double x, double y, double z,
+            double x2, double y2, double z2,
+            float r, float g, float b,
+            float alpha,
+            boolean loop,
+            int age, int delay, float scale) {
+        if (!checkPlatformClient()) {
+            return;
+        }
+        var fb = new FXThaumcraftSpark(
+                worldObj,
+                x, y, z,
+                x2, y2, z2
+        );
+        drawGeneric(fb, r, g, b, alpha, loop, age, delay, scale);
+    }
 
-    public static void drawGenericParticles(ClientLevel worldObj, double x, double y, double z, double x2, double y2, double z2, float r, float g, float b, float alpha, boolean loop, int start, int num, int inc, int age, int delay, float scale) {
+    @Deprecated
+    public static void drawGenericParticles(
+            ClientLevel worldObj,
+            double x, double y, double z,
+            double x2, double y2, double z2,
+            float r, float g, float b,
+            float alpha,
+            boolean loop,
+            int start, int num, int inc,
+            int age, int delay, float scale) {
         if (!checkPlatformClient()) {
             return;
         }
@@ -1283,11 +1328,11 @@ public class ClientFXUtils {
         );
         fb.setAlphaF(alpha);
         fb.setLoop(loop);
-        fb.setParticles(
-                start,
-                num,
-                inc
-        );
+//        fb.setParticles(
+//                start,
+//                num,
+//                inc
+//        );
         fb.setScale(scale);
         Minecraft.getInstance().particleEngine.add(fb);
 

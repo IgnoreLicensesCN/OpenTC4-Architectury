@@ -34,10 +34,7 @@ public class RenderUtils {
 //        platformUtils.registerModel(ResourceLocation.tryParse("thaumcraft:models/special/hemis.left"));
 
         FORCE_LOAD_PARTICLES.addAll(
-                List.of(
-                        LIGHTING_BOLT_LARGE,
-                        LIGHTING_BOLT_SMALL
-                )
+                PARTICLES
         );
         FORCE_LOAD_PARTICLES.addAll(HEMIS);
     }

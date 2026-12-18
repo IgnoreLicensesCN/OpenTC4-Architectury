@@ -18,13 +18,26 @@ import java.util.List;
 
 public class Particles {
     @Deprecated(/*forRemoval = true,*/since = "wdym minecraft has already cut them")
-    public static final TextureAtlasSprite PARTICLE_SPRITE = loadSprite(OpenTC4.MOD_ID, "particle/particles.png");
+    public static final TextureAtlasSprite PARTICLE_SPRITE = loadSprite(OpenTC4.MOD_ID, "misc/particles.png");
     public static final TextureAtlasSprite DROP112;
     public static final TextureAtlasSprite DROP113;
     public static final TextureAtlasSprite DROP114;
 
     public static final ResourceLocation LIGHTING_BOLT_LARGE = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_large");
     public static final ResourceLocation LIGHTING_BOLT_SMALL = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
+    public static final ResourceLocation WAND_RUNE = new ResourceLocation(OpenTC4.MOD_ID,"wand_rune");
+    public static final ResourceLocation SPARK = new ResourceLocation(OpenTC4.MOD_ID,"spark");
+    public static final ResourceLocation SMOKE_SPIRAL = new ResourceLocation(OpenTC4.MOD_ID,"spark");
+    public static final List<ResourceLocation> PARTICLES;
+    static {
+        PARTICLES = List.of(
+                LIGHTING_BOLT_LARGE,
+                LIGHTING_BOLT_SMALL,
+                WAND_RUNE,
+                SPARK,
+                SMOKE_SPIRAL
+        );
+    }
     public static final List<ResourceLocation> HEMIS = new ArrayList<>();
     static {
         for (int i=0;i<=15;i++){

@@ -13,15 +13,15 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ThaumcraftParticleTypes {
+public class ThaumcraftParticleRenderTypes {
     public static final ParticleRenderType PARTICLE_SHEET_TRANSLUCENT = new ThaumcraftParticleRenderType();
     public static final ParticleRenderType PARTICLE_SHEET_TRANSLUCENT_BLOCK_RUNE = new ThaumcraftParticleRenderType();
     public static final ParticleRenderType PARTICLE_SHEET_TRANSLUCENT_RUNE = new ThaumcraftRunicOnAttackParticleRenderType();
     public static final List<ParticleRenderType> PARTICLE_TYPES = new ArrayList<>();
 
     static {
-        ThaumcraftParticleTypes.PARTICLE_TYPES.add(ThaumcraftParticleTypes.PARTICLE_SHEET_TRANSLUCENT);
-        ThaumcraftParticleTypes.PARTICLE_TYPES.add(ThaumcraftParticleTypes.PARTICLE_SHEET_TRANSLUCENT_RUNE);
+        ThaumcraftParticleRenderTypes.PARTICLE_TYPES.add(ThaumcraftParticleRenderTypes.PARTICLE_SHEET_TRANSLUCENT);
+        ThaumcraftParticleRenderTypes.PARTICLE_TYPES.add(ThaumcraftParticleRenderTypes.PARTICLE_SHEET_TRANSLUCENT_RUNE);
     }
 
     public static class ThaumcraftParticleRenderType implements ParticleRenderType {

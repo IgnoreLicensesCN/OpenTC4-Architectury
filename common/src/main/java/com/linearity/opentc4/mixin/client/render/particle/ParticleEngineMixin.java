@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static thaumcraft.client.fx.migrated.ThaumcraftParticleTypes.PARTICLE_TYPES;
+import static thaumcraft.client.fx.migrated.ThaumcraftParticleRenderTypes.PARTICLE_TYPES;
 import static thaumcraft.client.renderers.item.RenderUtils.FORCE_LOAD_PARTICLES;
 
 @Mixin(ParticleEngine.class)

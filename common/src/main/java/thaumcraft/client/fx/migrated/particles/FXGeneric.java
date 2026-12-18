@@ -1,19 +1,22 @@
 package thaumcraft.client.fx.migrated.particles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import lombok.Setter;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
-import thaumcraft.client.fx.migrated.Particles;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 public class FXGeneric extends ThaumcraftParticle {
 
+    @Setter
     boolean loop = false;
     int delay = 0;
-    int startParticle = 0;
-    int numParticles = 1;
-    int particleInc = 1;
+//    int startParticle = 0;
+//    int numParticles = 1;
+//    int particleInc = 1;
 
     public FXGeneric(ClientLevel world, double x, double y, double z, double xx, double yy, double zz) {
         super(world, x, y, z, xx, yy, zz);
@@ -25,7 +28,6 @@ public class FXGeneric extends ThaumcraftParticle {
         this.yd = yy;
         this.zd = zz;
         this.hasPhysics = false;
-        this.setSprite(Particles.PARTICLE_SPRITE);
     }
 
     public void setMaxAge(int max, int delay) {
@@ -33,99 +35,47 @@ public class FXGeneric extends ThaumcraftParticle {
         this.delay = delay;
     }
 
-    protected int particleTextureIndex = 0;
+    private ResourceLocation particleType = null;
 
-    public void setParticles(int startParticle, int numParticles, int particleInc) {
-        this.startParticle = startParticle;
-        this.numParticles = numParticles;
-        this.particleInc = particleInc;
-        this.setParticleTextureIndex(startParticle);
+    protected ResourceLocation setupParticleType() {
+        return BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.FIREWORK);
     }
 
-    public void setParticleTextureIndex(int particleTextureIndex) {
-        this.particleTextureIndex = particleTextureIndex;
-    }
-
-    public void setLoop(boolean loop) {
-        this.loop = loop;
+    protected final ResourceLocation getParticleType() {
+        if (particleType == null) {
+            particleType = setupParticleType();
+        }
+        return particleType;
     }
 
     @Override
-    public void tick() {
-        super.tick();
-        if (this.loop) {
-            this.setParticleTextureIndex(this.startParticle + this.age / this.particleInc % this.numParticles);
-        } else {
-            float fs = (float) this.age / (float) this.lifetime;
-            this.setParticleTextureIndex((int) ((float) this.startParticle + Math.min(
-                    (float) this.numParticles * fs,
-                    (float) (this.numParticles - 1)
-            )));
-        }
-
+    protected void setSprite() {
+        this.switchSprite(getParticleType());
     }
 
     //Right = ( f1,  0, f3 )
     //Up    = ( f4, f2, f5 )
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        if (this.age >= this.delay) {
-            float t = this.age;
-            if (this.age <= 1 || this.age >= this.lifetime - 1) {
+        var age = this.age + partialTicks;
+        if (age >= this.delay) {
+            float t = age;
+            if (age <= 1 || age >= this.lifetime - 1) {
                 this.alpha = t / 2.0F;
             }
-            int index;
+            float percent = Math.abs(age / (float) lifetime);
             if (loop) {
-                index = startParticle + (age / particleInc) % numParticles;
+                percent %= 1;
             } else {
-                float fs = (float) age / (float) lifetime;
-                index = startParticle + Math.min((int) (numParticles * fs), numParticles - 1);
+                percent = Math.clamp(percent, 0, 1);
             }
-            this.particleTextureIndex = index;
+            switchSpriteWithPercent(getParticleType(), percent);
 
-            int spriteSize = 8; // 单个子粒子大小
-            int atlasSize = 128; // 整张大图大小
-            int cols = atlasSize / spriteSize;
-
-            int row = index / cols;
-            int col = index % cols;
-
-            float u0 = (float) col * spriteSize / atlasSize;
-            float u1 = (float) (col + 1) * spriteSize / atlasSize;
-            float v0 = (float) row * spriteSize / atlasSize;
-            float v1 = (float) (row + 1) * spriteSize / atlasSize;
-            // 渲染 quad（billboard）
-            float px = (float) (this.x + (this.xo - this.x) * (1.0F - partialTicks));
-            float py = (float) (this.y + (this.yo - this.y) * (1.0F - partialTicks));
-            float pz = (float) (this.z + (this.zo - this.z) * (1.0F - partialTicks));
             float scale = this.quadSize;
 
-            // 顶点偏移量
-            float half = 0.5F * scale;
-            // 简单 billboard，顶点顺序可按需要调整
-            consumer.vertex(px - half, py - half, pz)
-                    .uv(u0, v1)
-                    .color(1f, 1f, 1f, this.alpha)
-                    .uv2(LightTexture.FULL_BRIGHT)
-                    .endVertex();
-            consumer.vertex(px - half, py + half, pz)
-                    .uv(u0, v0)
-                    .color(1f, 1f, 1f, this.alpha)
-                    .uv2(LightTexture.FULL_BRIGHT)
-                    .endVertex();
-            consumer.vertex(px + half, py + half, pz)
-                    .uv(u1, v0)
-                    .color(1f, 1f, 1f, this.alpha)
-                    .uv2(LightTexture.FULL_BRIGHT)
-                    .endVertex();
-            consumer.vertex(px + half, py - half, pz)
-                    .uv(u1, v1)
-                    .color(1f, 1f, 1f, this.alpha)
-                    .uv2(LightTexture.FULL_BRIGHT)
-                    .endVertex();
+            float size = 0.25F * scale;
+            renderAtCurrentPos(consumer, camera, partialTicks, size);
 
-
-//            super.render(consumer, camera, partialTicks);
             this.alpha = t;
         }
     }

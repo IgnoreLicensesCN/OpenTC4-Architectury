@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-import thaumcraft.client.fx.migrated.ThaumcraftParticleTypes;
+import thaumcraft.client.fx.migrated.ThaumcraftParticleRenderTypes;
 
 import static thaumcraft.client.fx.migrated.Particles.HEMIS;
 
@@ -58,7 +58,7 @@ public class FXBlockWard extends ThaumcraftParticle {
 
     @Override
     public @NotNull ParticleRenderType getRenderType() {
-        return ThaumcraftParticleTypes.PARTICLE_SHEET_TRANSLUCENT_RUNE;
+        return ThaumcraftParticleRenderTypes.PARTICLE_SHEET_TRANSLUCENT_RUNE;
     }
 
     @Override

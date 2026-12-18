@@ -153,7 +153,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         if (type == GUI) {
             poseStack.translate(0.45F, 0, 0.0F);
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(45));
+        poseStack.mulPose(Axis.YP.rotationDegrees(30));
         poseStack.scale(BASIC_SCALE, BASIC_SCALE, BASIC_SCALE);
 //        poseStack.translate(-0.5F, .0, 0.0F);
         //         if (wielder instanceof EntityPlayer && ((EntityPlayer) wielder).getItemInUse() != null) {
@@ -256,7 +256,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     public static final List<RenderType> RUNE_RENDER_TYPES = new ArrayList<>(16);
     static {
         for (int i=0;i<16;i+=1){
-            RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/misc/wandrune/script_"+i+".png")));
+            RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/particle/wandrune/script_"+i+".png")));
         }
     }
 
@@ -282,28 +282,28 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         var m4f = poseStack.last().pose();
         vertexSubmitPartNewEntity(
                 consumer,m4f,
-                x1,y1, 0.0F,
+                -x1,-y1, 0.0F,
                 u0, v0,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
                 consumer,m4f,
-                x1,-y1, 0.0F,
+                -x1,y1, 0.0F,
                 u0, v1,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
                 consumer,m4f,
-                -x1,-y1, 0.0F,
+                x1,y1, 0.0F,
                 u1, v1,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
                 consumer,m4f,
-                -x1,y1, 0.0F,
+                x1,-y1, 0.0F,
                 u1, v0,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1

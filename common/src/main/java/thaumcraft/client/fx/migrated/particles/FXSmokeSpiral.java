@@ -13,6 +13,7 @@ import net.minecraft.util.Mth;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.fx.migrated.Particles.SMOKE_SPIRAL;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXSmokeSpiral extends ThaumcraftParticle {
@@ -40,104 +41,27 @@ public class FXSmokeSpiral extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var sprites = (
-                (ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)(Minecraft.getInstance()).particleEngine)
-                .opentc4$getSpriteSets()
-                        .get(
-                BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.SMOKE)
-        )).sprites;
-        setSprite(sprites.get(
-                (int) (
-                        (1-Mth.clamp((this.age / (float) this.lifetime),0,1))
-                                *(sprites.size()-1)
-                )
-        ));
+        switchSpriteWithPercent(SMOKE_SPIRAL, (1-Mth.clamp((this.age / (float) this.lifetime),0,1)));
         var camPos = camera.getPosition();
         var camX = camPos.x;
         var camY = camPos.y;
         var camZ = camPos.z;
 //        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.66F * this.alpha);
-        float r1 = (float) this.start + 720.0F * (((float) this.age + partialTicks) / (float) this.lifetime);
-        float r2 = 90.0F - 180.0F * (((float) this.age + partialTicks) / (float) this.lifetime);
+        var age = this.age + partialTicks;
+        float r1 = (float) this.start + 720.0F * (age / (float) this.lifetime);
+        float r2 = 90.0F - 180.0F * (age / (float) this.lifetime);
         float rotationVecX = -MathHelper.sin(r1 / 180.0F * (float) Math.PI) * MathHelper.cos(r2 / 180.0F * (float) Math.PI);
         float rotationVecZ = MathHelper.cos(r1 / 180.0F * (float) Math.PI) * MathHelper.cos(r2 / 180.0F * (float) Math.PI);
         float rotationVecY = -MathHelper.sin(r2 / 180.0F * (float) Math.PI);
         rotationVecX *= this.radius;
         rotationVecY *= this.radius;
         rotationVecZ *= this.radius;
-        float size = 0.15F/* * this.quadSize*/;
+        float size = /*0.15F **/ this.quadSize;
         var renderX = this.x +  rotationVecX - camX;
         var renderY = Math.max(this.y + (double) rotationVecY, (float) this.miny + 0.1F) - camY;
         var renderZ = this.z +  rotationVecZ - camZ;
-        float var16 = 1.0F;
 
-        double px, py, pz;
-        double ox, oy, oz;
-
-        {
-            if (Math.abs(renderX) < Math.abs(renderY) && Math.abs(renderX) < Math.abs(renderZ)) {
-                px = 0.0F;
-                py = renderZ;
-                pz = -renderY;
-            } else if (Math.abs(renderY) < Math.abs(renderZ)) {
-                px = -renderZ;
-                py = 0.0F;
-                pz = renderX;
-            } else {
-                px = renderY;
-                py = -renderX;
-                pz = 0.0F;
-            }
-            double len = Math.sqrt(px * px + py * py + pz * pz);
-            if (len > 1e-8F) {
-                px *= size / len;
-                py *= size / len;
-                pz *= size / len;
-            } else {
-                return;
-            }
-
-            ox = py * renderZ - pz * renderY;
-            oy = pz * renderX - px * renderZ;
-            oz = px * renderY - py * renderX;
-            var oLen = Math.sqrt(ox * ox + oy * oy + oz * oz);
-            if (oLen > 1e-8F) {
-                ox *= size / oLen;
-                oy *= size / oLen;
-                oz *= size / oLen;
-            } else {
-                return;
-            }
-        }
-
-        vertexSubmitPart(consumer,
-                renderX - px - ox,
-                renderY - py - oy,
-                renderZ - pz - oz,
-                getU0(), getV1(),
-                rCol, gCol, bCol, 0.66F * this.alpha);
-        vertexSubmitPart(consumer,
-                renderX - px + ox,
-                renderY - py + oy,
-                renderZ - pz + oz,
-                getU1(), getV1(),
-                rCol, gCol, bCol, 0.66F * this.alpha);
-        vertexSubmitPart(consumer,
-                renderX + px + ox,
-                renderY + py + oy,
-                renderZ + pz + oz,
-                getU1(), getV0(),
-                rCol, gCol, bCol, 0.66F * this.alpha);
-        vertexSubmitPart(consumer,
-                renderX + px - ox,
-                renderY + py - oy,
-                renderZ + pz - oz,
-                getU0(),getV0(),
-                rCol, gCol, bCol, 0.66F * this.alpha);
-    }
-
-    public int getFXLayer() {
-        return 1;
+        renderAtCurrentPos(consumer, size,renderX,renderY,renderZ,this.rCol,this.gCol,this.bCol,this.alpha*0.66F);
     }
 
     @Override

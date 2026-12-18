@@ -7,7 +7,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
-import thaumcraft.client.renderers.item.ThaumometerItemRenderer;
+import thaumcraft.client.renderers.item.ItemStackHeldByEntityFakeField;
 import thaumcraft.common.entities.ThaumcraftEntityEvents;
 
 import java.lang.ref.WeakReference;
@@ -25,13 +25,13 @@ public class EntityEventInjection {
         var offHand = living.getOffhandItem();
         var ref = (WeakReference<LivingEntity>) ((SelfWeakReferenceOwner) living).opentc4$getSelfWeakRef();
         if (!mainHand.isEmpty()){
-            var fakeField = opentc4$getOrCreateCachedObjectFrom(mainHand, ThaumometerItemRenderer.ItemStackHeldByEntityFakeField.class, ThaumometerItemRenderer.ItemStackHeldByEntityFakeField::new);
+            var fakeField = opentc4$getOrCreateCachedObjectFrom(mainHand, ItemStackHeldByEntityFakeField.class, ItemStackHeldByEntityFakeField::new);
             if (fakeField.holderRef.get() != living){
                 fakeField.holderRef = ref;
             }
         }
         if (!offHand.isEmpty()){
-            var fakeField = opentc4$getOrCreateCachedObjectFrom(offHand, ThaumometerItemRenderer.ItemStackHeldByEntityFakeField.class, ThaumometerItemRenderer.ItemStackHeldByEntityFakeField::new);
+            var fakeField = opentc4$getOrCreateCachedObjectFrom(offHand, ItemStackHeldByEntityFakeField.class, ItemStackHeldByEntityFakeField::new);
             if (fakeField.holderRef.get() != living){
                 fakeField.holderRef = ref;
             }

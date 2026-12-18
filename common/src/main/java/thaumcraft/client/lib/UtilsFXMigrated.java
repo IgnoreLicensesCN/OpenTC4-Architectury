@@ -110,7 +110,21 @@ public class UtilsFXMigrated {
                 .uv(u, v)
                 .uv2(LightTexture.FULL_BRIGHT)
                 .normal(normalX,normalY,normalZ)
-//                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .endVertex();
+    }
+    public static void vertexSubmitPartBlock(VertexConsumer buffer,
+                                             Matrix4f m4f,
+                                             double x,double y,double z,
+                                             float u, float v,
+                                             float rCol, float gCol, float bCol,
+                                             float alpha,
+                                             float normalX,float normalY,float normalZ
+    ) {
+        buffer.vertex(m4f, (float) x, (float) y, (float) z)
+                .color(rCol, gCol, bCol, alpha)
+                .uv(u, v)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(normalX,normalY,normalZ)
                 .endVertex();
     }
     public static void vertexSubmitPartNewEntity(VertexConsumer buffer,

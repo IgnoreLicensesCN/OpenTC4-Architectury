@@ -44,9 +44,6 @@ import thaumcraft.api.nodes.NodeType;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.utils.EntityUtils;
 
-import java.lang.ref.WeakReference;
-
-import static com.linearity.opentc4.Consts.getEmptyWeakRef;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static thaumcraft.api.listeners.aspects.block.basic.BlockBasicAspectGetterManager.getAspectsForBlock;
 import static thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator.getBonusAspects;
@@ -82,10 +79,9 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
     private static final float LEFT_HAND_FIX_VERTICAL_OFFSET = -.37f;
 
     public static final RenderType RENDER_TYPE = RenderType.entityTranslucent(SCAN_SCREEN);
-    //TODO:Render aspects.
+
     @Override
-    public boolean render(/*ItemStack stack, ItemDisplayContext context, boolean bl, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int light, int overlay, BakedModel bakedModel*/Context context) {
+    public boolean render(Context context) {
         if (Platform.getEnvironment() != Env.CLIENT) {
             return false;
         }
@@ -181,10 +177,8 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         }
         return null;
     }
-    public static class ItemStackHeldByEntityFakeField implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack>{
-        public @NotNull WeakReference<LivingEntity> holderRef = getEmptyWeakRef();
-    }
-    private static class ScanInfoFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<Entity> {
+
+    private static class ScanInfoFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
         public int lastUpdatedTickCount = 0;
         public @Nullable Component nameToRender = null;
         public @Nullable MutableComponent additionalToRender = null;
@@ -318,7 +312,8 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         if (pointerProvider.getItemInHand(InteractionHand.MAIN_HAND) != context.itemStack && pointerProvider.getItemInHand(InteractionHand.OFF_HAND) != context.itemStack) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(pointerProvider, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
+
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(context.itemStack, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
         updateComponentsForRendering(pointerProvider,fakeField);
         renderContents(context,fakeField.nameToRender,fakeField.additionalToRender, fakeField.getAspectsToRender());
     }
@@ -337,7 +332,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         if (player == null) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(player, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(context.itemStack, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
         int lines = 0;
         int aspectLines = 0;
 

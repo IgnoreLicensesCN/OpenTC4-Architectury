@@ -49,7 +49,7 @@ public class RecipeManagerMixin implements RecipeManagerAccessor {
         opentc4$ensureModification();
         for (var recipe:recipesToAdd) {
             var type = recipe.getType();
-            System.out.println(recipe);
+//            System.out.println(recipe);
             recipes.computeIfAbsent(type,_ignored -> new ConcurrentHashMap<>()).put(recipe.getId(), recipe);
             byName.put(recipe.getId(), recipe);
         }

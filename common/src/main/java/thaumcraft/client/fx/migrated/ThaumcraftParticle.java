@@ -1,13 +1,17 @@
 package thaumcraft.client.fx.migrated;
 
+import com.linearity.annotations.forvalue.PercentageFloatValue;
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.*;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.LightTexture;
@@ -16,7 +20,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleGroup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -27,10 +30,10 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.items.abstracts.IGoggles;
 
-import java.util.Optional;
 import java.util.function.Predicate;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
+import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 @Environment(EnvType.CLIENT)
 public abstract class ThaumcraftParticle extends TextureSheetParticle {
@@ -149,9 +152,35 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
     protected void setSprite(){
         this.setSprite(PARTICLE_SPRITE);
     }
+    protected void switchSpriteWithRandom(ResourceLocation particleLoc,RandomSource random){
+        var got = ((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc);
+        var sprite = got.get(random);
+        this.setSprite(sprite);
+    }
     protected void switchSprite(ResourceLocation particleLoc){
-        var sprite = ((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc).get(random);
-//        OpenTC4.LOGGER.info("{} {}",sprite,particleLoc);
+        switchSpriteWithRandom(particleLoc,random);
+    }
+    private boolean loggedNotFound = false;
+    protected void switchSpriteWithPercent(ResourceLocation particleLoc,@PercentageFloatValue float percent){
+        var sprites = ((ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc))
+                .sprites;
+        if (sprites.isEmpty() && !loggedNotFound){
+            loggedNotFound = true;
+            OpenTC4.LOGGER.error("Particle sprites not found!",new NullPointerException());
+            return;
+        }
+        var sprite = sprites.get((int) Mth.clamp(percent*(sprites.size()-1),0,sprites.size()-1));
+        this.setSprite(sprite);
+    }
+    protected void switchSpriteWithIndex(ResourceLocation particleLoc,int index){
+        var sprites = ((ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc))
+                .sprites;
+        if (sprites.isEmpty() && !loggedNotFound){
+            loggedNotFound = true;
+            OpenTC4.LOGGER.error("Particle sprites not found!",new NullPointerException());
+            return;
+        }
+        var sprite = sprites.get(index%sprites.size());
         this.setSprite(sprite);
     }
 
@@ -253,15 +282,9 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
 //        }
 //    }
 
-
-    @Override
-    public Optional<ParticleGroup> getParticleGroup() {
-        return super.getParticleGroup();
-    }
-
     @Override
     public @NotNull ParticleRenderType getRenderType() {
-        return ThaumcraftParticleTypes.PARTICLE_SHEET_TRANSLUCENT;
+        return ThaumcraftParticleRenderTypes.PARTICLE_SHEET_TRANSLUCENT;
     }
 
     public void setGravity(float value) {
@@ -391,5 +414,101 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
             case WEST -> -DEG_N90_RAD;
             default -> 0f;//vertical...?well,just dont crush it....
         };
+    }
+
+    protected void renderAtCurrentPos(VertexConsumer consumer, Camera camera, float partialTicks, float size){
+
+        var cameraPos = camera.getPosition();
+        var cameraX = cameraPos.x;
+        var cameraY = cameraPos.y;
+        var cameraZ = cameraPos.z;
+        var renderX = (this.x + (this.xo - this.x) * (1.0F - partialTicks)) - cameraX;
+        var renderY = (this.y + (this.yo - this.y) * (1.0F - partialTicks)) - cameraY;
+        var renderZ = (this.z + (this.zo - this.z) * (1.0F - partialTicks)) - cameraZ;
+        renderAtCurrentPos(consumer,size,renderX,renderY,renderZ);
+    }
+    protected void renderAtCurrentPos(VertexConsumer consumer, float size,double renderX, double renderY, double renderZ){
+        renderAtCurrentPos(consumer,size,renderX,renderY,renderZ,rCol,gCol,bCol,alpha);
+    }
+    protected void renderAtCurrentPos(
+            VertexConsumer consumer,
+            float size,
+            double renderX, double renderY, double renderZ,
+            float r,float g,float b,float a
+    ) {
+        double px, py, pz;
+        double ox, oy, oz;
+        {
+            if (Math.abs(renderX) < Math.abs(renderY) && Math.abs(renderX) < Math.abs(renderZ)) {
+                px = 0.0F;
+                py = renderZ;
+                pz = -renderY;
+            } else if (Math.abs(renderY) < Math.abs(renderZ)) {
+                px = -renderZ;
+                py = 0.0F;
+                pz = renderX;
+            } else {
+                px = renderY;
+                py = -renderX;
+                pz = 0.0F;
+            }
+            double len = Math.sqrt(px * px + py * py + pz * pz);
+            if (len > 1e-8F) {
+                px *= size / len;
+                py *= size / len;
+                pz *= size / len;
+            } else {
+                return;
+            }
+
+            ox = py * renderZ - pz * renderY;
+            oy = pz * renderX - px * renderZ;
+            oz = px * renderY - py * renderX;
+            var oLen = Math.sqrt(ox * ox + oy * oy + oz * oz);
+            if (oLen > 1e-8F) {
+                ox *= size / oLen;
+                oy *= size / oLen;
+                oz *= size / oLen;
+            } else {
+                return;
+            }
+        }
+        submitVertex(
+                consumer,
+                renderX - px - ox,
+                renderY - py - oy,
+                renderZ - pz - oz,
+                getU0(), getV1(),
+                r,g,b,a
+        );
+        submitVertex(
+                consumer,
+                renderX - px + ox,
+                renderY - py + oy,
+                renderZ - pz + oz,
+                getU1(), getV1(),
+                r,g,b,a);
+        submitVertex(
+                consumer,
+                renderX + px + ox,
+                renderY + py + oy,
+                renderZ + pz + oz,
+                getU1(), getV0(),
+                r,g,b,a);
+        submitVertex(
+                consumer,
+                renderX + px - ox,
+                renderY + py - oy,
+                renderZ + pz - oz,
+                getU0(),getV0(),
+                r,g,b,a
+        );
+
+    }
+    protected void submitVertex(
+            VertexConsumer consumer,
+            double x,double y,double z,float u,float v,float r,float g,float b,float a
+    ){
+        vertexSubmitPart(consumer, x, y, z, u, v, r, g, b, a);
     }
 }
