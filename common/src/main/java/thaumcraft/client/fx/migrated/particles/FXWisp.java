@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.WISP;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
 
 public class FXWisp extends ThaumcraftParticle {
@@ -50,6 +51,11 @@ public class FXWisp extends ThaumcraftParticle {
         this.xo = this.x;
         this.yo = this.y;
         this.zo = this.z;
+    }
+
+    @Override
+    protected void setSprite() {
+        this.switchSprite(WISP);
     }
 
     public FXWisp(ClientLevel world, double d, double d1, double d2, float f, int type) {
@@ -132,43 +138,21 @@ public class FXWisp extends ThaumcraftParticle {
 
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
-        var rightVec = camera.getLeftVector().negate();
-        var f1 = rightVec.x;
-        var f3 = rightVec.z;
-        var upVec = camera.getUpVector();
-        var f4 = upVec.x;
-        var f2 = upVec.y;
-        var f5 = upVec.z;
-        var f = partialTicks;
-        var cameraPos = camera.getPosition();
-        var interpPosX = cameraPos.x;
-        var interpPosY = cameraPos.y;
-        var interpPosZ = cameraPos.z;
+        var age = this.age + partialTicks;
         float agescale = 0.0F;
         if (this.shrink) {
-            agescale = ((float) this.lifetime - (float) this.age) / (float) this.lifetime;
+            agescale = (this.lifetime -  age) / (float) this.lifetime;
         } else {
-            agescale = (float) this.age / (float) this.moteHalfLife;
+            agescale = age / (float) this.moteHalfLife;
             if (agescale > 1.0F) {
                 agescale = 2.0F - agescale;
             }
         }
 
         this.quadSize = this.moteParticleScale * agescale;
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 0.75F);
-        float f10 = 0.5F * this.quadSize;
-        float f11 = (float)(this.xo + (this.x - this.xo) * (double)f - interpPosX);
-        float f12 = (float)(this.yo + (this.y - this.yo) * (double)f - interpPosY);
-        float f13 = (float)(this.zo + (this.z - this.zo) * (double)f - interpPosZ);
-        float var8 = 0.0F;
-        float var9 = 0.125F;
-        float var10 = 0.875F;
-        float var11 = 1.0F;
-
-        vertexSubmitPart(consumer,f11 - f1 * f10 - f4 * f10, f12 - f2 * f10, f13 - f3 * f10 - f5 * f10,var9, var11,this.rCol, this.gCol, this.bCol, 0.5F);
-        vertexSubmitPart(consumer,f11 - f1 * f10 + f4 * f10, f12 + f2 * f10, f13 - f3 * f10 + f5 * f10,var9, var10,this.rCol, this.gCol, this.bCol, 0.5F);
-        vertexSubmitPart(consumer,f11 + f1 * f10 + f4 * f10, f12 + f2 * f10, f13 + f3 * f10 + f5 * f10,var8, var10,this.rCol, this.gCol, this.bCol, 0.5F);
-        vertexSubmitPart(consumer,f11 + f1 * f10 - f4 * f10, f12 - f2 * f10, f13 + f3 * f10 - f5 * f10,var8, var11,this.rCol, this.gCol, this.bCol, 0.5F);
+        float size = 0.5F * this.quadSize * 10;
+        this.alpha = 0.5F;
+        renderAtCurrentPos(consumer,camera,partialTicks,size);
     }
 
     public int getFXLayer() {

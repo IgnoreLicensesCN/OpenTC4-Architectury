@@ -3,11 +3,14 @@
   "package": "com.linearity.opentc4.mixin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
-  "mixinextras": {"minVersion": "0.5.5"},
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
   "client": [
     "client.AspectMixin",
     "client.BlockColorsAccessor",
     "client.BlockColorsMixin",
+    "client.BufferBuilderMixin",
     "client.ClientLevelMixin",
     "client.ClientPacketListenerMixin",
     "client.EventHandlerEntityMixin",
@@ -20,6 +23,7 @@
     "client.OpenTC4CommonProxyMixin",
     "client.SheetsMixin",
     "client.StringSplitterMixin",
+    "client.VertexBufferMixin",
     "client.VertexConsumerMixin",
     "client.WandUtilsMixin",
     "client.accessors.ClientChunkCacheStorageAccessor",

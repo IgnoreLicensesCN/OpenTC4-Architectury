@@ -359,7 +359,6 @@ public class ClientFXUtils {
         ef.shrink = shrink;
         ef.setNoClip(clip);
         Minecraft.getInstance().particleEngine.add(ef);
-
     }
 
     public static void wispFXEG(ClientLevel worldObj, double posX, double posY, double posZ, Entity target) {

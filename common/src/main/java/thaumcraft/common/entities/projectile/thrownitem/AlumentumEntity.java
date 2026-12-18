@@ -51,7 +51,12 @@ public class AlumentumEntity extends ThrowableItemProjectile {
                double y2 = (this.getY() + this.yOld) / (double)2.0F + (double)((clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.3F);
                double z2 = (this.getZ() + this.zOld) / (double)2.0F + (double)((clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.3F);
                ClientFXUtils.wispFX2(clientLevel, x2, y2, z2, 0.3F, 5, true, true, 0.02F);
-               ClientFXUtils.sparkle((float)this.getX() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F, (float)this.getY() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F, (float)this.getZ() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F, 6);
+               ClientFXUtils.sparkle(
+                       (float)this.getX() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F,
+                       (float)this.getY() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F,
+                       (float)this.getZ() + (clientLevel.random.nextFloat() - clientLevel.random.nextFloat()) * 0.1F,
+                       6
+               );
             }
          }
       }

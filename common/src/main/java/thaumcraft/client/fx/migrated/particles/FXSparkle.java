@@ -11,6 +11,8 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 
+import static thaumcraft.client.fx.migrated.Particles.SPARKLE;
+
 public class FXSparkle extends ThaumcraftParticle {
 
     public boolean slowdown;
@@ -79,10 +81,11 @@ public class FXSparkle extends ThaumcraftParticle {
 
         if (sprites != null) {
             this.pickSprite(sprites);
+        }else {
+            setSprite();
         }
     }
 
-    // 用类型选择颜色
     public FXSparkle(
             ClientLevel level, double x, double y, double z,
             float scale, int type, int multiplier
@@ -165,6 +168,11 @@ public class FXSparkle extends ThaumcraftParticle {
     }
 
     @Override
+    protected void setSprite() {
+        switchSprite(SPARKLE);
+    }
+
+    @Override
     public void tick() {
         // 先保存上一帧位置
         this.xo = this.x;
@@ -230,7 +238,7 @@ public class FXSparkle extends ThaumcraftParticle {
                     this.currentColor,
                     3 + this.level.random.nextInt(3)
             );
-            fx.hasPhysics = false; // 对应原来的 noClip = true
+            fx.hasPhysics = false;
             Minecraft.getInstance().particleEngine.add(fx);
         }
     }
@@ -238,114 +246,13 @@ public class FXSparkle extends ThaumcraftParticle {
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTicks) {
 
-        // 位置插值
-        float px = (float) (xo + (x - xo) * partialTicks - camera.getPosition().x());
-        float py = (float) (yo + (y - yo) * partialTicks - camera.getPosition().y());
-        float pz = (float) (zo + (z - zo) * partialTicks - camera.getPosition().z());
-
-        // 尺寸 / alpha
         float size = 0.1F * quadSize;
         if (shrink) {
             size *= (float) (lifetime - age + 1) / (float) lifetime;
         }
 
-        float alpha = 0.75F;
+        this.alpha = 0.75F;
 
-        // camera 基向量
-        Vector3f left = camera.getLeftVector();
-        Vector3f up = camera.getUpVector();
-
-        float f1 = -left.x();
-        float f2 = up.y();
-        float f3 = -left.z();
-        float f4 = up.x();
-        float f5 = up.z();
-
-        // UV
-        float u0 = 0f, u1 = 0.0625f;
-        float v0 = 0.375f, v1 = 0.4375f;
-
-        // 经典 old-school quad 展开
-//        buffer.vertex(
-//                        px - f1 * size - f4 * size,
-//                        py - f2 * size,
-//                        pz - f3 * size - f5 * size
-//                )
-//                .overlayCoords(0)
-//                .normal(0,0,0)
-//                .uv2(getLightColor(partialTicks))
-//                .color(
-//                        rCol,
-//                        gCol,
-//                        bCol,
-//                        alpha
-//                ).uv(
-//                        u1,
-//                        v1
-//                )
-//                .endVertex();
-//
-//        buffer.vertex(
-//                        px - f1 * size + f4 * size,
-//                        py + f2 * size,
-//                        pz - f3 * size + f5 * size
-//                )
-//                .overlayCoords(0)
-//                .normal(0,0,0)
-//                .uv2(getLightColor(partialTicks))
-//                .color(
-//                        rCol,
-//                        gCol,
-//                        bCol,
-//                        alpha
-//                ).uv(
-//                        u1,
-//                        v0
-//                ).endVertex();
-//
-//        buffer.vertex(
-//                        px + f1 * size + f4 * size,
-//                        py + f2 * size,
-//                        pz + f3 * size + f5 * size
-//                )
-//                .overlayCoords(0)
-//                .normal(0,0,0)
-//                .uv2(getLightColor(partialTicks))
-//                .color(
-//                        rCol,
-//                        gCol,
-//                        bCol,
-//                        alpha
-//                ).uv(
-//                        u0,
-//                        v0
-//                ).endVertex();
-//
-//        buffer.vertex(
-//                        px + f1 * size - f4 * size,
-//                        py - f2 * size,
-//                        pz + f3 * size - f5 * size
-//                )
-//                .overlayCoords(0)
-//                .normal(0,0,0)
-//                .uv2(getLightColor(partialTicks))
-//                .color(
-//                        rCol,
-//                        gCol,
-//                        bCol,
-//                        alpha
-//                ).uv(
-//                        u0,
-//                        v1
-//                ).endVertex();
-        //TODO
+        renderAtCurrentPos(buffer,camera,partialTicks,size * 10);
     }
-
-
-    @Override
-    public @NotNull ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
-    }
-
-
 }

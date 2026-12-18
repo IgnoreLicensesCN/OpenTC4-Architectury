@@ -28,6 +28,8 @@ public class Particles {
     public static final ResourceLocation WAND_RUNE = new ResourceLocation(OpenTC4.MOD_ID,"wand_rune");
     public static final ResourceLocation SPARK = new ResourceLocation(OpenTC4.MOD_ID,"spark");
     public static final ResourceLocation SMOKE_SPIRAL = new ResourceLocation(OpenTC4.MOD_ID,"spark");
+    public static final ResourceLocation WISP = new ResourceLocation(OpenTC4.MOD_ID,"wisp");
+    public static final ResourceLocation SPARKLE = new ResourceLocation(OpenTC4.MOD_ID,"sparkle");
     public static final List<ResourceLocation> PARTICLES;
     static {
         PARTICLES = List.of(
@@ -35,7 +37,9 @@ public class Particles {
                 LIGHTING_BOLT_SMALL,
                 WAND_RUNE,
                 SPARK,
-                SMOKE_SPIRAL
+                SMOKE_SPIRAL,
+                WISP,
+                SPARKLE
         );
     }
     public static final List<ResourceLocation> HEMIS = new ArrayList<>();
