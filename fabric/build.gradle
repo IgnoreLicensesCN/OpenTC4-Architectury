@@ -57,8 +57,19 @@ configurations {
         canBeResolved = true
         canBeConsumed = false
     }
+//    resolutionStrategy.eachDependency { details ->
+//        if (details.requested.group == 'org.lwjgl') {
+//            details.useVersion '3.3.1'
+//        }
+//    }
 }
-
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.lwjgl') {
+            details.useVersion '3.3.1'
+        }
+    }
+}
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
@@ -79,6 +90,8 @@ dependencies {
 
     modImplementation("io.github.fabricators_of_create.Porting-Lib:obj_loader:${project.porting_lib_version}")//thanks a lot
     include("io.github.fabricators_of_create.Porting-Lib:obj_loader:${project.porting_lib_version}")
+    modImplementation "maven.modrinth:sodium:${rootProject.sodium_version}"
+    modImplementation "maven.modrinth:indium:${rootProject.indium_version}"
 }
 
 def pVer = project.version

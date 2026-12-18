@@ -20,6 +20,24 @@ import thaumcraft.common.entities.ThaumcraftEntityEvents;
 @Mixin(Entity.class)
 public class EntityMixin implements IObjectCacheableFakeFieldOwner {
 
+    @Unique
+    private final ClassToInstanceMap<Object> opentc4$objectCacheMap = MutableClassToInstanceMap.create();
+
+    @Override
+    public <T> @Nullable T opentc4$getCachedObjectFrom(Class<T> clazz) {
+        return opentc4$objectCacheMap.getInstance(clazz);
+    }
+
+    @Override
+    public <T> void opentc4$putCachedObjectInto(Class<T> clazz, T object) {
+        opentc4$objectCacheMap.putInstance(clazz, object);
+    }
+
+    @Override
+    public void opentc4$removeCachedObjectFrom(Class<?> clazz) {
+        opentc4$objectCacheMap.remove(clazz);
+    }
+
     @WrapOperation(
             method = "updateFluidHeightAndDoFluidPushing",
             at = @At(
@@ -54,22 +72,5 @@ public class EntityMixin implements IObjectCacheableFakeFieldOwner {
         ThaumcraftEntityEvents.onEntityUnsetRemoved((Entity) (Object) this);
     }
 
-    @Unique
-    private final ClassToInstanceMap<Object> opentc4$objectCacheMap = MutableClassToInstanceMap.create();
-
-    @Override
-    public <T> @Nullable T opentc4$getCachedObjectFrom(Class<T> clazz) {
-        return opentc4$objectCacheMap.getInstance(clazz);
-    }
-
-    @Override
-    public <T> void opentc4$putCachedObjectInto(Class<T> clazz, T object) {
-        opentc4$objectCacheMap.putInstance(clazz, object);
-    }
-
-    @Override
-    public void opentc4$removeCachedObjectFrom(Class<?> clazz) {
-        opentc4$objectCacheMap.remove(clazz);
-    }
 }
 

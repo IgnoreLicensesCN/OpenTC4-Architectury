@@ -1,8 +1,11 @@
 package thaumcraft.client.renderers.item;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.client.BakedQuadCachedBakedModel;
 import com.linearity.opentc4.mixin.client.accessors.ItemRendererAccessor;
 import com.linearity.opentc4.mixin.client.accessors.ModelManagerAccessor;
+import com.linearity.opentc4.mixinattachments.BakedQuadCachedItem;
+import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -13,9 +16,9 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.opengl.GL11;
-import thaumcraft.client.lib.UtilsFXMigrated;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
 import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 
 import java.util.ArrayList;
@@ -24,6 +27,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
+import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static net.minecraft.world.item.ItemDisplayContext.GUI;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPartBlock;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPartNewEntity;
@@ -66,11 +70,12 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     }
 
     private BakedModel computeModel(
-            Item item, Map<Item, ResourceLocation> computeMap, Function<String, String> itemPathToModelPath
+            ItemStack stack, Map<Item, ResourceLocation> computeMap, Function<String, String> itemPathToModelPath
     ) {
-        if (item == null) {
+        if (stack == null || stack.isEmpty()) {
             return null;
         }
+        var item = stack.getItem();
         var modelID = computeMap.get(item);
         if (modelID == null) {
             ResourceLocation itemID = item.arch$registryName();
@@ -81,32 +86,56 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
             computeMap.put(item, modelID);
         }
         var modelmanagerMap = ((ModelManagerAccessor) Minecraft.getInstance().getModelManager()).opentc4$bakedRegistry();
-        return modelmanagerMap.get(modelID);
+        var got = modelmanagerMap.get(modelID);
+        if (got != null && stack.getItem() instanceof BakedQuadCachedItem cached && cached.shouldCacheBakedQuad(stack) && !(got instanceof BakedQuadCachedBakedModel)) {
+            got = new BakedQuadCachedBakedModel(got);
+            modelmanagerMap.put(modelID, got);
+        }
+        return got;
     }
 
     private BakedModel missing = null;
 
+    private static class WandComponentsFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack>{
+        public ItemStack rodStack = ItemStack.EMPTY;
+        public ItemStack capStack = ItemStack.EMPTY;
+        public BakedModel capTopBaked = null;
+        public BakedModel capBottomBaked = null;
+        public BakedModel rodBaked = null;
+        public boolean initedRodAndCap = false;
+        public void refresh(ItemStack stack,AbstractWandCastingItemRenderer renderer) {
+            if (!initedRodAndCap){
+                if (stack.getItem() instanceof IWandComponentsOwnerItem componentsOwnerItem){
+                    var components = componentsOwnerItem.getWandComponents(stack);
+                    for (var component : components) {
+                        if (component.is(WAND_ROD) || component.is(STAFF_ROD)) {
+                            rodStack = component;
+                        }
+                        if (component.is(WAND_CAP)) {
+                            capStack = component;
+                        }
+                    }
+                    rodBaked = renderer.computeModel(rodStack, renderer.rodModelIDs, renderer::getRodPathFromItemPath);
+                    capTopBaked = renderer.computeModel(capStack, renderer.capTopModelIDs, renderer::getCapTopPathFromItemPath);
+                    capBottomBaked = renderer.computeModel(capStack, renderer.capBottomModelIDs, renderer::getCapBottomPathFromItemPath);
+                }
+                initedRodAndCap = true;
+            }
+            if (stack.getItem() instanceof IWandFocusEngineItem engine && engine.canApplyFocus()){
+                focus = engine.getFocusItemStack(stack);
+                focusBaked = renderer.computeModel(focus, renderer.capBottomModelIDs, renderer::getFocusPathFromItemPath);
+            }
+        }
+        public ItemStack focus = ItemStack.EMPTY;
+        public BakedModel focusBaked = null;
+    }
     @Override
     public boolean render(Context context) {
         var stack = context.itemStack;
-        if (stack.getItem() instanceof WandCastingItem wandCastingItem) {
-            var components = wandCastingItem.getWandComponents(stack);
-            Item cap = null, rod = null, focus = null;
-            for (var component : components) {
-                if (component.is(WAND_ROD) || component.is(STAFF_ROD)) {
-                    rod = component.getItem();
-                }
-                if (component.is(WAND_CAP)) {
-                    cap = component.getItem();
-                }
-                if (component.getItem() instanceof IWandFocusItem<?>) {
-                    focus = component.getItem();
-                }
-            }
-            var rodModel = computeModel(rod, rodModelIDs, this::getRodPathFromItemPath);
-            var capTopModel = computeModel(cap, capTopModelIDs, this::getCapTopPathFromItemPath);
-            var capBottomModel = computeModel(cap, capBottomModelIDs, this::getCapBottomPathFromItemPath);
-            var focusModel = computeModel(focus, capBottomModelIDs, this::getFocusPathFromItemPath);
+        if (!stack.isEmpty()/*stack.getItem() instanceof WandCastingItem*/) {
+            var fakeField = opentc4$getOrCreateCachedObjectFrom(stack,WandComponentsFakeFields.class,WandComponentsFakeFields::new);
+            fakeField.refresh(stack,this);
+
 
 
             var light = context.light;
@@ -119,10 +148,10 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
             }
 
             preRenderComponents(context);
-            renderRod(rodModel, renderer, stack, light, overlay, poseStack, consumer, context);
-            renderCapTop(capTopModel, renderer, stack, light, overlay, poseStack, consumer, context);
-            renderCapBottom(capBottomModel, renderer, stack, light, overlay, poseStack, consumer, context);
-            renderFocus(focusModel, renderer, stack, light, overlay, poseStack, consumer, context);
+            renderRod(fakeField.rodBaked, renderer, fakeField.rodStack, light, overlay, poseStack, consumer, context);
+            renderCapTop(fakeField.capTopBaked, renderer, fakeField.capStack, light, overlay, poseStack, consumer, context);
+            renderCapBottom(fakeField.capBottomBaked, renderer, fakeField.capStack, light, overlay, poseStack, consumer, context);
+            renderFocus(fakeField.focusBaked, renderer, fakeField.focus, light, overlay, poseStack, consumer, context);
             afterRenderComponents(context);
         }
         return true;
@@ -200,16 +229,16 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     }
 
     protected void renderRod(
-            BakedModel model, ItemRendererAccessor renderer, ItemStack stack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
+            BakedModel model, ItemRendererAccessor renderer, ItemStack rodStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
         if (model != null && model != missing) {
-            renderer.opentc4$renderModelLists(model, stack, light, overlay, poseStack, consumer);
+            renderer.opentc4$renderModelLists(model, rodStack, light, overlay, poseStack, consumer);
         }
         if (shouldRenderRuneForRod(context) && Minecraft.getInstance().player != null) {
             poseStack.pushPose();
+            var m4f = poseStack.last().pose();
             for(int rot = 0; rot < 4; ++rot) {
-                float tickCount = Minecraft.getInstance().getFrameTime() + Minecraft.getInstance().player.tickCount +  (System.identityHashCode(stack)%16);
-                poseStack.mulPose(Axis.YP.rotationDegrees(90));
-
+                float tickCount = Minecraft.getInstance().getFrameTime() + Minecraft.getInstance().player.tickCount +  (System.identityHashCode(rodStack)%16);
+                m4f.rotateY(DEG_90_RAD);
                 for(int a = 0; a < 14; ++a) {
                     int rune = (a + rot * 3) % 16;
                     this.drawRune(context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount*1.5F);
@@ -225,42 +254,42 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     }
 
     protected void renderCapTop(
-            BakedModel model, ItemRendererAccessor renderer, ItemStack stack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
+            BakedModel model, ItemRendererAccessor renderer, ItemStack capStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
         if (model != null && model != missing) {
-            renderer.opentc4$renderModelLists(model, stack, light, overlay, poseStack, consumer);
+            renderer.opentc4$renderModelLists(model, capStack, light, overlay, poseStack, consumer);
         }
 //        else {
 //            var modelmanagerMap = ((ModelManagerAccessor)Minecraft.getInstance().getModelManager()).opentc4$bakedRegistry();
 //            if (doLog/* && modelmanagerMap.get(modelID) == null*/){
 //                doLog = false;
-//                System.out.println("current:"/* + modelID.toString()*/ + stack);
+//                System.out.println("current:"/* + modelID.toString()*/ + capStack);
 //                System.out.println(modelmanagerMap.keySet().stream().filter(r -> r.getPath().contains("sceptre")).toList());
 //            }
 //        }
     }
 
     protected void renderCapBottom(
-            BakedModel model, ItemRendererAccessor renderer, ItemStack stack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
+            BakedModel model, ItemRendererAccessor renderer, ItemStack capStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
         if (model != null && model != missing) {
-            renderer.opentc4$renderModelLists(model, stack, light, overlay, poseStack, consumer);
+            renderer.opentc4$renderModelLists(model, capStack, light, overlay, poseStack, consumer);
         }
     }
 
     protected void renderFocus(
-            BakedModel model, ItemRendererAccessor renderer, ItemStack stack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
+            BakedModel model, ItemRendererAccessor renderer, ItemStack focusStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, Context context) {
         if (model != null && model != missing) {
-            renderer.opentc4$renderModelLists(model, stack, light, overlay, poseStack, consumer);
+            renderer.opentc4$renderModelLists(model, focusStack, light, overlay, poseStack, consumer);
         }
     }
 
     public static final List<RenderType> RUNE_RENDER_TYPES = new ArrayList<>(16);
     static {
         for (int i=0;i<16;i+=1){
-            RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/particle/wandrune/script_"+i+".png")));
+            RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/particle/wandrune/particle_r90_"+i+".png")));
         }
     }
 
-
+    private static final float DEG_90_RAD = (float)Math.toRadians(90);
     protected void drawRune(Context context, double x, double y, double z, int rotIndex, float tickCount) {
         var poseStack = context.poseStack;
         poseStack.pushPose();
@@ -270,8 +299,8 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         float g = MathHelper.sin( (tickCount + rotIndex * 5) / 7.0F) * 0.1F + 0.63F;
         float alpha = MathHelper.sin( (tickCount + rotIndex * 5) / 10.0F) * 0.2F;
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(90));
-        poseStack.translate(x, y, z);
+        var m4f = poseStack.last().pose();
+        m4f.rotateZ(DEG_90_RAD).translate((float)x, (float)y, (float)z);
         var consumer = context.multiBufferSource.getBuffer(RUNE_RENDER_TYPES.get(rotIndex % RUNE_RENDER_TYPES.size()));
         float u0 = 0;
         float u1 = 1;
@@ -279,7 +308,6 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         float v1 = 1.0F;
         float x1 = 0.06F + (alpha / 40.0F);
         float y1 = 0.06F + (alpha / 40.0F);
-        var m4f = poseStack.last().pose();
         vertexSubmitPartNewEntity(
                 consumer,m4f,
                 -x1,-y1, 0.0F,
