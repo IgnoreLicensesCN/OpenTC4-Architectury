@@ -1,0 +1,8 @@
+# Auto-generated MTL for obelisk_cap.obj
+
+newmtl obelisk_cap
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd obelisk_cap.png
+map_d obelisk_cap.png
+

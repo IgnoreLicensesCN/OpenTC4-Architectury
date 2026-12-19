@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "loader": "forge:obj", "model": "thaumcraft:models/block/crystals/fire_crystal_cluster/fire_crystal_cluster.obj", "textures": {"particle": "thaumcraft:block/crystals/fire_crystal_cluster/crystal_0"}}

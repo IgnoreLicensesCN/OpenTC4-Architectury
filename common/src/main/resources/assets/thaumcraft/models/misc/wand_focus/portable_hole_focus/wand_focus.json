@@ -1,0 +1,5 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/wand_focus/portable_hole_focus/wand_focus.obj",
+  "porting_lib:obj_marker": "_idk"
+}

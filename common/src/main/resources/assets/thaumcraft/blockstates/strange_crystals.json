@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals" },
+    "facing=east":  { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals", "y": 90 },
+    "facing=south": { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals", "y": 180 },
+    "facing=west":  { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals", "y": 270 },
+    "facing=up":    { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals", "x": 270 },
+    "facing=down":  { "model": "thaumcraft:block/crystals/strange_crystals/strange_crystals", "x": 90 }
+  }
+}

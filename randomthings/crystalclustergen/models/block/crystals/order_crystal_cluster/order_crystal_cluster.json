@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "loader": "forge:obj", "model": "thaumcraft:models/block/crystals/order_crystal_cluster/order_crystal_cluster.obj", "textures": {"particle": "thaumcraft:block/crystals/order_crystal_cluster/crystal_0"}}

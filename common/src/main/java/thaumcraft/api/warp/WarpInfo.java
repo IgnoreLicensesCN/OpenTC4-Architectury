@@ -20,9 +20,15 @@ public class WarpInfo {
     @Getter
     @Setter
     private int stickyWarp = 0;
-    @Getter
     @Setter
     private int warpEventCounter = 0;
+
+    public int getWarpEventCounter() {
+        if (this.warpEventCounter <= 0){
+            this.warpEventCounter = getTotalWarp();
+        }
+        return warpEventCounter;
+    }
 
     @Getter
     private final PickWarpEventContext ctx = new PickWarpEventContext();

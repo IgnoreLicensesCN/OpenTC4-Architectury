@@ -1,3 +1,4 @@
+mtllib obelisk_cap.mtl
 # 3ds Max Wavefront OBJ Exporter v0.97b - (c)2007 guruware
 # File Created: 01.12.2014 20:47:43
 
@@ -43,6 +44,7 @@ vt 0.5000 1.0000 0.0000
 
 g Cap
 s 2
+usemtl obelisk_cap
 f 1/1/1 2/2/1 3/3/1 
 f 3/3/1 4/4/1 1/1/1 
 s 4

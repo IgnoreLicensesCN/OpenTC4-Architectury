@@ -1,0 +1,23 @@
+newmtl mat_crystal_0_C855FF
+Kd 0.9091 0.3864 1.0000
+map_Kd crystal.png
+
+newmtl mat_crystal_1_FF3B3B
+Kd 1.0000 0.2682 0.2682
+map_Kd crystal.png
+
+newmtl mat_crystal_2_3BFF6E
+Kd 0.2682 1.0000 0.5000
+map_Kd crystal.png
+
+newmtl mat_crystal_3_3BA6FF
+Kd 0.2682 0.7545 1.0000
+map_Kd crystal.png
+
+newmtl mat_crystal_4_FFE83B
+Kd 1.0000 1.0000 0.2682
+map_Kd crystal.png
+
+newmtl mat_crystal_5_FF8C24
+Kd 1.0000 0.6364 0.1636
+map_Kd crystal.png

@@ -1,5 +1,6 @@
 package thaumcraft.client.renderers.item;
 
+import net.minecraft.resources.ResourceLocation;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
 
 import static thaumcraft.common.items.ThaumcraftItemInstances.PRIMAL_STAFF_ROD;
@@ -10,17 +11,15 @@ public class StaffCastingItemRenderer extends AbstractWandCastingItemRenderer{
     protected StaffCastingItemRenderer() {
         super(100);
     }
+
     @Override
-    protected String getRodPathFromItemPath(String itemPath){
-        return "models/misc/staff_rods/"+itemPath+"/staff_rod.json";
+    public ResourceLocation getCapTopType() {
+        return TYPE_STAFF_CAP_TOP;
     }
+
     @Override
-    protected String getCapTopPathFromItemPath(String itemPath){
-        return "models/misc/staff_caps/"+itemPath+"/staff_cap_top.json";
-    }
-    @Override
-    protected String getCapBottomPathFromItemPath(String itemPath){
-        return "models/misc/staff_caps/"+itemPath+"/staff_cap_bottom.json";
+    public ResourceLocation getCapBottomType() {
+        return TYPE_STAFF_CAP_BOTTOM;
     }
 
     @Override
@@ -28,10 +27,4 @@ public class StaffCastingItemRenderer extends AbstractWandCastingItemRenderer{
         return true;
     }
 
-    @Override
-    protected boolean shouldRenderRuneForRod(Context context) {
-        return context.itemStack.getItem() instanceof IWandComponentsOwnerItem componentsOwnerItem && componentsOwnerItem.wandComponentsAnyMatch(
-                context.itemStack,i -> i.getItem() == PRIMAL_STAFF_ROD()
-        );
-    }
 }

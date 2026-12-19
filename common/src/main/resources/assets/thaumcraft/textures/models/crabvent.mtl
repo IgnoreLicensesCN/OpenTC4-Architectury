@@ -1,0 +1,8 @@
+# Auto-generated MTL for crabvent.obj
+
+newmtl crabvent
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd crabvent.png
+map_d crabvent.png
+

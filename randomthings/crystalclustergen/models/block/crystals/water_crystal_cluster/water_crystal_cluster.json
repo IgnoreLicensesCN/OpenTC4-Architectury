@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "loader": "forge:obj", "model": "thaumcraft:models/block/crystals/water_crystal_cluster/water_crystal_cluster.obj", "textures": {"particle": "thaumcraft:block/crystals/water_crystal_cluster/crystal_0"}}

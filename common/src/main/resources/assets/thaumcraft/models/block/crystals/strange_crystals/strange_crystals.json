@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube",
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/block/crystals/strange_crystals/strange_crystals.obj",
+  "textures": {
+    "particle": "thaumcraft:block/crystals/strange_crystals"
+  }
+}

@@ -27,12 +27,13 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final @RGBColor int[] CRYSTAL_COLORS = {
             0xffffff,
-            0xffff7e,
-            0xff3c01,
-            0x0090ff,
-            0x00a000,
-            0xeeccff,
-            0x555577
+            0xffff7e,//air
+            0xff3c01,//fire
+            0x0090ff,//water
+            0x00a000,//earth
+            0xeeccff,//order
+            0x555577//entropy
+            //mixed:6 above
     };
     public static final SoundType CRYSTAL_SOUND = new SoundType(
             1.f,1.f,
@@ -51,7 +52,6 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
     public AbstractCrystalBlock(@RGBColor int[] particleColors) {
         super(
                 BlockBehaviour.Properties.copy(Blocks.GLASS)
-                        .noOcclusion()
                         .lightLevel(s -> 1)//cant set .5f
                         .strength(0.7F,1.f)
                         .sound(CRYSTAL_SOUND)
@@ -66,6 +66,16 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
     }
 
     @Override
+    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+
+    @Override
+    public boolean useShapeForLightOcclusion(BlockState blockState) {
+        return false;
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
@@ -77,18 +87,6 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
         return false;
     }
 
-//    TODO:Model
-//    public boolean renderAsNormalBlock() {
-//        return false;
-//    }
-//
-//    public int getRenderType() {
-//        return ConfigBlocks.blockCrystalRI;
-//    }
-
-    public boolean canStabaliseInfusion(Level world, BlockPos pos) {
-        return true;
-    }
     @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         Direction dir = state.getValue(FACING);
@@ -105,18 +103,23 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
     static {
         for (var dir: Direction.values()) {
             SHAPE_MAP.put(dir, Block.box(
-                    1 + dir.getStepX() > 0 ? -1 : 0,
-                    1 + dir.getStepY() > 0 ? -1 : 0,
-                    1 + dir.getStepZ() > 0 ? -1 : 0,
-                    15 + dir.getStepX() < 0 ? 1 : 0,
-                    15 + dir.getStepY() < 0 ? 1 : 0,
-                    15 + dir.getStepZ() < 0 ? 1 : 0
+                    1 + (dir.getStepX() > 0 ? -1 : 0),
+                    1 + (dir.getStepY() > 0 ? -1 : 0),
+                    1 + (dir.getStepZ() > 0 ? -1 : 0),
+                    15 + (dir.getStepX() < 0 ? 1 : 0),
+                    15 + (dir.getStepY() < 0 ? 1 : 0),
+                    15 + (dir.getStepZ() < 0 ? 1 : 0)
             ));
         }
     }
 
     @Override
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        return SHAPE_MAP.get(blockState.getValue(FACING));
+    }
+
+    @Override
+    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return SHAPE_MAP.get(blockState.getValue(FACING));
     }
 

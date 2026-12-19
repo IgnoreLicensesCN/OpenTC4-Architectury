@@ -1,3 +1,4 @@
+mtllib vcrystal.mtl
 # 3ds Max Wavefront OBJ Exporter v0.97b - (c)2007 guruware
 # File Created: 06.12.2014 11:07:55
 
@@ -285,6 +286,7 @@ vt 0.0000 0.0000 0.0000
 
 g Crystal
 s 1
+usemtl vcrystal
 f 1/1/1 2/2/2 3/3/3 
 f 3/3/3 4/4/4 1/1/1 
 f 5/1/5 6/2/6 7/3/7 

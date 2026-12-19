@@ -1,3 +1,4 @@
+mtllib pillar.mtl
 # 3ds Max Wavefront OBJ Exporter v0.97b - (c)2007 guruware
 # File Created: 15.09.2013 00:36:47
 
@@ -92,6 +93,7 @@ vt 0.0182 0.5574 0.0000
 
 g Box001
 s 2
+usemtl pillar
 f 1/1/1 2/2/1 3/3/1 
 f 3/3/1 4/4/1 1/1/1 
 s 4

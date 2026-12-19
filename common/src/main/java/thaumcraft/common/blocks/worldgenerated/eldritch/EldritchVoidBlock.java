@@ -29,7 +29,7 @@ public class EldritchVoidBlock extends SuppressedWarningBlock implements EntityB
         );
     }
 
-    public static final VoxelShape COLISSION_SHAPE = Block.box(
+    public static final VoxelShape COLISSION_SHAPE = Shapes.box(
             .125f, .125f, .125f,
             .875f, .875f, .875f
     );

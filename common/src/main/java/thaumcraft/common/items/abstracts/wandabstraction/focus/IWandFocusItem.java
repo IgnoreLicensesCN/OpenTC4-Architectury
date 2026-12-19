@@ -26,7 +26,6 @@ import static com.linearity.opentc4.Consts.FocusUpgradeCompoundTagAccessors.FOCU
 
 public interface IWandFocusItem<Asp extends Aspect> {
 
-
     default @ModifiableCopy Object2IntMap<FocusUpgradeType> getAppliedFocusUpgrades(@NotNull ItemStack focusStack){
         if (!focusStack.hasTag()){
             return new Object2IntOpenHashMap<>();

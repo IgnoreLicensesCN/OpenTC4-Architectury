@@ -1,0 +1,8 @@
+# Auto-generated MTL for vis_relay.obj
+
+newmtl vis_relay
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd vis_relay.png
+map_d vis_relay.png
+

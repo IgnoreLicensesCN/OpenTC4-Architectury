@@ -1,0 +1,8 @@
+# Auto-generated MTL for hoverharness.obj
+
+newmtl hoverharness
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd hoverharness.png
+map_d hoverharness.png
+

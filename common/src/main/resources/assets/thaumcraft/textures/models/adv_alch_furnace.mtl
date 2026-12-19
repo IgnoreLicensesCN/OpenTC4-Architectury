@@ -1,0 +1,8 @@
+# Auto-generated MTL for adv_alch_furnace.obj
+
+newmtl adv_alch_furnace
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd adv_alch_furnace.png
+map_d adv_alch_furnace.png
+

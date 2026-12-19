@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 import json
+from PIL import Image
 
 modelDir = Path("./models/misc/")
 modelTextureDir = Path("./wandcomponents/model_textures/")
@@ -39,15 +40,27 @@ capNames = [
     "void_wand_cap",
 ]
 focusNames = [
-    "excavation_focus",
-    "fire_focus",
-    "shock_focus",
-    "frost_focus",
-    "hell_bat_focus",
-    "pech_focus",
-    "portable_hole_focus",
-    "primal_focus",
+    ("excavation_focus",(0x06,0x40,0x06)),
+    ("fire_focus",(0xe5,0x51,0x04)),
+    ("shock_focus",(0x9f,0xb3,0xbf)),
+    ("frost_focus",(0x4f,0x69,0xcc)),
+    ("hell_bat_focus",(0xdc,0x36,0x02)),
+    ("pech_focus",(0x22,0x99,0x44)),
+    ("portable_hole_focus",(0x09,0x14,0x29)),
+    ("primal_focus",(0xa5,0xa1,0xc1)),
+    ("trade_focus",(0x85,0x7b,0x93)),
+    ("warding_focus",(0xff,0xe9,0xcf)),
 ]
+def multiply_tint(base_rgba: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
+    """对 RGBA 图像应用 MC 颜色乘积算法，并保持 Alpha 通道不变。"""
+    r_mul, g_mul, b_mul = (c / 255.0 for c in rgb)
+    r_ch, g_ch, b_ch, a_ch = base_rgba.split()
+
+    r_out = r_ch.point(lambda p: round(p * r_mul))
+    g_out = g_ch.point(lambda p: round(p * g_mul))
+    b_out = b_ch.point(lambda p: round(p * b_mul))
+
+    return Image.merge("RGBA", (r_out, g_out, b_out, a_ch))
 
 def genCapModelFor(typeName:str):
     for wandCapName in capNames:
@@ -84,6 +97,24 @@ genCapModelFor("staff")
 genCapModelFor("wand")
 genCapModelFor("sceptre")
 
+for focusName,color in focusNames:
+    outPath = Path("./models/misc/wand_focus/" + focusName + "/")
+    outPath.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(Path("./examples/wand_focus_example.obj"), outPath / "wand_focus.obj")
+    shutil.copy2(Path("./examples/wand_focus_example.mtl"), outPath / "wand_focus.mtl")
+    with open(outPath / "wand_focus.json",mode="w") as f1:
+        f1.write(json.dumps({
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/misc/wand_focus/"+ focusName +"/wand_focus.obj",
+  "porting_lib:obj_marker": "_idk"
+},indent=2))
+    with open(outPath / "wand_focus.mtl", mode="a") as f:
+        f.write(
+            "\n" + "map_Kd thaumcraft:item/wand_components/model_textures/wand_focus/" + focusName + "/wand_focus")
+    outPath = Path("./textures/item/wand_components/model_textures/wand_focus/" + focusName + "/")
+    outPath.mkdir(parents=True, exist_ok=True)
+    multiply_tint(Image.open("./wand.png").convert("RGBA"),color).save(outPath / "wand_focus.png")
+
 for staffRodName in staffRodNames:
     outPath = Path("./models/misc/staff_rods/" + staffRodName + "/")
     outPath.mkdir(parents=True, exist_ok=True)
@@ -101,6 +132,7 @@ for staffRodName in staffRodNames:
     outPath = Path("./textures/item/wand_components/model_textures/staff_rods/" + staffRodName + "/")
     outPath.mkdir(parents=True, exist_ok=True)
     shutil.copy2("./" + staffRodName.replace("_staff_","_wand_") + ".png", outPath / "staff_rod.png")
+
 
 for wandRodName in wandRodNames:
     outPath = Path("./models/misc/wand_rods/" + wandRodName + "/")

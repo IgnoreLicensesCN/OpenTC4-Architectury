@@ -26,6 +26,7 @@ public class Particles {
     public static final ResourceLocation LIGHTING_BOLT_LARGE = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_large");
     public static final ResourceLocation LIGHTING_BOLT_SMALL = new ResourceLocation(OpenTC4.MOD_ID,"lighting_bolt_small");
     public static final ResourceLocation WAND_RUNE = new ResourceLocation(OpenTC4.MOD_ID,"wand_rune");
+    public static final ResourceLocation WAND_RUNE_R90 = new ResourceLocation(OpenTC4.MOD_ID,"wand_rune_r90");
     public static final ResourceLocation SPARK = new ResourceLocation(OpenTC4.MOD_ID,"spark");
     public static final ResourceLocation SMOKE_SPIRAL = new ResourceLocation(OpenTC4.MOD_ID,"spark");
     public static final ResourceLocation WISP = new ResourceLocation(OpenTC4.MOD_ID,"wisp");
@@ -44,6 +45,7 @@ public class Particles {
                 LIGHTING_BOLT_LARGE,
                 LIGHTING_BOLT_SMALL,
                 WAND_RUNE,
+                WAND_RUNE_R90,
                 SPARK,
                 SMOKE_SPIRAL,
                 WISP,

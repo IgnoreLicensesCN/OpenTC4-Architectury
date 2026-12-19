@@ -1,0 +1,8 @@
+# Auto-generated MTL for pillar.obj
+
+newmtl pillar
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd pillar.png
+map_d pillar.png
+

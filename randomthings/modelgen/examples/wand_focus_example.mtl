@@ -1,7 +1,7 @@
 # Blender 5.3.1 MTL File: 'voidsceptrehead.blend'
 # www.blender.org
 
-newmtl 材质.004
+newmtl wand_focus
 Ns 360.000000
 Ka 1.000000 1.000000 1.000000
 Kd 0.800000 0.800000 0.800000

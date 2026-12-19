@@ -1,0 +1,29 @@
+newmtl mat_crystal_0
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_0
+
+newmtl mat_crystal_1
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_1
+
+newmtl mat_crystal_2
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_2
+
+newmtl mat_crystal_3
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_3
+
+newmtl mat_crystal_4
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_4
+
+newmtl mat_crystal_5
+Kd 1.0000 1.0000 1.0000
+d 0.6000
+map_Kd thaumcraft:block/crystals/entropy_crystal_cluster/crystal_5

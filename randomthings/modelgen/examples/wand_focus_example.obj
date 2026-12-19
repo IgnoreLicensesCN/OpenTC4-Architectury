@@ -1,6 +1,6 @@
 # Blender 5.3.1
 # www.blender.org
-mtllib focusball.mtl
+mtllib wand_focus.mtl
 o wand_focus
 v -0.093750 -0.187500 0.093750
 v 0.093750 -0.187500 0.093750
@@ -30,7 +30,7 @@ vt 0.562500 0.625000
 vt 0.750000 0.625000
 vt 0.750000 0.812500
 s 1
-usemtl 材质.004
+usemtl wand_focus
 f 1/1/1 2/2/1 3/3/1 4/4/1
 f 6/3/2 5/5/2 8/6/2 7/4/2
 f 2/7/3 6/8/3 7/1/3 3/4/3
