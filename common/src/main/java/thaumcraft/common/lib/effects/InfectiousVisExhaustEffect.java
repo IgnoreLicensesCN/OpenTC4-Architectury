@@ -2,7 +2,9 @@ package thaumcraft.common.lib.effects;
 
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.effects.IPreventMilkRemoveEffect;
 
 import java.util.List;
@@ -27,6 +29,10 @@ public class InfectiousVisExhaustEffect extends VisExhaustEffect implements IPre
                 e.addEffect(new MobEffectInstance(ThaumcraftEffects.ThaumcraftEffectTypeInstances.VIS_EXHAUST(), 6000, 0, false,true));
             }
         }
+    }
+    @Override
+    public void applyInstantenousEffect(@Nullable Entity entity, @Nullable Entity entity2, LivingEntity livingEntity, int i, double d) {
+        applyEffectTick(livingEntity, i);
     }
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {

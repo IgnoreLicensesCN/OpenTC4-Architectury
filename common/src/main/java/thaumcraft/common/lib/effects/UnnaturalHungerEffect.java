@@ -2,8 +2,10 @@ package thaumcraft.common.lib.effects;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.effects.IPreventMilkRemoveEffect;
 
 public class UnnaturalHungerEffect extends MobEffect implements IPreventMilkRemoveEffect {
@@ -21,5 +23,9 @@ public class UnnaturalHungerEffect extends MobEffect implements IPreventMilkRemo
         if (livingEntity instanceof Player player) {
             player.causeFoodExhaustion(0.025F * (float)(i + 1));
         }
+    }
+    @Override
+    public void applyInstantenousEffect(@Nullable Entity entity, @Nullable Entity entity2, LivingEntity livingEntity, int i, double d) {
+        applyEffectTick(livingEntity, i);
     }
 }

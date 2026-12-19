@@ -15,7 +15,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.ThaumcraftSounds;
+
+import java.util.EnumMap;
 
 public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implements IInfusionStabilizerBlock  {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -45,6 +51,7 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
     public AbstractCrystalBlock(@RGBColor int[] particleColors) {
         super(
                 BlockBehaviour.Properties.copy(Blocks.GLASS)
+                        .noOcclusion()
                         .lightLevel(s -> 1)//cant set .5f
                         .strength(0.7F,1.f)
                         .sound(CRYSTAL_SOUND)
@@ -94,6 +101,25 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
             world.destroyBlock(pos, true);
         }
     }
+    public static final EnumMap<Direction,VoxelShape> SHAPE_MAP = new EnumMap<>(Direction.class);
+    static {
+        for (var dir: Direction.values()) {
+            SHAPE_MAP.put(dir, Block.box(
+                    1 + dir.getStepX() > 0 ? -1 : 0,
+                    1 + dir.getStepY() > 0 ? -1 : 0,
+                    1 + dir.getStepZ() > 0 ? -1 : 0,
+                    15 + dir.getStepX() < 0 ? 1 : 0,
+                    15 + dir.getStepY() < 0 ? 1 : 0,
+                    15 + dir.getStepZ() < 0 ? 1 : 0
+            ));
+        }
+    }
+
+    @Override
+    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        return SHAPE_MAP.get(blockState.getValue(FACING));
+    }
+
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level world = context.getLevel();

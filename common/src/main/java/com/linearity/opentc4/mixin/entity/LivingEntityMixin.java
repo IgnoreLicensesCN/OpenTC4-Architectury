@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import thaumcraft.api.damage.type.InvulnerableTimeCategory;
+import thaumcraft.api.effects.IPreventMilkRemoveEffect;
 import thaumcraft.common.entities.ThaumcraftEntityEvents;
 import thaumcraft.common.entities.championmod.abstracts.entity.IChampionModifierOwnerLivingEntity;
 import thaumcraft.common.lib.utils.EntityUtils;
@@ -97,11 +98,16 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
     }
 
     @Unique
-    private final ThreadLocal<Boolean> opentc4$isInMilkContext = new ThreadLocal<>();
+    private final ThreadLocal<Boolean> opentc4$isInMilkContext = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     @Override
     public void opentc4$setInMilkContext(boolean inMilkContext) {
         this.opentc4$isInMilkContext.set(inMilkContext);
+    }
+
+    @Override
+    public boolean opentc4$getInMilkContext() {
+        return this.opentc4$isInMilkContext.get();
     }
 
     @Inject(method = "tick",at=@At("RETURN"))
@@ -128,15 +134,22 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
             method = "onEffectRemoved",at=@At("HEAD"),cancellable = true
     )
     public void opentc4$preventMilkRemoveEffect(MobEffectInstance mobEffectInstance, CallbackInfo ci) {
-        Boolean isInContext = opentc4$isInMilkContext.get();
-
-        if (isInContext == null || !isInContext) {return;}
-        opentc4$storedEffectsToPreventRemove.put(mobEffectInstance.getEffect(), mobEffectInstance);
+        boolean isInContext = opentc4$getInMilkContext();
+        var livingThiz = (LivingEntity)(Object) this;
+        if (!isInContext) {return;}
+        if (mobEffectInstance.getEffect() instanceof IPreventMilkRemoveEffect preventMilkRemoveEffect
+                && preventMilkRemoveEffect.preventMilkRemove(
+                mobEffectInstance,livingThiz
+        )) {
+            opentc4$storedEffectsToPreventRemove.put(mobEffectInstance.getEffect(), mobEffectInstance);
+        }
         ci.cancel();
     }
     @Inject(method = "removeAllEffects",at=@At("TAIL"))
     public void opentc4$preventMilkRemoveEffect_restore(CallbackInfoReturnable<Boolean> cir) {
-        activeEffects.putAll(opentc4$storedEffectsToPreventRemove);
+        for (var effectInstance : opentc4$storedEffectsToPreventRemove.values()) {
+            addEffect(effectInstance);
+        }
         opentc4$storedEffectsToPreventRemove.clear();
     }
 
@@ -203,6 +216,9 @@ public abstract class LivingEntityMixin implements IChampionModifierOwnerLivingE
     public abstract RandomSource getRandom();
 
     @Shadow @Final public int invulnerableDuration;
+
+    @Shadow
+    public abstract boolean addEffect(MobEffectInstance arg);
 
     @Inject(
             method = "dropAllDeathLoot",

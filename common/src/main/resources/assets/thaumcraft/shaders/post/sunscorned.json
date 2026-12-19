@@ -4,12 +4,12 @@
     ],
     "passes": [
         {
-            "name": "bloomColor",
+            "name": "thaumcraft:bloom_color",
             "intarget": "minecraft:main",
             "outtarget": "swap"
         },
         {
-            "name": "bloom2",
+            "name": "thaumcraft:bloom2",
             "intarget": "swap",
             "outtarget": "minecraft:main"
         }

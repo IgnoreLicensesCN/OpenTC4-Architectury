@@ -15,6 +15,7 @@ accessible class net/minecraft/client/particle/ParticleEngine$MutableSpriteSet
 accessible method net/minecraft/client/particle/ParticleEngine$MutableSpriteSet <init> ()V
 accessible field net/minecraft/client/particle/ParticleEngine$MutableSpriteSet sprites Ljava/util/List;
 
+accessible class net/minecraft/client/resources/model/ModelManager$ReloadState
 
 accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState sortingPoints [Lorg/joml/Vector3f;
 accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState sorting Lcom/mojang/blaze3d/vertex/VertexSorting;

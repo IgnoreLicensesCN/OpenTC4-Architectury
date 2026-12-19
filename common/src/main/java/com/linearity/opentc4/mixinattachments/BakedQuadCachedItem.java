@@ -1,20 +1,12 @@
 package com.linearity.opentc4.mixinattachments;
 
 import com.linearity.annotations.InterfaceShouldAttachTo;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.*;
 
 //goto BakedQuadCachedBakedModel (hint:a proxy)
 @InterfaceShouldAttachTo(Item.class)
 public interface BakedQuadCachedItem {
-    default boolean shouldCacheBakedQuad(ItemStack stack){
+    default boolean shouldCacheBakedQuad(){
         return true;
     }
 //    public static class BakedModelCachedQuadFakeField implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {

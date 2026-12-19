@@ -2,7 +2,9 @@ package thaumcraft.client.renderers.item;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.OpenTC4CommonProxy;
+import com.linearity.opentc4.client.BakedQuadCachedBakedModel;
 import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
+import com.linearity.opentc4.mixinattachments.ItemModelShaperAccessor;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -92,6 +94,10 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         var light = context.light;
         var overlay = context.overlay;
         var bakedModel = context.bakedModel;
+        if (!(bakedModel instanceof BakedQuadCachedBakedModel)){
+            context.bakedModel = ((ItemModelShaperAccessor)Minecraft.getInstance().getItemRenderer().getItemModelShaper()).opentc4$getItemModelTryCache(context.itemStack);
+            bakedModel = context.bakedModel;
+        }
         var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         switch (itemDisplayContext){
             case FIRST_PERSON_RIGHT_HAND,FIRST_PERSON_LEFT_HAND -> {

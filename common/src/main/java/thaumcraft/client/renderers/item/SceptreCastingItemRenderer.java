@@ -5,6 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -33,14 +35,16 @@ public class SceptreCastingItemRenderer extends AbstractWandCastingItemRenderer{
         if (player != null){
             var randomOffset = System.identityHashCode(capStack) % 36 + Minecraft.getInstance().getFrameTime();
             float tickCount = player.tickCount + randomOffset;
+            var particleVC = context.multiBufferSource.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_PARTICLES));
             poseStack.pushPose();
             Matrix4f mat = poseStack.last().pose();
-            mat.rotateY(tickCount* Mth.DEG_TO_RAD);
+            mat.rotateY(tickCount * Mth.DEG_TO_RAD);
             for(int rot = 0; rot < 10; ++rot) {
                 mat.rotateY(ROT_STEP);
-                this.drawRune(context,0.16, -0.01F, -0.125F, rot, tickCount);
+                this.drawRune(particleVC,context,0.16, -0.01F, -0.125F, rot, tickCount);
             }
             poseStack.popPose();
+            context.multiBufferSource.getBuffer(RENDER_TYPE);
         }
     }
 }

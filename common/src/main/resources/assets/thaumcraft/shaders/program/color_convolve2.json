@@ -1,11 +1,12 @@
 {
+
     "blend": {
         "func": "add",
         "srcrgb": "one",
         "dstrgb": "zero"
     },
     "vertex": "sobel",
-    "fragment": "color_convolve2",
+    "fragment": "thaumcraft:color_convolve2",
     "attributes": [ "Position" ],
     "samplers": [
         { "name": "DiffuseSampler" }

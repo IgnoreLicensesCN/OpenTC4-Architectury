@@ -44,7 +44,7 @@ public class EldritchVoidBlock extends SuppressedWarningBlock implements EntityB
     }
     @Override
     public @NotNull RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL; // 使用标准方块模型，默认就是整个方块
+        return RenderShape.MODEL;
     }
 
     @Override
@@ -54,7 +54,7 @@ public class EldritchVoidBlock extends SuppressedWarningBlock implements EntityB
 
     @Override
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return Shapes.empty();
+        return COLISSION_SHAPE;
     }
 
     @Override

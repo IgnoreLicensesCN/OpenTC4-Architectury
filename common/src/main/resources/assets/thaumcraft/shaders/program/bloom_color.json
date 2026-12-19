@@ -4,8 +4,8 @@
         "srcrgb": "one",
         "dstrgb": "zero"
     },
-    "vertex": "bloom_vertex_base",
-    "fragment": "bloom_color",
+    "vertex": "thaumcraft:bloom_vertex_base",
+    "fragment": "thaumcraft:bloom_color",
     "attributes": [ "Position" ],
     "samplers": [
         { "name": "DiffuseSampler" }

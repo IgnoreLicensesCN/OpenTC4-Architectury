@@ -342,6 +342,9 @@ public class ThaumcraftEntityEvents {
     }
 
     public static void onHandlingUnnaturalHungerForEating(LivingEntity living,ItemStack itemStack) {
+        if (living.level().isClientSide){
+            return;
+        }
         Item item = itemStack.getItem();
         var unnaturalHungerInstance = living.getEffect(ThaumcraftEffects.ThaumcraftEffectTypeInstances.UNNATURAL_HUNGER());
         if (unnaturalHungerInstance != null){

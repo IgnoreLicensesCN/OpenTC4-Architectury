@@ -32,7 +32,9 @@ public class FluxTaintEffect extends MobEffect implements IPreventMilkRemoveEffe
 	}
 
 	@Override
-	public void applyInstantenousEffect(@Nullable Entity entity, @Nullable Entity entity2, LivingEntity livingEntity, int i, double d) {}
+	public void applyInstantenousEffect(@Nullable Entity entity, @Nullable Entity entity2, LivingEntity livingEntity, int i, double d) {
+		applyEffectTick(livingEntity, i);
+	}
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

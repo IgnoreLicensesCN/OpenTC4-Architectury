@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumcraft:block/eldritch_void"
+      "model": "minecraft:block/end_portal"
     }
   }
 }

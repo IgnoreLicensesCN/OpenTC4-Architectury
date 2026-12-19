@@ -1,9 +1,9 @@
 package thaumcraft.client.renderers.item;
 
-import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.client.BakedQuadCachedBakedModel;
 import com.linearity.opentc4.mixin.client.accessors.ItemRendererAccessor;
 import com.linearity.opentc4.mixin.client.accessors.ModelManagerAccessor;
+import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.linearity.opentc4.mixinattachments.BakedQuadCachedItem;
 import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
@@ -11,24 +11,23 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
-import thaumcraft.common.items.wands.wandtypes.WandCastingItem;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static net.minecraft.world.item.ItemDisplayContext.GUI;
+import static thaumcraft.client.fx.migrated.Particles.WAND_RUNE;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPartBlock;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPartNewEntity;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
@@ -87,10 +86,13 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         }
         var modelmanagerMap = ((ModelManagerAccessor) Minecraft.getInstance().getModelManager()).opentc4$bakedRegistry();
         var got = modelmanagerMap.get(modelID);
-        if (got != null && stack.getItem() instanceof BakedQuadCachedItem cached && cached.shouldCacheBakedQuad(stack) && !(got instanceof BakedQuadCachedBakedModel)) {
+
+        if (got != null && stack.getItem() instanceof BakedQuadCachedItem cached && cached.shouldCacheBakedQuad()
+                && !(got instanceof BakedQuadCachedBakedModel)) {
             got = new BakedQuadCachedBakedModel(got);
             modelmanagerMap.put(modelID, got);
         }
+
         return got;
     }
 
@@ -234,6 +236,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
             renderer.opentc4$renderModelLists(model, rodStack, light, overlay, poseStack, consumer);
         }
         if (shouldRenderRuneForRod(context) && Minecraft.getInstance().player != null) {
+            var particleVC = context.multiBufferSource.getBuffer(RenderType.entityTranslucent(TextureAtlas.LOCATION_PARTICLES));
             poseStack.pushPose();
             var m4f = poseStack.last().pose();
             for(int rot = 0; rot < 4; ++rot) {
@@ -241,10 +244,11 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                 m4f.rotateY(DEG_90_RAD);
                 for(int a = 0; a < 14; ++a) {
                     int rune = (a + rot * 3) % 16;
-                    this.drawRune(context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount*1.5F);
+                    this.drawRune(particleVC,context,0.36F + a * 0.14F, -0.01F, -0.08, rune, tickCount*1.5F);
                 }
             }
             poseStack.popPose();
+            context.multiBufferSource.getBuffer(RENDER_TYPE);
         }
     }
 
@@ -282,17 +286,22 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         }
     }
 
-    public static final List<RenderType> RUNE_RENDER_TYPES = new ArrayList<>(16);
-    static {
-        for (int i=0;i<16;i+=1){
-            RUNE_RENDER_TYPES.add(RenderType.entityTranslucent(new ResourceLocation(OpenTC4.MOD_ID,"textures/particle/wandrune/particle_r90_"+i+".png")));
-        }
-    }
-
     private static final float DEG_90_RAD = (float)Math.toRadians(90);
-    protected void drawRune(Context context, double x, double y, double z, int rotIndex, float tickCount) {
+    //call RenderType.entityTranslucent() first
+    protected void drawRune(VertexConsumer particleVC,Context context, double x, double y, double z, int rotIndex, float tickCount) {
+        var got = (ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(WAND_RUNE);
+        if (got == null || got.sprites.isEmpty()){
+            return;
+        }
+        var currentSprite = got.sprites.get(rotIndex %got.sprites.size());
+        var u0 = currentSprite.getU0();
+        var u1 = currentSprite.getU1();
+        var v0 = currentSprite.getV0();
+        var v1 = currentSprite.getV1();
+
         var poseStack = context.poseStack;
         poseStack.pushPose();
+
 
 //        UtilsFXMigrated.bindTexture("textures/misc/script.png");
         float r = MathHelper.sin( (tickCount + rotIndex * 5) / 5.0F) * 0.1F + 0.88F;
@@ -301,43 +310,37 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
 
         var m4f = poseStack.last().pose();
         m4f.rotateZ(DEG_90_RAD).translate((float)x, (float)y, (float)z);
-        var consumer = context.multiBufferSource.getBuffer(RUNE_RENDER_TYPES.get(rotIndex % RUNE_RENDER_TYPES.size()));
-        float u0 = 0;
-        float u1 = 1;
-        float v0 = 0.0F;
-        float v1 = 1.0F;
         float x1 = 0.06F + (alpha / 40.0F);
         float y1 = 0.06F + (alpha / 40.0F);
         vertexSubmitPartNewEntity(
-                consumer,m4f,
+                particleVC,m4f,
                 -x1,-y1, 0.0F,
                 u0, v0,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
-                consumer,m4f,
+                particleVC,m4f,
                 -x1,y1, 0.0F,
                 u0, v1,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
-                consumer,m4f,
+                particleVC,m4f,
                 x1,y1, 0.0F,
                 u1, v1,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
         vertexSubmitPartNewEntity(
-                consumer,m4f,
+                particleVC,m4f,
                 x1,-y1, 0.0F,
                 u1, v0,
                 r, g, 0.2F, alpha + 0.6F,
                 0, 0, 1
         );
 
-        context.multiBufferSource.getBuffer(RENDER_TYPE);
         poseStack.popPose();
     }
 }

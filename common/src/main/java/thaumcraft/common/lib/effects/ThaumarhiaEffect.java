@@ -2,7 +2,9 @@ package thaumcraft.common.lib.effects;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.effects.IPreventMilkRemoveEffect;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.liquid.FiniteLiquidBlock;
@@ -26,6 +28,10 @@ public class ThaumarhiaEffect extends MobEffect implements IPreventMilkRemoveEff
         }
     }
 
+    @Override
+    public void applyInstantenousEffect(@Nullable Entity entity, @Nullable Entity entity2, LivingEntity livingEntity, int i, double d) {
+        applyEffectTick(livingEntity, i);
+    }
     @Override
     public boolean isDurationEffectTick(int i, int j) {
         return i%20 == 0;

@@ -4,7 +4,7 @@
     ],
     "passes": [
         {
-            "name": "color_convolve",
+            "name": "thaumcraft:color_convolve",
             "intarget": "minecraft:main",
             "outtarget": "swap",
             "uniforms": [

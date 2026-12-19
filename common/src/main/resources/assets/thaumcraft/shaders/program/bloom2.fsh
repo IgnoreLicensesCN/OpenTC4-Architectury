@@ -1,7 +1,7 @@
-#version 120
+#version 150
 
 uniform sampler2D DiffuseSampler;
-varying vec2 texCoord;
+in vec2 texCoord;
 
 
 //width of steps (higher numbers make quality worse)
@@ -32,6 +32,6 @@ void main() {
     sum*=foo;
     vec4 modifier = sum*sum*(0.015-(brightness*0.01));
     vec4 outputColor = modifier*amount + color;
-    
+
     gl_FragColor = outputColor*0.9;
 }

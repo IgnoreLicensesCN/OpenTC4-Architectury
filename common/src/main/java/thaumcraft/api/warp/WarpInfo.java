@@ -1,52 +1,34 @@
 package thaumcraft.api.warp;
 
+import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.listeners.warp.PickWarpEventContext;
 import thaumcraft.common.lib.network.playerdata.syncdata.PacketSyncWarpS2C;
 import thaumcraft.common.lib.network.playerdata.updatedata.PacketChangeWarpS2C;
 
 //instance should bind to entity
 public class WarpInfo {
+    @Getter
+    @Setter
     private int tempWarp = 0;
+    @Getter
+    @Setter
     private int permWarp = 0;
+    @Getter
+    @Setter
     private int stickyWarp = 0;
+    @Getter
+    @Setter
     private int warpEventCounter = 0;
 
-    public int getWarpEventCounter() {
-        return warpEventCounter;
-    }
-
-    public void setWarpEventCounter(int warpEventCounter) {
-        this.warpEventCounter = warpEventCounter;
-    }
+    @Getter
+    private final PickWarpEventContext ctx = new PickWarpEventContext();
 
     public int getTotalWarp() {
         return tempWarp + permWarp + stickyWarp;
-    }
-
-    public int getTempWarp() {
-        return tempWarp;
-    }
-
-    public void setTempWarp(int tempWarp) {
-        this.tempWarp = tempWarp;
-    }
-
-    public int getPermWarp() {
-        return permWarp;
-    }
-
-    public void setPermWarp(int permWarp) {
-        this.permWarp = permWarp;
-    }
-
-    public int getStickyWarp() {
-        return stickyWarp;
-    }
-
-    public void setStickyWarp(int stickyWarp) {
-        this.stickyWarp = stickyWarp;
     }
 
     public void addTempWarp(int amount) {

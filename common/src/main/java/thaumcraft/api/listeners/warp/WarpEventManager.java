@@ -29,36 +29,33 @@ import static thaumcraft.api.listeners.warp.consts.WarpEvents.*;
 
 
 public class WarpEventManager {
-    /**
-     * I may update those opentc4$register methods,so please don't access these lists directly.
-     */
-    public static final ListenerManager<WarpEvent> warpEventManager = new ListenerManager<>();
-    public static final ListenerManager<WarpEventListenerBefore> warpEventListenerBeforeManager = new ListenerManager<>();
-    public static final ListenerManager<WarpEventListenerAfter> warpEventListenerAfterManager = new ListenerManager<>();
-    public static final ListenerManager<PickWarpEventListenerBefore> pickWarpEventListenerBeforeManager = new ListenerManager<>();
-    public static final ListenerManager<PickWarpEventListenerAfter> pickWarpEventListenerAfterManager = new ListenerManager<>();
-    public static final ListenerManager<WarpConditionChecker> warpConditionCheckerManager = new ListenerManager<>();
-    public static final ListenerManager<GettingWarpDelayListener> gettingWarpDelayListenerManager = new ListenerManager<>();
+    public static final ListenerManager<WarpEvent> WARP_EVENT_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<WarpEventListenerBefore> WARP_EVENT_LISTENER_BEFORE_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<WarpEventListenerAfter> WARP_EVENT_LISTENER_AFTER_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<PickWarpEventListenerBefore> PICK_WARP_EVENT_LISTENER_BEFORE_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<PickWarpEventListenerAfter> PICK_WARP_EVENT_LISTENER_AFTER_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<WarpConditionChecker> WARP_CONDITION_CHECKER_MANAGER = new ListenerManager<>();
+    public static final ListenerManager<GettingWarpDelayListener> GETTING_WARP_DELAY_LISTENER_MANAGER = new ListenerManager<>();
 
     public static void init() {
         for (var eventEnum : WarpEventsEnum.values()) {
-            warpEventManager.registerListener(eventEnum.event);
+            WARP_EVENT_MANAGER.registerListener(eventEnum.event);
         }
 //        pickWarpEventListenerBeforeManager.registerListener(THAUMIC_FORTRESS_MASK_DISCOUNT);
-        pickWarpEventListenerBeforeManager.registerListener(CALCULATE_WARP_AND_COUNTER);
-        pickWarpEventListenerAfterManager.registerListener(SPAWN_GUARD_IF_NO_EVENT);
+        PICK_WARP_EVENT_LISTENER_BEFORE_MANAGER.registerListener(CALCULATE_WARP_AND_COUNTER);
+        PICK_WARP_EVENT_LISTENER_AFTER_MANAGER.registerListener(SPAWN_GUARD_IF_NO_EVENT);
 
-        warpEventListenerAfterManager.registerListener(CHECK_RESEARCH);
-        warpEventListenerAfterManager.registerListener(DECREASE_A_TEMP_WARP);
-        warpEventListenerAfterManager.registerListener(DONT_SEND_MIST_FOR_EMPTY);
+        WARP_EVENT_LISTENER_AFTER_MANAGER.registerListener(CHECK_RESEARCH);
+        WARP_EVENT_LISTENER_AFTER_MANAGER.registerListener(DECREASE_A_TEMP_WARP);
+        WARP_EVENT_LISTENER_AFTER_MANAGER.registerListener(DONT_SEND_MIST_FOR_EMPTY);
 
-        warpConditionCheckerManager.registerListener(WARP_AND_COUNTER);
-        warpConditionCheckerManager.registerListener(NO_WARP_WARD);
+        WARP_CONDITION_CHECKER_MANAGER.registerListener(WARP_AND_COUNTER);
+        WARP_CONDITION_CHECKER_MANAGER.registerListener(NO_WARP_WARD);
 
     }
 
     public static WarpEvent pickWarpEventWithListener(PickWarpEventContext warpContext, LivingEntity living) {
-        for (PickWarpEventListenerBefore listener : pickWarpEventListenerBeforeManager.getListeners()) {
+        for (PickWarpEventListenerBefore listener : PICK_WARP_EVENT_LISTENER_BEFORE_MANAGER.getListeners()) {
             listener.beforePickEvent(warpContext, living);
         }
         if (warpContext.warp <= 0 || warpContext.actualWarp <= 0) {
@@ -67,7 +64,7 @@ public class WarpEventManager {
         warpContext.randWithWarp = living.getRandom().nextInt(warpContext.warp);
         WarpEvent picked = WarpEvent.EMPTY;
 
-        for (WarpEvent pickEvent : warpEventManager.getListeners()) {
+        for (WarpEvent pickEvent : WARP_EVENT_MANAGER.getListeners()) {
             if (warpContext.actualWarp >= pickEvent.warpRequired) {
                 if (warpContext.randWithWarp >= pickEvent.weight) {
                     warpContext.randWithWarp -= pickEvent.weight;
@@ -80,7 +77,7 @@ public class WarpEventManager {
             }
         }
 
-        for (PickWarpEventListenerAfter listener : pickWarpEventListenerAfterManager.getListeners()) {
+        for (PickWarpEventListenerAfter listener : PICK_WARP_EVENT_LISTENER_AFTER_MANAGER.getListeners()) {
             picked = listener.afterPickEvent(warpContext, picked, living);
         }
         return picked;
@@ -92,7 +89,7 @@ public class WarpEventManager {
 
     public static void triggerWarpEvent(PickWarpEventContext warpContext, WarpEvent e, LivingEntity living) {
         e.enable();
-        for (WarpEventListenerBefore listener : warpEventListenerBeforeManager.getListeners()) {
+        for (WarpEventListenerBefore listener : WARP_EVENT_LISTENER_BEFORE_MANAGER.getListeners()) {
             listener.onWarpEvent(warpContext, e, living);
         }
         if (e.enabledFlag) {
@@ -101,7 +98,7 @@ public class WarpEventManager {
                 triggerRandomWarpEvent(warpContext, living);
                 return;
             }
-            for (WarpEventListenerAfter listener : warpEventListenerAfterManager.getListeners()) {
+            for (WarpEventListenerAfter listener : WARP_EVENT_LISTENER_AFTER_MANAGER.getListeners()) {
                 listener.onWarpEvent(warpContext, e, living);
             }
             if (e.sendMistPacket) {
@@ -119,15 +116,9 @@ public class WarpEventManager {
     public static void tryTriggerRandomWarpEvent(@NotNull LivingEntity living) {
         WarpInfo warpInfo = WarpInfo.getFromLivingEntity(living);
         if (warpInfo != null) {
-            PickWarpEventContext warpContext = new PickWarpEventContext(
-                    warpInfo.getTotalWarp()
-                            + getWarpFromGear(living),
-                    living,
-                    warpInfo.getPermWarp()
-                            + warpInfo.getStickyWarp(),
-                    warpInfo.getWarpEventCounter()
-            );
-            for (WarpConditionChecker condition : warpConditionCheckerManager.getListeners()) {
+            PickWarpEventContext warpContext = warpInfo.getCtx();
+            warpContext.resetWith(living,warpInfo);
+            for (WarpConditionChecker condition : WARP_CONDITION_CHECKER_MANAGER.getListeners()) {
                 if (!condition.check(warpContext, living)) {
                     return;
                 }
@@ -136,18 +127,18 @@ public class WarpEventManager {
         }
     }
 
-    public static final int defaultCheckWarpEventDelay = 2000;
+    public static final int DEFAULT_CHECK_WARP_EVENT_DELAY = 2000;
 
     //unit:tick
     public static int getWarpEventDelayFor(LivingEntity living) {
-        int result = defaultCheckWarpEventDelay;
-        for (GettingWarpDelayListener listener : gettingWarpDelayListenerManager.getListeners()) {
+        int result = DEFAULT_CHECK_WARP_EVENT_DELAY;
+        for (GettingWarpDelayListener listener : GETTING_WARP_DELAY_LISTENER_MANAGER.getListeners()) {
             result = listener.onGettingWarpEventDelayForLiving(living,result);
         }
         return result;
     }
 
-    public static final Map<Item,IWarpingGear> warpingGearMap = new ConcurrentHashMap<>();
+    public static final Map<Item,IWarpingGear> WARPING_GEAR_MAP = new ConcurrentHashMap<>();
     public static int getFinalWarp(ItemStack stack,@Nullable Entity entityEquipped) {
         if (stack == null){
             return 0;
@@ -156,7 +147,7 @@ public class WarpEventManager {
         if (item instanceof IWarpingGear armor) {
             return armor.getWarp(stack, entityEquipped);
         }
-        var warpingGearGot = warpingGearMap.get(item);
+        var warpingGearGot = WARPING_GEAR_MAP.get(item);
         if (warpingGearGot != null) {
             return warpingGearGot.getWarp(stack, entityEquipped);
         }
