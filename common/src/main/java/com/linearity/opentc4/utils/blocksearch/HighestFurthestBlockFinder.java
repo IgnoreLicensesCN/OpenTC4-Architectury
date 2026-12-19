@@ -6,7 +6,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import oshi.annotation.concurrent.NotThreadSafe;
 
-//TODO:Result cache in some situations to reduce lag
+//TODO:[maybe wont finished]Result cache in some situations to reduce lag
 
 //y then xz
 //tried to reduce "new BlockPos"

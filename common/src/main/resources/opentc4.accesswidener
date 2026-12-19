@@ -21,3 +21,5 @@ accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState sortingPoints
 accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState sorting Lcom/mojang/blaze3d/vertex/VertexSorting;
 accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState vertices I
 accessible field com/mojang/blaze3d/vertex/BufferBuilder$SortState mode Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;
+
+accessible field net/minecraft/world/entity/LivingEntity attackStrengthTicker I

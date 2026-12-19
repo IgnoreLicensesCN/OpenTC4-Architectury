@@ -35,6 +35,8 @@ import com.linearity.opentc4.Color;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static com.linearity.opentc4.Color.*;
+
 //all method here should check platform
 @SuppressWarnings({"unused"})
 public class ClientFXUtils {
@@ -63,46 +65,50 @@ public class ClientFXUtils {
     public static void blockSparkle(Level world, BlockPos pos,@RGBColor int c, int count){
         if (!checkPlatformClient()){return;}
         if (!(world instanceof ClientLevel clientLevel)) {return;}
-        blockSparkle(clientLevel, pos.getX(),pos.getY(),pos.getZ(), count, c);
+        blockSparkle(clientLevel, pos.getX(),pos.getY(),pos.getZ(), c, count);
     }
     public static void blockSparkle(ClientLevel world, BlockPos pos,@RGBColor int c, int count){
-        blockSparkle(world, pos.getX(),pos.getY(),pos.getZ(), count, c);
+        blockSparkle(world, pos.getX(),pos.getY(),pos.getZ(), c, count);
     }
     public static void blockSparkle(ClientLevel world, int x, int y, int z,@RGBColor int c, int count) {
         if (!checkPlatformClient()) {
             return;
         }
-        Color color = new Color(c);
-        float r = (float) color.getRed() / 255.0F;
-        float g = (float) color.getGreen() / 255.0F;
-        float b = (float) color.getBlue() / 255.0F;
+        float r = (float) getRedFromRGB(c) / 255.0F;
+        float g = (float) getGreenFromRGB(c) / 255.0F;
+        float b = (float) getBlueFromRGB(c) / 255.0F;
 
+        RandomSource random = world.getRandom();
         for (int a = 0; a < particleCount(count); ++a) {
             if (c == -9999) {
-                r = 0.33F + world.getRandom().nextFloat() * 0.67F;
-                g = 0.33F + world.getRandom().nextFloat() * 0.67F;
-                b = 0.33F + world.getRandom().nextFloat() * 0.67F;
+                r = 0.33F + random.nextFloat() * 0.67F;
+                g = 0.33F + random.nextFloat() * 0.67F;
+                b = 0.33F + random.nextFloat() * 0.67F;
             }
 
             drawThaumcraftSparkParticles(
                     world,
-                    (float) x - 0.1F + world.getRandom().nextFloat() * 1.2F,
-                    (float) y - 0.1F + world.getRandom().nextFloat() * 1.2F,
-                    (float) z - 0.1F + world.getRandom().nextFloat() * 1.2F,
+                    (float) x - 0.1F + random.nextFloat() * 1.2F,
+                    (float) y - 0.1F + random.nextFloat() * 1.2F,
+                    (float) z - 0.1F + random.nextFloat() * 1.2F,
                     0.0F,
-                    (double) world.getRandom().nextFloat() * 0.02,
+                    (double) random.nextFloat() * 0.02,
                     0.0F,
-                    r - 0.2F + world.getRandom().nextFloat() * 0.4F,
-                    g - 0.2F + world.getRandom().nextFloat() * 0.4F,
-                    b - 0.2F + world.getRandom().nextFloat() * 0.4F,
+                    Math.clamp(r + randRange(random,0.2F),0,1),
+                    Math.clamp(g + randRange(random,0.2F),0,1),
+                    Math.clamp(b + randRange(random,0.2F),0,1),
                     0.9F,
                     false,
-                    5 + world.getRandom().nextInt(8),
-                    world.getRandom().nextInt(10),
-                    0.7F + world.getRandom().nextFloat() * 0.4F
+                    5 + random.nextInt(8),
+                    random.nextInt(10),
+                    0.9F + randRange(random,0.2F)
             );
         }
 
+    }
+
+    private static float randRange(RandomSource random,float f) {
+        return (random.nextFloat() * 2 - 1)*f;
     }
 
 
@@ -186,9 +192,9 @@ public class ClientFXUtils {
         );
         Color c = new Color(color);
         fx.setRGBColorF(
-                (float) c.getRed() / 255.0F,
-                (float) c.getGreen() / 255.0F,
-                (float) c.getBlue() / 255.0F
+                (float) getRedFromRGB(color) / 255.0F,
+                (float) getGreenFromRGB(color) / 255.0F,
+                (float) getBlueFromRGB(color) / 255.0F
         );
         Minecraft.getInstance().particleEngine.add(fx);
 
@@ -450,7 +456,6 @@ public class ClientFXUtils {
         if (!checkPlatformClient()) {
             return;
         }
-        Color c = new Color(tagColor);
         FXWispArcing ef = new FXWispArcing(
                 worldObj,
                 tx,
@@ -460,9 +465,9 @@ public class ClientFXUtils {
                 sy,
                 sz,
                 0.1F,
-                (float) c.getRed() / 255.0F,
-                (float) c.getGreen() / 255.0F,
-                (float) c.getBlue() / 255.0F
+                (float) getRedFromRGB(tagColor) / 255.0F,
+                (float) getGreenFromRGB(tagColor) / 255.0F,
+                (float) getBlueFromRGB(tagColor) / 255.0F
         );
         ef.setGravity(0.0F);
         Minecraft.getInstance().particleEngine.add(ef);
@@ -557,9 +562,9 @@ public class ClientFXUtils {
                 tx,
                 ty,
                 tz,
-                (float) c.getRed() / 255.0F,
-                (float) c.getGreen() / 255.0F,
-                (float) c.getBlue() / 255.0F,
+                (float) getRedFromRGB(color) / 255.0F,
+                (float) getGreenFromRGB(color) / 255.0F,
+                (float) getBlueFromRGB(color) / 255.0F,
                 age
         );
         beamcon.setType(type);
@@ -590,9 +595,9 @@ public class ClientFXUtils {
                     tx,
                     ty,
                     tz,
-                    (float) c.getRed() / 255.0F,
-                    (float) c.getGreen() / 255.0F,
-                    (float) c.getBlue() / 255.0F,
+                    (float) getRedFromRGB(color) / 255.0F,
+                    (float) getGreenFromRGB(color) / 255.0F,
+                    (float) getBlueFromRGB(color) / 255.0F,
                     8
             );
             beamcon.setType(type);
@@ -638,9 +643,9 @@ public class ClientFXUtils {
                     tx,
                     ty,
                     tz,
-                    (float) c.getRed() / 255.0F,
-                    (float) c.getGreen() / 255.0F,
-                    (float) c.getBlue() / 255.0F,
+                    (float) getRedFromRGB(color) / 255.0F,
+                    (float) getGreenFromRGB(color) / 255.0F,
+                    (float) getBlueFromRGB(color) / 255.0F,
                     8
             );
             beamcon.setType(type);

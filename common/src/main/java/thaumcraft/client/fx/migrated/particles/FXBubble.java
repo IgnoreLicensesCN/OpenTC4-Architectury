@@ -80,7 +80,7 @@ public class FXBubble extends ThaumcraftParticle {
     @Override
     public void render(VertexConsumer consumer, Camera camera, float partialTicks) {
         switchSpriteWithIndex(BUBBLE,3);
-        renderAtCurrentPos(consumer,camera,partialTicks,0.1f * quadSize);
+        renderAtCurrentPos(consumer,camera,partialTicks,quadSize);
     }
 
 }

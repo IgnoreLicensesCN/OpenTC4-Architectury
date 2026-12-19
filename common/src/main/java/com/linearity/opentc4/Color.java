@@ -7,12 +7,22 @@ public record Color(int r,int g,int b,int a) {
 
     // ===== int ARGB 构造 =====
     public Color(@RGBColor int color) {
-        this((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, 255);
+        this(getRedFromRGB(color), getGreenFromRGB(color), getBlueFromRGB(color), 255);
     }
 
     // ===== RGB 构造 =====
     public Color(int r, int g, int b) {
         this(r, g, b, 255);
+    }
+
+    public static int getRedFromRGB(@RGBColor int c){
+        return (c >> 16) & 0xFF;
+    }
+    public static int getGreenFromRGB(@RGBColor int c){
+        return (c >> 8) & 0xFF;
+    }
+    public static int getBlueFromRGB(@RGBColor int c){
+        return c & 0xFF;
     }
 
     // ===== getters =====

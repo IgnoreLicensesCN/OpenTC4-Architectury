@@ -30,7 +30,7 @@ public class PavingStoneTravelBlock extends SuppressedWarningBlock {
             return;
         }
         if (level.isClientSide) {
-            ClientFXUtils.blockSparkle(level, blockPos, 0x008000, 5);
+            playClientSideEffect(level, blockPos);
         }
         else if(entity instanceof LivingEntity livingEntity){
             var existingSpeed = livingEntity.getEffect(MobEffects.MOVEMENT_SPEED);
@@ -40,6 +40,10 @@ public class PavingStoneTravelBlock extends SuppressedWarningBlock {
             }
         }
 
+    }
+
+    private static void playClientSideEffect(Level level, BlockPos blockPos) {
+        ClientFXUtils.blockSparkle(level, blockPos, 0x008000, 5);
     }
 
     protected void applyEffect(LivingEntity livingEntity) {

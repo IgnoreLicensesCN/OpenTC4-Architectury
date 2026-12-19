@@ -1,8 +1,10 @@
 package thaumcraft.common.items.equipment.elemental;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Rarity;
@@ -41,7 +43,7 @@ public class ElementalPickaxeItem extends PickaxeItem implements IDowsingTool {
                 stack.shrink(1);
             }
             level.playSound(
-                    useOnContext.getPlayer(),
+                    null,
                     useOnContext.getClickedPos(),
                     ThaumcraftSounds.WAND_FAIL,
                     SoundSource.PLAYERS,
@@ -55,9 +57,15 @@ public class ElementalPickaxeItem extends PickaxeItem implements IDowsingTool {
             var player = useOnContext.getPlayer();
             if (player != null){
                 player.swing(useOnContext.getHand());
+                startRenderOresAround(player,useOnContext.getClickedPos(),8);
             }
+
         }
 
         return super.useOn(useOnContext);
+    }
+
+    public static void startRenderOresAround(Player player, BlockPos pos, int range){
+
     }
 }

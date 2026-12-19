@@ -306,7 +306,7 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         this.bCol = b;
     }
     public void setRGBColorF(float r, float g, float b) {
-        setRGB(r, g, b);
+        setRGB(Math.clamp(r,0,1), Math.clamp(g,0,1), Math.clamp(b,0,1));
     }
     public void setAlphaF(float a) {
         this.alpha = a;

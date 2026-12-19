@@ -1,5 +1,6 @@
 package thaumcraft.api.listeners.elementalhoe.check;
 
+import com.linearity.opentc4.OpenTC4;
 import lombok.AllArgsConstructor;
 import net.minecraft.world.level.block.BonemealableBlock;
 import org.jetbrains.annotations.NotNull;
@@ -55,20 +56,27 @@ public abstract class ElementalHoeAffectiveChecker implements Comparable<Element
                 }
         ),
         ;
+        private static final boolean TEST_FLAG = false;
 
         public static void instanceAffective(ElementalHoeAffectiveContext context) {
-            if (context.state instanceof IElementalHoeAffectiveBlock){
+            if (context.state.getBlock() instanceof IElementalHoeAffectiveBlock){
                 context.recommendAffective = true;
                 context.endCheck = true;
+            }
+            if (TEST_FLAG){
+                OpenTC4.LOGGER.warn("",new Exception(context.recommendAffective + " " + context.endCheck));
             }
         }
 
         public static void bonemealable(ElementalHoeAffectiveContext context) {
-            if (context.state instanceof BonemealableBlock bonemealable
+            if (context.state.getBlock() instanceof BonemealableBlock bonemealable
                     && bonemealable.isValidBonemealTarget(context.level, context.pos, context.state, context.level.isClientSide)
             ){
                 context.recommendAffective = true;
                 context.endCheck = true;
+            }
+            if (TEST_FLAG){
+                OpenTC4.LOGGER.warn("",new Exception(context.recommendAffective + " " + context.endCheck));
             }
         }
 
@@ -77,12 +85,18 @@ public abstract class ElementalHoeAffectiveChecker implements Comparable<Element
                 context.recommendAffective = true;
                 context.endCheck = true;
             }
+            if (TEST_FLAG){
+                OpenTC4.LOGGER.warn("",new Exception(context.recommendAffective + " " + context.endCheck));
+            }
         }
 
         public static void tagForbidden(ElementalHoeAffectiveContext context) {
             if (context.state.is(ELEMENTAL_HOE_NOT_AFFECTIVE)){
                 context.recommendAffective = false;
                 context.endCheck = true;
+            }
+            if (TEST_FLAG){
+                OpenTC4.LOGGER.warn("",new Exception(context.recommendAffective + " " + context.endCheck));
             }
         }
         public final ElementalHoeAffectiveChecker instance;

@@ -248,7 +248,7 @@ public class FXSparkle extends ThaumcraftParticle {
 
         float size = 0.1F * quadSize;
         if (shrink) {
-            size *= (float) (lifetime - age + 1) / (float) lifetime;
+            size = (float) (size * Math.clamp((lifetime - (age + partialTicks) + 1) / (float) lifetime, 10E-4, 1));
         }
 
         this.alpha = 0.75F;

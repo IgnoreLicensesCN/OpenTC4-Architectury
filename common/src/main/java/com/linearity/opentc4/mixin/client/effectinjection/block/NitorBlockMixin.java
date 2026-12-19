@@ -34,22 +34,29 @@ public class NitorBlockMixin extends Block {
         ef2.setGravity(0.05F);
         ef2.setNoClip(true);
         Minecraft.getInstance().particleEngine.add(ef2);
-        if (rand.nextInt(9 - ClientFXUtils.particleCount(2)) == 0) {
+        if (rand.nextInt(9 - ClientFXUtils.particleCount(2)) < 2) {
             ClientFXUtils.wispFX3(
                     clientLevel,
                     (float) pos.getX() + 0.5F,
                     (float) pos.getY() + 0.5F,
                     (float) pos.getZ() + 0.5F,
-                    (float) pos.getX() + 0.3F + rand.nextFloat() * 0.4F, (float) pos.getY() + 0.5F,
-                    (float) pos.getZ() + 0.3F + rand.nextFloat() * 0.4F, 0.5F, 4, true, -0.025F
+                    (float) pos.getX() + 0.3F + rand.nextFloat() * 0.4F,
+                    (float) pos.getY() + 0.5F,
+                    (float) pos.getZ() + 0.3F + rand.nextFloat() * 0.4F,
+                    0.5F, 4, true, -0.025F
             );
         }
 
-        if (rand.nextInt(15 - ClientFXUtils.particleCount(4)) == 0) {
+        if (rand.nextInt(Math.clamp(15 - ClientFXUtils.particleCount(4),1,Integer.MAX_VALUE)) < 2) {
             ClientFXUtils.wispFX3(
-                    clientLevel, (float) pos.getX() + 0.5F, (float) pos.getY() + 0.5F, (float) pos.getZ() + 0.5F,
-                    (float) pos.getX() + 0.4F + rand.nextFloat() * 0.2F, (float) pos.getY() + 0.5F,
-                    (float) pos.getZ() + 0.4F + rand.nextFloat() * 0.2F, 0.25F, 1, true, -0.02F
+                    clientLevel,
+                    (float) pos.getX() + 0.5F,
+                    (float) pos.getY() + 0.5F,
+                    (float) pos.getZ() + 0.5F,
+                    (float) pos.getX() + 0.4F + rand.nextFloat() * 0.2F,
+                    (float) pos.getY() + 0.5F,
+                    (float) pos.getZ() + 0.4F + rand.nextFloat() * 0.2F,
+                    0.25F, 1, true, -0.02F
             );
         }
     }

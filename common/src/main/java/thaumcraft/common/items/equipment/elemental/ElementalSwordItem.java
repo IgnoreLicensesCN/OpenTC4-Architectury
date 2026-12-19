@@ -32,9 +32,11 @@ public class ElementalSwordItem extends SwordItem {
                 && (!(victim instanceof OwnableEntity ownableEntity && ownableEntity.getOwner() == user));
     }
 
+    public static final ThreadLocal<Boolean> AREA_ATTACKING = ThreadLocal.withInitial(() -> Boolean.FALSE);
     @Override
     public boolean hurtEnemy(ItemStack itemStack, LivingEntity victim, LivingEntity user) {
-        if (victim.isAlive() /*&& !user.level().isClientSide*/ && user instanceof Player player) {
+        if (victim.isAlive()/*&& !user.level().isClientSide*/ && user instanceof Player player && !AREA_ATTACKING.get()) {
+            AREA_ATTACKING.set(Boolean.TRUE);
             var targets = victim.level().getEntitiesOfClass(
                     LivingEntity.class,
                     victim.getBoundingBox().inflate(1.2, 1.1, 1.2),
@@ -42,18 +44,25 @@ public class ElementalSwordItem extends SwordItem {
             );
             int count = 0;
             if (!targets.isEmpty()) {
+                var tickerPre = user.attackStrengthTicker;
                 for (var target : targets) {
                     if (canAttackNearEntity(itemStack, target, user)) {
-                        player.resetAttackStrengthTicker();
+                        user.attackStrengthTicker = 100;//may kill the all?
+//                        System.out.println("attacking " + target.getHealth() + target);
+                        var storedInvTime = target.invulnerableTime;
+                        target.invulnerableTime = 0;
                         player.attack(target);
+                        target.invulnerableTime = storedInvTime;
+//                        System.out.println("attacked " + target.getHealth() + target);
                         ++count;
                     }
                 }
-
+                user.attackStrengthTicker = tickerPre;
                 if (count > 0) {
                     user.playSound(ThaumcraftSounds.SWING, 1.0F, 0.9F + user.level().random.nextFloat() * 0.2F);
                 }
             }
+            AREA_ATTACKING.set(Boolean.FALSE);
         }
 
 

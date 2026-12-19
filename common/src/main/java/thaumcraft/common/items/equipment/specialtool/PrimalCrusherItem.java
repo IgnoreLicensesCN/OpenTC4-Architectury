@@ -72,20 +72,20 @@ public class PrimalCrusherItem extends SwordItem implements IWarpingGear, IDowsi
         blockPosOffsetsOfDirection[Direction.UP.ordinal()] = new BlockPos[]{
                 new BlockPos(1,0,1),new BlockPos(1,0,0),new BlockPos(1,0,-1),
 
-                new BlockPos(0,0,1),                            new BlockPos(0,0,-1),
+                new BlockPos(0,0,1),new BlockPos(0,0,0), new BlockPos(0,0,-1),
 
                 new BlockPos(-1,0,1),new BlockPos(-1,0,0),new BlockPos(-1,0,-1)
         };
         blockPosOffsetsOfDirection[Direction.DOWN.ordinal()] = blockPosOffsetsOfDirection[Direction.UP.ordinal()];
         blockPosOffsetsOfDirection[Direction.NORTH.ordinal()] = new BlockPos[]{
                 new BlockPos(1,1,0),new BlockPos(1,0,0),new BlockPos(1,-1,0),
-                new BlockPos(0,1,0),                            new BlockPos(0,-1,0),
+                new BlockPos(0,1,0),new BlockPos(0,0,0),new BlockPos(0,-1,0),
                 new BlockPos(-1,1,0),new BlockPos(-1,0,0),new BlockPos(-1,-1,0),
         };
         blockPosOffsetsOfDirection[Direction.SOUTH.ordinal()] = blockPosOffsetsOfDirection[Direction.NORTH.ordinal()];
         blockPosOffsetsOfDirection[Direction.WEST.ordinal()] = new BlockPos[]{
                 new BlockPos(0,1,1),new BlockPos(0,1,0),new BlockPos(0,1,-1),
-                new BlockPos(0,0,1),                            new BlockPos(0,0,-1),
+                new BlockPos(0,0,1),new BlockPos(0,0,0),new BlockPos(0,0,-1),
                 new BlockPos(0,-1,1),new BlockPos(0,-1,0),new BlockPos(0,-1,-1),
         };
         blockPosOffsetsOfDirection[Direction.EAST.ordinal()] = blockPosOffsetsOfDirection[Direction.WEST.ordinal()];

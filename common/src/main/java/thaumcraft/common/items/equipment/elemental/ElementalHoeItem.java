@@ -3,6 +3,7 @@ package thaumcraft.common.items.equipment.elemental;
 import com.linearity.opentc4.utils.FakeUseOnContext;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
@@ -74,10 +75,15 @@ public class ElementalHoeItem extends HoeItem {
                     if (stack.getDamageValue() >= stack.getMaxDamage()){
                         stack.shrink(1);
                     }
+
                 }
-                user.playSound(ThaumcraftSounds.WAND, 0.75F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             } else {
                 playClientSideBoneMealEffect(level, pickPos);
+            }
+            if (user != null) {
+                user.playSound(ThaumcraftSounds.WAND, 0.75F, 0.9F + user.getRandom().nextFloat() * 0.2F);
+            }else {
+                level.playSound(null,useOnContext.getClickedPos(),ThaumcraftSounds.WAND, SoundSource.BLOCKS, 0.75F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

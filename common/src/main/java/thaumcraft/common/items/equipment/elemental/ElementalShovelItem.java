@@ -225,7 +225,7 @@ public class ElementalShovelItem extends ShovelItem implements IDropFollowingUse
     @Override
     public boolean canMakeDropFollowPlayer(ItemStack usingToolStack, BlockState droppingState, ServerLevel level, BlockPos atPos, Entity entityToFollow, ItemStack stackToDrop) {
         var block = Block.byItem(stackToDrop.getItem());
-        return block.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE);
+        return block.defaultBlockState().is(BlockTags.MINEABLE_WITH_SHOVEL);
     }
 
     @Override
