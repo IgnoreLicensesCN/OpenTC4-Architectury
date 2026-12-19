@@ -35,7 +35,7 @@ public class ElementalSwordItem extends SwordItem {
     public static final ThreadLocal<Boolean> AREA_ATTACKING = ThreadLocal.withInitial(() -> Boolean.FALSE);
     @Override
     public boolean hurtEnemy(ItemStack itemStack, LivingEntity victim, LivingEntity user) {
-        if (victim.isAlive()/*&& !user.level().isClientSide*/ && user instanceof Player player && !AREA_ATTACKING.get()) {
+        if (user.attackStrengthTicker != 0 && /*victim.isAlive()&& !user.level().isClientSide &&*/ user instanceof Player player && !AREA_ATTACKING.get()) {
             AREA_ATTACKING.set(Boolean.TRUE);
             var targets = victim.level().getEntitiesOfClass(
                     LivingEntity.class,
