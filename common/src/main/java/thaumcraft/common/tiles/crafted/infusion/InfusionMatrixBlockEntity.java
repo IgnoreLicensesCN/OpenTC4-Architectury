@@ -591,6 +591,7 @@ public class InfusionMatrixBlockEntity
         craftingRecipe = null;
         instability = 0;
         crafting = false;
+        markDirtyAndUpdateSelf();
     }
 
     protected @NotNull ItemStack getInfusionCenterStack() {
