@@ -51,7 +51,13 @@ public class HungryChestBlock extends ChestBlock implements EntityBlock {
             return null;
         }
         if (level.isClientSide){
-            return null;
+            var ticker = createTickerHelper(blockEntityType, this.blockEntityType(), ChestBlockEntity::lidAnimateTick);
+            return (level1, blockPos, blockState1, blockEntity) -> {
+                ticker.tick(level1,blockPos,blockState1,blockEntity);
+                if (blockEntity instanceof HungryChestBlockEntity chest){
+                    chest.clientTick();
+                }
+            };
         }
         return (level1, blockPos, blockState1, blockEntity) -> {
             if (blockEntity instanceof HungryChestBlockEntity chest){

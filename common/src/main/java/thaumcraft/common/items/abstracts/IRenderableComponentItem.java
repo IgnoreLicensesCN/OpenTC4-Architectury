@@ -33,7 +33,8 @@ public interface IRenderableComponentItem {
         var modelmanagerMap = ((ModelManagerAccessor) Minecraft.getInstance().getModelManager()).opentc4$bakedRegistry();
         var got = modelmanagerMap.get(modelID);
 
-        if (got != null && item instanceof BakedQuadCachedItem cached && cached.shouldCacheBakedQuad()
+        if (got != null && item instanceof BakedQuadCachedItem cached
+                && cached.shouldCacheBakedQuad()
                 && !(got instanceof BakedQuadCachedBakedModel)
         ) {
             got = new BakedQuadCachedBakedModel(got);

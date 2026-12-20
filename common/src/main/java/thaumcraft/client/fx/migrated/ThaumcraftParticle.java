@@ -28,10 +28,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.client.renderers.RenderConsts;
 import thaumcraft.common.items.abstracts.IGoggles;
 
 import java.util.function.BiPredicate;
-import java.util.function.Predicate;
 
 import static thaumcraft.client.fx.migrated.Particles.PARTICLE_SPRITE;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPart;
@@ -404,15 +404,12 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
         };
     }
 
-    protected static final float DEG_90_RAD = 90f* Mth.DEG_TO_RAD;
-    protected static final float DEG_180_RAD = 180f* Mth.DEG_TO_RAD;
-    protected static final float DEG_N90_RAD = -90f* Mth.DEG_TO_RAD;
     protected static float getHorizontalRotationRadFor(Direction horizontalDirection){
         return switch (horizontalDirection) {
             case NORTH -> 0f* Mth.DEG_TO_RAD;
-            case EAST -> DEG_90_RAD;
-            case SOUTH -> DEG_180_RAD;
-            case WEST -> -DEG_N90_RAD;
+            case EAST -> RenderConsts.DEG_90_RAD;
+            case SOUTH -> RenderConsts.DEG_180_RAD;
+            case WEST -> -RenderConsts.DEG_N90_RAD;
             default -> 0f;//vertical...?well,just dont crush it....
         };
     }

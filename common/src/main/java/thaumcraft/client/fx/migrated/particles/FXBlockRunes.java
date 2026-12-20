@@ -1,19 +1,16 @@
 package thaumcraft.client.fx.migrated.particles;
 
-import com.linearity.opentc4.mixin.client.accessors.ParticleEngineAccessor;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
+import thaumcraft.client.renderers.RenderConsts;
 
 import static thaumcraft.client.fx.migrated.Particles.WAND_RUNE;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexConsumerDrawSimple;
@@ -32,7 +29,7 @@ public class FXBlockRunes extends ThaumcraftParticle {
         float half = 0.3f * (1.0f + (float) random.nextGaussian() * 0.1f) * 0.5f;
         var rot = new Quaternionf()
                 .rotateY(-getHorizontalRotationRadFor(side))
-                .rotateZ(DEG_90_RAD);
+                .rotateZ(RenderConsts.DEG_90_RAD);
 
         Vector3f v = new Vector3f();
         double[][] quad = new double[4][3];

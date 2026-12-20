@@ -3,22 +3,18 @@ package thaumcraft.client.fx.migrated.beams;
 
 import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.entity.Entity;
-import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.lib.UtilsFXMigrated;
+import thaumcraft.client.renderers.RenderConsts;
 
 import static net.minecraft.util.Mth.DEG_TO_RAD;
-import static org.lwjgl.opengl.GL11.GL_REPEAT;
 
 public class FXBeam extends ThaumcraftParticle {
    public int particle = 16;
@@ -228,8 +224,8 @@ public class FXBeam extends ThaumcraftParticle {
 //      GL11.glTranslated(xx, yy, zz);
       float ry = (float)((double) this.prevYaw + (double)(this.rotYaw - this.prevYaw) * (double)partialTicks);
       float rp = (float)((double) this.prevPitch + (double)(this.rotPitch - this.prevPitch) * (double)partialTicks);
-      stack.last().pose().rotateX(DEG_90_RAD);
-      stack.last().pose().rotateZ(DEG_180_RAD + ry*DEG_TO_RAD);
+      stack.last().pose().rotateX(RenderConsts.DEG_90_RAD);
+      stack.last().pose().rotateZ(RenderConsts.DEG_180_RAD + ry*DEG_TO_RAD);
       stack.last().pose().rotateX(rp*DEG_TO_RAD);
 //      GL11.glRotatef(90.0F, 1.0F, 0.0F, 0.0F);
 //      GL11.glRotatef(180.0F + ry, 0.0F, 0.0F, -1.0F);

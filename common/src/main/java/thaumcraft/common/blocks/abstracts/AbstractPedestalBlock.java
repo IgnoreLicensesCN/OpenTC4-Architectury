@@ -46,15 +46,24 @@ public abstract class AbstractPedestalBlock extends SuppressedWarningBlock imple
             if (LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof AbstractPedestalBlockEntity pedestal) {
                 if (!pedestal.isEmpty()){
                     var centerPos = blockPos.above().getCenter();
-                    pedestal.getInventory().forEach(stack -> dropItemStack(level,centerPos.x,centerPos.y,centerPos.z,stack));
-                    playPickupSound(level,blockPos);
-                } else if (player != null) {
+                    boolean dropped = false;
+                    for (var stack:pedestal.getInventory()){
+                        if (!stack.isEmpty()){
+                            dropItemStack(level,centerPos.x,centerPos.y,centerPos.z,stack);
+                            pedestal.markDirtyAndUpdateSelf();
+                            dropped = true;
+                        }
+                    }
+                    if (dropped){
+                        playPickupSound(level, blockPos);
+                    }
+                } else {
                     var usingStack = player.getItemInHand(interactionHand);
                     if (!usingStack.isEmpty() && pedestal.canPlaceItem(0,usingStack)){
                         var stackToPut = ExtendedItemStack.split(usingStack,1);
                         pedestal.setItem(0, stackToPut);
+                        playPickupSound(level,blockPos);
                     }
-                    playPickupSound(level,blockPos);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -75,14 +84,7 @@ public abstract class AbstractPedestalBlock extends SuppressedWarningBlock imple
     }
 
     private static void dropItemStack(Level level, double d, double e, double f, ItemStack itemStack) {
-        double g = EntityType.ITEM.getWidth();
-        double h = 1.0 - g;
-        double i = g / 2.0;
-        double j = Math.floor(d) + level.random.nextDouble() * h + i;
-        double k = Math.floor(e) + level.random.nextDouble() * h;
-        double l = Math.floor(f) + level.random.nextDouble() * h + i;
-
-        ItemEntity itemEntity = new ItemEntity(level, j, k, l, ExtendedItemStack.splitAll(itemStack));
+        ItemEntity itemEntity = new ItemEntity(level, d,e,f, ExtendedItemStack.splitAll(itemStack));
         level.addFreshEntity(itemEntity);
     }
 

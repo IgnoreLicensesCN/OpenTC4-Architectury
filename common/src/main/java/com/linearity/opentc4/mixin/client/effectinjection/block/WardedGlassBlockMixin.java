@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.client.IRenderTypeProvidedBlock;
 import com.linearity.opentc4.client.IWardedBlockParticle;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -13,7 +14,7 @@ import thaumcraft.common.blocks.crafted.ownedblock.WardedGlassBlock;
 
 @Environment(EnvType.CLIENT)
 @Mixin(WardedGlassBlock.class)
-public class WardedGlassBlockMixin extends Block implements IWardedBlockParticle {
+public class WardedGlassBlockMixin extends Block implements IWardedBlockParticle, IRenderTypeProvidedBlock {
 
     public WardedGlassBlockMixin(Properties properties) {
         super(properties);

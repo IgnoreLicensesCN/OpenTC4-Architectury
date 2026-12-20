@@ -1,5 +1,8 @@
 package thaumcraft.common.tiles.crafted;
 
+import com.linearity.opentc4.mixin.accessors.ContainerOpenersCounterAccessor;
+import com.linearity.opentc4.mixinattachments.ChestBlockEntityAccessor;
+import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -8,8 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.CompoundContainer;
-import net.minecraft.world.Container;
+import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -19,15 +21,15 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
@@ -35,23 +37,71 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
 import static com.linearity.opentc4.utils.consts.EntityTypeTests.ITEM_ENTITY_TEST;
-import static com.linearity.opentc4.utils.consts.EntityTypeTests.PLAYER_TEST;
 
 public class HungryChestBlockEntity extends ChestBlockEntity {
     private NonNullList<ItemStack> items;
-    private final HungryContainerOpenersCounter openersCounter;
     public AtomicBoolean eating = new AtomicBoolean(false);
 
+    @NotNullByDefault
+    public static class HungryChestOpenersCounter extends ContainerOpenersCounter {
+        private final ContainerOpenersCounterAccessor internal;
+
+        public HungryChestOpenersCounter(ContainerOpenersCounterAccessor internal) {
+            this.internal = internal;
+        }
+
+        public HungryChestOpenersCounter(ContainerOpenersCounter internal) {
+            this((ContainerOpenersCounterAccessor) internal);
+        }
+
+        @Override
+        protected void onOpen(Level level, BlockPos blockPos, BlockState blockState) {
+            if (getExistingBlockEntity(level, blockPos) instanceof HungryChestBlockEntity hungryChest) {
+                if (hungryChest.eating.getAndSet(false)) {
+                    playSound(level, blockPos, blockState, SoundEvents.GENERIC_EAT);
+                } else {
+                    playSound(level, blockPos, blockState, SoundEvents.CHEST_OPEN);
+                }
+            } else {
+                internal.opentc4$onOpen(level, blockPos, blockState);
+            }
+
+        }
+
+        @Override
+        protected void onClose(Level level, BlockPos blockPos, BlockState blockState) {
+            if (getExistingBlockEntity(level, blockPos) instanceof HungryChestBlockEntity hungryChest) {
+                if (hungryChest.eating.getAndSet(false)) {
+                    playSound(level, blockPos, blockState, SoundEvents.GENERIC_EAT);
+                } else {
+                    playSound(level, blockPos, blockState, SoundEvents.CHEST_CLOSE);
+                }
+            } else {
+                internal.opentc4$onClose(level, blockPos, blockState);
+            }
+        }
+
+        @Override
+        protected void openerCountChanged(Level level, BlockPos blockPos, BlockState blockState, int i, int j) {
+            internal.opentc4$openerCountChanged(level, blockPos, blockState, i, j);
+        }
+
+        @Override
+        protected boolean isOwnContainer(Player player) {
+            return internal.opentc4$isOwnContainer(player);
+        }
+    }
 
     protected HungryChestBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
         this.items = NonNullList.withSize(27, ItemStack.EMPTY);
-        this.openersCounter = new HungryContainerOpenersCounter(this);
+        ((ChestBlockEntityAccessor) this).opentc4$setOpenersCounter(new HungryChestOpenersCounter(((ChestBlockEntityAccessor) this).opentc4$getOpenersCounter()));
     }
 
     public HungryChestBlockEntity(BlockPos blockPos, BlockState blockState) {
-        this(ThaumcraftBlockEntities.BlockEntityTypeInstances.HUNGRY_CHEST(),blockPos, blockState);
+        this(ThaumcraftBlockEntities.BlockEntityTypeInstances.HUNGRY_CHEST(), blockPos, blockState);
     }
 
     static void playSound(Level level, BlockPos blockPos, BlockState blockState, SoundEvent soundEvent) {
@@ -70,13 +120,17 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
         }
     }
 
+    public ContainerOpenersCounter getOpenersCounter() {
+        return ((ChestBlockEntityAccessor) this).opentc4$getOpenersCounter();
+    }
+
     @Override
-    public void startOpen(Player player) {
+    public void startOpen(@Nullable Player player) {
         var level = this.getLevel();
         if (level == null) return;
 
         if (!this.remove && (player == null || !player.isSpectator())) {
-            this.openersCounter.incrementOpeners(player, level, this.getBlockPos(), this.getBlockState());
+            getOpenersCounter().incrementOpeners(player, level, this.getBlockPos(), this.getBlockState());
         }
     }
 
@@ -85,7 +139,7 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
         var level = this.getLevel();
         if (level == null) return;
         if (!this.remove && (player == null || !player.isSpectator())) {
-            this.openersCounter.decrementOpeners(player, level, this.getBlockPos(), this.getBlockState());
+            getOpenersCounter().decrementOpeners(player, level, this.getBlockPos(), this.getBlockState());
         }
     }
 
@@ -106,11 +160,11 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
 
     public void recheckOpen() {
         var level = this.getLevel();
-        if (level == null){
+        if (level == null) {
             return;
         }
         if (!this.remove) {
-            this.openersCounter.recheckOpeners(level, this.getBlockPos(), this.getBlockState());
+            getOpenersCounter().recheckOpeners(level, this.getBlockPos(), this.getBlockState());
         }
     }
 
@@ -146,7 +200,6 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
 
         NonNullList<ItemStack> items = this.getItems();
 
-        // 1️⃣ 先尝试合并
         for (ItemStack slot : items) {
             if (!slot.isEmpty()
                     && ItemStack.isSameItemSameTags(slot, stack)
@@ -167,7 +220,6 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
             }
         }
 
-        // 2️⃣ 再找空槽
         for (int i = 0; i < items.size(); i++) {
             ItemStack slot = items.get(i);
             if (slot.isEmpty()) {
@@ -178,132 +230,40 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
             }
         }
 
-        // 3️⃣ 放不下，返回剩余
         return stack;
     }
+    protected static final int EATING_COOLDOWN_PER_ITEM = 5;
 
+    protected int eatingCooldownCounterOld = 0;
     protected int eatingCooldownCounter = 0;
-    public boolean countEatingCooldown(){
-        if (eatingCooldownCounter > 0){
+
+    public boolean countEatingCooldown() {
+        eatingCooldownCounterOld =  eatingCooldownCounter;
+        if (eatingCooldownCounter > 0) {
             eatingCooldownCounter -= 1;
         }
         return eatingCooldownCounter == 0;
     }
+
     public void addEatingCooldownForEating() {
-        eatingCooldownCounter += 5;
+        eatingCooldownCounter += EATING_COOLDOWN_PER_ITEM;
     }
 
-
-    public static class HungryContainerOpenersCounter {
-        private static final int CHECK_TICK_DELAY = 5;
-        private int openCount;
-
-        public void incrementOpeners(Player player, Level level, BlockPos blockPos, BlockState blockState) {
-            int i = this.openCount++;
-            if (i == 0) {
-                this.onOpen(level, blockPos, blockState);
-                level.gameEvent(player, GameEvent.CONTAINER_OPEN, blockPos);
-                scheduleRecheck(level, blockPos, blockState);
-            }
-
-            this.openerCountChanged(level, blockPos, blockState, i, this.openCount);
-        }
-
-        public void decrementOpeners(Player player, Level level, BlockPos blockPos, BlockState blockState) {
-            int i = this.openCount--;
-            if (this.openCount == 0) {
-                this.onClose(level, blockPos, blockState);
-                level.gameEvent(player, GameEvent.CONTAINER_CLOSE, blockPos);
-            }
-
-            this.openerCountChanged(level, blockPos, blockState, i, this.openCount);
-        }
-
-        private int getOpenCount(Level level, BlockPos blockPos) {
-            int i = blockPos.getX();
-            int j = blockPos.getY();
-            int k = blockPos.getZ();
-            AABB aABB = new AABB(i - 5.0F, j - 5.0F, k - 5.0F, i + 1 + 5.0F, j + 1 + 5.0F, k + 1 + 5.0F);
-            return level.getEntities(PLAYER_TEST, aABB, this::isOwnContainer).size();
-        }
-
-        public void recheckOpeners(Level level, BlockPos blockPos, BlockState blockState) {
-            int i = this.getOpenCount(level, blockPos);
-            int j = this.openCount;
-            if (j != i) {
-                boolean bl = i != 0;
-                boolean bl2 = j != 0;
-                if (bl && !bl2) {
-                    this.onOpen(level, blockPos, blockState);
-                    level.gameEvent(null, GameEvent.CONTAINER_OPEN, blockPos);
-                } else if (!bl) {
-                    this.onClose(level, blockPos, blockState);
-                    level.gameEvent(null, GameEvent.CONTAINER_CLOSE, blockPos);
-                }
-
-                this.openCount = i;
-            }
-
-            this.openerCountChanged(level, blockPos, blockState, j, i);
-            if (i > 0) {
-                scheduleRecheck(level, blockPos, blockState);
-            }
-        }
-
-        public int getOpenerCount() {
-            return this.openCount;
-        }
-
-        private static void scheduleRecheck(Level level, BlockPos blockPos, BlockState blockState) {
-            level.scheduleTick(blockPos, blockState.getBlock(), CHECK_TICK_DELAY);
-        }
-        private final HungryChestBlockEntity chest;
-        public HungryContainerOpenersCounter(HungryChestBlockEntity chest) {
-            super();
-            this.chest = chest;
-        }
-        protected void onOpen(Level level, BlockPos blockPos, BlockState blockState) {
-            if (chest.eating.getAndSet(false)){
-                playSound(level, blockPos, blockState, SoundEvents.GENERIC_EAT);
-            }else {
-                playSound(level, blockPos, blockState, SoundEvents.CHEST_OPEN);
-            }
-        }
-
-        protected void onClose(Level level, BlockPos blockPos, BlockState blockState) {
-            if (chest.eating.getAndSet(false)){
-                playSound(level, blockPos, blockState, SoundEvents.GENERIC_EAT);
-            }else {
-                playSound(level, blockPos, blockState, SoundEvents.CHEST_CLOSE);
-            }
-        }
-
-        protected void openerCountChanged(Level level, BlockPos blockPos, BlockState blockState, int i, int j) {
-            signalOpenCount(level, blockPos, blockState, i, j);
-        }
-
-        protected boolean isOwnContainer(@Nullable Player player) {
-            if (player == null) {return false;}
-            if (!(player.containerMenu instanceof ChestMenu)) {
-                return false;
-            } else {
-                Container container = ((ChestMenu)player.containerMenu).getContainer();
-                return container == chest
-                        || (container instanceof CompoundContainer compoundContainer && compoundContainer.contains(chest));
-            }
-        }
-        protected void signalOpenCount(Level level, BlockPos blockPos, BlockState blockState, int i, int j) {
-            Block block = blockState.getBlock();
-            level.blockEvent(blockPos, block, 1, j);
-        }
+    @Override
+    public float getOpenNess(float f) {
+        float cooldownCounterOpenness = Math.clamp(Mth.lerp(f,eatingCooldownCounterOld,eatingCooldownCounter) / (float)EATING_COOLDOWN_PER_ITEM,0,1);
+        return Math.max(cooldownCounterOpenness,super.getOpenNess(f));
     }
 
-    public void serverTick() {
+    public void clientTick(){
         if (this.level == null) return;
-        if (!this.countEatingCooldown()){return;}
+        if (!this.countEatingCooldown()) {
+            return;
+        }
         var blockPos = this.getBlockPos();
         BlockPos above = blockPos.above();
 
+        listCache.clear();
         List<ItemEntity> list = new ArrayList<>(1);
         this.level.getEntities(
                 ITEM_ENTITY_TEST,
@@ -311,13 +271,35 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
                 e -> true,
                 list,
                 1
+        );
+        for (ItemEntity itemEntity : list) {
+            this.addEatingCooldownForEating();
+        }
+        listCache.clear();
+    }
+
+    private final List<ItemEntity> listCache = new ArrayList<>(1);
+    public void serverTick() {
+        if (this.level == null) return;
+        if (!this.countEatingCooldown()) {
+            return;
+        }
+        var blockPos = this.getBlockPos();
+        BlockPos above = blockPos.above();
+        listCache.clear();
+        this.level.getEntities(
+                ITEM_ENTITY_TEST,
+                new AABB(above),
+                e -> true,
+                listCache,
+                1
         );//found from mc source for my mental illness(better performance)
 
-        for (ItemEntity itemEntity : list) {
+        for (ItemEntity itemEntity : listCache) {
             ItemStack stack = itemEntity.getItem();
             this.eating.set(true);
             this.startOpen(null);
-            ItemStack leftover = this.addItem(stack.copy());
+            ItemStack leftover = this.addItem(ExtendedItemStack.splitAll(stack));
             if (leftover.isEmpty()) {
                 itemEntity.remove(Entity.RemovalReason.DISCARDED);
             } else {
@@ -326,5 +308,6 @@ public class HungryChestBlockEntity extends ChestBlockEntity {
             this.stopOpen(null);
             this.addEatingCooldownForEating();
         }
+        listCache.clear();
     }
 }

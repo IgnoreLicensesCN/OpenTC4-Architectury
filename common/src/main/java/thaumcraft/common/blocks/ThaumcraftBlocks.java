@@ -28,6 +28,7 @@ import thaumcraft.common.blocks.crafted.fromtable.*;
 import thaumcraft.common.blocks.crafted.essentia.jars.*;
 import thaumcraft.common.blocks.crafted.infusion.ArcanePedestalBlock;
 import thaumcraft.common.blocks.crafted.infusion.InfusionMatrixBlock;
+import thaumcraft.common.blocks.crafted.infusion.InfusionMatrixSmallCubeBlock;
 import thaumcraft.common.blocks.crafted.infusion.InfusionPillarBlock;
 import thaumcraft.common.blocks.crafted.jars.*;
 import thaumcraft.common.blocks.crafted.lamps.*;
@@ -1575,6 +1576,11 @@ public class ThaumcraftBlocks {
                         "infusion_matrix",
                         InfusionMatrixBlock::new
                 );
+        public static final RegistrySupplier<InfusionMatrixSmallCubeBlock> SUPPLIER_INFUSION_MATRIX_CUBE =
+                BLOCKS.register(
+                        "infusion_matrix_cube",
+                        InfusionMatrixSmallCubeBlock::new
+                );//render only
         public static final RegistrySupplier<WandRechargePedestalBlock> SUPPLIER_WAND_RECHARGE_PEDESTAL =
                 BLOCKS.register(
                         "wand_recharge_pedestal",

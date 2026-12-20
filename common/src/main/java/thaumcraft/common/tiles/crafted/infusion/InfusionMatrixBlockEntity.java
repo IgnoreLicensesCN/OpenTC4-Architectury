@@ -12,6 +12,7 @@ import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import lombok.Getter;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -47,6 +48,7 @@ import thaumcraft.api.listeners.infusion.instabilityevent.InfusionInstabilityEve
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.blocks.abstracts.IInfusionStabilizerBlock;
+import thaumcraft.common.blocks.crafted.infusion.InfusionMatrixBlock;
 import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
 import thaumcraft.common.lib.network.fx.PacketFXInfusionSourceS2C;
 import thaumcraft.common.lib.resourcelocations.InfusionRecipeResourceLocation;
@@ -79,7 +81,9 @@ public class InfusionMatrixBlockEntity
     protected @NotNull("not empty when crafting") ItemStack infusionResult = ItemStack.EMPTY;
     protected @Nullable("only when not crafting") String playerLaunchedCrafting = null;
     protected @Nullable("only when not crafting") InfusionRecipeResourceLocation craftingRecipeID = null;
+    @Getter
     protected int instability = 0;
+    @Getter
     protected boolean crafting = false;
 
     @Override
@@ -131,6 +135,13 @@ public class InfusionMatrixBlockEntity
         if (this.crafting) {
             if (this.tickCount % getTickDelay() == 0) {
                 craftingCycle();
+            }
+        }
+        if (!getBlockState().getValue(LIT) && level != null) {
+            if (tickCount % 20 == 0
+                    && ((InfusionMatrixBlock)getBlockState().getBlock()).checkPillar(level,getBlockPos(),getBlockState())
+            ){
+                level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(LIT, true));
             }
         }
     }
@@ -328,6 +339,7 @@ public class InfusionMatrixBlockEntity
     public void clientTick() {
         ClientTickContext.tick(this);
     }
+    @Getter
     public static class ClientTickContext{
         public Map<ObjectIntPair<BlockPos>,SourceFX> sourceFX = new MapMaker().concurrencyLevel(2).makeMap();
         private int craftCount = 0;
@@ -487,14 +499,12 @@ public class InfusionMatrixBlockEntity
         }
     }
     public void cancelCrafting(){
-        clearCraftingInfoAndStop();
-        if (this.level != null){
-            this.level.playSound(null,getBlockPos(), ThaumcraftSounds.CRAFT_FAIL, SoundSource.BLOCKS, 1.0F, 0.6F);
+        if (isCrafting()){
+            clearCraftingInfoAndStop();
+            if (this.level != null){
+                this.level.playSound(null,getBlockPos(), ThaumcraftSounds.CRAFT_FAIL, SoundSource.BLOCKS, 1.0F, 0.6F);
+            }
         }
-    }
-
-    public boolean isCrafting() {
-        return crafting;
     }
 
     @Override

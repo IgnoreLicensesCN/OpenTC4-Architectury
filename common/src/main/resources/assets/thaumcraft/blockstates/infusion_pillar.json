@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "above=true,facing=north_east": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_up",
+      "y": 270
+    },
+    "above=true,facing=south_east": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_up",
+      "y": 180
+    },
+    "above=true,facing=south_west": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_up",
+      "y": 90
+    },
+    "above=true,facing=north_west": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_up",
+      "y": 0
+    },
+    "above=false,facing=north_east": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_bottom",
+      "y": 270
+    },
+    "above=false,facing=south_east": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_bottom",
+      "y": 180
+    },
+    "above=false,facing=south_west": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_bottom",
+      "y": 90
+    },
+    "above=false,facing=north_west": {
+      "model": "thaumcraft:block/stone/arcane/infusion_pillar/infusion_pillar_bottom",
+      "y": 0
+    }
+  }
+}

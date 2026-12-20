@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:block/cube",
+    "loader": "forge:obj",
+    "model": "thaumcraft:models/block/stone/arcane/infusion_pillar/infusion_pillar_up.obj",
+    "textures": {"particle": "thaumcraft:block/stone/arcane/arcane_stone_block"}
+ }

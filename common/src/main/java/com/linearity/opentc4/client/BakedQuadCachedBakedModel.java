@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class BakedQuadCachedBakedModel implements BakedModel {
-    private final BakedModel inner;
+    public final BakedModel inner;
 
     public BakedQuadCachedBakedModel(BakedModel inner) {
         this.inner = inner;

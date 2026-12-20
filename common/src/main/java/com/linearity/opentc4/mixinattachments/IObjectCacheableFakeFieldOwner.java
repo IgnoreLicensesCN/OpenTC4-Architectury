@@ -2,6 +2,7 @@ package com.linearity.opentc4.mixinattachments;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
@@ -136,6 +137,19 @@ public interface IObjectCacheableFakeFieldOwner {
     }
     static<T extends FakeFieldAttachable<E>,E extends Entity> void opentc4$putCachedObjectTo(E entity,Class<T> clazz,T instance) {
         ((IObjectCacheableFakeFieldOwner)entity).opentc4$putCachedObjectInto(clazz,instance);
+    }
+
+    static <T extends FakeFieldAttachable<BE>,BE extends BlockEntity> T opentc4$getOrCreateCachedObjectFrom(BE be, Class<T> clazz, Supplier<T> supplier) {
+        return ((IObjectCacheableFakeFieldOwner)be).opentc4$getOrCreateCachedObjectFrom(clazz, supplier);
+    }
+    static <T extends FakeFieldAttachable<BE>,BE extends BlockEntity> @Nullable T opentc4$getCachedObjectFrom(BE be, Class<T> clazz) {
+        return ((IObjectCacheableFakeFieldOwner)be).opentc4$getCachedObjectFrom(clazz);
+    }
+    static void opentc4$removeCachedObjectFrom(BlockEntity entity,Class<?> clazz) {
+        ((IObjectCacheableFakeFieldOwner)entity).opentc4$removeCachedObjectFrom(clazz);
+    }
+    static<T extends FakeFieldAttachable<BE>,BE extends BlockEntity> void opentc4$putCachedObjectTo(BE be,Class<T> clazz,T instance) {
+        ((IObjectCacheableFakeFieldOwner)be).opentc4$putCachedObjectInto(clazz,instance);
     }
 
     interface FakeFieldAttachable<C>{}

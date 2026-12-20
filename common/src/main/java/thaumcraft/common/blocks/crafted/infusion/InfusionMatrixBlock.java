@@ -51,7 +51,7 @@ public class InfusionMatrixBlock extends SuppressedWarningBlock implements Entit
         super.createBlockStateDefinition(builder);
         builder.add(LIT);
     }
-    protected boolean checkPillar(LevelAccessor level, BlockPos selfPos, BlockState selfState) {
+    public boolean checkPillar(LevelAccessor level, BlockPos selfPos, BlockState selfState) {
         var mutable = new BlockPos.MutableBlockPos();
         for (var dir: ComplexHorizontalDirection.values()) {
             mutable.set(selfPos);
@@ -81,6 +81,8 @@ public class InfusionMatrixBlock extends SuppressedWarningBlock implements Entit
                 infusionMatrixBlockEntity.cancelCrafting();
             }
             serverLevel.setBlockAndUpdate(blockPos, blockState.setValue(LIT, false));
+        } else if (!blockState.getValue(LIT)) {
+            serverLevel.setBlockAndUpdate(blockPos, blockState.setValue(LIT, true));
         }
     }
 
@@ -134,7 +136,8 @@ public class InfusionMatrixBlock extends SuppressedWarningBlock implements Entit
         if (!level.isClientSide){
             var clickedPos = useOnContext.getClickedPos();
             var clickedState = level.getBlockState(clickedPos);
-            if (clickedState.getBlock() instanceof InfusionMatrixBlock infusionMatrixBlock && infusionMatrixBlock.checkPillar(level, clickedPos, clickedState)) {
+            if (clickedState.getBlock() instanceof InfusionMatrixBlock infusionMatrixBlock
+                    && infusionMatrixBlock.checkPillar(level, clickedPos, clickedState)) {
                 level.setBlockAndUpdate(clickedPos,clickedState.setValue(LIT, true));
                 return InteractionResult.SUCCESS;
             }

@@ -7,6 +7,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -36,8 +37,21 @@ public class ArcanePedestalBlock extends AbstractPedestalBlock implements Entity
         );
     }
 
-    //TODO:Better shape
-    public static final VoxelShape SHAPE = Shapes.box(0.25F, 0.0F, 0.25F, 0.75F, 0.99F, 0.75F);
+    public static final VoxelShape SHAPE = Shapes.or(
+            Block.box(0.0, 0.0, 0.0, 16.0, 4.0, 16.0),
+            Block.box(4.0, 4.0, 4.0, 12.0, 12.0, 12.0),
+            Block.box(2.0, 12.0, 2.0, 14.0, 16.0, 14.0)
+    ).optimize();
+
+    @Override
+    public boolean useShapeForLightOcclusion(BlockState blockState) {
+        return false;
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
 
     @Override
     public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {

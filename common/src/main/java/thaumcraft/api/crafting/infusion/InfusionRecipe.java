@@ -29,6 +29,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
+import static thaumcraft.api.research.ThaumcraftResearches.ELEMENTAL_SWORD;
+import static thaumcraft.common.items.ThaumcraftItemInstances.ELEMENTAL_SWORD;
+import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMIUM_SWORD;
 
 /**
  * <p>i have to say sometimes it's a fool idea to write like this.(inspired by nodalDynamics)</p>
@@ -60,6 +63,7 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 	 */
 	public abstract boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos);
 
+	private static final ThreadLocal<List<ItemStack>> MATCHING_RECIPE_CONTAINER = ThreadLocal.withInitial(() -> new ArrayList<>(4));
 	@UtilityLikeAbstraction(reason = "lazy writing")
 	public static boolean simpleMatch(
 			List<ItemStack> input,
@@ -82,7 +86,9 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 			return false;
 		}
 
-		List<ItemStack> stacksToMatch = new ArrayList<>(input);
+		List<ItemStack> stacksToMatch = MATCHING_RECIPE_CONTAINER.get();
+		stacksToMatch.clear();
+		stacksToMatch.addAll(input);
 
 		ItemStack i2;
 		for (RecipeItemMatcher matcher:componentMatchers) {
@@ -95,7 +101,9 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 					break;
 				}
 			}
-			if (!matcherMatched) return false;
+			if (!matcherMatched) {
+				return false;
+			}
 		}
 		return stacksToMatch.isEmpty();
 	}

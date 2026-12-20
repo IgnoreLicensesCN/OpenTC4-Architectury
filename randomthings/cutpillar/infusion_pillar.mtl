@@ -1,0 +1,8 @@
+# Auto-generated MTL for pillar.obj
+
+newmtl infusion_pillar
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd infusion_pillar.png
+map_d infusion_pillar.png
+

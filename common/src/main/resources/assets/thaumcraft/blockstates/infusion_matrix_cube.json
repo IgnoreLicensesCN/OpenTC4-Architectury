@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "thaumcraft:block/stone/arcane/infusion_matrix_cube_not_lit"
+    },
+    "lit=true": {
+      "model": "thaumcraft:block/stone/arcane/infusion_matrix_cube_lit"
+    }
+  }
+}

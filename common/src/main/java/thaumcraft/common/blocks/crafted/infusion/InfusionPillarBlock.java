@@ -51,11 +51,11 @@ public class InfusionPillarBlock extends SuppressedWarningBlock {
         builder.add(FACING, ABOVE);
     }
 
-    public boolean checkExpectedNeighbourState(BlockState selfState,BlockState aboveOrDownState){
-        if (selfState.getValue(ABOVE)==aboveOrDownState.getValue(ABOVE)){
+    public boolean checkExpectedNeighbourState(BlockState selfState,BlockState neighbourState){
+        if (selfState.getValue(ABOVE)==neighbourState.getValue(ABOVE)){
             return false;
         }
-        return selfState.getValue(FACING)==aboveOrDownState.getValue(FACING);
+        return selfState.getValue(FACING)==neighbourState.getValue(FACING);
     }
     public void tickInfusionMatrix(LevelAccessor level,BlockState selfState,BlockPos selfPos){
         var matrixPos = selfPos.offset(selfState.getValue(FACING).getOpposite().offset).above();
@@ -72,7 +72,7 @@ public class InfusionPillarBlock extends SuppressedWarningBlock {
                 isAbove && changeFromDirection == Direction.DOWN
                 || !isAbove && changeFromDirection == Direction.UP
         ) {
-            if (!checkExpectedNeighbourState(prevState,neighborState)){
+            if (neighborState.getBlock() != this || !checkExpectedNeighbourState(prevState,neighborState)){
                 tickInfusionMatrix(levelAccessor,prevState,selfPos);
                 return isAbove? ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_STONE_BLOCK().defaultBlockState(): ThaumcraftBlocks.ThaumcraftBlockInstances.ARCANE_STONE_BRICKS().defaultBlockState();
             }

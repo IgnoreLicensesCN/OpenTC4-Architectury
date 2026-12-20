@@ -26,14 +26,14 @@ import java.util.EnumMap;
 public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implements IInfusionStabilizerBlock  {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final @RGBColor int[] CRYSTAL_COLORS = {
-            0xffffff,
             0xffff7e,//air
             0xff3c01,//fire
             0x0090ff,//water
             0x00a000,//earth
             0xeeccff,//order
-            0x555577//entropy
+            0x555577,//entropy
             //mixed:6 above
+            0xffffff,
     };
     public static final SoundType CRYSTAL_SOUND = new SoundType(
             1.f,1.f,

@@ -27,7 +27,7 @@ public final class EnterOuterResearch extends ResearchItem {
             var adv = serverPlayer.serverLevel().getServer().getAdvancements().getAdvancement(ADVANCEMENT_ENTER_OUTER);
             var progress = ((PlayerAdvancementsAccessor)serverPlayer.getAdvancements()).getProgress();
             var advancementProgress = progress.get(adv);
-            if (advancementProgress.isDone()){
+            if (advancementProgress != null && advancementProgress.isDone()){
                 completeResearchFor(living);
                 return true;
             }

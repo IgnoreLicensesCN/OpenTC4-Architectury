@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "thaumcraft:block/stone/arcane/arcane_stone_block",
+    "particle": "#all"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "north" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "south" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "west" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "east" }
+      }
+    },
+    {
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#all" }
+      }
+    },
+    {
+      "from": [2, 12, 2],
+      "to": [14, 16, 14],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#all", "cullface": "up" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#all" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#all" }
+      }
+    }
+  ]
+}

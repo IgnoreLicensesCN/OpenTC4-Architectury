@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "thaumcraft:block/wood/hungry_chest"
+    }
+  }
+}

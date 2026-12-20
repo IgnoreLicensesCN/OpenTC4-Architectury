@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
 import com.linearity.opentc4.Color;
+import com.linearity.opentc4.client.IRenderTypeProvidedBlock;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -18,7 +19,7 @@ import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
 
 @Environment(EnvType.CLIENT)
 @Mixin(AbstractCrystalBlock.class)
-public abstract class AbstractCrystalBlockMixin extends SuppressedWarningBlock {
+public abstract class AbstractCrystalBlockMixin extends SuppressedWarningBlock implements IRenderTypeProvidedBlock {
 
     @Final
     @Shadow(remap = false)

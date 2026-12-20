@@ -329,14 +329,10 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
 
     @Override
     public List<ItemStack> getRemainingStacks(List<ItemStack> inputsNotCenter) {
-        List<ItemStack> outStacks = new LinkedList<>();
-        for (int counter = 0; counter < inputsNotCenter.size(); counter++) {
-            var in = inputsNotCenter.get(counter);
-            var matcher = components.get(counter);
-            if (!matcher.opentc4$matches(in)) {
-                throw new IllegalArgumentException("should match recipe before getRemainingStacks!");
-            }
-            outStacks.add(matcher.opentc4$getRemainingStack(in));
+        List<ItemStack> outStacks = new ArrayList<>(inputsNotCenter.size());
+        for (var stack : inputsNotCenter) {
+            var i = stack.getItem().getCraftingRemainingItem();
+            outStacks.add(i == null?ItemStack.EMPTY:i.getDefaultInstance());
         }
         return outStacks;
     }
