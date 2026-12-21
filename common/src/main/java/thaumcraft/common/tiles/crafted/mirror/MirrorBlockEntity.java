@@ -1,12 +1,12 @@
 package thaumcraft.common.tiles.crafted.mirror;
 
+import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import com.linearity.opentc4.utils.collectionlike.NonNullListWithConstructor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -50,15 +50,16 @@ public class MirrorBlockEntity extends AbstractMirrorBlockEntity {
 
 
     public void transportItemEntity(ItemEntity itemEntity) {
+        if (itemEntity.isOnPortalCooldown()){
+            return;
+        }
         var stack = itemEntity.getItem();
         var targetedAbstractMirror = getValidLinkedMirror();
         if (targetedAbstractMirror instanceof MirrorBlockEntity targetedMirror
-                && targetedMirror.checkHasValidLinkTo(this)
-                && this.checkHasValidLinkTo(targetedMirror)
         ) {
+            stack = ExtendedItemStack.splitAll(stack);
             targetedMirror.addStack(stack);
             this.addSelfAndLinkedInstability(stack.getCount());
-            itemEntity.remove(Entity.RemovalReason.DISCARDED);
             this.setChanged();
             targetedMirror.setChanged();
             if (this.level != null){

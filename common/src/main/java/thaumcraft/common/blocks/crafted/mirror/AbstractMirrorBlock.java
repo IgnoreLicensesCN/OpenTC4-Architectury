@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -40,22 +41,34 @@ public abstract class AbstractMirrorBlock extends SuppressedWarningBlock impleme
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public AbstractMirrorBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN).setValue(LINKED,false));
     }
     public AbstractMirrorBlock(){
         this(
                 Properties.of()
                         .sound(JAR_SOUND)
                         .strength(1,10)
+                        .noOcclusion()
         );
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+
+    @Override
+    public boolean useShapeForLightOcclusion(BlockState blockState) {
+        return false;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING);
+        builder.add(FACING,LINKED);
     }
 
+    public static final BooleanProperty LINKED =  BooleanProperty.create("linked");
     public static final Map<Direction, VoxelShape> SHAPES = Map.of(
             Direction.DOWN, Block.box(0, 15, 0, 16, 16, 16),
             Direction.UP, Block.box(0, 0, 0, 16, 1, 16),
@@ -101,6 +114,12 @@ public abstract class AbstractMirrorBlock extends SuppressedWarningBlock impleme
                 var tag = itemStack.getTag();
                 if (tag != null) {
                     mirror.readLinkedFromTag(tag);
+                    if (mirror.getValidLinkedMirror() instanceof AbstractMirrorBlockEntity anotherMirror) {
+                        if (anotherMirror.getValidLinkedMirror() == null){
+                            anotherMirror.linkedPos = blockPos;
+                            anotherMirror.linkedDim = level.dimension();
+                        }
+                    }
                 }
             }
         }
@@ -126,7 +145,8 @@ public abstract class AbstractMirrorBlock extends SuppressedWarningBlock impleme
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof AbstractMirrorBlockEntity mirror) {
+        if (!level.isClientSide && LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof AbstractMirrorBlockEntity mirror
+        && newState.getBlock() != this) {
             mirror.blockOnRemoved();
         }
         super.onRemove(state, level, pos, newState, isMoving);

@@ -1,11 +1,13 @@
 package thaumcraft.common.tiles.crafted.mirror;
 
+import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.ResourceLocationTagAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -19,6 +21,7 @@ import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors
 import static com.linearity.opentc4.Consts.AbstractMirrorBlockEntityTagAccessors.LINKED_POS;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static com.linearity.opentc4.utils.compoundtag.accessors.mc.BlockPosAccessor.NULL_POS_TO_WRITE;
+import static thaumcraft.common.blocks.crafted.mirror.AbstractMirrorBlock.LINKED;
 
 public class AbstractMirrorBlockEntity extends TileThaumcraft {
     protected int tickCount = System.identityHashCode(this) & 63;
@@ -41,14 +44,11 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
     }
     protected void readDimFromTag(CompoundTag compoundTag) {
         var dimResLoc = LINKED_DIM.readFromCompoundTag(compoundTag);
-
-        platformUtils.getServer().registryAccess()//sorry guys i have to use server registry not level(although they should be same in usual)
-                .registry(Registries.DIMENSION).ifPresent(dimRegistry -> {
-                    var level = dimRegistry.get(dimResLoc);
-                    if (level != null) {
-                        linkedDim = level.dimension();
-                    }
-                });
+        var server = platformUtils.getServer();
+        if (server == null){
+            return;
+        }
+        linkedDim = ResourceKey.create(Registries.DIMENSION,dimResLoc);
     }
 
     @Override
@@ -58,17 +58,11 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
         LINKED_DIM.writeToCompoundTag(compoundTag,linkedDim != null ? linkedDim.location() : ResourceLocationTagAccessor.EMPTY);
     }
 
-    @Override
-    public void setLevel(Level level) {
-        super.setLevel(level);
-        if (this.level != null) {
-            setLinkedInfoForLinked();
-        }
-    }
+    protected boolean inited = false;
 
     protected void setLinkedInfoForLinked(){
         var mirror = getValidLinkedMirror();
-        if (mirror != null && mirror.checkHasValidLinkTo(this)) {
+        if (mirror != null/* && mirror.checkBeingLinkedFrom(this)*/) {
             mirror.linkedPos = getBlockPos();
             assert this.level != null;
             mirror.linkedDim = this.level.dimension();
@@ -77,7 +71,7 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
     }
     protected void setUnlinkedInfoForLinked(){
         var mirror = getValidLinkedMirror();
-        if (mirror != null) {
+        if (mirror != null /*&& mirror.checkBeingLinkedFrom(this)*/) {
             mirror.linkedPos = null;
             mirror.linkedDim = null;
             mirror.markDirtyAndUpdateSelf();
@@ -90,30 +84,29 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
         if (linkedPos == null || linkedDim == null || this.level == null) {
             return null;
         }
-        var registry = this.level.registryAccess()
-                .registry(Registries.DIMENSION);
-        if (registry.isEmpty()){
+        var server = level.getServer();
+        if (server == null){
             return null;
         }
-        var linkedToLevel = registry.get().get(this.linkedDim);
-        if (linkedToLevel == null) {
+        var linkedToLevel = server.getLevel(linkedDim);
+        if (!(linkedToLevel instanceof ServerLevel serverLevel)) {
             return null;
         }
-        if (!(LevelBlockEntityAccessing.getExistingBlockEntity(linkedToLevel, this.linkedPos) instanceof AbstractMirrorBlockEntity mirror)) {
+        if (!(LevelBlockEntityAccessing.getExistingBlockEntity(serverLevel, this.linkedPos) instanceof AbstractMirrorBlockEntity mirror)) {
             return null;
         }
         return mirror;
     }
 
     //current has link now
-    public boolean checkHasValidLinkTo(){
+    public boolean checkBeingLinkedFrom(){
         var mirror = getValidLinkedMirror();
         if (mirror == null) {
             return false;
         }
-        return checkHasValidLinkTo(mirror);
+        return checkBeingLinkedFrom(mirror);
     }
-    public boolean checkHasValidLinkTo(AbstractMirrorBlockEntity anotherMirror) {
+    public boolean checkBeingLinkedFrom(AbstractMirrorBlockEntity anotherMirror) {
         if (this.level == null){
             return false;
         }
@@ -129,6 +122,7 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
             return;
         }
         var pos = getBlockPos();
+//        OpenTC4.LOGGER.error("dropping stack",new Exception());
         Containers.dropItemStack(this.level,pos.getX(),pos.getY(),pos.getZ(),getDroppedSelfStack());
     }
     public void writeLinkedToTag(@NotNull CompoundTag tag){
@@ -136,6 +130,13 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
             LINKED_POS.writeToCompoundTag(tag,this.linkedPos);
             LINKED_DIM.writeToCompoundTag(tag,this.linkedDim.location());
         }
+    }
+    public void writeTagLinkToSelf(@NotNull CompoundTag tag){
+        if (this.level == null){
+            return;
+        }
+        LINKED_POS.writeToCompoundTag(tag,getBlockPos());
+        LINKED_DIM.writeToCompoundTag(tag,level.dimension().location());
     }
     public void readLinkedFromTag(@NotNull CompoundTag tag){
         this.linkedPos = LINKED_POS.readFromCompoundTag(tag);
@@ -150,9 +151,13 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
     }
 
     public void serverTick(){
+        if (this.level != null && !inited) {
+            inited = true;
+            setLinkedInfoForLinked();
+        }
         this.tickCount += 1;
         if (this.tickCount % this.inc == 0) {
-            if (!this.checkHasValidLinkTo()) {
+            if (!this.checkBeingLinkedFrom()) {
                 if (this.inc < 600) {
                     this.inc += 20;
                 }
@@ -162,5 +167,22 @@ public class AbstractMirrorBlockEntity extends TileThaumcraft {
                 this.inc = 40;
             }
         }
+        if (this.tickCount % 32 == 0) {
+            boolean linked = this.checkBeingLinkedFrom();
+            if (this.level != null && linked != getBlockState().getValue(LINKED)) {
+                this.level.setBlockAndUpdate(getBlockPos(),getBlockState().setValue(LINKED,linked));
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "AbstractMirrorBlockEntity{" +
+                "pos=" + getBlockPos() +
+                ", inc=" + inc +
+                ", linkedPos=" + linkedPos +
+                ", linkedDim=" + linkedDim +
+                ", inited=" + inited +
+                '}';
     }
 }

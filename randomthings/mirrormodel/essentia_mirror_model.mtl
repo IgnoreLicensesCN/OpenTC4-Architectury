@@ -1,0 +1,7 @@
+# essentia_mirror_model
+# Created 2026/12/21 by MOKO
+newmtl essentia_mirror_model_outer
+map_Kd essentia_mirror_frame.png
+
+newmtl essentia_mirror_model_inner
+map_Kd mirror_pane.png

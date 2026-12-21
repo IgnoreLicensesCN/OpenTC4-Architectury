@@ -77,7 +77,9 @@ public abstract class AbstractNodeBlock extends SuppressedWarningBlock implement
             BlockState newState,
             boolean isMoving
     ) {
-        nodeBlockOnRemove(state, level, pos, newState, isMoving);
+        if (newState.getBlock() != this){
+            nodeBlockOnRemove(state, level, pos, newState, isMoving);
+        }
         super.onRemove(state, level, pos, newState, isMoving);
     }
 

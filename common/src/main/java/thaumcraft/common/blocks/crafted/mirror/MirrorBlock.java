@@ -8,10 +8,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.common.ClientFXUtils;
 import thaumcraft.common.tiles.crafted.mirror.MirrorBlockEntity;
@@ -60,9 +66,19 @@ public class MirrorBlock extends AbstractMirrorBlock implements EntityBlock {
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
         super.entityInside(blockState, level, blockPos, entity);
-        if (!level.isClientSide && entity instanceof ItemEntity itemEntity && LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof MirrorBlockEntity mirror) {
+        if (!level.isClientSide && entity instanceof ItemEntity itemEntity
+                && LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos) instanceof MirrorBlockEntity mirror) {
             mirror.transportItemEntity(itemEntity);
         }
     }
 
+    @Override
+    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        if (collisionContext instanceof EntityCollisionContext entityCollisionContext){
+            if (entityCollisionContext.getEntity() instanceof ItemEntity itemEntity) {
+                return Shapes.empty();
+            }
+        }
+        return super.getCollisionShape(blockState, blockGetter, blockPos, collisionContext);
+    }
 }

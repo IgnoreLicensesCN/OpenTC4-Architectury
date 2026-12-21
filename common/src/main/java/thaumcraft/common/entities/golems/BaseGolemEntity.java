@@ -22,6 +22,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -261,12 +262,14 @@ public abstract class BaseGolemEntity
                         && homePos.distSqr(blockPosition()) > getRestrictRadius() * getRestrictRadius()
         )
         ) {
+            var server = level.getServer();
+            if (server == null){
+                return;
+            }
             var levelAccess = level.registryAccess()
                     .registry(Registries.DIMENSION).orElse(null);
             if (levelAccess != null) {
-                var homeLevel = levelAccess.get(
-                        this.homeLevelResourceLocation
-                );
+                var homeLevel = server.getLevel(ResourceKey.create(Registries.DIMENSION,this.homeLevelResourceLocation));
                 if (homeLevel instanceof ServerLevel serverLevel) {
                     int x = homePos.getX();
                     int y = homePos.getY();

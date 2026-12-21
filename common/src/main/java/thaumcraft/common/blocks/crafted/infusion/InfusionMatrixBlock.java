@@ -120,9 +120,9 @@ public class InfusionMatrixBlock extends SuppressedWarningBlock implements Entit
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof InfusionMatrixBlockEntity infusionMatrixBlockEntity) {
-            infusionMatrixBlockEntity.cancelCrafting();
+        if (newState.getBlock() != this && !level.isClientSide && LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof InfusionMatrixBlockEntity infusionMatrixBlockEntity) {
             if (infusionMatrixBlockEntity.isCrafting()){
+                infusionMatrixBlockEntity.cancelCrafting();
                 var center = pos.getCenter();
                 level.explode(null,center.x,center.y,center.z,2.0F,true, Level.ExplosionInteraction.MOB);
             }

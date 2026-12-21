@@ -39,6 +39,7 @@
     "client.component.AspectWithMarkChatComponentMixin",
     "client.effectinjection.EventHandlerEntityMixin",
     "client.effectinjection.block.AbstractCrystalBlockMixin",
+    "client.effectinjection.block.AbstractMirrorBlockMixin",
     "client.effectinjection.block.AdvancedAlchemicalFurnaceBaseBlockMixin",
     "client.effectinjection.block.AlchemicalFurnaceBlockMixin",
     "client.effectinjection.block.AncientLockInsertedBlockMixin",

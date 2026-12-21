@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model",
+      "y":180
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model",
+      "y":-90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model"
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model",
+      "y":90
+    },
+    "facing=up": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model",
+      "x":90
+    },
+    "facing=down": {
+      "model": "thaumcraft:block/mirror/essentia_mirror_model",
+      "x":-90
+    }
+  }
+}

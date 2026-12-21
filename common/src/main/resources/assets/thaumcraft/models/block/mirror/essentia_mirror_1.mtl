@@ -1,0 +1,22 @@
+# Blender 5.3.1 MTL File: 'mirror.blend'
+# www.blender.org
+
+newmtl essentia_mirror_frame
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd D:/Users/MOKO/MCDeveloping/opentc4-architectury/common/src/main/resources/assets/thaumcraft/textures/block/mirror/essentia_mirror_frame.png
+
+newmtl mirror_pane
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd D:/Users/MOKO/MCDeveloping/opentc4-architectury/common/src/main/resources/assets/thaumcraft/textures/block/mirror/mirror_pane.png

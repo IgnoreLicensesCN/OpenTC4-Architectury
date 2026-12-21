@@ -33,7 +33,7 @@ public class EssentiaMirrorBlockEntity extends AbstractMirrorBlockEntity
 
     @Override
     public int drainEssentiaRemote(Aspect aspect, int amount, int range, Set<IRemoteEssentiaDrainerBlockEntity> drainerMet) {
-        if (getValidLinkedMirror() instanceof EssentiaMirrorBlockEntity linkedMirror && linkedMirror.checkHasValidLinkTo(this)) {
+        if (getValidLinkedMirror() instanceof EssentiaMirrorBlockEntity linkedMirror) {
             return linkedMirror.drainEssentiaRemoteAsProxy(aspect, amount, range, drainerMet);
         }
         return 0;

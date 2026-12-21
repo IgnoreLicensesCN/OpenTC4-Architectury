@@ -1,0 +1,7 @@
+{
+  "loader": "forge:obj",
+  "model": "thaumcraft:models/block/mirror/item_mirror.obj",
+  "textures": {
+    "particle": "thaumcraft:block/mirror/mirror_pane"
+  }
+}

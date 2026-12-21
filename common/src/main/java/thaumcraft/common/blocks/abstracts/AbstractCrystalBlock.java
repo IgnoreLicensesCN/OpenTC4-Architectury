@@ -128,6 +128,7 @@ public abstract class AbstractCrystalBlock extends SuppressedWarningBlock implem
         Level world = context.getLevel();
         BlockPos pos = context.getClickedPos();
         for (Direction dir : context.getNearestLookingDirections()) {
+            dir = dir.getOpposite();
             BlockState state = this.defaultBlockState().setValue(FACING, dir);
             if (state.canSurvive(world, pos)) {
                 return state;
