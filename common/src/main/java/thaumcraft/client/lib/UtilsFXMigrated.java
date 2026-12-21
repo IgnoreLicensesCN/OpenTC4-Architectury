@@ -2,13 +2,17 @@ package thaumcraft.client.lib;
 
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -19,6 +23,7 @@ import thaumcraft.common.ClientFXUtils;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Environment(EnvType.CLIENT)
 public class UtilsFXMigrated {
     public static final String[] colorNames = new String[]{"White", "Orange", "Magenta", "Light Blue", "Yellow", "Lime", "Pink", "Gray", "Light Gray", "Cyan", "Purple", "Blue", "Brown", "Green", "Red", "Black"};
 
@@ -89,12 +94,40 @@ public class UtilsFXMigrated {
     public static void vertexSubmitPart(VertexConsumer buffer, double[/*3*/] coords, float u, float v, float rCol, float gCol, float bCol, float alpha) {
         vertexSubmitPart(buffer,coords[0],coords[1],coords[2],u,v,rCol,gCol,bCol,alpha);
     }
-    public static void vertexSubmitPart(VertexConsumer buffer, double x,double y,double z, float u, float v, float rCol, float gCol, float bCol, float alpha) {
+    public static void vertexSubmitPart(
+            VertexConsumer buffer,
+            double x,double y,double z,
+            float u, float v,
+            float rCol, float gCol, float bCol, float alpha
+    ) {
         buffer.vertex(x,y,z)
                 .uv(u, v)
                 .color(rCol, gCol, bCol, alpha)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(LightTexture.FULL_BRIGHT)
+//                .normal(0,0,0)
+                .endVertex();
+    }
+    public static void vertexSubmitPart(
+            VertexConsumer buffer,Matrix4f m4f,
+            float x,float y,float z,
+            float u, float v,
+            float rCol, float gCol, float bCol, float alpha
+    ) {
+        vertexSubmitPart(buffer,m4f,x,y,z,u,v,rCol,gCol,bCol,alpha,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+    }
+    public static void vertexSubmitPart(
+            VertexConsumer buffer,Matrix4f m4f,
+            float x,float y,float z,
+            float u, float v,
+            float rCol, float gCol, float bCol, float alpha,
+            int light,int overlay
+    ) {
+        buffer.vertex(m4f,x,y,z)
+                .uv(u, v)
+                .color(rCol, gCol, bCol, alpha)
+                .overlayCoords(overlay)
+                .uv2(light)
 //                .normal(0,0,0)
                 .endVertex();
     }
@@ -156,4 +189,40 @@ public class UtilsFXMigrated {
                 .normal(normalX,normalY,normalZ)
                 .endVertex();
     }
+
+
+
+//    public static void renderQuadCentered(
+//            float scale,
+//            float red, float green, float blue,
+//            int brightness, int blend, float alpha,
+//            VertexConsumer vc, PoseStack stack,
+//            TextureAtlasSprite sprite
+//    ) {
+//        stack.pushPose();
+//        stack.scale(scale, scale, scale);
+//        vertexSubmitPart(
+//                vc,-0.5F, 0.5F, 0.0F,
+//                sprite.getU0(),sprite.getV1(),
+//                red, green, blue, alpha
+//        );
+//        vertexSubmitPart(
+//                vc,0.5F, 0.5F, 0.0F,
+//                sprite.getU1(),sprite.getV1(),
+//                red, green, blue, alpha,
+//                brightness,OverlayTexture.NO_OVERLAY
+//        );
+//        vertexSubmitPart(
+//                vc,0.5F, -0.5F, 0.0F,
+//                sprite.getU1(),sprite.getV0(),
+//                red, green, blue, alpha,
+//                brightness,OverlayTexture.NO_OVERLAY
+//        );
+//        vertexSubmitPart(
+//                vc,-0.5F, -0.5F, 0.0F,
+//                sprite.getU0(),sprite.getV0(),
+//                red, green, blue, alpha
+//        );
+//        stack.popPose();
+//    }
 }

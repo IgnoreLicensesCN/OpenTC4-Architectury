@@ -17,6 +17,7 @@ import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +29,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.renderers.RenderConsts;
 import thaumcraft.common.items.abstracts.IGoggles;
 
@@ -161,18 +163,25 @@ public abstract class ThaumcraftParticle extends TextureSheetParticle {
     protected void switchSprite(ResourceLocation particleLoc){
         switchSpriteWithRandom(particleLoc,random);
     }
-    private boolean loggedNotFound = false;
+    private static boolean loggedNotFound = false;
     protected void switchSpriteWithPercent(ResourceLocation particleLoc,@PercentageFloatValue float percent){
+        var sprite = getSpriteWithPercent(particleLoc, percent);
+        if (sprite == null) return;
+        this.setSprite(sprite);
+    }
+
+    public static @Nullable TextureAtlasSprite getSpriteWithPercent(ResourceLocation particleLoc, float percent) {
         var sprites = ((ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc))
                 .sprites;
         if (sprites.isEmpty() && !loggedNotFound){
             loggedNotFound = true;
             OpenTC4.LOGGER.error("Particle sprites not found!",new NullPointerException());
-            return;
+            return null;
         }
-        var sprite = sprites.get((int) Mth.clamp(percent*(sprites.size()-1),0,sprites.size()-1));
-        this.setSprite(sprite);
+        var sprite = sprites.get((int) Mth.clamp(percent *(sprites.size()-1),0,sprites.size()-1));
+        return sprite;
     }
+
     protected void switchSpriteWithIndex(ResourceLocation particleLoc,int index){
         var sprites = ((ParticleEngine.MutableSpriteSet)((ParticleEngineAccessor)Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(particleLoc))
                 .sprites;

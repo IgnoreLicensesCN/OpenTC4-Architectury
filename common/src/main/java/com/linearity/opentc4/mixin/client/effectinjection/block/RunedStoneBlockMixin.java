@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.mixininjections.client.block.RunedStoneBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -20,20 +21,10 @@ public class RunedStoneBlockMixin extends Block {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (!level.isClientSide) {return;}
-        if (!(level instanceof ClientLevel clientLevel)) {
-            return;
-        }
-        var randomOffsetPos = blockPos.offset(randomSource.nextInt(3)-1, randomSource.nextInt(3)-1, randomSource.nextInt(3)-1);
-        if (level.getBlockState(randomOffsetPos).isAir()) {
-            ClientFXUtils.blockRunes(clientLevel,
-                    randomOffsetPos.getX() + randomSource.nextFloat(),
-                    randomOffsetPos.getY() + randomSource.nextFloat(),
-                    randomOffsetPos.getZ() + randomSource.nextFloat(),
-                    0.5F + randomSource.nextFloat() * 0.5F, randomSource.nextFloat() * 0.3F, 0.9F + randomSource.nextFloat() * 0.1F, 16 + randomSource.nextInt(4), 0.0F);
-        }
+        RunedStoneBlockInjection.animateTick((RunedStoneBlock) (Object) this, blockState, level, blockPos, randomSource);
     }
+
 }
 

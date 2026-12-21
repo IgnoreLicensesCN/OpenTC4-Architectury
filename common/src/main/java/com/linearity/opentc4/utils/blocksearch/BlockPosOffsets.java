@@ -5,9 +5,9 @@ import net.minecraft.core.BlockPos;
 
 public class BlockPosOffsets {
     public final BlockPos.MutableBlockPos posBase = new BlockPos.MutableBlockPos(0, 0, 0);
-    IntArrayList xCoords = new IntArrayList();
-    IntArrayList zCoords = new IntArrayList();
-    IntArrayList yCoords = new IntArrayList();
+    private final IntArrayList xCoords = new IntArrayList();
+    private final IntArrayList zCoords = new IntArrayList();
+    private final IntArrayList yCoords = new IntArrayList();
 
     public void add(BlockPos pos) {
         xCoords.add(pos.getX() - posBase.getX());

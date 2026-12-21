@@ -10,9 +10,12 @@ import thaumcraft.client.renderers.item.itembe.InfusionMatrixItemRenderer;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
+import java.util.concurrent.atomic.AtomicLong;
+
 import static thaumcraft.client.renderers.item.itembe.BlockEntityProviderWithoutLevelProviderByItemContext.RENDERABLE_BE_PROVIDERS_FOR_ITEMS;
 
 public class ThaumcraftRenderers {
+    public static final AtomicLong LAST_RELOAD_MODEL_TIMESTAMP = new AtomicLong(0);
 
     public static void init(){
         initBlocks();

@@ -51,9 +51,6 @@ public class ElementalPickaxeItem extends PickaxeItem implements IDowsingTool {
                     .2F + level.random.nextFloat()*.2f
             );
         }else {
-            //TODO:Render ores around
-            //Thaumcraft.instance.renderEventHandler.startScan(player, x, y, z, System.currentTimeMillis() + 5000L, 8);
-            //            player.swingItem();
             var player = useOnContext.getPlayer();
             if (player != null){
                 player.swing(useOnContext.getHand());

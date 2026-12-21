@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.mixininjections.client.block.TallowCandleBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -19,14 +20,11 @@ public class TallowCandleBlockMixin extends Block {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState arg, Level arg2, BlockPos arg3, RandomSource arg4) {
-        double d = arg3.getX() + 0.5;
-        double e = arg3.getY() + 0.7;
-        double f = arg3.getZ() + 0.5;
-        arg2.addParticle(ParticleTypes.SMOKE, d, e, f, 0.0, 0.0, 0.0);
-        arg2.addParticle(ParticleTypes.FLAME, d, e, f, 0.0, 0.0, 0.0);
-    }//torch
+        TallowCandleBlockInjection.animateTick((TallowCandleBlock) (Object) this, arg, arg2, arg3, arg4);
+    }
+//torch
 
 }
 

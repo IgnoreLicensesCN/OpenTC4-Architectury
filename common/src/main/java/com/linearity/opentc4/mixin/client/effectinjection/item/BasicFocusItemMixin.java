@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.client.effectinjection.item;
 
 import com.linearity.opentc4.mixinattachments.BakedQuadCachedItem;
+import com.linearity.opentc4.mixininjections.client.item.BasicFocusItemInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.resources.model.BakedModel;
@@ -22,7 +23,7 @@ public class BasicFocusItemMixin implements BakedQuadCachedItem, IRenderableComp
     @Override
     public ResourceLocation opentc4$initComponentModelResourceLocation(ItemStack stack,ItemStack parentStack,ResourceLocation parentExpectedType) {
         var item = (Item)(Object)this;
-        return new ResourceLocation(item.arch$registryName().getNamespace(),"models/misc/wand_focus/" + item.arch$registryName().getPath() + "/wand_focus.json");
+        return BasicFocusItemInjection.opentc4$initComponentModelResourceLocation(item,stack,parentStack,parentExpectedType);
     }
 
     @Override

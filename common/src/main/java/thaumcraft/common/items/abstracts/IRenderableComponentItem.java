@@ -27,8 +27,13 @@ public interface IRenderableComponentItem {
     }
     default void opentc4$renderAsComponent(
             BakedModel model, ItemRendererAccessor renderer, ItemStack componentStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, @Nullable ResourceLocation renderType, ItemRenderListener.Context context) {
+        renderModelListsAsComponent(model, renderer, componentStack, light, overlay, poseStack, consumer, renderType, context);
+    }
+
+    static void renderModelListsAsComponent(BakedModel model, ItemRendererAccessor renderer, ItemStack componentStack, int light, int overlay, PoseStack poseStack, VertexConsumer consumer, @Nullable ResourceLocation renderType, ItemRenderListener.Context context) {
         renderer.opentc4$renderModelLists(model, componentStack, light, overlay, poseStack, consumer);
     }
+
     static BakedModel opentc4$getCacheableBakedModel(ResourceLocation modelID,Item item){
         var modelmanagerMap = ((ModelManagerAccessor) Minecraft.getInstance().getModelManager()).opentc4$bakedRegistry();
         var got = modelmanagerMap.get(modelID);

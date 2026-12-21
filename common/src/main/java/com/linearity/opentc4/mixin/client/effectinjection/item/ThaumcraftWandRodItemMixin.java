@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.client.effectinjection.item;
 
 import com.linearity.opentc4.mixinattachments.BakedQuadCachedItem;
+import com.linearity.opentc4.mixininjections.client.item.ThaumcraftWandRodItemInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.resources.ResourceLocation;
@@ -22,7 +23,7 @@ public class ThaumcraftWandRodItemMixin implements BakedQuadCachedItem, IRendera
     @Override
     public ResourceLocation opentc4$initComponentModelResourceLocation(ItemStack stack, ItemStack parentStack,ResourceLocation parentExpectedType) {
         var item = (Item)(Object)this;
-        return new ResourceLocation(item.arch$registryName().getNamespace(),"models/misc/wand_rods/" + item.arch$registryName().getPath() + "/wand_rod.json");
+        return ThaumcraftWandRodItemInjection.opentc4$initComponentModelResourceLocation(item,stack,parentStack,parentExpectedType);
     }
 
     @Override

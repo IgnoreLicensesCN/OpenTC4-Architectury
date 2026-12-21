@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.system.NonnullDefault;
 import thaumcraft.common.blocks.crafted.infusion.InfusionMatrixBlock;
 import thaumcraft.common.blocks.crafted.infusion.InfusionMatrixSmallCubeBlock;
 import thaumcraft.common.tiles.crafted.infusion.InfusionMatrixBlockEntity;
@@ -34,8 +35,10 @@ import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOw
 import static net.minecraft.util.Mth.TWO_PI;
 import static thaumcraft.client.renderers.RenderConsts.DEG_35_RAD;
 import static thaumcraft.client.renderers.RenderConsts.DEG_45_RAD;
+import static thaumcraft.client.renderers.ThaumcraftRenderers.LAST_RELOAD_MODEL_TIMESTAMP;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.Registry.SUPPLIER_INFUSION_MATRIX_CUBE;
 
+@NonnullDefault
 public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatrixBlockEntity> {
 
     public InfusionMatrixRenderer(BlockEntityRendererProvider.Context context) {
@@ -48,7 +51,8 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
         private int positionalIndex = 0;
         int elementNumberIndex = 0;
         private final int[] elements;
-        public void refreshWith(RandomSource source){
+
+        public void refreshWith(RandomSource source) {
             for (int i = 0; i < forks.length; i++) {
                 forks[i] = source.fork();
             }
@@ -60,15 +64,18 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
             }
             ArrayUtils.shuffle(elements);
         }
-        public PeriodicFakeRandomSource(RandomSource preGenData){
-            this(preGenData,8,8,64);
+
+        public PeriodicFakeRandomSource(RandomSource preGenData) {
+            this(preGenData, 8, 8, 64);
         }
-        public PeriodicFakeRandomSource(RandomSource preGenData,int forkNums,int forkPositionalNums,int elementNums){
+
+        public PeriodicFakeRandomSource(RandomSource preGenData, int forkNums, int forkPositionalNums, int elementNums) {
             forks = new RandomSource[forkNums];
             positionals = new PositionalRandomFactory[forkPositionalNums];
             elements = new int[elementNums];
             refreshWith(preGenData);
         }
+
         @Override
         public RandomSource fork() {
             var result = forks[forkIndex];
@@ -100,7 +107,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
 
         @Override
         public int nextInt(int i) {
-            if (i == 0){
+            if (i == 0) {
                 return nextInt();
             }
             return nextInt() % i;
@@ -118,7 +125,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
 
         @Override
         public float nextFloat() {
-            return nextInt()/(float)elements.length;
+            return nextInt() / (float) elements.length;
         }
 
         @Override
@@ -140,6 +147,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
         public final List<BakedModel> notLitCache = new ArrayList<>(8);
         public final float[][] randomFloatsUsed = new float[FULL_PARTICLE_COUNT][];
         public final boolean shouldChangeRotation;
+        protected long lastReloadTimestamp = Integer.MIN_VALUE;
 
         {
             RandomSource randomSource = RandomSource.create(System.identityHashCode(this));
@@ -166,6 +174,11 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
         );
 
         public void checkAndResetModel() {
+            var gotLastReloadTimestampFromOuter = LAST_RELOAD_MODEL_TIMESTAMP.get();
+            if (lastReloadTimestamp == gotLastReloadTimestampFromOuter) {
+                return;
+            }
+            lastReloadTimestamp = gotLastReloadTimestampFromOuter;
             BlockModelShaper modelShaper = Minecraft.getInstance().getModelManager().getBlockModelShaper();
             var cubeModelLit = modelShaper.getBlockModel(
                     smallCubeLitState
@@ -211,6 +224,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
             PoseStack poseStack,
             MultiBufferSource multiBufferSource,
             int i, int j) {
+        ModelBlockRenderer modelRenderer = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
         var fakeField = opentc4$getOrCreateCachedObjectFrom(
                 be,
                 InfusionMatrixRenderInfoFakeField.class,
@@ -228,7 +242,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
         var player = Minecraft.getInstance().player;
         float ticks = pTicks + (player == null ? 0 : player.tickCount) + (System.identityHashCode(be) % 16);
 
-        poseStack.translate(0.5,0.5,0.5);
+        poseStack.translate(0.5, 0.5, 0.5);
         float startUp = tickCtx.getStartUp();
         if (selfLit) {
             var pose = poseStack.last().pose();
@@ -244,7 +258,6 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
                 6.0F, 1.0F + (float) be.getInstability() * 0.66F
                         * ((float) Math.min(tickCtx.getCraftCount(), 50) / 50.0F)
         );
-        ModelBlockRenderer modelRenderer = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
         var vc = multiBufferSource.getBuffer(RenderType.translucent());
 
         for (int cubeIndexX = 0; cubeIndexX < 2; cubeIndexX++) {
@@ -282,7 +295,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
 
                         poseStack.scale(0.45F, 0.45F, 0.45F);
                         final var offsetBackConst = -0.5;
-                        poseStack.translate(offsetBackConst,offsetBackConst,offsetBackConst);//put it back
+                        poseStack.translate(offsetBackConst, offsetBackConst, offsetBackConst);//put it back
                         int modelIndex = cubeIndexZ * 4 + cubeIndexY * 2 + cubeIndexX;
                         modelRenderer.renderModel(
                                 poseStack.last(),
@@ -341,67 +354,51 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
             case MINIMAL -> FULL_PARTICLE_COUNT / 4;
         };
         float count = tickCtx.getCraftCount() + pTicks;
-//        Tessellator tessellator = Tessellator.instance;
-//        RenderHelper.disableStandardItemLighting();
         float f1 = count / 500.0F;
-        float f3 = 0.9F;
-//        float f2 = 0.0F;
-//        GL11.glDisable(3553);
-//        GL11.glShadeModel(7425);
-//        GL11.glEnable(GL11.GL_BLEND);
-//        GL11.glBlendFunc(770, 1);
-//        GL11.glDisable(3008);
-//        GL11.glEnable(2884);
-//        GL11.glDepthMask(false);
-        poseStack.pushPose();
-        var p = poseStack.last().pose();
-        var vc = multiBufferSource.getBuffer(ADDITIVE_HALO);
-        for (int t = 0; t < q; ++t) {
-            {
-                p.rotateX(fakeField.randomFloatsUsed[t][0]);
-                p.rotateY(fakeField.randomFloatsUsed[t][1]);
-                p.rotateZ(fakeField.randomFloatsUsed[t][2]);
-            }
-            {
-                p.rotateZ(fakeField.randomFloatsUsed[t][3] * 360.0F + f1 * TWO_PI);
-            }
+//        float f3 = 0.9F;
+        {
+            poseStack.pushPose();
+            var p = poseStack.last().pose();
+            var vc = multiBufferSource.getBuffer(ADDITIVE_HALO);
+            for (int t = 0; t < q; ++t) {
+                {
+                    p.rotateX(fakeField.randomFloatsUsed[t][0]);
+                    p.rotateY(fakeField.randomFloatsUsed[t][1]);
+                    p.rotateZ(fakeField.randomFloatsUsed[t][2]);
+                }
+                {
+                    p.rotateZ(fakeField.randomFloatsUsed[t][3] * 360.0F + f1 * TWO_PI);
+                }
 //            tessellator.startDrawing(6);
-            float fa = fakeField.randomFloatsUsed[t][4]/* + f2 * 10.0F*/;
-            float f4 = fakeField.randomFloatsUsed[t][5]/* + f2 * 2.0F*/;
-            fa /= 20.0F / (Math.min(count, 50) / 50.0F);
-            f4 /= 20.0F / (Math.min(count, 50) / 50.0F);
+                float fa = fakeField.randomFloatsUsed[t][4]/* + f2 * 10.0F*/;
+                float f4 = fakeField.randomFloatsUsed[t][5]/* + f2 * 2.0F*/;
+                fa /= 20.0F / (Math.min(count, 50) / 50.0F);
+                f4 /= 20.0F / (Math.min(count, 50) / 50.0F);
 
 
-            vc.vertex(
-                    p, 0, 0, 0
-            ).color(1, 1, 1, 1).endVertex();
-            vc.vertex(
-                    p, -0.866F * f4, fa, -0.5F * f4
-            ).color(0.8f, 0, 1, 0.5F).endVertex();
-            vc.vertex(
-                    p, 0.866F * f4, fa, -0.5F * f4
-            ).color(0.8f, 0, 1, 0.5F).endVertex();
-            vc.vertex(
-                    p, 0, fa, f4
-            ).color(0.8f, 0, 1, 0.5F).endVertex();
-            vc.vertex(
-                    p, -0.866F * f4, fa, -0.5F * f4
-            ).color(0.8f, 0, 1, 0.5F).endVertex();
-            vc.vertex(
-                    p, 0, 0, 0
-            ).color(1, 1, 1, 1).endVertex();
+                vc.vertex(p, 0, 0, 0)
+                        .color(1, 1, 1, 0.8F)
+                        .endVertex();
+                vc.vertex(p, -0.866F * f4, fa, -0.5F * f4)
+                        .color(1, 1, 1, 0.8F)
+                        .endVertex();
+                vc.vertex(p, 0.866F * f4, fa, -0.5F * f4)
+                        .color(1, 1, 1, 0.8F)
+                        .endVertex();
+                vc.vertex(p, 0, fa, f4)
+                        .color(0.8f, 0, 1, 0.8F)
+                        .endVertex();
+                vc.vertex(p, -0.866F * f4, fa, -0.5F * f4)
+                        .color(0.8f, 0, 1, 0.8F)
+                        .endVertex();
+                vc.vertex(p, 0, 0, 0)
+                        .color(0.8f, 0, 1, 0.8F)
+                        .endVertex();
+            }
+
+            poseStack.popPose();
         }
 
-        poseStack.popPose();
-//        GL11.glDepthMask(true);
-//        GL11.glDisable(2884);
-//        GL11.glDisable(GL11.GL_BLEND);
-//        GL11.glShadeModel(7424);
-//        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-//        GL11.glEnable(3553);
-//        GL11.glEnable(3008);
-//        RenderHelper.enableStandardItemLighting();
-//        GL11.glBlendFunc(770, 771);
         poseStack.popPose();
     }
 }

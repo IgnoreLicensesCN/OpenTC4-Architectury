@@ -23,6 +23,7 @@ import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOw
 import static net.minecraft.world.item.ItemDisplayContext.GUI;
 import static thaumcraft.client.fx.migrated.Particles.WAND_RUNE_R90;
 import static thaumcraft.client.lib.UtilsFXMigrated.vertexSubmitPartNewEntity;
+import static thaumcraft.client.renderers.ThaumcraftRenderers.LAST_RELOAD_MODEL_TIMESTAMP;
 import static thaumcraft.common.items.ThaumcraftItems.ItemTags.*;
 
 public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener {
@@ -66,9 +67,17 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         public boolean initedRodAndCap = false;
         private int refreshTimes = 0;
         public List<RenderableInfo> ensuredRenderable = new ArrayList<>(2);
+        protected long lastReloadTimestamp = Integer.MIN_VALUE;
 
         public void refresh(ItemStack stack, AbstractWandCastingItemRenderer renderer) {
+            var gotLastReloadTimestampFromOuter = LAST_RELOAD_MODEL_TIMESTAMP.get();
+            if (initedRodAndCap){
+                if (lastReloadTimestamp != gotLastReloadTimestampFromOuter){
+                    initedRodAndCap = false;
+                }
+            }
             if (!initedRodAndCap) {
+                lastReloadTimestamp = gotLastReloadTimestampFromOuter;
                 if (stack.getItem() instanceof IWandComponentsOwnerItem componentsOwnerItem) {
                     ItemStack rodStack = ItemStack.EMPTY;
                     ItemStack capStack = ItemStack.EMPTY;

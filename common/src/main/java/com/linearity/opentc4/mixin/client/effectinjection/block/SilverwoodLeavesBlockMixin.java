@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
 
+import com.linearity.opentc4.mixininjections.client.block.SilverwoodLeavesBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -19,15 +20,9 @@ public abstract class SilverwoodLeavesBlockMixin extends LeavesBlock {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(500) == 0) {
-            ClientFXUtils.sparkle(
-                    pos.getX() + 0.5f + random.nextFloat() - random.nextFloat(),
-                    pos.getY() + 0.5f + random.nextFloat() - random.nextFloat(),
-                    pos.getZ() + 0.5f + random.nextFloat() - random.nextFloat(),
-                    2.0F, 7, 0.0F
-            );
-        }
+        SilverwoodLeavesBlockInjection.animateTick((SilverwoodLeavesBlock) (Object) this, state, level, pos, random);
     }
+
 }

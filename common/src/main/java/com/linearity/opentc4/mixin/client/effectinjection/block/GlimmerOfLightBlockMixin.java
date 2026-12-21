@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.mixininjections.client.block.GlimmerOfLightBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -19,27 +20,9 @@ public class GlimmerOfLightBlockMixin extends Block {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource randomSource) {
-        if (level instanceof ClientLevel clientLevel &&  randomSource.nextInt(500) == 0){
-            var fromPos = blockPos.offset(
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2
-            );
-            var toPos = fromPos.offset(
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2,
-                    randomSource.nextInt(5) - 2
-            );
-            ClientFXUtils.wispFX3(clientLevel,
-                    fromPos,
-                    toPos,
-                    0.1F + randomSource.nextFloat() * 0.1F,
-                    7,
-                    false,
-                    randomSource.nextBoolean() ? -0.033F : 0.033F
-            );
-        }
+        GlimmerOfLightBlockInjection.animateTick((GlimmerOfLightBlock) (Object) this, blockState, level, blockPos, randomSource);
     }
+
 }

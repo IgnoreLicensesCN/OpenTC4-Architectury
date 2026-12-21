@@ -13,6 +13,11 @@ public class StaffCastingItemRenderer extends AbstractWandCastingItemRenderer{
     }
 
     @Override
+    public ResourceLocation getWandFocusType() {
+        return TYPE_STAFF_FOCUS;
+    }
+
+    @Override
     public ResourceLocation getCapTopType() {
         return TYPE_STAFF_CAP_TOP;
     }

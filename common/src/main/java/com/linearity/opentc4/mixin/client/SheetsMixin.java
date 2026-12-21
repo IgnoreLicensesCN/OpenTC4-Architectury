@@ -11,15 +11,16 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import thaumcraft.common.tiles.crafted.HungryChestBlockEntity;
 
 import static net.minecraft.client.renderer.Sheets.CHEST_SHEET;
+import static thaumcraft.common.tiles.ThaumcraftBlockEntities.BlockEntityTypeInstances.HUNGRY_CHEST;
 
 @Mixin(Sheets.class)
 public class SheetsMixin {
+    //TODO:[maybe wont finished]api
     @Unique
     private static final Material HUNGRY_CHEST_MATERIAL = new Material(
-            CHEST_SHEET, new ResourceLocation(OpenTC4.MOD_ID,"entity/chest/hungry_chest")
+            CHEST_SHEET, new ResourceLocation(OpenTC4.MOD_ID, "entity/chest/hungry_chest")
     );
 
     @Inject(
@@ -37,7 +38,7 @@ public class SheetsMixin {
             boolean xmas,
             CallbackInfoReturnable<Material> cir
     ) {
-        if (be.getClass() == HungryChestBlockEntity.class) {
+        if (be.getType() == HUNGRY_CHEST()) {
             cir.setReturnValue(HUNGRY_CHEST_MATERIAL);
         }
     }

@@ -1,6 +1,7 @@
 package com.linearity.opentc4.mixin.client.effectinjection.item;
 
 import com.linearity.opentc4.mixinattachments.BakedQuadCachedItem;
+import com.linearity.opentc4.mixininjections.client.item.ThaumcraftStaffRodItemInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +22,7 @@ public class ThaumcraftStaffRodItemMixin implements BakedQuadCachedItem, IRender
     @Override
     public ResourceLocation opentc4$initComponentModelResourceLocation(ItemStack stack, ItemStack parentStack,ResourceLocation parentExpectedType) {
         var item = (Item)(Object)this;
-        return new ResourceLocation(item.arch$registryName().getNamespace(),"models/misc/staff_rods/" + item.arch$registryName().getPath() + "/staff_rod.json");
+        return ThaumcraftStaffRodItemInjection.opentc4$initComponentModelResourceLocation(item,stack,parentStack,parentExpectedType);
     }
 
     @Override

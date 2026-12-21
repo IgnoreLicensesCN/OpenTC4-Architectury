@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.mixininjections.client.block.ManaShroomBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -21,22 +22,10 @@ public class ManaShroomBlockMixin extends Block {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState blockState, Level world, BlockPos blockPos, RandomSource random) {
-        if (random.nextInt(3) == 0 && world instanceof ClientLevel clientLevel) {
-            float i = blockPos.getX();
-            float j = blockPos.getY();
-            float k = blockPos.getZ();
-            float xr = i + 0.5F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.4F;
-            float yr = j + 0.3F;
-            float zr = k + 0.5F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.4F;
-            FXWisp ef = new FXWisp(clientLevel, xr, yr, zr, 0.1F, 0.5F, 0.3F, 0.8F);
-            ef.tinkle = false;
-            ef.shrink = true;
-            ef.setGravity(0.015F);
-            Minecraft.getInstance().particleEngine.add(ef);
-
-        }
+        ManaShroomBlockInjection.animateTick((ManaShroomBlock) (Object) this, blockState, world, blockPos, random);
     }
+
 }
 

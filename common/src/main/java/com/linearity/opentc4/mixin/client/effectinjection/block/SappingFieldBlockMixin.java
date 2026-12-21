@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.client.effectinjection.block;
 
+import com.linearity.opentc4.mixininjections.client.block.SappingFieldBlockInjection;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -23,32 +24,11 @@ public class SappingFieldBlockMixin extends Block {
         super(properties);
     }
 
-    @Override
+        @Override
     public void animateTick(BlockState blockState, Level level, BlockPos blockPos, RandomSource random) {
-        if (!(level instanceof ClientLevel clientLevel)) {return;}
-        var x = blockPos.getX();
-        var y = blockPos.getY();
-        var z = blockPos.getZ();
-        float h = random.nextFloat() * 0.33F;
-        FXSpark ef = new FXSpark(clientLevel,
-                (float)x + clientLevel.random.nextFloat(),
-                (float)y + 0.1515F + h / 2.0F,
-                (float)z + clientLevel.random.nextFloat(), 0.33F + h);
-        ef.setRGBColorF(0.65F + clientLevel.random.nextFloat() * 0.1F, 1.0F, 1.0F);
-        ef.setAlphaF(0.8F);
-        Minecraft.getInstance().particleEngine.add(ef);
-
-        if (random.nextInt(50) == 0) {
-            clientLevel.playLocalSound(
-                    blockPos,
-                    ThaumcraftSounds.JACOBS,
-                    SoundSource.BLOCKS,
-                    0.5F,
-                    1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F,
-                    false
-            );
-        }
+        SappingFieldBlockInjection.animateTick((SappingFieldBlock) (Object) this, blockState, level, blockPos, random);
     }
+
 
 }
 

@@ -2,9 +2,9 @@ package thaumcraft.common.blocks;
 
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
-import com.linearity.opentc4.mixin.client.BlockColorsAccessor;
-import com.linearity.opentc4.mixin.client.ItemColorAccessor;
-import com.linearity.opentc4.mixin.client.render.ModelPredicateProviderRegistryAccessor;
+import com.linearity.opentc4.mixin.client.accessors.BlockColorsAccessor;
+import com.linearity.opentc4.mixin.client.accessors.ItemColorAccessor;
+import com.linearity.opentc4.mixin.client.accessors.ModelPredicateProviderRegistryAccessor;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.item.ItemColors;
