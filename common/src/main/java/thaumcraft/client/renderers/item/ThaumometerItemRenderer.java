@@ -5,7 +5,6 @@ import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.linearity.opentc4.client.BakedQuadCachedBakedModel;
 import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
 import com.linearity.opentc4.mixinattachments.ItemModelShaperAccessor;
-import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,7 +13,6 @@ import dev.architectury.platform.Platform;
 import dev.architectury.utils.Env;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import lombok.Getter;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.RenderType;
@@ -27,29 +25,22 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
-import thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters;
-import thaumcraft.api.nodes.INodeBlockEntity;
-import thaumcraft.api.nodes.modifiers.NodeModifiers;
-import thaumcraft.api.nodes.types.NodeTypes;
-import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.api.scan.ScanManager;
+import thaumcraft.api.scan.ScanThingsResult;
 import thaumcraft.common.lib.utils.EntityUtils;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
-import static thaumcraft.api.listeners.aspects.block.basic.BlockBasicAspectGetterManager.getAspectsForBlock;
-import static thaumcraft.api.listeners.aspects.item.bonus.ItemBonusAspectCalculator.getBonusAspects;
-import static thaumcraft.api.scan.ThaumcraftScannedTypes.*;
+import static thaumcraft.client.renderers.RenderConsts.*;
 
 public class ThaumometerItemRenderer extends ItemRenderListener {
 
@@ -128,7 +119,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND,
                  THIRD_PERSON_LEFT_HAND,
                  GUI -> {
-                poseStack.mulPose(Axis.XP.rotationDegrees(90));
+                poseStack.mulPose(ROT_X90);
                 poseStack.mulPose(Axis.YP.rotationDegrees(30));
             }
             default -> {
@@ -193,14 +184,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 
     private static class ScanInfoFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
         public int lastUpdatedTickCount = 0;
-        public @Nullable Component nameToRender = null;
-        public @Nullable MutableComponent additionalToRender = null;
+        public final List<Component> toRender = new ArrayList<>();
         @Getter
         private AspectList<?> aspectsToRender = UnmodifiableAspectList.empty();
 
         public void reset() {
-            nameToRender = null;
-            additionalToRender = null;
+            toRender.clear();
             setAspectsToRender(UnmodifiableAspectList.empty());
         }
 
@@ -236,8 +225,6 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         if (level == null) {
             return;
         }
-
-//        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,ScanInfoFakeFields.class,ScanInfoFakeFields::new);
         if (fakeField.lastUpdatedTickCount == pointerProvider.tickCount) {
             return;
         }
@@ -245,86 +232,28 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         fakeField.reset();
         fakeField.lastUpdatedTickCount = pointerProvider.tickCount;
 
-        var info = ResearchAndScannedInfo.getFromLiving(pointerProvider);
-
+        List<ScanThingsResult> results = null;
         var scanningEntity = getPointedEntity(pointerProvider);
         if (scanningEntity != null) {
-            if (scanningEntity instanceof ItemEntity itemEntity) {
-                var stack = itemEntity.getItem();
-                fakeField.nameToRender = stack.getDisplayName();
-                var aspects = getBonusAspects(stack, false);
-                if (info != null && info.hasScannedForType(
-                        ITEM,
-                        stack.getItem().arch$registryName()
-                )) {
-                    fakeField.setAspectsToRender(aspects);
-                } else if (!aspects.isEmpty()) {
-                    fakeField.setUnknownAspectToRender();
-                }
-                return;
+            results = ScanManager.onScanEntity(pointerProvider, scanningEntity);
+        } else {
+            BlockPos scanningBlockPos = getScanningBlockPos(pointerProvider);
+            if (scanningBlockPos != null) {
+                results = ScanManager.onScanBlockPos(pointerProvider, scanningBlockPos);
             }
-            var entityBasicAspects =
-                    EntityBasicAspectGetters.getBasicAspectsForEntityType(scanningEntity.getType());
-            fakeField.nameToRender = scanningEntity.getName();
-
-            if (info != null && info.hasScannedForType(
-                    ENTITY,
-                    scanningEntity.getType().arch$registryName()
-            )) {
-                fakeField.setAspectsToRender(entityBasicAspects);
-            } else if (!entityBasicAspects.isEmpty()) {
-                fakeField.setUnknownAspectToRender();
-            }
-            return;
         }
-        BlockPos scanningBlockPos = getScanningBlockPos(pointerProvider);
-        if (scanningBlockPos != null) {
-            var state = level.getBlockState(scanningBlockPos);
-            var toDisplay = getAspectsForBlock(state);
-
-
-            if (state.getBlock().asItem() instanceof Item item) {
-                fakeField.nameToRender = state.getBlock().getName();
-                var aspects = getBonusAspects(item.getDefaultInstance(), false);
-                if (info != null && info.hasScannedForType(ITEM, item.arch$registryName())) {
-                    fakeField.setAspectsToRender(aspects);
-                } else if (!aspects.isEmpty()) {
-                    fakeField.setUnknownAspectToRender();
-                }
-                return;
-            }
-            if (info != null && LevelBlockEntityAccessing.getExistingBlockEntity(
-                    level,
-                    scanningBlockPos
-            )
-                    instanceof INodeBlockEntity nodeBlockEntity
-                    && info.hasScannedForType(VIS_NODE, nodeBlockEntity.getId())) {
-                toDisplay = toDisplay.addAllAsNew(nodeBlockEntity.getAspects());
-                var type = nodeBlockEntity.getNodeType();
-                var modifier = nodeBlockEntity.getNodeModifier();
-                var nodeInfoComponent = Component.empty();
-                if (type != NodeTypes.NORMAL) {
-                    if (fakeField.additionalToRender == null) {
-                        fakeField.additionalToRender = Component.empty();
+        if (results != null && !results.isEmpty()) {
+            for (var result : results) {
+                fakeField.toRender.addAll(result.providingInfo());
+                var canGain = result.aspectsCanGain();
+                if (!canGain.isEmpty()) {
+                    if (result.livingNotScanned(pointerProvider)) {
+                        fakeField.toRender.add(Aspect.UNKNOWN.getImageComponent());
+                    }else {
+                        fakeField.toRender.add(result.aspectsCanGain().getAspectsToDisplay());
                     }
-                    fakeField.additionalToRender.append(type.getNodeTypeName());
                 }
-                if (modifier != NodeModifiers.EMPTY) {
-                    if (fakeField.additionalToRender == null) {
-                        fakeField.additionalToRender = Component.empty();
-                    }
-                    fakeField.additionalToRender.append(Component.translatable("node.modifier." + modifier.id().getNamespace() + "." + modifier.id().getPath()).withStyle(
-                            ChatFormatting.GOLD));
-                }
-                fakeField.additionalToRender = nodeInfoComponent;
-            }//TODO:[maybe wont finished]block bonus aspect API
-            //TODO:[maybe wont finished]new scan api returns scannedType and scanned resourcelocation and aspectlist
 
-            fakeField.nameToRender = state.getBlock().getName();
-            if (info.hasScannedForType(BLOCK, state.getBlock().arch$registryName())) {
-                fakeField.setAspectsToRender(toDisplay);
-            } else if (!toDisplay.isEmpty()) {
-                fakeField.setUnknownAspectToRender();
             }
         }
     }
@@ -355,52 +284,27 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         updateComponentsForRendering(pointerProvider, fakeField);
         renderContents(
                 context,
-                fakeField.nameToRender,
-                fakeField.additionalToRender,
-                fakeField.getAspectsToRender()
+                fakeField.toRender
         );
     }
 
     private static final float SCREEN_TEXT_BASE_SCALE = 0.01f;
     private static final float BASE_LINE_HEIGHT_OFFSET = -0.5F;
-
-    private static final float SCREEN_ASPECT_AMOUNT_TEXT_SCALE = 0.5F;
+    private static final float SCREEN_TEXT_FLOATING_OFFSET = 20;
 
     protected void renderContents(
-            @NotNull Context context,
-            @Nullable Component name,
-            @Nullable Component additional,
-            @NotNull AspectList<?> aspects
+            Context context,
+            List<Component> components
     ) {
         var mc = Minecraft.getInstance();
         var player = mc.player;
         if (player == null) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(
-                context.itemStack,
-                ScanInfoFakeFields.class,
-                ScanInfoFakeFields::new
-        );
-        int lines = 0;
-        int aspectLines = 0;
-
-        int nameLineAt = 0;
-        int additionalLineAt = 0;
-        int aspectLineStart = 0;
-        if (name != null) {
-            lines++;
-            nameLineAt = lines;
+        if (components.isEmpty()) {
+            return;
         }
-        if (additional != null) {
-            lines++;
-            additionalLineAt = lines;
-        }
-        if (!aspects.isEmpty()) {
-            lines++;
-            aspectLines++;
-            aspectLineStart = lines;
-        }
+        int lines = components.size();
 
         var font = mc.font;
         var lineHeight = font.lineHeight;
@@ -409,28 +313,24 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         poseStack.pushPose();
 
         float scale = SCREEN_TEXT_BASE_SCALE;
-//        if (width > SCREEN_TEXT_MAX_WIDTH) {
-//            scale *= SCREEN_TEXT_MAX_WIDTH / width;
-//        }
 
         poseStack.scale(scale, scale, scale);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(90));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(30));
+        poseStack.mulPose(ROT_X90);
+        poseStack.mulPose(ROT_Z30);
         poseStack.scale(1.0f, 1.0f, -1.0f);
+        poseStack.translate(0, 0, SCREEN_TEXT_FLOATING_OFFSET);
 
-//        Vector3f rotAxis = new Vector3f(1f, -1f, 0f).normalize();
-//        poseStack.mulPose(new Quaternionf().fromAxisAngleDeg(rotAxis, 180f));
-//        poseStack.mulPose(Axis.XP.rotationDegrees(-90));
-//        poseStack.mulPose(Axis.ZP.rotationDegrees(-30));
-
-//        poseStack.pushPose();
-        if (name != null) {
-            int width = font.width(name);
+        poseStack.scale(0.75F, 0.75F, 0.75F);
+        float lineCountBasedScale = lines <= 7 ? 1 : 7F/(float)lines;
+        poseStack.scale(lineCountBasedScale, lineCountBasedScale, 1);
+        for (int lineIndex = 0; lineIndex < lines; lineIndex++) {
+            var line = components.get(lineIndex);
+            int width = font.width(line);
             font.drawInBatch(
-                    name,
+                    line,
                     -width / 2.0f,
-                    lineHeight * (nameLineAt - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
+                    lineHeight * (lineIndex - (lines / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -440,37 +340,6 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     0xF000F0
             );
         }
-        if (additional != null) {
-            int width = font.width(additional);
-            font.drawInBatch(
-                    additional,
-                    -width / 2.0f,
-                    lineHeight * (additionalLineAt - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
-                    0xFFFFFFFF,
-                    false,
-                    poseStack.last().pose(),
-                    context.multiBufferSource,
-                    Font.DisplayMode.NORMAL,
-                    0,
-                    0xF000F0
-            );
-        }
-        if (fakeField.aspectComponentsToRender != null) {
-            int width = font.width(fakeField.aspectComponentsToRender);
-            font.drawInBatch(
-                    fakeField.aspectComponentsToRender,
-                    -width / 2.0f,
-                    lineHeight * (aspectLineStart - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
-                    0xFFFFFFFF,
-                    false,
-                    poseStack.last().pose(),
-                    context.multiBufferSource,
-                    Font.DisplayMode.NORMAL,
-                    0,
-                    0xF000F0
-            );
-        }
-//        poseStack.popPose();
         poseStack.popPose();
     }
 
@@ -491,26 +360,18 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         }
         poseStack.pushPose();
 
-        // 移到 scanner 屏幕中心
         poseStack.translate(0.0, 0.11, 0.0);
 
-        // 固定旋转：X 轴旋转 90 度，Z 轴旋转 90 度（你可以调整）
-        poseStack.mulPose(axisAngle(new Vector3f(1, 0, 0), 90f));
-        poseStack.mulPose(axisAngle(new Vector3f(0, 0, 1), 90f));
+        poseStack.mulPose(ROT_X90);
+        poseStack.mulPose(ROT_Z90);
 
-        // 保持纵横比
         float width = 1.f;
         float height = 1.f;
 
         // 半透明 alpha
         float alpha = (float) (190 + Math.sin(player.tickCount * 0.1) * 10 + 10) / 255f;
 
-        ResourceLocation scanscreen =
-                new ResourceLocation("thaumcraft", "textures/item/scanscreen.png");
-        RenderSystem.setShaderTexture(0, scanscreen);
 
-
-        // 绘制 quad
         consumer.vertex(poseStack.last().pose(), -width / 2, -height / 2, 0f).color(
                         1f,
                         1f,
@@ -518,8 +379,8 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                         alpha
                 ).uv(0f, 0f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(0xF000F0) // 或传入 render() 的 light
-                .normal(0f, 0f, 1f) // 面向正
+                .uv2(0xF000F0)
+                .normal(0f, 0f, 1f)
                 .endVertex();
         consumer.vertex(poseStack.last().pose(), width / 2, -height / 2, 0f).color(
                         1f,
@@ -528,14 +389,14 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                         alpha
                 ).uv(1f, 0f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(0xF000F0) // 或传入 render() 的 light
-                .normal(0f, 0f, 1f) // 面向正
+                .uv2(0xF000F0)
+                .normal(0f, 0f, 1f)
                 .endVertex();
         consumer.vertex(poseStack.last().pose(), width / 2, height / 2, 0f).color(1f, 1f, 1f, alpha)
                 .uv(1f, 1f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(0xF000F0) // 或传入 render() 的 light
-                .normal(0f, 0f, 1f) // 面向正
+                .uv2(0xF000F0)
+                .normal(0f, 0f, 1f)
                 .endVertex();
         consumer.vertex(poseStack.last().pose(), -width / 2, height / 2, 0f).color(
                         1f,
@@ -544,21 +405,11 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                         alpha
                 ).uv(0f, 1f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(0xF000F0) // 或传入 render() 的 light
-                .normal(0f, 0f, 1f) // 面向正
+                .uv2(0xF000F0)
+                .normal(0f, 0f, 1f)
                 .endVertex();
 
         poseStack.popPose();
-    }
-
-    /**
-     * 辅助方法：创建旋转 Quaternionf
-     */
-    private static Quaternionf axisAngle(Vector3f axis, float degrees) {
-        float rad = (float) Math.toRadians(degrees / 2);
-        float sin = (float) Math.sin(rad);
-        float cos = (float) Math.cos(rad);
-        return new Quaternionf(axis.x() * sin, axis.y() * sin, axis.z() * sin, cos);
     }
 
 

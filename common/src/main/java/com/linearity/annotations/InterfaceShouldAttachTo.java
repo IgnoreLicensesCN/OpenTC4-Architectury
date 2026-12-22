@@ -8,5 +8,5 @@ import java.lang.annotation.RetentionPolicy;
 @Documented
 @Retention(RetentionPolicy.SOURCE)
 public @interface InterfaceShouldAttachTo {
-    Class<?>[] value();
+    Class<?/*class but not interface(directly extend interface to force this part)*/>[] value();
 }

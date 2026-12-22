@@ -27,6 +27,10 @@ public class ThaumcraftItems {
     public static class ItemTags {
         //TODO:Tag for forge and fabric,im lazy to write tag json :(
         // maybe i need even several issue/PR to realize where(recipe or st.) i didn't notice this part.
+
+        public static final TagKey<Item> REFLECTS_SELF = TagKey.create(
+                Registries.ITEM, new ResourceLocation(OpenTC4.MOD_ID, "reflects_self")
+        );
         public static final TagKey<Item> FORTRESS_HELMET_MASK_TAG = TagKey.create(
                 Registries.ITEM, new ResourceLocation("thaumcraft","fortress_helmet_mask")
         );

@@ -11,8 +11,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.nodes.INodeLockBlock;
+import thaumcraft.api.nodes.IThaumcraftNodeLockBlock;
 
-public abstract class AbstractNodeLockBlock extends SuppressedWarningBlock implements INodeLockBlock {
+public abstract class AbstractNodeLockBlock extends SuppressedWarningBlock implements IThaumcraftNodeLockBlock {
     public AbstractNodeLockBlock(Properties properties) {
         super(properties);
     }

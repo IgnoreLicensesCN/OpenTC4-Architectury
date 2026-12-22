@@ -32,4 +32,15 @@ public class NodeInfo {
         this.nodeAspects = nodeAspects;
         this.nodeAspectsBase = nodeAspectsBase;
     }
+
+    @Override
+    public String toString() {
+        return "NodeInfo{" +
+                "nodeId=" + nodeId +
+                ", nodeType=" + nodeType +
+                ", nodeModifier=" + nodeModifier +
+                ", nodeAspects=" + nodeAspects +
+                ", nodeAspectsBase=" + nodeAspectsBase +
+                '}';
+    }
 }

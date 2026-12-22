@@ -5,6 +5,7 @@ import dev.architectury.networking.simple.BaseC2SMessage;
 import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import thaumcraft.api.scan.ScanThingsResult;
 
 import static thaumcraft.api.scan.ScanManager.onScanEntity;
 
@@ -38,7 +39,9 @@ public class PacketScannedEntityC2S extends BaseC2SMessage {
             var level = player.level();
             var entity = level.getEntity(entityID);
             if (entity != null){
-                onScanEntity(serverPlayer, entity);
+                ScanThingsResult.tryGainAspectFor(
+                        player,onScanEntity(serverPlayer, entity)
+                );
             }
         });
     }

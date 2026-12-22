@@ -2,6 +2,7 @@ package thaumcraft.api.aspects.aspectlists;
 
 import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
 import it.unimi.dsi.fastutil.objects.*;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -201,5 +202,11 @@ public interface AspectList<Asp extends Aspect> {
 		if (aspect == null || aspect.isEmpty()) {
 			throw new IllegalArgumentException("Aspect cannot be null or empty");
 		}
+	}
+
+	default Component getAspectsToDisplay(){
+		var result = Component.empty();
+		forEach((aspect,amount)->{result.append(aspect.getImageComponentWithMark(String.valueOf(amount)));});
+		return result;
 	}
 }

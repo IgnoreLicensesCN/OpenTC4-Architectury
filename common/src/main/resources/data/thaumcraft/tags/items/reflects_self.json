@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:essentia_mirror",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mirror",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mirrored_glass",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:hand_mirror",
+      "required": false
+    }
+  ]
+}

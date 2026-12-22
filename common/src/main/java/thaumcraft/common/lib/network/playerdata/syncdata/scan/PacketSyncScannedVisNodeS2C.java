@@ -15,7 +15,7 @@ public class PacketSyncScannedVisNodeS2C extends AbstractPacketSyncScannedS2C {
 
     @Override
     protected ScannedTypeResourceLocation getScannedTypeToSync() {
-        return ThaumcraftScannedTypes.VIS_NODE;
+        return ThaumcraftScannedTypes.AURA_NODE;
     }
 
     public PacketSyncScannedVisNodeS2C(Set<ResourceLocation> data) {

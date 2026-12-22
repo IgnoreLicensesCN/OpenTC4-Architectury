@@ -30,6 +30,7 @@ public class NodeJarBlockItem extends BlockItem implements IAspectDisplayItem<As
     }
     @RecommendedLogicalSide(RecommendedLogicalSide.LogicalSide.CLIENT)
     public static final Map<ItemStack,NodeInfo> stackToNodeInfoForDisplay = new MapMaker().weakKeys().makeMap();
+    @Override
     public NodeInfo getNodeInfo(ItemStack stack) {
         if (stack.isEmpty()) {
             return NodeInfo.EMPTY;

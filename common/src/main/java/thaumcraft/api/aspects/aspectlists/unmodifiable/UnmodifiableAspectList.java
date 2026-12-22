@@ -2,17 +2,14 @@ package thaumcraft.api.aspects.aspectlists.unmodifiable;
 
 import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
 import com.mojang.serialization.Codec;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
-import oshi.annotation.concurrent.NotThreadSafe;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
@@ -22,37 +19,39 @@ import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.codechicken.lib.util.Copyable;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 //usually it's not considered as a view so it shouldn't been changed
 public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmodifiableDefault<A>, Copyable<AspectList<A>> {
 
-    public static final UnmodifiableAspectList<Aspect> EMPTY = new UnmodifiableAspectList<>(new LinkedHashAspectList<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> empty(){
+    public static final UnmodifiableAspectList<Aspect> EMPTY =
+            new UnmodifiableAspectList<>(new LinkedHashAspectList<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
+
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> empty() {
         return (UnmodifiableAspectList<Asp>) EMPTY;
     }
-    public static final UnmodifiableAspectList<PrimalAspect> EMPTY_PRIMAL = new UnmodifiableAspectList<>(new LinkedHashAspectList<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
-    public static final UnmodifiableAspectList<CompoundAspect> EMPTY_COMPOUND = new UnmodifiableAspectList<>(new LinkedHashAspectList<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
+
+    public static final UnmodifiableAspectList<PrimalAspect> EMPTY_PRIMAL =
+            new UnmodifiableAspectList<>(new LinkedHashAspectList<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
+    public static final UnmodifiableAspectList<CompoundAspect> EMPTY_COMPOUND =
+            new UnmodifiableAspectList<>(new LinkedHashAspectList<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
 
     protected final AspectList<A> internalList;
 
@@ -64,7 +63,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         {
             var hashTemp = new AtomicInteger(0);
             internalList.forEach(
-                    (asp,amt) -> {
+                    (asp, amt) -> {
                         hashTemp.set(hashTemp.get() * 31);
                         hashTemp.addAndGet(asp.hashCode() + amt);
                     }
@@ -72,27 +71,28 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             this.hash = hashTemp.get();
         }
     }
+
     protected UnmodifiableAspectList(@NotNull Object2IntLinkedOpenHashMap<A> aspects) {
-        aspects.forEach((aspect,amount) -> AspectList.checkAspectNullOrEmpty(aspect));
+        aspects.forEach((aspect, amount) -> AspectList.checkAspectNullOrEmpty(aspect));
         this.internalList = new LinkedHashAspectList<>(aspects).copy();
         //init hash
         {
             var hashTemp = new AtomicInteger(0);
             internalList.forEach(
-                    (asp,amt) -> {
+                    (asp, amt) -> {
                         hashTemp.set(hashTemp.get() * 31);
                         hashTemp.addAndGet(asp.hashCode() + amt);
                     }
             );
             this.hash = hashTemp.get();
         }
-    };
+    }
 
     public UnmodifiableAspectList<A> addAllAsNew(AspectList<A> aspects) {
-        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable){
+        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable) {
             return unmodifiable;
         }
-        if (aspects.isEmpty()){
+        if (aspects.isEmpty()) {
             return this;
         }
         Object2IntLinkedOpenHashMap<A> resultMap = addWithThisIntoOneMap(aspects);
@@ -100,18 +100,19 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
     private @NotNull Object2IntLinkedOpenHashMap<A> addWithThisIntoOneMap(AspectList<A> aspects) {
-        aspects.forEach((aspect,amount) -> AspectList.checkAspectNullOrEmpty(aspect));
-        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
-        aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
-        this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
+        aspects.forEach((aspect, amount) -> AspectList.checkAspectNullOrEmpty(aspect));
+        Object2IntLinkedOpenHashMap<A> resultMap =
+                new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
+        aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
+        this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
         return resultMap;
     }
 
     public UnmodifiableAspectList<A> addAllAsNewKeepPositive(AspectList<A> aspects) {
-        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable){
+        if (this.isEmpty() && aspects instanceof UnmodifiableAspectList<A> unmodifiable) {
             return unmodifiable;
         }
-        if (aspects.isEmpty()){
+        if (aspects.isEmpty()) {
             return this;
         }
         Object2IntLinkedOpenHashMap<A> resultMap = addWithThisIntoOneMap(aspects);
@@ -120,29 +121,37 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
     public UnmodifiableAspectList<A> multiplyAsNew(int multiplier) {
-        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, amount*multiplier));
-        return new UnmodifiableAspectList<>(resultMap);
-    }
-    public UnmodifiableAspectList<A> divideAndCeilAsNew(int divisor) {
-        if (divisor == 0){
-            throw new IllegalArgumentException("divided by zero!");
+        if (multiplier == 0 || this.isEmpty()) {
+            return UnmodifiableAspectList.empty();
         }
         Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, (amount + divisor - 1)/divisor));
+        this.forEach((aspect, amount) -> resultMap.put(aspect, amount * multiplier));
         return new UnmodifiableAspectList<>(resultMap);
     }
 
-    public static <A extends Aspect> UnmodifiableAspectList<A> combine(AspectList<A> aspectsA, AspectList<A> aspectsB) {
+    public UnmodifiableAspectList<A> divideAndCeilAsNew(int divisor) {
+        if (divisor == 0) {
+            throw new IllegalArgumentException("divided by zero!");
+        }
+        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
+        this.forEach((aspect, amount) -> resultMap.put(aspect, (amount + divisor - 1) / divisor));
+        return new UnmodifiableAspectList<>(resultMap);
+    }
+
+    public static <A extends Aspect> UnmodifiableAspectList<A> combine(
+            AspectList<A> aspectsA,
+            AspectList<A> aspectsB
+    ) {
         if (aspectsA == null) {
             return new UnmodifiableAspectList<>(aspectsB);
         }
         if (aspectsB == null) {
             return new UnmodifiableAspectList<>(aspectsA);
         }
-        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
-        aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
-        aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
+        Object2IntLinkedOpenHashMap<A> resultMap =
+                new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
+        aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
+        aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
         return new UnmodifiableAspectList<>(resultMap);
     }
 
@@ -155,7 +164,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
 
     @Override
     public int getOrDefault(Aspect aspect, int defaultValue) {
-        return internalList.getOrDefault(aspect,defaultValue);
+        return internalList.getOrDefault(aspect, defaultValue);
     }
 
     @Override
@@ -210,7 +219,7 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
 
     @Override
     public void acceptForIndex(int index, ObjectIntBiConsumer<A> action) {
-        internalList.acceptForIndex(index,action);
+        internalList.acceptForIndex(index, action);
     }
 
     @Override
@@ -244,148 +253,164 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
 
-
-
     @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(){
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of() {
         return (UnmodifiableAspectList<Asp>) UnmodifiableAspectList.EMPTY;
     }
 
     @SafeVarargs
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp... aspects){
-        if (aspects.length == 1){
-            return of(aspects[0],1);
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp... aspects) {
+        if (aspects.length == 1) {
+            return of(aspects[0], 1);
         }
         AspectList<Asp> out = new LinkedHashAspectList<>();
-        for (var aspect : aspects){
-            if (aspect != null){
-                out.addAll(aspect,1);
+        for (var aspect : aspects) {
+            if (aspect != null) {
+                out.addAll(aspect, 1);
             }
         }
         return new UnmodifiableAspectList<>(out);
     }
 
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(@NotNull AspectList<Asp> aspects) {
-        if (aspects instanceof UnmodifiableAspectList<Asp> unmodifiableAspectList){
+        if (aspects instanceof UnmodifiableAspectList<Asp> unmodifiableAspectList) {
             return unmodifiableAspectList;
         }
-        if (aspects.isEmpty()){
+        if (aspects.isEmpty()) {
             return of();
         }
         return new UnmodifiableAspectList<>(aspects);
     }
 
     @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value){
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect, int value) {
         return (UnmodifiableAspectList<Asp>) aspect.getAsAspectListWithAmount(value);
     }
 
     //you should cache it yourself now.
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value,Asp aspect2,int value2){
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
+            Asp aspect,
+            int value,
+            Asp aspect2,
+            int value2
+    ) {
 
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(Asp aspect,int value,Asp aspect2,int value2,Asp aspect3,int value3){
+
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
+            Asp aspect,
+            int value,
+            Asp aspect2,
+            int value2,
+            Asp aspect3,
+            int value3
+    ) {
 
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5,
-            Asp aspect6,int value6
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5,
+            Asp aspect6, int value6
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.put(aspect6,value6);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.put(aspect6, value6);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5,
-            Asp aspect6,int value6,
-            Asp aspect7,int value7
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5,
+            Asp aspect6, int value6,
+            Asp aspect7, int value7
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.put(aspect6,value6);
-        map.put(aspect7,value7);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.put(aspect6, value6);
+        map.put(aspect7, value7);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableAspectList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5,
-            Asp aspect6,int value6,
-            Asp aspect7,int value7,
-            Asp aspect8,int value8
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5,
+            Asp aspect6, int value6,
+            Asp aspect7, int value7,
+            Asp aspect8, int value8
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.put(aspect6,value6);
-        map.put(aspect7,value7);
-        map.put(aspect8,value8);
-        map.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.put(aspect6, value6);
+        map.put(aspect7, value7);
+        map.put(aspect8, value8);
+        map.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
         return new UnmodifiableAspectList<>(map);
     }
 
@@ -398,19 +423,33 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             u -> {
                 var result = new Object2IntLinkedOpenHashMap<Aspect>();
                 u.forEach(result::put);
-                result.forEach((asp,amount) -> AspectList.checkAspectNullOrEmpty(asp));
+                result.forEach((asp, amount) -> AspectList.checkAspectNullOrEmpty(asp));
                 return result;
             }
     );
 
     @ApiStatus.Internal
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance){
-        return forInstance(instance,1);
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance) {
+        return forInstance(instance, 1);
     }
+
     @ApiStatus.Internal
-    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(Asp instance,int amount){
+    public static <Asp extends Aspect> UnmodifiableAspectList<Asp> forInstance(
+            Asp instance,
+            int amount
+    ) {
         Object2IntLinkedOpenHashMap<Asp> map = new Object2IntLinkedOpenHashMap<>();
-        map.put(instance,amount);
+        map.put(instance, amount);
         return new UnmodifiableAspectList<>(map);
+    }
+
+    private Component aspectCacheToDisplay = null;
+
+    @Override
+    public Component getAspectsToDisplay() {
+        if (aspectCacheToDisplay == null) {
+            aspectCacheToDisplay = AspectListUnmodifiableDefault.super.getAspectsToDisplay();
+        }
+        return aspectCacheToDisplay;
     }
 }

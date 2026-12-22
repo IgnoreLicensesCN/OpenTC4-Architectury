@@ -6,8 +6,10 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import thaumcraft.api.scan.ScanThingsResult;
 
 import static thaumcraft.api.scan.ScanManager.onScanBlockPos;
+import static thaumcraft.api.scan.ScanManager.onScanEntity;
 
 public class PacketScannedBlockPosC2S extends BaseC2SMessage {
     public static final String ID = "scanned_block_pos_2s";
@@ -38,7 +40,10 @@ public class PacketScannedBlockPosC2S extends BaseC2SMessage {
 //            System.out.println("scanning block pos " + this.pos);
             if (!(player instanceof ServerPlayer serverPlayer)) {return;}
 //            System.out.println("scanning");
-            onScanBlockPos(serverPlayer, pos);
+
+            ScanThingsResult.tryGainAspectFor(
+                    player,onScanBlockPos(serverPlayer, pos)
+            );
         });
     }
 }

@@ -5,6 +5,9 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.api.scan.ScanThingsResult;
+
+import java.util.List;
 
 public class ItemStackScanManager {
     public static final ListenerManager<ItemStackScanListener> ITEM_STACK_SCAN_LISTENERS = new ListenerManager<>();
@@ -14,19 +17,15 @@ public class ItemStackScanManager {
         }
     }
 
-    public static void onScanItemStack(LivingEntity living, ItemStack itemStack) {
-        ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(living);
-        if (info == null) return;
+    public static List<ScanThingsResult> onScanItemStack(LivingEntity living, ItemStack itemStack) {
         var context = new ItemStackScanContext(living,itemStack);
         try {
             for (var listener:ITEM_STACK_SCAN_LISTENERS.getListeners()){
                 listener.onItemStackScan(context);
-                if (context.shouldBreak){
-                    break;
-                }
             }
         }catch (Exception e){
             OpenTC4.LOGGER.error("Error while trying to scan itemStack for living {} {} {}", living.getName(), living.getUUID(), living.position(), e);
         }
+        return context.scanThingsResultList;
     }
 }

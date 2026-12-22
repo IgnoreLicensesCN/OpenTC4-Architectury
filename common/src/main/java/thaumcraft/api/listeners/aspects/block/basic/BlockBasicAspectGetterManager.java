@@ -7,7 +7,8 @@ import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 
 public class BlockBasicAspectGetterManager {
 
-    public static final ListenerManager<BlockBasicAspectGetter> BLOCK_BASIC_ASPECT_GETTERS = new ListenerManager<>();
+    public static final ListenerManager<BlockBasicAspectGetter> BLOCK_BASIC_ASPECT_GETTERS =
+            new ListenerManager<>();
 
     static {
         for (var e : BlockBasicAspectGetters.values()) {
@@ -24,7 +25,8 @@ public class BlockBasicAspectGetterManager {
         return result;
     }
 
-    public static void init(){
-
+    public static void init() {
+        BlockBasicAspectGetters.init();
     }
+
 }

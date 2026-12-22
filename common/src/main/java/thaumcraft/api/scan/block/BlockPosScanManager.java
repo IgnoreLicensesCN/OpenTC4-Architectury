@@ -5,6 +5,9 @@ import com.linearity.opentc4.utils.collectionlike.ListenerManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.api.research.ResearchAndScannedInfo;
+import thaumcraft.api.scan.ScanThingsResult;
+
+import java.util.List;
 
 public class BlockPosScanManager {
     public static final ListenerManager<BlockPosScanListener> BLOCK_POS_SCAN_LISTENERS = new ListenerManager<>();
@@ -14,20 +17,15 @@ public class BlockPosScanManager {
         }
     }
 
-    public static void onScanBlockPos(LivingEntity living, BlockPos pos) {
-        ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(living);
-        if (info == null) return;
+    public static List<ScanThingsResult> onScanBlockPos(LivingEntity living, BlockPos pos) {
         var context = new BlockPosScanContext(living,living.level().getBlockState(pos),pos);
         try {
             for (var listener: BLOCK_POS_SCAN_LISTENERS.getListeners()){
                 listener.onBlockScan(context);
-                if (context.shouldBreak){
-                    break;
-                }
             }
         }catch (Exception e){
             OpenTC4.LOGGER.error("Error while trying to scan blockPos for living {} {} {}", living.getUUID(), living.position(), living.getName(), e);
         }
-
+        return context.scanThingsResults;
     }
 }

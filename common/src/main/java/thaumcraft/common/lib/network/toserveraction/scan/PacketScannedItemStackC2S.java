@@ -6,7 +6,9 @@ import dev.architectury.networking.simple.MessageType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import thaumcraft.api.scan.ScanThingsResult;
 
+import static thaumcraft.api.scan.ScanManager.onScanBlockPos;
 import static thaumcraft.api.scan.ScanManager.onScanItemStack;
 
 //TODO:[maybe wont finished]limited scan for itemstack so we wont get someone scanned all the items once join in server(by cheating packets)
@@ -40,7 +42,9 @@ public class PacketScannedItemStackC2S extends BaseC2SMessage {
             if (!(player instanceof ServerPlayer serverPlayer)) {return;}
             if (stack == null || stack.isEmpty()) {return;}
 
-            onScanItemStack(serverPlayer, stack);
+            ScanThingsResult.tryGainAspectFor(
+                    player,onScanItemStack(serverPlayer, stack)
+            );
         });
     }
 }

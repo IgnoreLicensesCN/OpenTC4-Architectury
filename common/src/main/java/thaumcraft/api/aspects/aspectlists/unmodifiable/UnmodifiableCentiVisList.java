@@ -3,6 +3,7 @@ package thaumcraft.api.aspects.aspectlists.unmodifiable;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
+import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -12,6 +13,7 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
 import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
@@ -227,11 +229,16 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         return new UnmodifiableCentiVisList<>(resultMap);
     }
 
+    @Override
     public UnmodifiableCentiVisList<Asp> multiplyAsNew(int multiplier) {
+        if (multiplier == 0 || this.isEmpty()) {
+            return UnmodifiableCentiVisList.empty();
+        }
         Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
         this.forEach((aspect, amount) -> resultMap.put(aspect, amount*multiplier));
         return new UnmodifiableCentiVisList<>(resultMap);
     }
+    @Override
     public UnmodifiableCentiVisList<Asp> divideAndCeilAsNew(int divisor) {
         if (divisor == 0){
             throw new IllegalArgumentException("divided by zero!");
@@ -264,4 +271,5 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         map.put(instance,amount);
         return new UnmodifiableCentiVisList<>(map);
     }
+
 }

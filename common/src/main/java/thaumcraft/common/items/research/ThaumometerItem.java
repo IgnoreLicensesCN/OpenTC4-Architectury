@@ -1,10 +1,8 @@
 package thaumcraft.common.items.research;
 
 import com.linearity.opentc4.OpenTC4CommonProxy;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters.getSafeStringForResourceLocation;
 import static thaumcraft.api.scan.ThaumcraftScannedTypes.PLAYER;
 import static thaumcraft.common.ThaumcraftSounds.CAMERA_TICKS;
-import static thaumcraft.common.blocks.ThaumcraftBlocks.Tags.REFLECTS_PLAYER;
+import static thaumcraft.common.blocks.ThaumcraftBlocks.Tags.REFLECTS_SELF;
 
 //TODO:[maybe wont finished]inventory scan
 public class ThaumometerItem extends Item {
@@ -93,11 +91,11 @@ public class ThaumometerItem extends Item {
                 } else {
                     scanningBlockPos = getScanningBlockPos(itemStack, level, player, useRemainingCount);
                     if (scanningBlockPos != null) {
-                        if (level.getBlockState(scanningBlockPos).is(REFLECTS_PLAYER)) {
+                        if (level.getBlockState(scanningBlockPos).is(REFLECTS_SELF)) {
                             ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(player);
                             var playerName = getSafeStringForResourceLocation(player.getGameProfile().getName());
                             var resLoc = new ResourceLocation("pn",playerName);
-                            if(info != null && !info.hasScannedForType(PLAYER,resLoc)){
+                            if(!info.hasScannedForType(PLAYER,resLoc)){
                                 ClientFXUtils.blockRunes(level,
                                         player.getX(),
                                         player.getY() + (double) (player.getEyeHeight() / 2.0F),
@@ -127,17 +125,6 @@ public class ThaumometerItem extends Item {
                         new PacketScannedEntityC2S(scanningEntity.getId()).sendToServer();
                     } else {
                         if (scanningBlockPos != null) {
-
-                            //do scan yourself in TC4 without other mods now!
-                            if (level.getBlockState(scanningBlockPos).is(REFLECTS_PLAYER)) {
-                                ResearchAndScannedInfo info = ResearchAndScannedInfo.getFromLiving(player);
-                                var playerName = getSafeStringForResourceLocation(player.getGameProfile().getName());
-                                var resLoc = new ResourceLocation("pn",playerName);
-                                if(!info.hasScannedForType(PLAYER,resLoc)){
-                                    new PacketScannedEntityC2S(player.getId()).sendToServer();
-                                }
-                            }
-
                             new PacketScannedBlockPosC2S(scanningBlockPos).sendToServer();
                         }
                     }

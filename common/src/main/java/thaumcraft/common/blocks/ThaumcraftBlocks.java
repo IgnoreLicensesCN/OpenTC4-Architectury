@@ -1680,8 +1680,8 @@ public class ThaumcraftBlocks {
         public static final TagKey<Block> MANA_BEAN_SURVIVES = TagKey.create(
                 Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "mana_bean_survives")
         );
-        public static final TagKey<Block> REFLECTS_PLAYER = TagKey.create(
-                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "reflects_player")
+        public static final TagKey<Block> REFLECTS_SELF = TagKey.create(
+                Registries.BLOCK, new ResourceLocation(OpenTC4.MOD_ID, "reflects_self")
         );
         public static final TagKey<Block> PRIMAL_CRUSHER_MINEABLE =
                 TagKey.create(

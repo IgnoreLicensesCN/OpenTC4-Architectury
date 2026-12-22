@@ -1,21 +1,24 @@
 package thaumcraft.api.scan.itemstack;
 
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import com.linearity.opentc4.OpenTC4;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.listeners.aspects.item.basic.getters.ItemBasicAspectGetter;
-import thaumcraft.api.nodes.INodeInfoProviderBlockEntity;
-import thaumcraft.api.research.impl.eldritch.PrimePearlResearch;
+import thaumcraft.api.nodes.INodeInfoProviderItem;
 import thaumcraft.api.scan.ScanManager;
-import thaumcraft.api.research.ResearchAndScannedInfo;
-import thaumcraft.common.lib.network.playerdata.updatedata.PacketResearchCompleteS2C;
+import thaumcraft.api.scan.ScanThingsResult;
+import thaumcraft.api.scan.block.BlockPosScanContext;
+import thaumcraft.common.blocks.ThaumcraftBlocks;
+import thaumcraft.common.items.ThaumcraftItems;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
+import java.util.List;
 
+import static thaumcraft.api.listeners.aspects.item.bonus.consts.HelperConsts.ENCHANTMENT_ASPECT_MAP;
+import static thaumcraft.api.scan.ThaumcraftScannedTypes.ENCHANTMENT;
 import static thaumcraft.api.scan.ThaumcraftScannedTypes.ITEM;
-import static thaumcraft.common.items.ThaumcraftItemInstances.PRIME_PEARL;
 
 public enum ItemStackScanListeners {
     SCAN_ITEM_COMMON(new ItemStackScanListener(0) {
@@ -24,63 +27,88 @@ public enum ItemStackScanListeners {
             scanItemCommon(context);
         }
     }),
-    SCAN_NODE_INFO_PROVIDER(new ItemStackScanListener(100) {
+    SCAN_ITEM_ENCHANTMENT(new ItemStackScanListener(100) {
+        @Override
+        public void onItemStackScan(ItemStackScanContext context) {
+            scanEnchantments(context);
+        }
+    }),
+    SCAN_NODE_INFO_PROVIDER(new ItemStackScanListener(200) {
         @Override
         public void onItemStackScan(ItemStackScanContext context) {
             scanNodeInfoProvider(context);
         }
+    }),
+    SCAN_MIRROR(new ItemStackScanListener(300) {
+        @Override
+        public void onItemStackScan(ItemStackScanContext context) {
+            mirrorScan(context);
+        }
     })
     ;
 
-    private static void scanItemCommon(ItemStackScanContext context) {
-        var item = context.stack.getItem();
-        if (scanItemCommon(context.livingScanning,item)){
-            var consumer = onScannedItemEvents.get(item);
-            if (consumer != null) {
-                consumer.accept(context);
-            }
-            context.shouldBreak = true;
+    public static void mirrorScan(ItemStackScanContext context) {
+        var stack = context.stack;
+        if (stack.is(ThaumcraftItems.ItemTags.REFLECTS_SELF)){
+            context.scanThingsResultList.addAll(ScanManager.onScanEntity(context.livingScanning,context.livingScanning,false));
         }
+    }
+
+    public static final boolean LOG_SCANNING_NULL_ITEM = false;
+    public static void scanItemCommon(ItemStackScanContext context) {
+        ItemStack stack = context.stack;
+        var item = stack.getItem();
+        var itemID = item.arch$registryName();
+        if (itemID == null) {
+            if (LOG_SCANNING_NULL_ITEM) {
+                OpenTC4.LOGGER.warn(
+                        "trying to scanning null item,ctx:" + context
+                );
+            }
+            return;
+        }
+        context.scanThingsResultList.add(
+                new ScanThingsResult(
+                        ITEM,
+                        itemID,
+                        ItemBasicAspectGetter.getBasicAspects(item,context.livingScanning.level().isClientSide),
+                        List.of(stack.getDisplayName())
+                )
+        );
     }
 
     public static void scanNodeInfoProvider(ItemStackScanContext context) {
         var item = context.stack.getItem();
-        if (item instanceof INodeInfoProviderBlockEntity provider){
-            if (ScanManager.NodeScanManager.onScanVisNode(context.livingScanning,provider.getNodeInfo())){
-                context.shouldBreak = true;
-            }
+        if (item instanceof INodeInfoProviderItem provider){
+            var nodeInfo = provider.getNodeInfo(context.stack);
+            context.scanThingsResultList.addAll(ScanManager.onScanAuraNode(context.livingScanning,nodeInfo));
+        }
+    }
+
+    public static void scanEnchantments(ItemStackScanContext ctx){
+        var stack = ctx.stack;
+        if (!stack.hasTag()){
+            return;
+        }
+        var enchs = EnchantmentHelper.getEnchantments(stack);
+        if (enchs.isEmpty()){
+            return;
+        }
+        for (var entry:enchs.entrySet()){
+            var ench = entry.getKey();
+            var amount = entry.getValue();
+            var oneLevelAspect = ENCHANTMENT_ASPECT_MAP.getOrDefault(ench,UnmodifiableAspectList.empty());
+            ctx.scanThingsResultList.add(new ScanThingsResult(
+                    ENCHANTMENT,
+                    BuiltInRegistries.ENCHANTMENT.getKey(ench),
+                    oneLevelAspect.multiplyAsNew(amount),
+                    List.of(ench.getFullname(amount))
+            ));
         }
     }
 
     public final ItemStackScanListener listener;
     ItemStackScanListeners(ItemStackScanListener listener){
         this.listener = listener;
-    }
-    //boolean if scanned new
-    public static boolean scanItemCommon(LivingEntity living, Item item) {
-        var info = ResearchAndScannedInfo.getFromLiving(living);
-        if (info == null) return false;
-        var itemID = item.arch$registryName();
-        if (itemID == null) {
-            return false;//oh wtf is it going on--not registered?I may have to log this
-        }
-        if (info.hasScannedForType(ITEM,itemID)) {
-            return false;
-        }
-        var basicAspects = ItemBasicAspectGetter.getBasicAspectsServer(item);
-        if (ScanManager.CommonScanManager.onMeetAspectsToScan(living, basicAspects)){
-            info.addScannedForTypeAndTrySyncToPlayer(living,ITEM,itemID);
-            return true;
-        }
-        return false;
-    }
-    //warning:may not always work
-    public static final Map<Item, Consumer<ItemStackScanContext>> onScannedItemEvents =  new ConcurrentHashMap<>();
-    static {
-        onScannedItemEvents.put(PRIME_PEARL(),context -> {
-            if (context.livingScanning instanceof ServerPlayer serverPlayer) {
-                new PacketResearchCompleteS2C(PrimePearlResearch.ID).opentc4$sendTo(serverPlayer);
-            }
-        });
     }
 }
