@@ -2,6 +2,7 @@ package thaumcraft.api.nodes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.common.lib.resourcelocations.NodeLockResourceLocation;
 import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
 
@@ -26,10 +27,10 @@ public interface INodeLockBlock {
             thisNode.setNodeType(NodeType.NORMAL);
             return true;
         }
-        if (thisNode.getNodeModifier() == NodeModifier.FADING && level.random.nextInt(
+        if (thisNode.getNodeModifier() == NodeModifiers.FADING && level.random.nextInt(
                 12500) == 0
         ){
-            thisNode.setNodeModifier(NodeModifier.PALE);
+            thisNode.setNodeModifier(NodeModifiers.PALE);
             return true;
         }
         return false;

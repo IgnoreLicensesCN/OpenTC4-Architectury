@@ -25,6 +25,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.common.lib.resourcelocations.NodeIDResourceLocation;
 import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.api.aspects.Aspect;
@@ -86,7 +88,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     public AbstractNodeBlockEntity(BlockEntityType blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
         this.nodeType = NodeType.NORMAL;
-        this.nodeModifier = NodeModifier.EMPTY;
+        this.nodeModifier = NodeModifiers.EMPTY;
         this.tickCount = 0;
         this.regenerationTickPeriod = -1;
         this.wait = 0;
@@ -368,7 +370,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     @Override
     public void setNodeModifier(@Nullable("null -> empty") NodeModifier nodeModifier) {
         if (nodeModifier == null){
-            nodeModifier = NodeModifier.EMPTY;
+            nodeModifier = NodeModifiers.EMPTY;
         }
         this.nodeModifier = nodeModifier;
     }

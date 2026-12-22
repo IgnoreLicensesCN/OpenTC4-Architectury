@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import thaumcraft.api.listeners.worldgen.node.CreateNodeContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.CreateNodeListener;
 import thaumcraft.api.nodes.INodeBlockEntity;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
@@ -34,7 +34,7 @@ public class CreateNodeListeners {
         if (te == null) {return false;}
         if (te instanceof INodeBlockEntity nodeBlockEntity) {
             nodeBlockEntity.setNodeType(context.nodeType);
-            nodeBlockEntity.setNodeModifier(context.nodeModifier == null ? NodeModifier.EMPTY : context.nodeModifier);
+            nodeBlockEntity.setNodeModifier(context.nodeModifier == null ? NodeModifiers.EMPTY : context.nodeModifier);
             nodeBlockEntity.setAspectsWithBase(context.aspects);
         }
         return false;

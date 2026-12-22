@@ -41,8 +41,8 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetters;
 import thaumcraft.api.nodes.INodeBlockEntity;
-import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.api.research.ResearchAndScannedInfo;
 import thaumcraft.common.lib.utils.EntityUtils;
 
@@ -309,7 +309,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     }
                     fakeField.additionalToRender.append(type.getNodeTypeName());
                 }
-                if (modifier != NodeModifier.EMPTY) {
+                if (modifier != NodeModifiers.EMPTY) {
                     if (fakeField.additionalToRender == null) {
                         fakeField.additionalToRender = Component.empty();
                     }

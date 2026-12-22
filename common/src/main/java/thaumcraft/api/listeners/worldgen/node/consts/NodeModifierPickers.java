@@ -7,7 +7,8 @@ import net.minecraft.world.level.WorldGenLevel;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.NodeModifierPicker;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.common.config.Config;
 
 public class NodeModifierPickers {
@@ -30,11 +31,11 @@ public class NodeModifierPickers {
             if (random.nextInt(Config.specialNodeRarity / 2) == 0) {
                 switch (random.nextInt(3)) {
                     case 0:
-                        return NodeModifier.BRIGHT;
+                        return NodeModifiers.BRIGHT;
                     case 1:
-                        return NodeModifier.PALE;
+                        return NodeModifiers.PALE;
                     case 2:
-                        return NodeModifier.FADING;
+                        return NodeModifiers.FADING;
                 }
             }
             return null;

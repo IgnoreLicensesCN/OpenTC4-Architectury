@@ -11,7 +11,7 @@ import thaumcraft.api.aspects.*;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.listeners.worldgen.node.listeners.*;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
 
 import java.util.ArrayList;

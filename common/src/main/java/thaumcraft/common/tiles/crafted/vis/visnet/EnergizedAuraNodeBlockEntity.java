@@ -15,8 +15,9 @@ import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.nodes.NodeInfo;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.api.visnet.VisNetNodeBlockEntity;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 
@@ -38,7 +39,7 @@ public class EnergizedAuraNodeBlockEntity extends VisNetNodeBlockEntity {
     protected @NotNull CentiVisList<Aspect> centiVisBase = new LinkedHashCentiVisList<>();
     protected @NotNull CentiVisList<Aspect> currentOwningCentiVis = new LinkedHashCentiVisList<>();
     protected @NotNull NodeType nodeType = NodeType.NORMAL;
-    protected @NotNull NodeModifier nodeModifier = NodeModifier.EMPTY;
+    protected @NotNull NodeModifier nodeModifier = NodeModifiers.EMPTY;
     protected @NotNull ResourceLocation id = NodeInfo.EMPTY_ID;
 
     public @NotNull AspectList<Aspect> getAuraBase() {

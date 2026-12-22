@@ -4,8 +4,8 @@ import com.linearity.opentc4.OpenTC4;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import thaumcraft.api.nodes.INodeLockBlock;
-import thaumcraft.api.nodes.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 import thaumcraft.common.blocks.abstracts.AbstractNodeLockBlock;
 import thaumcraft.common.lib.resourcelocations.NodeLockResourceLocation;
 import thaumcraft.common.tiles.abstracts.AbstractNodeBlockEntity;
@@ -42,10 +42,10 @@ public class NodeStabilizerBlock extends AbstractNodeLockBlock {
             thisNode.setNodeType(NodeType.NORMAL);
             return true;
         }
-        if (thisNode.getNodeModifier() == NodeModifier.FADING && level.random.nextInt(
+        if (thisNode.getNodeModifier() == NodeModifiers.FADING && level.random.nextInt(
                 6750) == 0
         ){
-            thisNode.setNodeModifier(NodeModifier.PALE);
+            thisNode.setNodeModifier(NodeModifiers.PALE);
             return true;
         }
         return false;

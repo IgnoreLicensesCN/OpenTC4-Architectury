@@ -1,6 +1,6 @@
 package thaumcraft.common.lib.resourcelocations;
 
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 
 
 import com.linearity.opentc4.OpenTC4;

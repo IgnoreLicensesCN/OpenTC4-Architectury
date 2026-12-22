@@ -18,7 +18,7 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.NodeAspectGenerator;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.api.nodes.NodeType;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.world.biomes.BiomeHandler;

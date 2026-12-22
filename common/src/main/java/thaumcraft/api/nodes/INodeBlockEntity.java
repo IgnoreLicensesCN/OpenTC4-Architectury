@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.IWorldlyCentiVisContainerBlockEntity;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.common.lib.resourcelocations.NodeLockResourceLocation;
 
 public interface INodeBlockEntity extends IWorldlyCentiVisContainerBlockEntity<Aspect>, INodeInfoProviderBlockEntity {

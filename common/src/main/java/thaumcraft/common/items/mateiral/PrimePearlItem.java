@@ -19,7 +19,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
 import thaumcraft.api.nodes.INodeBlockEntity;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifiers;
 
 import java.util.List;
 
@@ -91,12 +91,12 @@ public class PrimePearlItem extends Item {
                 }
             }
 
-            if (node.getNodeModifier() == NodeModifier.FADING && world.getRandom().nextBoolean()) {
-                node.setNodeModifier(NodeModifier.PALE);
-            } else if (node.getNodeModifier() == NodeModifier.PALE && world.getRandom().nextBoolean()) {
-                node.setNodeModifier(NodeModifier.EMPTY);
-            } else if (node.getNodeModifier() == NodeModifier.EMPTY && world.getRandom().nextInt(5) == 0) {
-                node.setNodeModifier(NodeModifier.BRIGHT);
+            if (node.getNodeModifier() == NodeModifiers.FADING && world.getRandom().nextBoolean()) {
+                node.setNodeModifier(NodeModifiers.PALE);
+            } else if (node.getNodeModifier() == NodeModifiers.PALE && world.getRandom().nextBoolean()) {
+                node.setNodeModifier(NodeModifiers.EMPTY);
+            } else if (node.getNodeModifier() == NodeModifiers.EMPTY && world.getRandom().nextInt(5) == 0) {
+                node.setNodeModifier(NodeModifiers.BRIGHT);
             }
 
             node.setChanged();

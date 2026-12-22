@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
-import thaumcraft.api.nodes.NodeModifier;
+import thaumcraft.api.nodes.modifiers.NodeModifier;
 
 public abstract class NodeModifierPicker implements Comparable<NodeModifierPicker> {
     public NodeModifierPicker(int priority) {
