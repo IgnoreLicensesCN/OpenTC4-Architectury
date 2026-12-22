@@ -1,7 +1,5 @@
 package thaumcraft.client.fx.migrated.bolt;
 
-import com.linearity.opentc4.OpenTC4;
-import com.linearity.opentc4.OpenTC4CommonProxy;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import lombok.Setter;
 import net.minecraft.client.Camera;
@@ -9,12 +7,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
-import thaumcraft.client.fx.migrated.Vector3f;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;

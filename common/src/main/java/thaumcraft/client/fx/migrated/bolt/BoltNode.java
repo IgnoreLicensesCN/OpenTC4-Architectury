@@ -10,7 +10,7 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class BoltNode {
+public class BoltNode {
     private static final ThreadLocal<float[]> STORER = ThreadLocal.withInitial(() -> new float[]{0, 0, 0});
     public final float startX;
     public final float startY;
@@ -67,7 +67,7 @@ public final class BoltNode {
         );
     }
 
-    private void forkWithNormalizedForwardVec(
+    protected void forkWithNormalizedForwardVec(
             float forwardX, float forwardY, float forwardZ,
             RandomSource random,
             int splits,
@@ -148,7 +148,7 @@ public final class BoltNode {
         );
     }
 
-    private void maybeSpawnBranch(
+    protected void maybeSpawnBranch(
             RandomSource random,
             BoltNode sub,
             float prevX,
@@ -166,7 +166,7 @@ public final class BoltNode {
 
     }
 
-    private static void randomPerpendicularOffset(RandomSource random, float dirX, float dirY, float dirZ,@RadianValue float angleLimit) {
+    protected static void randomPerpendicularOffset(RandomSource random, float dirX, float dirY, float dirZ,@RadianValue float angleLimit) {
         var axisX = dirX;
         var axisY = dirY;
         var axisZ = dirZ;

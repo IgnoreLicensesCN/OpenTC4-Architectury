@@ -13,6 +13,8 @@ import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static thaumcraft.client.renderers.item.itembe.BlockEntityProviderWithoutLevelProviderByItemContext.RENDERABLE_BE_PROVIDERS_FOR_ITEMS;
+import static thaumcraft.client.renderers.material.BlockEntityMaterialInject.BLOCK_ENTITIES_TO_MATERIALS;
+import static thaumcraft.client.renderers.material.BlockEntityMaterialInject.HUNGRY_CHEST_MATERIAL;
 
 public class ThaumcraftRenderers {
     public static final AtomicLong LAST_RELOAD_MODEL_TIMESTAMP = new AtomicLong(0);
@@ -25,6 +27,10 @@ public class ThaumcraftRenderers {
         BlockEntityRendererRegistry.register(
                 ThaumcraftBlockEntities.BlockEntityTypeInstances.HUNGRY_CHEST(),
                 HungryChestRenderer::new
+        );
+        BLOCK_ENTITIES_TO_MATERIALS.put(
+                ThaumcraftBlockEntities.BlockEntityTypeInstances.HUNGRY_CHEST(),
+                HUNGRY_CHEST_MATERIAL
         );
         BlockEntityRendererRegistry.register(
                 ThaumcraftBlockEntities.BlockEntityTypeInstances.ELDRITCH_VOID(),

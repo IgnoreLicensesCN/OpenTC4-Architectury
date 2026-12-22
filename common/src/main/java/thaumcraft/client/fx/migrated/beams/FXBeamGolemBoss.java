@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.lib.UtilsFXMigrated;
 
+//TODO
 public class FXBeamGolemBoss extends ThaumcraftParticle {
    public int particle = 16;
    LivingEntity boss = null;

@@ -32,15 +32,25 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         super(weight);
     }
 
-    public static final ResourceLocation TYPE_WAND_FOCUS = new ResourceLocation(OpenTC4.MOD_ID, "wand_focus");
-    public static final ResourceLocation TYPE_STAFF_FOCUS = new ResourceLocation(OpenTC4.MOD_ID, "staff_focus");
-    public static final ResourceLocation TYPE_WAND_CAP_TOP = new ResourceLocation(OpenTC4.MOD_ID, "wand_cap_top");
-    public static final ResourceLocation TYPE_WAND_CAP_BOTTOM = new ResourceLocation(OpenTC4.MOD_ID, "wand_cap_bottom");
-    public static final ResourceLocation TYPE_STAFF_CAP_TOP = new ResourceLocation(OpenTC4.MOD_ID, "staff_cap_top");
-    public static final ResourceLocation TYPE_STAFF_CAP_BOTTOM = new ResourceLocation(OpenTC4.MOD_ID, "staff_cap_bottom");
-    public static final ResourceLocation TYPE_SCEPTRE_CAP_TOP = new ResourceLocation(OpenTC4.MOD_ID, "sceptre_cap_top");
-    public static final ResourceLocation TYPE_SCEPTRE_CAP_BOTTOM = new ResourceLocation(OpenTC4.MOD_ID, "sceptre_cap_bottom");
-    public static final ResourceLocation TYPE_WAND_ROD = new ResourceLocation(OpenTC4.MOD_ID, "wand_rod");
+    public static final ResourceLocation TYPE_WAND_FOCUS =
+            new ResourceLocation(OpenTC4.MOD_ID, "wand_focus");
+    public static final ResourceLocation TYPE_STAFF_FOCUS =
+            new ResourceLocation(OpenTC4.MOD_ID, "staff_focus");
+    public static final ResourceLocation TYPE_WAND_CAP_TOP =
+            new ResourceLocation(OpenTC4.MOD_ID, "wand_cap_top");
+    public static final ResourceLocation TYPE_WAND_CAP_BOTTOM =
+            new ResourceLocation(OpenTC4.MOD_ID, "wand_cap_bottom");
+    public static final ResourceLocation TYPE_STAFF_CAP_TOP =
+            new ResourceLocation(OpenTC4.MOD_ID, "staff_cap_top");
+    public static final ResourceLocation TYPE_STAFF_CAP_BOTTOM =
+            new ResourceLocation(OpenTC4.MOD_ID, "staff_cap_bottom");
+    public static final ResourceLocation TYPE_SCEPTRE_CAP_TOP =
+            new ResourceLocation(OpenTC4.MOD_ID, "sceptre_cap_top");
+    public static final ResourceLocation TYPE_SCEPTRE_CAP_BOTTOM =
+            new ResourceLocation(OpenTC4.MOD_ID, "sceptre_cap_bottom");
+    public static final ResourceLocation TYPE_WAND_ROD =
+            new ResourceLocation(OpenTC4.MOD_ID, "wand_rod");
+//staff rods are unique items so didnt here
 
     public static final RenderType WAND_COMPONENT_RENDER_TYPE = RenderType.translucent();
     private final boolean doLog = true;
@@ -66,13 +76,13 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     private static class WandComponentsFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
         public boolean initedRodAndCap = false;
         private int refreshTimes = 0;
-        public List<RenderableInfo> ensuredRenderable = new ArrayList<>(2);
+        public List<RenderableComponentInfo> ensuredRenderable = new ArrayList<>(2);
         protected long lastReloadTimestamp = Integer.MIN_VALUE;
 
         public void refresh(ItemStack stack, AbstractWandCastingItemRenderer renderer) {
             var gotLastReloadTimestampFromOuter = LAST_RELOAD_MODEL_TIMESTAMP.get();
-            if (initedRodAndCap){
-                if (lastReloadTimestamp != gotLastReloadTimestampFromOuter){
+            if (initedRodAndCap) {
+                if (lastReloadTimestamp != gotLastReloadTimestampFromOuter) {
                     initedRodAndCap = false;
                 }
             }
@@ -91,11 +101,26 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                         }
                     }
                     if (rodStack.getItem() instanceof IRenderableComponentItem renderable) {
-                        ensuredRenderable.add(new RenderableInfo(renderable, rodStack,stack, renderer.getRodType()));
+                        ensuredRenderable.add(new RenderableComponentInfo(
+                                renderable,
+                                rodStack,
+                                stack,
+                                renderer.getRodType()
+                        ));
                     }
                     if (capStack.getItem() instanceof IRenderableComponentItem renderable) {
-                        ensuredRenderable.add(new RenderableInfo(renderable, capStack,stack, renderer.getCapTopType()));
-                        ensuredRenderable.add(new RenderableInfo(renderable, capStack,stack, renderer.getCapBottomType()));
+                        ensuredRenderable.add(new RenderableComponentInfo(
+                                renderable,
+                                capStack,
+                                stack,
+                                renderer.getCapTopType()
+                        ));
+                        ensuredRenderable.add(new RenderableComponentInfo(
+                                renderable,
+                                capStack,
+                                stack,
+                                renderer.getCapBottomType()
+                        ));
                     }
                 }
                 initedRodAndCap = true;
@@ -105,7 +130,8 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                 if (stack.getItem() instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
                     focus = engine.getFocusItemStack(stack);
                     if (focus.getItem() instanceof IRenderableComponentItem renderable) {
-                        focusBaked = renderable.opentc4$getBakedModel(focus, stack, TYPE_WAND_FOCUS);
+                        focusBaked =
+                                renderable.opentc4$getBakedModel(focus, stack, TYPE_WAND_FOCUS);
                     } else {
                         focusBaked = null;
                     }
@@ -121,7 +147,11 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     public boolean render(Context context) {
         var stack = context.itemStack;
         if (!stack.isEmpty()/*stack.getItem() instanceof WandCastingItem*/) {
-            var fakeField = opentc4$getOrCreateCachedObjectFrom(stack, WandComponentsFakeFields.class, WandComponentsFakeFields::new);
+            var fakeField = opentc4$getOrCreateCachedObjectFrom(
+                    stack,
+                    WandComponentsFakeFields.class,
+                    WandComponentsFakeFields::new
+            );
             fakeField.refresh(stack, this);
 
             var light = context.light;
@@ -138,7 +168,15 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                 var model = renderInfo.model();
                 if (model != null && model != missing) {
                     renderInfo.componentItem().opentc4$renderAsComponent(
-                            model, renderer, renderInfo.componentStack(), light, overlay, poseStack, consumer,renderInfo.renderType(), context
+                            model,
+                            renderer,
+                            renderInfo.componentStack(),
+                            light,
+                            overlay,
+                            poseStack,
+                            consumer,
+                            renderInfo.renderType(),
+                            context
                     );
                 }
             }
@@ -190,8 +228,18 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     public static final float DEG_90_RAD = (float) Math.toRadians(90);
 
     //call RenderType.entityTranslucent() first
-    public static void drawWandRune(VertexConsumer particleVC, Context context, double x, double y, double z, int rotIndex, float tickCount) {
-        var got = (ParticleEngine.MutableSpriteSet) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(WAND_RUNE_R90);
+    public static void drawWandRune(
+            VertexConsumer particleVC,
+            Context context,
+            double x,
+            double y,
+            double z,
+            int rotIndex,
+            float tickCount
+    ) {
+        var got =
+                (ParticleEngine.MutableSpriteSet) ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).opentc4$getSpriteSets().get(
+                        WAND_RUNE_R90);
         if (got == null || got.sprites.isEmpty()) {
             return;
         }

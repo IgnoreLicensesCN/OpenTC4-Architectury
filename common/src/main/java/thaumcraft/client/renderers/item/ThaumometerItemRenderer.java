@@ -55,8 +55,9 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 
     public static final ThaumometerItemRenderer INSTANCE = new ThaumometerItemRenderer(100);
 
-//    private static final ResourceLocation SCANNER_OBJ = new ResourceLocation("thaumcraft", "textures/models/scanner.left");//loaded
-    private static final ResourceLocation SCAN_SCREEN = new ResourceLocation(OpenTC4.MOD_ID, "textures/item/scanscreen.png");
+    //    private static final ResourceLocation SCANNER_OBJ = new ResourceLocation("thaumcraft", "textures/models/scanner.left");//loaded
+    private static final ResourceLocation SCAN_SCREEN =
+            new ResourceLocation(OpenTC4.MOD_ID, "textures/item/scanscreen.png");
 
     protected ThaumometerItemRenderer(int weight) {
         super(weight);
@@ -66,7 +67,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
     private static final float TOTAL_MULTIPLIER = 1f;
     private static final float GLASS_SCALE_MULTIPLIER = 1f;
     private static final float GLASS_Y_OFFSET = -0.07f;
-    private static final float FRAME_SCALE_MULTIPLIER = 0.45f/1.2f;
+    private static final float FRAME_SCALE_MULTIPLIER = 0.45f / 1.2f;
 
     private static final float CLOSING_OFFSET = .12f;
     private static final float VERTICAL_OFFSET = -.72f;
@@ -94,13 +95,15 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         var light = context.light;
         var overlay = context.overlay;
         var bakedModel = context.bakedModel;
-        if (!(bakedModel instanceof BakedQuadCachedBakedModel)){
-            context.bakedModel = ((ItemModelShaperAccessor)Minecraft.getInstance().getItemRenderer().getItemModelShaper()).opentc4$getItemModelTryCache(context.itemStack);
+        if (!(bakedModel instanceof BakedQuadCachedBakedModel)) {
+            context.bakedModel =
+                    ((ItemModelShaperAccessor) Minecraft.getInstance().getItemRenderer().getItemModelShaper()).opentc4$getItemModelTryCache(
+                            context.itemStack);
             bakedModel = context.bakedModel;
         }
         var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
-        switch (itemDisplayContext){
-            case FIRST_PERSON_RIGHT_HAND,FIRST_PERSON_LEFT_HAND -> {
+        switch (itemDisplayContext) {
+            case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
                 if (player != null) {
                     if (player.isUsingItem()) {
                         var mainStack = player.getMainHandItem();
@@ -114,19 +117,22 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     }
                 }
             }
-            default -> {}
+            default -> {
+            }
         }
 
 
         poseStack.pushPose();
 
         switch (itemDisplayContext) {
-            case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND, THIRD_PERSON_LEFT_HAND,
+            case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND,
+                 THIRD_PERSON_LEFT_HAND,
                  GUI -> {
                 poseStack.mulPose(Axis.XP.rotationDegrees(90));
                 poseStack.mulPose(Axis.YP.rotationDegrees(30));
             }
-            default -> {}
+            default -> {
+            }
         }
         if (player != null) {
             if (player.isUsingItem() && stack == player.getUseItem()) {
@@ -158,7 +164,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 
         renderPointingThings(context);
         VertexConsumer consumer = bufferSource.getBuffer(RENDER_TYPE);
-        renderScanScreen(poseStack, consumer,light,overlay);
+        renderScanScreen(poseStack, consumer, light, overlay);
         poseStack.translate(0, -GLASS_Y_OFFSET, 0);
 
         poseStack.scale(
@@ -173,11 +179,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         poseStack.popPose();
         return true;
     }
+
     protected @Nullable BlockPos getScanningBlockPos(Entity p) {
         if (p == null) {
             return null;
         }
-        HitResult mop = p.pick(5,0,true);
+        HitResult mop = p.pick(5, 0, true);
         if (mop instanceof BlockHitResult blockHitResult) {
             return blockHitResult.getBlockPos();
         }
@@ -191,7 +198,7 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         @Getter
         private AspectList<?> aspectsToRender = UnmodifiableAspectList.empty();
 
-        public void reset(){
+        public void reset() {
             nameToRender = null;
             additionalToRender = null;
             setAspectsToRender(UnmodifiableAspectList.empty());
@@ -206,27 +213,32 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             aspectComponentsToRender = Component.empty();
             aspectAmountsToRender.clear();
             aspects.forEach(
-                    (asp,amt) -> {
+                    (asp, amt) -> {
                         assert aspectComponentsToRender != null;
-                        aspectComponentsToRender.append(asp.getImageComponentWithMark(String.valueOf(amt)));
+                        aspectComponentsToRender.append(asp.getImageComponentWithMark(String.valueOf(
+                                amt)));
                     }
             );
         }
-        public void setUnknownAspectToRender(){
+
+        public void setUnknownAspectToRender() {
             aspectComponentsToRender = Aspect.UNKNOWN.getImageComponent().copy();
         }
     }
 
 
-    protected void updateComponentsForRendering(LivingEntity pointerProvider, ScanInfoFakeFields fakeField){
+    protected void updateComponentsForRendering(
+            LivingEntity pointerProvider,
+            ScanInfoFakeFields fakeField
+    ) {
         var level = Minecraft.getInstance().level;
 //        var player = Minecraft.getInstance().player;
-        if (level == null){
+        if (level == null) {
             return;
         }
 
 //        var fakeField = opentc4$getOrCreateCachedObjectFrom(player,ScanInfoFakeFields.class,ScanInfoFakeFields::new);
-        if (fakeField.lastUpdatedTickCount == pointerProvider.tickCount){
+        if (fakeField.lastUpdatedTickCount == pointerProvider.tickCount) {
             return;
         }
 
@@ -236,71 +248,82 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         var info = ResearchAndScannedInfo.getFromLiving(pointerProvider);
 
         var scanningEntity = getPointedEntity(pointerProvider);
-        if (scanningEntity != null){
-            if (scanningEntity instanceof ItemEntity itemEntity){
+        if (scanningEntity != null) {
+            if (scanningEntity instanceof ItemEntity itemEntity) {
                 var stack = itemEntity.getItem();
                 fakeField.nameToRender = stack.getDisplayName();
-                var aspects = getBonusAspects(stack,false);
-                if (info != null && info.hasScannedForType(ITEM,stack.getItem().arch$registryName())){
+                var aspects = getBonusAspects(stack, false);
+                if (info != null && info.hasScannedForType(
+                        ITEM,
+                        stack.getItem().arch$registryName()
+                )) {
                     fakeField.setAspectsToRender(aspects);
-                } else if (!aspects.isEmpty()){
+                } else if (!aspects.isEmpty()) {
                     fakeField.setUnknownAspectToRender();
                 }
                 return;
             }
-            var entityBasicAspects = EntityBasicAspectGetters.getBasicAspectsForEntityType(scanningEntity.getType());
+            var entityBasicAspects =
+                    EntityBasicAspectGetters.getBasicAspectsForEntityType(scanningEntity.getType());
             fakeField.nameToRender = scanningEntity.getName();
 
-            if (info != null && info.hasScannedForType(ENTITY,scanningEntity.getType().arch$registryName())){
+            if (info != null && info.hasScannedForType(
+                    ENTITY,
+                    scanningEntity.getType().arch$registryName()
+            )) {
                 fakeField.setAspectsToRender(entityBasicAspects);
-            } else if (!entityBasicAspects.isEmpty()){
+            } else if (!entityBasicAspects.isEmpty()) {
                 fakeField.setUnknownAspectToRender();
             }
             return;
         }
         BlockPos scanningBlockPos = getScanningBlockPos(pointerProvider);
-        if (scanningBlockPos != null){
+        if (scanningBlockPos != null) {
             var state = level.getBlockState(scanningBlockPos);
             var toDisplay = getAspectsForBlock(state);
 
 
-            if (state.getBlock().asItem() instanceof Item item){
+            if (state.getBlock().asItem() instanceof Item item) {
                 fakeField.nameToRender = state.getBlock().getName();
-                var aspects = getBonusAspects(item.getDefaultInstance(),false);
-                if (info != null && info.hasScannedForType(ITEM,item.arch$registryName())){
+                var aspects = getBonusAspects(item.getDefaultInstance(), false);
+                if (info != null && info.hasScannedForType(ITEM, item.arch$registryName())) {
                     fakeField.setAspectsToRender(aspects);
-                } else if (!aspects.isEmpty()){
+                } else if (!aspects.isEmpty()) {
                     fakeField.setUnknownAspectToRender();
                 }
                 return;
             }
-            if (info != null && LevelBlockEntityAccessing.getExistingBlockEntity(level,scanningBlockPos)
+            if (info != null && LevelBlockEntityAccessing.getExistingBlockEntity(
+                    level,
+                    scanningBlockPos
+            )
                     instanceof INodeBlockEntity nodeBlockEntity
-                    && info.hasScannedForType(VIS_NODE,nodeBlockEntity.getId())){
+                    && info.hasScannedForType(VIS_NODE, nodeBlockEntity.getId())) {
                 toDisplay = toDisplay.addAllAsNew(nodeBlockEntity.getAspects());
                 var type = nodeBlockEntity.getNodeType();
                 var modifier = nodeBlockEntity.getNodeModifier();
                 var nodeInfoComponent = Component.empty();
-                if (type != NodeType.NORMAL){
-                    if (fakeField.additionalToRender == null){
+                if (type != NodeType.NORMAL) {
+                    if (fakeField.additionalToRender == null) {
                         fakeField.additionalToRender = Component.empty();
                     }
-                    fakeField.additionalToRender.append(Component.translatable("node.type." + type.name().getNamespace() + "." + type.name().getPath()).withStyle(ChatFormatting.GOLD));
+                    fakeField.additionalToRender.append(type.getNodeTypeName());
                 }
-                if (modifier != NodeModifier.EMPTY){
-                    if (fakeField.additionalToRender == null){
+                if (modifier != NodeModifier.EMPTY) {
+                    if (fakeField.additionalToRender == null) {
                         fakeField.additionalToRender = Component.empty();
                     }
-                    fakeField.additionalToRender.append(Component.translatable("node.modifier." + type.name().getNamespace() + "." + type.name().getPath()).withStyle(ChatFormatting.GOLD));
+                    fakeField.additionalToRender.append(Component.translatable("node.modifier." + modifier.id().getNamespace() + "." + modifier.id().getPath()).withStyle(
+                            ChatFormatting.GOLD));
                 }
                 fakeField.additionalToRender = nodeInfoComponent;
             }//TODO:[maybe wont finished]block bonus aspect API
             //TODO:[maybe wont finished]new scan api returns scannedType and scanned resourcelocation and aspectlist
 
             fakeField.nameToRender = state.getBlock().getName();
-            if (info.hasScannedForType(BLOCK,state.getBlock().arch$registryName())){
+            if (info.hasScannedForType(BLOCK, state.getBlock().arch$registryName())) {
                 fakeField.setAspectsToRender(toDisplay);
-            } else if (!toDisplay.isEmpty()){
+            } else if (!toDisplay.isEmpty()) {
                 fakeField.setUnknownAspectToRender();
             }
         }
@@ -310,50 +333,70 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 //        var stack = context.itemStack;
         var level = Minecraft.getInstance().level;
 //        var player = Minecraft.getInstance().player;
-        LivingEntity pointerProvider = opentc4$getOrCreateCachedObjectFrom(context.itemStack,ItemStackHeldByEntityFakeField.class,ItemStackHeldByEntityFakeField::new).holderRef.get();
-        if (pointerProvider == null){
+        LivingEntity pointerProvider = opentc4$getOrCreateCachedObjectFrom(
+                context.itemStack,
+                ItemStackHeldByEntityFakeField.class,
+                ItemStackHeldByEntityFakeField::new
+        ).holderRef.get();
+        if (pointerProvider == null) {
             return;
         }
 
-        if (pointerProvider.getItemInHand(InteractionHand.MAIN_HAND) != context.itemStack && pointerProvider.getItemInHand(InteractionHand.OFF_HAND) != context.itemStack) {
+        if (pointerProvider.getItemInHand(InteractionHand.MAIN_HAND) != context.itemStack && pointerProvider.getItemInHand(
+                InteractionHand.OFF_HAND) != context.itemStack) {
             return;
         }
 
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(context.itemStack, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
-        updateComponentsForRendering(pointerProvider,fakeField);
-        renderContents(context,fakeField.nameToRender,fakeField.additionalToRender, fakeField.getAspectsToRender());
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(
+                context.itemStack,
+                ScanInfoFakeFields.class,
+                ScanInfoFakeFields::new
+        );
+        updateComponentsForRendering(pointerProvider, fakeField);
+        renderContents(
+                context,
+                fakeField.nameToRender,
+                fakeField.additionalToRender,
+                fakeField.getAspectsToRender()
+        );
     }
+
     private static final float SCREEN_TEXT_BASE_SCALE = 0.01f;
     private static final float BASE_LINE_HEIGHT_OFFSET = -0.5F;
 
     private static final float SCREEN_ASPECT_AMOUNT_TEXT_SCALE = 0.5F;
+
     protected void renderContents(
             @NotNull Context context,
             @Nullable Component name,
             @Nullable Component additional,
             @NotNull AspectList<?> aspects
-    ){
+    ) {
         var mc = Minecraft.getInstance();
         var player = mc.player;
         if (player == null) {
             return;
         }
-        var fakeField = opentc4$getOrCreateCachedObjectFrom(context.itemStack, ScanInfoFakeFields.class, ScanInfoFakeFields::new);
+        var fakeField = opentc4$getOrCreateCachedObjectFrom(
+                context.itemStack,
+                ScanInfoFakeFields.class,
+                ScanInfoFakeFields::new
+        );
         int lines = 0;
         int aspectLines = 0;
 
         int nameLineAt = 0;
         int additionalLineAt = 0;
         int aspectLineStart = 0;
-        if (name != null){
+        if (name != null) {
             lines++;
             nameLineAt = lines;
         }
-        if (additional != null){
+        if (additional != null) {
             lines++;
             additionalLineAt = lines;
         }
-        if (!aspects.isEmpty()){
+        if (!aspects.isEmpty()) {
             lines++;
             aspectLines++;
             aspectLineStart = lines;
@@ -382,12 +425,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 //        poseStack.mulPose(Axis.ZP.rotationDegrees(-30));
 
 //        poseStack.pushPose();
-        if (name != null){
+        if (name != null) {
             int width = font.width(name);
             font.drawInBatch(
                     name,
                     -width / 2.0f,
-                    lineHeight*(nameLineAt - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
+                    lineHeight * (nameLineAt - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -397,12 +440,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     0xF000F0
             );
         }
-        if (additional != null){
+        if (additional != null) {
             int width = font.width(additional);
             font.drawInBatch(
                     additional,
                     -width / 2.0f,
-                    lineHeight*(additionalLineAt - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
+                    lineHeight * (additionalLineAt - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -412,12 +455,12 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
                     0xF000F0
             );
         }
-        if (fakeField.aspectComponentsToRender != null){
+        if (fakeField.aspectComponentsToRender != null) {
             int width = font.width(fakeField.aspectComponentsToRender);
             font.drawInBatch(
                     fakeField.aspectComponentsToRender,
                     -width / 2.0f,
-                    lineHeight*(aspectLineStart - ((aspectLines + lines)/2.F)) + lineHeight*BASE_LINE_HEIGHT_OFFSET,
+                    lineHeight * (aspectLineStart - ((aspectLines + lines) / 2.F)) + lineHeight * BASE_LINE_HEIGHT_OFFSET,
                     0xFFFFFFFF,
                     false,
                     poseStack.last().pose(),
@@ -433,9 +476,15 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
 
     protected @Nullable Entity getPointedEntity(Entity p) {
         var hitResult = EntityUtils.getPointedEntity(p, 10.0F);
-        return hitResult == null?null:hitResult.getEntity();
+        return hitResult == null ? null : hitResult.getEntity();
     }
-    protected void renderScanScreen(PoseStack poseStack, VertexConsumer consumer, int light, int overlay) {
+
+    protected void renderScanScreen(
+            PoseStack poseStack,
+            VertexConsumer consumer,
+            int light,
+            int overlay
+    ) {
         var player = OpenTC4CommonProxy.INSTANCE.getLocalPlayer();
         if (player == null) {
             return;
@@ -454,30 +503,46 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         float height = 1.f;
 
         // 半透明 alpha
-        float alpha = (float)(190 + Math.sin(player.tickCount * 0.1) * 10 + 10) / 255f;
+        float alpha = (float) (190 + Math.sin(player.tickCount * 0.1) * 10 + 10) / 255f;
 
-        ResourceLocation scanscreen = new ResourceLocation("thaumcraft", "textures/item/scanscreen.png");
+        ResourceLocation scanscreen =
+                new ResourceLocation("thaumcraft", "textures/item/scanscreen.png");
         RenderSystem.setShaderTexture(0, scanscreen);
 
 
         // 绘制 quad
-        consumer.vertex(poseStack.last().pose(), -width/2, -height/2, 0f).color(1f,1f,1f, alpha).uv(0f,0f)
+        consumer.vertex(poseStack.last().pose(), -width / 2, -height / 2, 0f).color(
+                        1f,
+                        1f,
+                        1f,
+                        alpha
+                ).uv(0f, 0f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(0xF000F0) // 或传入 render() 的 light
                 .normal(0f, 0f, 1f) // 面向正
                 .endVertex();
-        consumer.vertex(poseStack.last().pose(), width/2, -height/2, 0f).color(1f,1f,1f, alpha).uv(1f,0f)
+        consumer.vertex(poseStack.last().pose(), width / 2, -height / 2, 0f).color(
+                        1f,
+                        1f,
+                        1f,
+                        alpha
+                ).uv(1f, 0f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(0xF000F0) // 或传入 render() 的 light
                 .normal(0f, 0f, 1f) // 面向正
                 .endVertex();
-        consumer.vertex(poseStack.last().pose(), width/2, height/2, 0f).color(1f,1f,1f, alpha)
-                .uv(1f,1f)
+        consumer.vertex(poseStack.last().pose(), width / 2, height / 2, 0f).color(1f, 1f, 1f, alpha)
+                .uv(1f, 1f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(0xF000F0) // 或传入 render() 的 light
                 .normal(0f, 0f, 1f) // 面向正
                 .endVertex();
-        consumer.vertex(poseStack.last().pose(), -width/2, height/2, 0f).color(1f,1f,1f, alpha).uv(0f,1f)
+        consumer.vertex(poseStack.last().pose(), -width / 2, height / 2, 0f).color(
+                        1f,
+                        1f,
+                        1f,
+                        alpha
+                ).uv(0f, 1f)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(0xF000F0) // 或传入 render() 的 light
                 .normal(0f, 0f, 1f) // 面向正
@@ -495,7 +560,6 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
         float cos = (float) Math.cos(rad);
         return new Quaternionf(axis.x() * sin, axis.y() * sin, axis.z() * sin, cos);
     }
-
 
 
 }

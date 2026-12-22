@@ -2,8 +2,8 @@ package thaumcraft.common;
 
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
-import dev.architectury.platform.Platform;
-import dev.architectury.utils.Env;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -37,22 +37,16 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static com.linearity.opentc4.Color.*;
 
-//all method here should check platform
+@Environment(EnvType.CLIENT)
 @SuppressWarnings({"unused"})
 public class ClientFXUtils {
 
     public static ClientLevel getClientWorld() {
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("shouldn't getClientWorld() inside a server");
-        }
         return Minecraft.getInstance().level;
     }
 
-    public static boolean checkPlatformClient() {
-        return Platform.getEnvironment() != Env.SERVER;
-    }
     public static void arcLightning(ClientLevel world, double x, double y, double z, double tx, double ty, double tz, float r, float g, float b, float h) {
-        if (!checkPlatformClient()){return;}
+        
         FXSparkle ef2 = new FXSparkle(world, tx, ty, tz, tx, ty, tz, 3.0F, 6, 2);
         ef2.setGravity(0.0F);
         ef2.setNoClip(true);
@@ -63,7 +57,7 @@ public class ClientFXUtils {
         Minecraft.getInstance().particleEngine.add(efa);
     }
     public static void blockSparkle(Level world, BlockPos pos,@RGBColor int c, int count){
-        if (!checkPlatformClient()){return;}
+        
         if (!(world instanceof ClientLevel clientLevel)) {return;}
         blockSparkle(clientLevel, pos.getX(),pos.getY(),pos.getZ(), c, count);
     }
@@ -71,9 +65,6 @@ public class ClientFXUtils {
         blockSparkle(world, pos.getX(),pos.getY(),pos.getZ(), c, count);
     }
     public static void blockSparkle(ClientLevel world, int x, int y, int z,@RGBColor int c, int count) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         float r = (float) getRedFromRGB(c) / 255.0F;
         float g = (float) getGreenFromRGB(c) / 255.0F;
         float b = (float) getBlueFromRGB(c) / 255.0F;
@@ -113,9 +104,6 @@ public class ClientFXUtils {
 
 
     public static void sparkle(float x, float y, float z, float size, int color, float gravity) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         if (getClientWorld() != null
                 && getClientWorld().getRandom().nextInt(6) < particleCount(2)) {
             FXSparkle fx = new FXSparkle(
@@ -136,9 +124,6 @@ public class ClientFXUtils {
     }
 
     public static void sparkle(float x, float y, float z, int color) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         if (getClientWorld() != null && getClientWorld().getRandom().nextInt(6) < particleCount(2)) {
             FXSparkle fx = new FXSparkle(
                     getClientWorld(),
@@ -156,9 +141,6 @@ public class ClientFXUtils {
     }
 
     public static void spark(float x, float y, float z, float size, float r, float g, float b, float a) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         if (getClientWorld() != null) {
             FXSpark fx = new FXSpark(
                     getClientWorld(),
@@ -215,9 +197,6 @@ public class ClientFXUtils {
     }
 
     public static void crucibleBoil(ClientLevel world, int xCoord, int yCoord, int zCoord, CrucibleBlockEntity tile, int j) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         for (int a = 0; a < particleCount(1); ++a) {
             FXBubble fb = new FXBubble(
                     world,
@@ -255,9 +234,6 @@ public class ClientFXUtils {
 
     public static void crucibleBubble(ClientLevel world, float x, float y, float z, float cr, float cg, float cb) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBubble fb = new FXBubble(
                 world,
                 x,
@@ -279,9 +255,6 @@ public class ClientFXUtils {
 
     public static void crucibleFroth(ClientLevel world, float x, float y, float z) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBubble fb = new FXBubble(
                 world,
                 x,
@@ -304,9 +277,6 @@ public class ClientFXUtils {
 
     public static void crucibleFrothDown(ClientLevel world, float x, float y, float z) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBubble fb = new FXBubble(
                 world,
                 x,
@@ -330,9 +300,6 @@ public class ClientFXUtils {
     public static void wispFX(ClientLevel worldObj, double posX, double posY, double posZ, float f, float g, float h, float i) {
 
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXWisp ef = new FXWisp(
                 worldObj,
                 posX,
@@ -350,9 +317,6 @@ public class ClientFXUtils {
 
     public static void wispFX2(ClientLevel worldObj, double posX, double posY, double posZ, float size, int type, boolean shrink, boolean clip, float gravity) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXWisp ef = new FXWisp(
                 worldObj,
                 posX,
@@ -369,9 +333,6 @@ public class ClientFXUtils {
 
     public static void wispFXEG(ClientLevel worldObj, double posX, double posY, double posZ, Entity target) {
 
-        if (!checkPlatformClient()) {
-            return;
-        }
         for (int a = 0; a < particleCount(1); ++a) {
             FXWispEG ef = new FXWispEG(
                     worldObj,
@@ -401,9 +362,6 @@ public class ClientFXUtils {
                 );
     }
     public static void wispFX3(ClientLevel worldObj, double posX, double posY, double posZ, double posX2, double posY2, double posZ2, float size, int type, boolean shrink, float gravity) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXWisp ef = new FXWisp(
                 worldObj,
                 posX,
@@ -421,9 +379,6 @@ public class ClientFXUtils {
     }
 
     public static void wispFX4(ClientLevel worldObj, double posX, double posY, double posZ, Entity target, int type, boolean shrink, float gravity) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXWisp ef = new FXWisp(
                 worldObj,
                 posX,
@@ -439,9 +394,6 @@ public class ClientFXUtils {
     }
 
     public static void burst(ClientLevel worldObj, double sx, double sy, double sz, float size) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBurst ef = new FXBurst(
                 worldObj,
                 sx,
@@ -453,9 +405,6 @@ public class ClientFXUtils {
     }
 
     public static void sourceStreamFX(ClientLevel worldObj, double sx, double sy, double sz, float tx, float ty, float tz, int tagColor) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXWispArcing ef = new FXWispArcing(
                 worldObj,
                 tx,
@@ -475,9 +424,6 @@ public class ClientFXUtils {
     }
 
     public static void bolt(ClientLevel worldObj, Entity sourceEntity, Entity targetedEntity) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXLightningBolt bolt = new FXLightningBolt(
                 worldObj,
                 sourceEntity,
@@ -490,9 +436,6 @@ public class ClientFXUtils {
     }
 
     public static void nodeBolt(ClientLevel worldObj, float x, float y, float z, Entity targetedEntity) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXLightningBolt bolt = new FXLightningBolt(
                 worldObj,
                 x,
@@ -511,9 +454,6 @@ public class ClientFXUtils {
     }
 
     public static void nodeBolt(ClientLevel worldObj, float x, float y, float z, float x2, float y2, float z2) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXLightningBolt bolt = new FXLightningBolt(
                 worldObj,
                 x,
@@ -535,9 +475,6 @@ public class ClientFXUtils {
         excavateFX(pos.getX(),pos.getY(),pos.getZ(),living,block,progress);
     }
     public static void excavateFX(int x, int y, int z, LivingEntity living, ResourceLocation block, int progress) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         Minecraft mc = Minecraft.getInstance();
         LevelRenderer renderer = mc.levelRenderer;
 
@@ -549,9 +486,6 @@ public class ClientFXUtils {
     }
 
     public static void beam(ClientLevel worldObj, double sx, double sy, double sz, double tx, double ty, double tz, int type, int color, boolean reverse, float endmod, int age) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBeam beamcon = null;
         Color c = new Color(color);
         beamcon = new FXBeam(
@@ -575,9 +509,6 @@ public class ClientFXUtils {
     }
 
     public static FXBeamWand beamCont(ClientLevel worldObj, LivingEntity living, double tx, double ty, double tz, int type, int color, boolean reverse, float endmod,@Nullable FXBeamWand beamcon, int impact) {
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("not avaliable in server");
-        }
         Color c = new Color(color);
 
         if (beamcon != null && !beamcon.isDead()) {
@@ -621,9 +552,6 @@ public class ClientFXUtils {
             int impact
     ) {
 
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("not avaliable in server");
-        }
         Color c = new Color(color);
 
         if (beamcon != null && !beamcon.isDead()) {
@@ -658,9 +586,6 @@ public class ClientFXUtils {
     }
 
     public static void boreDigFx(ClientLevel worldObj, int x, int y, int z, int x2, int y2, int z2, Block block) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         if (worldObj.getRandom().nextInt(10) == 0) {
             FXBoreSparkle fb = new FXBoreSparkle(
                     worldObj,
@@ -699,9 +624,6 @@ public class ClientFXUtils {
         essentiaTrailFx(worldObj, x, y, z, x2, y2, z2,15, color, 1);
     }
     public static void essentiaTrailFx(ClientLevel worldObj, int x, int y, int z, int x2, int y2, int z2,int countOffset, int color, float scale) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXEssentiaTrail fb = new FXEssentiaTrail(
                 worldObj,
                 (double) x + (double) 0.5F,
@@ -719,9 +641,6 @@ public class ClientFXUtils {
     }
 
     public static void soulTrail(ClientLevel world, Entity source, Entity target, float r, float g, float b) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         var boundingBox = source.getBoundingBox();
         var entityWidth = boundingBox.maxZ - boundingBox.minZ;
         var entityHeight = boundingBox.maxY - boundingBox.minY;
@@ -760,9 +679,6 @@ public class ClientFXUtils {
     }
 
     public static int particleCount(int base) {
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("not avaliable in server");
-        }
         ParticleStatus status = Minecraft.getInstance().options.particles().get();
 
         return switch (status) {
@@ -773,9 +689,6 @@ public class ClientFXUtils {
     }
 
     public static void furnaceLavaFx(ClientLevel level, int x, int y, int z, int facingX, int facingZ) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         RandomSource rand = level.random;
 
         double px = x + 0.5
@@ -810,9 +723,6 @@ public class ClientFXUtils {
 
     }
     public static void blockRunes(ClientLevel world, double x, double y, double z, float r, float g, float b, int dur, float grav) {
-        if (!checkPlatformClient()) {
-            return;
-        }
 
         FXBlockRunes fb = new FXBlockRunes(
                 world,
@@ -830,9 +740,6 @@ public class ClientFXUtils {
     }
 
     public static void blockWard(ClientLevel world, double x, double y, double z, Direction side, float f, float f1, float f2) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBlockWard fb = new FXBlockWard(
                 world,
                 x + (double) 0.5F,
@@ -847,9 +754,6 @@ public class ClientFXUtils {
     }
 
     public static FXSwarm swarmParticleFX(ClientLevel worldObj, Entity targetedEntity, float f1, float f2, float pg) {
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("not avaliable in server");
-        }
         FXSwarm fx = new FXSwarm(
                 worldObj,
                 targetedEntity.getX() + (double) ((worldObj.getRandom().nextFloat() - worldObj.getRandom().nextFloat()) * 2.0F),
@@ -869,9 +773,6 @@ public class ClientFXUtils {
     }
 
     public static void splooshFX(Entity e) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         float f = e.level().getRandom().nextFloat() * (float) Math.PI * 2.0F;
         float f1 = e.level().getRandom().nextFloat() * 0.5F + 0.5F;
         float f2 = MathHelper.sin(f) * 2.0F * 0.5F * f1;
@@ -906,9 +807,6 @@ public class ClientFXUtils {
     }
 
     public static void splooshFX(ClientLevel worldObj, int x, int y, int z) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         float f = worldObj.getRandom().nextFloat() * (float) Math.PI * 2.0F;
         float f1 = worldObj.getRandom().nextFloat() * 0.5F + 0.5F;
         float f2 = MathHelper.sin(f) * 2.0F * 0.5F * f1;
@@ -941,9 +839,6 @@ public class ClientFXUtils {
     }
 
     public static void taintsplosionFX(Entity e) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         var boundingBox = e.getBoundingBox();
         var entityHeight = boundingBox.maxY - boundingBox.minY;
         FXBreaking fx = new FXBreaking(
@@ -982,9 +877,6 @@ public class ClientFXUtils {
     }
 
     public static void tentacleAriseFX(Entity e) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         int xx = MathHelper.floor_double(e.getX());
         int yy = MathHelper.floor_double(e.getY()) - 1;
         int zz = MathHelper.floor_double(e.getZ());
@@ -1057,9 +949,6 @@ public class ClientFXUtils {
     }
 
     public static void slimeJumpFX(Entity e, int i) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         float f = e.level().getRandom().nextFloat() * (float) Math.PI * 2.0F;
         float f1 = e.level().getRandom().nextFloat() * 0.5F + 0.5F;
         float f2 = MathHelper.sin(f) * (float) i * 0.5F * f1;
@@ -1095,9 +984,6 @@ public class ClientFXUtils {
     }
 
     public static void taintLandFX(Entity e) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         float f = e.level().getRandom().nextFloat() * (float) Math.PI * 2.0F;
         float f1 = e.level().getRandom().nextFloat() * 0.5F + 0.5F;
         float f2 = MathHelper.sin(f) * 2.0F * 0.5F * f1;
@@ -1125,9 +1011,6 @@ public class ClientFXUtils {
     }
 
     public static void hungryNodeFX(ClientLevel worldObj, int sourceX, int sourceY, int sourceZ, int targetX, int targetY, int targetZ, Block block) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         Direction randomDirection = Direction.values()[worldObj.random.nextInt(Direction.values().length)];
         FXBoreParticles fb = (new FXBoreParticles(
                 worldObj,
@@ -1148,9 +1031,6 @@ public class ClientFXUtils {
     }
 
     public static void drawInfusionParticles1(ClientLevel worldObj, double x, double y, double z, int x2, int y2, int z2, Item id) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         Direction randomDirection = Direction.values()[worldObj.random.nextInt(Direction.values().length)];
         FXBoreParticles fb = (new FXBoreParticles(
                 worldObj,
@@ -1175,9 +1055,6 @@ public class ClientFXUtils {
     }
 
     public static void drawInfusionParticles2(ClientLevel worldObj, double x, double y, double z, int x2, int y2, int z2, Block id) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         Direction randomDirection = Direction.values()[worldObj.random.nextInt(Direction.values().length)];
         FXBoreParticles fb = (new FXBoreParticles(
                 worldObj,
@@ -1199,9 +1076,6 @@ public class ClientFXUtils {
     }
 
     public static void drawInfusionParticles3(ClientLevel worldObj, double x, double y, double z, int x2, int y2, int z2) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBoreSparkle fb = new FXBoreSparkle(
                 worldObj,
                 x,
@@ -1221,9 +1095,6 @@ public class ClientFXUtils {
     }
 
     public static void drawInfusionParticles4(ClientLevel worldObj, double x, double y, double z, int x2, int y2, int z2) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXBoreSparkle fb = new FXBoreSparkle(
                 worldObj,
                 x,
@@ -1243,9 +1114,6 @@ public class ClientFXUtils {
     }
 
     public static void drawVentParticles(ClientLevel worldObj, double x, double y, double z, double x2, double y2, double z2, int color) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXVent fb = new FXVent(
                 worldObj,
                 x,
@@ -1288,9 +1156,6 @@ public class ClientFXUtils {
             float alpha,
             boolean loop,
             int age, int delay, float scale) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         var fb = new FXThaumcraftSpark(
                 worldObj,
                 x, y, z,
@@ -1309,9 +1174,6 @@ public class ClientFXUtils {
             boolean loop,
             int start, int num, int inc,
             int age, int delay, float scale) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXGeneric fb = new FXGeneric(
                 worldObj,
                 x,
@@ -1343,9 +1205,6 @@ public class ClientFXUtils {
     }
 
     public static void drawVentParticles(ClientLevel worldObj, double x, double y, double z, double x2, double y2, double z2, int color, float scale) {
-        if (!checkPlatformClient()) {
-            return;
-        }
         FXVent fb = new FXVent(
                 worldObj,
                 x,
@@ -1379,9 +1238,6 @@ public class ClientFXUtils {
         BEAM_POWER_MAP.remove(be);
     }
     public static FXBeamPower beamPower(ClientLevel worldObj, double px, double py, double pz, double tx, double ty, double tz, float r, float g, float b, boolean pulse, FXBeamPower input) {
-        if (!checkPlatformClient()) {
-            throw new RuntimeException("not avaliable in server");
-        }
         FXBeamPower beamcon = input;
 
         if (beamcon != null && !beamcon.isDead()) {

@@ -16,6 +16,7 @@ import thaumcraft.client.renderers.RenderConsts;
 
 import static net.minecraft.util.Mth.DEG_TO_RAD;
 
+//TODO
 public class FXBeam extends ThaumcraftParticle {
    public int particle = 16;
    boolean updated = false;

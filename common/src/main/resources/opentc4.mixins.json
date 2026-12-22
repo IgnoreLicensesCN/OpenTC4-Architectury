@@ -8,7 +8,7 @@
   },
   "client": [
     "client.OpenTC4CommonProxyMixin",
-    "client.SheetsMixin",
+    "client.render.SheetsMixin",
     "client.accessors.BlockColorsAccessor",
     "client.accessors.ClientChunkCacheStorageAccessor",
     "client.accessors.ClientPacketListenerAccessor",

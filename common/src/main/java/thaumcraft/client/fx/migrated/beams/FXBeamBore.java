@@ -14,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.lib.UtilsFXMigrated;
 
+//TODO
 public class FXBeamBore extends ThaumcraftParticle {
    public int particle = 16;
    private double offset = 0.0F;

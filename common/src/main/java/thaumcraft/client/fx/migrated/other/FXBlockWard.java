@@ -19,6 +19,7 @@ import thaumcraft.client.fx.migrated.ThaumcraftParticleRenderTypes;
 
 import static thaumcraft.client.fx.migrated.Particles.HEMIS;
 
+//TODO
 public class FXBlockWard extends ThaumcraftParticle {
     Direction side;
     int rotation = 0;

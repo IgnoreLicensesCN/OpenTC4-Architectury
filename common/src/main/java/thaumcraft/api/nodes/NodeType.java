@@ -2,8 +2,10 @@ package thaumcraft.api.nodes;
 
 
 import com.linearity.opentc4.OpenTC4;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
@@ -458,7 +460,7 @@ public class NodeType {
     }
 
     /** 返回名称 */
-    public NodeTypeResourceLocation name() {
+    public NodeTypeResourceLocation id() {
         return name;
     }
 
@@ -515,5 +517,17 @@ public class NodeType {
     }
     public int onSetupEnergizedNodeAspectAmount(EnergizedAuraNodeBlockEntity node, Aspect aspect, int centiVisAmount){
         return centiVisAmount;
+    }
+
+    private Component nodeTypeName = null;
+    protected Component initNodeTypeName() {
+        return Component.translatable("node.type." + this.id().getNamespace() + "." + this.id().getPath()).withStyle(
+                ChatFormatting.GOLD);
+    }
+    public final Component getNodeTypeName(){
+        if (nodeTypeName == null) {
+            nodeTypeName = initNodeTypeName();
+        }
+        return nodeTypeName;
     }
 }

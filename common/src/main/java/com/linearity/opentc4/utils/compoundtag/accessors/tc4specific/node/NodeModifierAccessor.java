@@ -20,7 +20,7 @@ public class NodeModifierAccessor extends CompoundTagAccessor<NodeModifier> {
 
     @Override
     public void writeToCompoundTag(CompoundTag tag, NodeModifier value) {
-        resAccessor.writeToCompoundTag(tag,value.name());
+        resAccessor.writeToCompoundTag(tag,value.id());
     }
 
     @Override

@@ -13,6 +13,7 @@ import thaumcraft.common.lib.utils.Utils;
 import java.util.ArrayList;
 import java.util.List;
 
+//TODO
 public class FXArc extends ThaumcraftParticle {
    public int particle = 16;
    List<Vec3> points = new ArrayList<>();

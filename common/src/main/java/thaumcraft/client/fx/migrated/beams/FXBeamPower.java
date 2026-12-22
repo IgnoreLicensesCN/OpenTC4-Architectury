@@ -15,6 +15,7 @@ import org.lwjgl.opengl.GL11;
 import thaumcraft.client.fx.migrated.ThaumcraftParticle;
 import thaumcraft.client.lib.UtilsFXMigrated;
 
+//TODO
 public class FXBeamPower extends ThaumcraftParticle {
    public int particle = 16;
    private double offset = 0.0F;
