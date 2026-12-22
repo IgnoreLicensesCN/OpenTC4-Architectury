@@ -3,7 +3,7 @@ package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.node;
 import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.NodeTypeResourceLocationTagAccessor;
 import net.minecraft.nbt.CompoundTag;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
 
 public class NodeTypeAccessor extends CompoundTagAccessor<NodeType> {
     private final NodeTypeResourceLocationTagAccessor resAccessor;

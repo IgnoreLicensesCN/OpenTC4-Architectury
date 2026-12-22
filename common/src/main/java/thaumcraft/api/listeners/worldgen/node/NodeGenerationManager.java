@@ -12,7 +12,8 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.api.listeners.worldgen.node.listeners.*;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -111,7 +112,7 @@ public class NodeGenerationManager {
     }
     public static void createRandomNodeAt(Level world, BlockPos pos, RandomSource random, ClassToInstanceMap<NodeGenContext> contexts) {
         tryInitAspects();
-        NodeType type = NodeType.NORMAL;
+        NodeType type = NodeTypes.NORMAL;
         for (NodeTypePicker picker : nodeTypePickerManager.getListeners()) {
             type = picker.onPickingNodeType(world, pos, random, contexts, type);
         }
@@ -131,7 +132,7 @@ public class NodeGenerationManager {
 
     public static void createRandomNodeAt(WorldGenLevel world, BlockPos pos, RandomSource random, ClassToInstanceMap<NodeGenContext> contexts) {
         tryInitAspects();
-        NodeType type = NodeType.NORMAL;
+        NodeType type = NodeTypes.NORMAL;
         for (NodeTypePicker picker : nodeTypePickerManager.getListeners()) {
             type = picker.onPickingNodeType(world, pos, random, contexts, type);
         }

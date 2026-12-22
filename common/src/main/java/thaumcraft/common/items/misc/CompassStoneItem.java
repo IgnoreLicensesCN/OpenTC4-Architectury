@@ -10,11 +10,9 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.IWarpingGear;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 import thaumcraft.common.items.abstracts.IGoggles;
 import thaumcraft.common.lib.utils.EntityUtils;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.linearity.opentc4.Consts.CompassStoneAccessor.COMPASS_STONE_NEAR_NODE;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
@@ -95,7 +93,7 @@ public class CompassStoneItem extends Item implements IWarpingGear {
             while (iter.hasNext()) {
                 var nodeBEs = iter.next();
                 for (var nodeBE : nodeBEs) {
-                    if (nodeBE.getNodeType() == NodeType.DARK) {
+                    if (nodeBE.getNodeType() == NodeTypes.DARK) {
                         var nodePos = nodeBE.getBlockPos();
 
                         if (EntityUtils.isVisibleTo(

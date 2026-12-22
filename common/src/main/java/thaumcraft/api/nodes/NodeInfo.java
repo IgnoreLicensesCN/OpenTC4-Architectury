@@ -7,10 +7,12 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.api.nodes.modifiers.NodeModifiers;
+import thaumcraft.api.nodes.types.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 
 public class NodeInfo {
     public static final ResourceLocation EMPTY_ID = new ResourceLocation("a_b","c_d");
-    public static final NodeInfo EMPTY = new NodeInfo(EMPTY_ID,NodeType.EMPTY,
+    public static final NodeInfo EMPTY = new NodeInfo(EMPTY_ID, NodeTypes.EMPTY,
             NodeModifiers.EMPTY,UnmodifiableAspectList.EMPTY,UnmodifiableAspectList.EMPTY);
     public @NotNull ResourceLocation nodeId;
     public @NotNull NodeType nodeType;

@@ -19,7 +19,7 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.nodes.INodeBlockEntity;
 import thaumcraft.api.nodes.IRevealer;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
 import thaumcraft.client.lib.UtilsFX;
 import thaumcraft.common.items.research.ThaumometerItem;
 import thaumcraft.common.tiles.junkbox.TileJarNode;

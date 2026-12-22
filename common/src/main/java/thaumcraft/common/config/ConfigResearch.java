@@ -17,7 +17,7 @@ package thaumcraft.common.config;
 //import thaumcraft.api.crafting.infusion.InfusionRecipe;
 //import thaumcraft.api.crafting.infusion.SimpleInfusionEnchantmentRecipe;
 //import thaumcraft.api.crafting.arcane.AbstractArcaneRecipe;
-//import thaumcraft.api.nodes.NodeType;
+//import thaumcraft.api.nodes.types.NodeType;
 //import thaumcraft.api.research.client.ResearchCategory;
 //import thaumcraft.api.research.ResearchItem;
 //import thaumcraft.api.research.client.ResearchPage;

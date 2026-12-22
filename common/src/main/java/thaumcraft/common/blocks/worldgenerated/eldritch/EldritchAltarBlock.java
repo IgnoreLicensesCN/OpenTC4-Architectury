@@ -1,7 +1,5 @@
 package thaumcraft.common.blocks.worldgenerated.eldritch;
 
-import dev.architectury.platform.Platform;
-import dev.architectury.utils.Env;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
@@ -24,7 +22,7 @@ import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
 import thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
@@ -131,7 +129,7 @@ public class EldritchAltarBlock extends SuppressedWarningBlock implements Entity
         var stack = useOnContext.getItemInHand();
         var state = level.getBlockState(pos);
         if (state.hasProperty(ELDRITCH_ALTAR_EYES) && state.getValue(ELDRITCH_ALTAR_EYES) >= EYES_LIMIT
-                && level.getBlockEntity(pos.above()) instanceof NodeBlockEntity nodeBlockEntity && nodeBlockEntity.getNodeType() == NodeType.DARK
+                && level.getBlockEntity(pos.above()) instanceof NodeBlockEntity nodeBlockEntity && nodeBlockEntity.getNodeType() == NodeTypes.DARK
         ){
             if (stack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItem){
                 if (centiVisContainerItem.consumeAllCentiVis(

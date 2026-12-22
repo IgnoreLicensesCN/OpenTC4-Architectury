@@ -19,7 +19,8 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.listeners.worldgen.node.listeners.NodeAspectGenerator;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 import thaumcraft.common.config.Config;
 import thaumcraft.common.lib.world.biomes.BiomeHandler;
 
@@ -56,7 +57,7 @@ public class NodeAspectGenerators {
             var small = defaultCtx.small;
 
             int baura = BiomeHandler.getBiomeAura(biomeHolder);
-            if (type == NodeType.TAINTED) {
+            if (type == NodeTypes.TAINTED) {
 
                 baura = (int) ((float) baura * 1.5F);
             }
@@ -88,18 +89,18 @@ public class NodeAspectGenerators {
                 }
             }
 
-            if (type == NodeType.HUNGRY) {
+            if (type == NodeTypes.HUNGRY) {
                 previous.mergeWithHighest(Aspects.HUNGER, 2);
                 if (random.nextBoolean()) {
                     previous.mergeWithHighest(Aspects.GREED, 1);
                 }
-            } else if (type == NodeType.PURE) {
+            } else if (type == NodeTypes.PURE) {
                 if (random.nextBoolean()) {
                     previous.mergeWithHighest(Aspects.LIFE, 2);
                 } else {
                     previous.mergeWithHighest(Aspects.ORDER, 2);
                 }
-            } else if (type == NodeType.DARK) {
+            } else if (type == NodeTypes.DARK) {
                 if (random.nextBoolean()) {
                     previous.mergeWithHighest(Aspects.DEATH, 1);
                 }

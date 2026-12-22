@@ -8,7 +8,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
 
 public abstract class NodeTypePicker implements Comparable<NodeTypePicker> {
     public NodeTypePicker(int priority) {

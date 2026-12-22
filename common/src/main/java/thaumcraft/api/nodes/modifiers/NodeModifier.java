@@ -8,16 +8,17 @@ import thaumcraft.api.nodes.INodeBlockEntity;
 import thaumcraft.common.lib.resourcelocations.NodeModifierResourceLocation;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 
 public abstract class NodeModifier {
 
     private static final Map<NodeModifierResourceLocation, NodeModifier> BY_ID = new HashMap<>();
-    public static final Map<NodeModifierResourceLocation, NodeModifier> BY_ID_VIEW = Collections.unmodifiableMap(BY_ID);
-    private static final List<NodeModifier> VALUES = new ArrayList<>();
-    public static final List<NodeModifier> VALUES_VIEW = Collections.unmodifiableList(VALUES);
-
+    public static final Map<NodeModifierResourceLocation, NodeModifier> BY_ID_VIEW =
+            Collections.unmodifiableMap(BY_ID);
     private final NodeModifierResourceLocation id;
 
     public NodeModifier(
@@ -30,11 +31,6 @@ public abstract class NodeModifier {
 
     private static void register(NodeModifier modifier) {
         BY_ID.put(modifier.id, modifier);
-        VALUES.add(modifier);
-    }
-
-    public static List<NodeModifier> values() {
-        return Collections.unmodifiableList(VALUES);
     }
 
     public static NodeModifier valueOf(NodeModifierResourceLocation name) {
@@ -83,16 +79,18 @@ public abstract class NodeModifier {
         return Objects.hashCode(id);
     }
 
-    public abstract int getRegenValue(INodeBlockEntity node);
+    public int getRegenValue(INodeBlockEntity node) {
+        return 600;
+    }
 
     //when doing a node attack:
     // if another node has aspectAmount more than this node's aspect capacity(for same aspect)
-    // we will have a chance of 1/(1 + (int) ((double) aspectCapacityAmountOfThis / attackBiggerNodeChangeModifier))
+    // we will have a chance of 1/(1 + (int) ((double) aspectCapacityAmountOfThis / attackBiggerNodeChanceModifier))
     // to attack that 'bigger' node
     // this value will pick Math.max(NodeModifier's[default:1],NodeType's[default:1]) for a node
-    public float getAttackBiggerNodeChangeModifier(){
+    public float getAttackBiggerNodeChanceModifier() {
         return 1;
-    };
+    }
 
     public void onAttackAnotherNode(
             INodeBlockEntity thisNode,

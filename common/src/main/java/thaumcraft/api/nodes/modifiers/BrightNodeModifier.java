@@ -49,11 +49,11 @@ public class BrightNodeModifier extends NodeModifier {
 
     @Override
     public int getRegenValue(INodeBlockEntity node) {
-        return 400;
+        return super.getRegenValue(node)*2/3;
     }
 
     @Override
-    public float getAttackBiggerNodeChangeModifier() {
-        return super.getAttackBiggerNodeChangeModifier()*0.5F;
+    public float getAttackBiggerNodeChanceModifier() {
+        return super.getAttackBiggerNodeChanceModifier()*1.5F;
     }
 }

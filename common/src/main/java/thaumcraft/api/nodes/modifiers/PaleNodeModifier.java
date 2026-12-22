@@ -77,6 +77,6 @@ public class PaleNodeModifier extends NodeModifier{
 
     @Override
     public int getRegenValue(INodeBlockEntity node) {
-        return 900;
+        return super.getRegenValue(node)*3/2;
     }
 }

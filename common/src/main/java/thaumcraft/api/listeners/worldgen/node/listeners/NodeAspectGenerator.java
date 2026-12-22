@@ -10,7 +10,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.listeners.worldgen.node.NodeGenContext;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
-import thaumcraft.api.nodes.NodeType;
+import thaumcraft.api.nodes.types.NodeType;
 
 
 public abstract class NodeAspectGenerator implements Comparable<NodeAspectGenerator> {

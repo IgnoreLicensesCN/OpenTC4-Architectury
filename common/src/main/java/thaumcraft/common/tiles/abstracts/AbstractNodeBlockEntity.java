@@ -27,6 +27,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.nodes.modifiers.NodeModifier;
 import thaumcraft.api.nodes.modifiers.NodeModifiers;
+import thaumcraft.api.nodes.types.NodeType;
+import thaumcraft.api.nodes.types.NodeTypes;
 import thaumcraft.common.lib.resourcelocations.NodeIDResourceLocation;
 import thaumcraft.common.tiles.TileThaumcraft;
 import thaumcraft.api.aspects.Aspect;
@@ -87,7 +89,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
 
     public AbstractNodeBlockEntity(BlockEntityType blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
-        this.nodeType = NodeType.NORMAL;
+        this.nodeType = NodeTypes.NORMAL;
         this.nodeModifier = NodeModifiers.EMPTY;
         this.tickCount = 0;
         this.regenerationTickPeriod = -1;
@@ -446,9 +448,9 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
             return false;
         }
 
-        float nodeTypeAttackBiggerNodeChangeModifier = nodeType.getAttackBiggerNodeChangeModifier();
-        float nodeModifierAttackBiggerNodeChangeModifier = nodeModifier.getAttackBiggerNodeChangeModifier();
-        float attackBiggerNodeChangeModifier = Math.max(nodeTypeAttackBiggerNodeChangeModifier, nodeModifierAttackBiggerNodeChangeModifier);
+        float nodeTypeAttackBiggerNodeChanceModifier = nodeType.getAttackBiggerNodeChanceModifier();
+        float nodeModifierAttackBiggerNodeChanceModifier = nodeModifier.getAttackBiggerNodeChanceModifier();
+        float attackBiggerNodeChanceModifier = Math.max(nodeTypeAttackBiggerNodeChanceModifier, nodeModifierAttackBiggerNodeChanceModifier);
         int attackPeriod;
         attackPeriod = Math.min(nodeType.getAttackAnotherNodePeriod(this), nodeModifier.getAttackAnotherNodePeriod(this));
 
@@ -498,7 +500,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
                     this.addToContainer(aspectToTake, 1);
                     didAttackNode = true;
                 } else if (canTakeVisFromNode) {
-                    if (this.level.random.nextInt(1 + (int) ((double) aspectCapacityAmountOfThis / attackBiggerNodeChangeModifier)) == 0) {
+                    if (this.level.random.nextInt(1 + (int) ((double) aspectCapacityAmountOfThis / attackBiggerNodeChanceModifier)) == 0) {
                         this.aspectsBase.addAll(aspectToTake, 1);
                         nodeModifier.onAttackAnotherNode(this, anotherNode, aspectToTake);
                     }
@@ -635,6 +637,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     public abstract void removeNode();
 
 
+    @Override
     public NodeLockResourceLocation getLockId() {
         return this.nodeLockId;
     }
@@ -664,10 +667,12 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
 
     }
 
+    @Override
     public @Nullable INodeLockBlock getCurrentNodeLock() {
         return INodeLockBlock.getNodeLock(this.getLockId());
     }
 
+    @Override
     public @NotNull BlockPos getNodeLockPos() {
         return this.getBlockPos().below();
     }
