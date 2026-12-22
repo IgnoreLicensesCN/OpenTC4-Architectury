@@ -18,9 +18,9 @@ import thaumcraft.common.lib.world.biomes.ThaumcraftBiomeLookups;
 import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 
 public class DarkNodeType extends NodeType {
-    public static final DarkNodeType INSTANCE = new DarkNodeType();
     public static final NodeTypeResourceLocation
             ID = NodeTypeResourceLocation.of(OpenTC4.MOD_ID, "dark");
+    public static final DarkNodeType INSTANCE = new DarkNodeType();
 
     private DarkNodeType() {
         this(ID);

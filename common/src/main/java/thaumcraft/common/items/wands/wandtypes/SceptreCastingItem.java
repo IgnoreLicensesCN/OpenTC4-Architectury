@@ -1,16 +1,9 @@
 package thaumcraft.common.items.wands.wandtypes;
 
-import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.MapMaker;
-import com.google.common.collect.Multimap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
@@ -27,7 +20,7 @@ public class SceptreCastingItem extends WandCastingItem implements IArcaneCrafti
     }
 
     @Override
-    public boolean canApplyFocus() {
+    public boolean canApplyFocus(ItemStack wand) {
         return false;
     }
 

@@ -17,9 +17,9 @@ import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import static thaumcraft.common.lib.world.biomes.BiomeUtils.setPosTaint;
 
 public class TaintedNodeType extends NodeType {
-    public static final TaintedNodeType INSTANCE = new TaintedNodeType();
     public static final NodeTypeResourceLocation
             ID = NodeTypeResourceLocation.of(OpenTC4.MOD_ID, "tainted");
+    public static final TaintedNodeType INSTANCE = new TaintedNodeType();
 
     private TaintedNodeType() {
         this(ID);

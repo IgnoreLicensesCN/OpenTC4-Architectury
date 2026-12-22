@@ -393,7 +393,7 @@ public abstract class WandInteractAtBlockPosEvent implements Comparable<WandInte
 
         public static boolean wandHasCore(ItemStack wand) {
             return wand.getItem() instanceof IWandFocusEngineItem engine
-                    && engine.canApplyFocus()
+                    && engine.canApplyFocus(wand)
                     && !engine.getFocusItemStack(wand).isEmpty();
         }
 

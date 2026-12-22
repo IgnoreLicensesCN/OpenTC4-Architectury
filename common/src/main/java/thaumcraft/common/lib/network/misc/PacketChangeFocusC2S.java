@@ -11,7 +11,7 @@ import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineIt
 import thaumcraft.common.items.wands.WandManager;
 
 //TODO:Key and renderings to change focus
-public class PacketChangeFocusC2S extends BaseC2SMessage {
+public class PacketChangeFocusC2S extends BaseC2SMessage implements IChangeFocusPacketC2S{
     public static final String ID = "change_focus";
 
     public static MessageType messageType;
@@ -75,7 +75,7 @@ public class PacketChangeFocusC2S extends BaseC2SMessage {
                 OpenTC4.LOGGER.warn("player {} tried to change focus for {} which is not IWandFocusEngineItem",player, wandStack);
                 return;
             }
-            if (!focusEngine.canApplyFocus()) {
+            if (!focusEngine.canApplyFocus(wandStack)) {
                 OpenTC4.LOGGER.warn("player {} tried to change focus for {} which cannot apply focus",player, wandStack);
                 return;
             }
@@ -84,8 +84,8 @@ public class PacketChangeFocusC2S extends BaseC2SMessage {
             }else {
                 WandManager.loadFocus(player, inv, wandStack, focusEngine,baubleSlotType,slotIndex,atBagIndex);
             }
+            player.getInventory().setChanged();
         });
     }
-
 
 }

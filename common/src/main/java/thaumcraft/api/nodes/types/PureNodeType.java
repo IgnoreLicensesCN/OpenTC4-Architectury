@@ -16,9 +16,9 @@ import thaumcraft.common.lib.world.biomes.ThaumcraftBiomes;
 import static com.linearity.opentc4.Consts.PURE_NODE_Y_RANGE;
 
 public class PureNodeType extends NodeType {
-    public static final PureNodeType INSTANCE = new PureNodeType();
     public static final NodeTypeResourceLocation
             ID = NodeTypeResourceLocation.of(OpenTC4.MOD_ID, "pure");
+    public static final PureNodeType INSTANCE = new PureNodeType();
 
     private PureNodeType() {
         this(ID);

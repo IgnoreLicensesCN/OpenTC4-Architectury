@@ -7,9 +7,9 @@ import thaumcraft.common.lib.resourcelocations.NodeModifierResourceLocation;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
 
 public class FadingNodeModifier extends NodeModifier {
-    public static final FadingNodeModifier INSTANCE = new FadingNodeModifier();
     public static final NodeModifierResourceLocation ID =
             NodeModifierResourceLocation.of(OpenTC4.MOD_ID, "fading");
+    public static final FadingNodeModifier INSTANCE = new FadingNodeModifier();
 
     protected FadingNodeModifier(
             NodeModifierResourceLocation name

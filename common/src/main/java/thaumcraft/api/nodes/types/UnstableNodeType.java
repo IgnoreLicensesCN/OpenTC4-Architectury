@@ -14,9 +14,9 @@ import thaumcraft.common.lib.resourcelocations.NodeTypeResourceLocation;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
 
 public class UnstableNodeType extends NodeType{
-    public static final UnstableNodeType INSTANCE = new UnstableNodeType();
     public static final NodeTypeResourceLocation
             ID = NodeTypeResourceLocation.of(OpenTC4.MOD_ID,"unstable");
+    public static final UnstableNodeType INSTANCE = new UnstableNodeType();
     private UnstableNodeType(){
         this(ID);
     }

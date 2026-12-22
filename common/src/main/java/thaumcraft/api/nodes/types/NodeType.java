@@ -21,18 +21,19 @@ public class NodeType {
     private static final List<NodeType> VALUES = new ArrayList<>();
     public static final List<NodeType> VALUES_VIEW = Collections.unmodifiableList(VALUES);
 
-    private final NodeTypeResourceLocation name;
+    private final NodeTypeResourceLocation id;
 
-    public NodeType(NodeTypeResourceLocation name) {
-        this.name = name;
-        registerNodeType(this);
+    public NodeType(NodeTypeResourceLocation id) {
+        Objects.requireNonNull(id, "id cannot be null");
+        this.id = id;
+        registerNodeType(this,id);
     }
 
-    public static void registerNodeType(NodeType type) {
-        if (BY_ID.containsKey(type.name)) {
-            throw new RuntimeException("Node type " + type.name + " is already registered");
+    private void registerNodeType(NodeType type,NodeTypeResourceLocation id) {
+        if (BY_ID.containsKey(id)) {
+            throw new RuntimeException("Node type " + id + " is already registered");
         }
-        BY_ID.put(type.name, type);
+        BY_ID.put(id, type);
         VALUES.add(type);
     }
 
@@ -56,23 +57,23 @@ public class NodeType {
      * 返回名称
      */
     public NodeTypeResourceLocation id() {
-        return name;
+        return id;
     }
 
     @Override
     public String toString() {
-        return name.toString();
+        return id.toString();
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof NodeType type)) return false;
-        return Objects.equals(name, type.name);
+        return Objects.equals(id, type.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(name);
+        return Objects.hashCode(id);
     }
 
     //when doing a node attack:

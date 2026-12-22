@@ -28,7 +28,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -125,7 +124,8 @@ public class ElementalPickaxeItemInjection {
         positions.sortByWeight();
     }
 
-    public static final BiFunction<ResourceLocation, Boolean, RenderType> TC_ENTITY_TRANSLUCENT = Util.memoize(
+    public static final BiFunction<ResourceLocation, Boolean, RenderType>
+            TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN = Util.memoize(
             ((resourceLocation, boolean_) -> {
                 RenderType.CompositeState compositeState = RenderType.CompositeState.builder()
                         .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
@@ -224,10 +224,10 @@ public class ElementalPickaxeItemInjection {
         poseStack.popPose();
     }
 
-    public static final RenderType FLUID_RENDER_TYPE = TC_ENTITY_TRANSLUCENT.apply(
+    public static final RenderType FLUID_RENDER_TYPE = TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN.apply(
             new ResourceLocation(OpenTC4.MOD_ID, "textures/block/warded/wardedglass.png"),true
     );
-    public static final RenderType BLOCK_RENDER_TYPE = TC_ENTITY_TRANSLUCENT.apply(TextureAtlas.LOCATION_PARTICLES,true);
+    public static final RenderType BLOCK_RENDER_TYPE = TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN.apply(TextureAtlas.LOCATION_PARTICLES,true);
 
     public static void drawSpecialBlockOverlay(
             VertexConsumer vc, PoseStack poseStack, BlockPos mutable,

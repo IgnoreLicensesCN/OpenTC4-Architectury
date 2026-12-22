@@ -5,9 +5,9 @@ import thaumcraft.api.nodes.INodeBlockEntity;
 import thaumcraft.common.lib.resourcelocations.NodeModifierResourceLocation;
 
 public class EmptyNodeModifier extends NodeModifier {
-    public static final EmptyNodeModifier INSTANCE = new EmptyNodeModifier();
     public static final NodeModifierResourceLocation ID =
             NodeModifierResourceLocation.of(OpenTC4.MOD_ID, "empty");
+    public static final EmptyNodeModifier INSTANCE = new EmptyNodeModifier();
 
     protected EmptyNodeModifier(
             NodeModifierResourceLocation name

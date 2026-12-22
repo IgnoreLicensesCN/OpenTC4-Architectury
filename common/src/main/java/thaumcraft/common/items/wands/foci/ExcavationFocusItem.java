@@ -311,7 +311,7 @@ public class ExcavationFocusItem extends BasicFocusItem {
         )){
             return false;
         }
-        if (!focusEngine.canApplyFocus()){
+        if (!focusEngine.canApplyFocus(usingWand)){
             return false;
         }
         var focusStack = focusEngine.getFocusItemStack(usingWand);

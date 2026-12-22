@@ -27,9 +27,9 @@ import java.util.List;
 import static thaumcraft.api.listeners.aspects.entity.basic.EntityBasicAspectGetterManager.getAspectsForEntity;
 
 public class HungryNodeType extends NodeType {
-    public static final HungryNodeType INSTANCE = new HungryNodeType();
     public static final NodeTypeResourceLocation
             ID = NodeTypeResourceLocation.of(OpenTC4.MOD_ID, "hungry");
+    public static final HungryNodeType INSTANCE = new HungryNodeType();
 
     private HungryNodeType() {
         this(ID);

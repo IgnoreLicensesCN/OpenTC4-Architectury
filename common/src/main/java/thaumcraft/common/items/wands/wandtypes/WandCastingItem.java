@@ -150,7 +150,7 @@ public class WandCastingItem extends Item
         if (!rod.isEmpty()) {
             items.add(rod);
         }
-        if (this.canApplyFocus()){
+        if (this.canApplyFocus(componentOwnerStack)){
             var focus = getFocusItemStack(componentOwnerStack);
             if (!focus.isEmpty()) {
                 items.add(focus);
@@ -211,7 +211,7 @@ public class WandCastingItem extends Item
 
     @Override
     public @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand,@Modifiable ItemStack focus) {
-        if (!canApplyFocus()) {
+        if (!canApplyFocus(wand)) {
             throw new IllegalStateException("cannot change focus but called changeFocusItemStack!");
         }
         if (wand.getCount() > 1){
@@ -361,7 +361,7 @@ public class WandCastingItem extends Item
             if (!interacting) {
                 entityUsingBlockMapping.remove(livingEntity);
             }
-        } else if (canApplyFocus()) {
+        } else if (canApplyFocus(usingWand)) {
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
@@ -376,12 +376,11 @@ public class WandCastingItem extends Item
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
 
-        if (canApplyFocus()) {
+        if (canApplyFocus(player.getItemInHand(interactionHand))) {
             var usingWand = interactionHand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
-
                 if (focusItem instanceof IWandFocusItem<?> focus) {
                     return focus.onFocusRightClick(usingWand, focusStack, level, player, interactionHand);
                 }
@@ -404,7 +403,7 @@ public class WandCastingItem extends Item
     @Override
     public void releaseUsing(ItemStack usingWand, Level level, LivingEntity user, int useRemainingTicks) {
         entityUsingBlockMapping.remove(user);
-        if (canApplyFocus()) {
+        if (canApplyFocus(usingWand)) {
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
@@ -417,7 +416,7 @@ public class WandCastingItem extends Item
 
     @Override
     public InteractionResult onLeftClickBlock(Player user, Level level, InteractionHand interactionHand, BlockPos blockPos, Direction direction) {
-        if (canApplyFocus()) {
+        if (canApplyFocus(user.getItemInHand(interactionHand))) {
             var usingWand = interactionHand == InteractionHand.MAIN_HAND ? user.getMainHandItem() : user.getOffhandItem();
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {

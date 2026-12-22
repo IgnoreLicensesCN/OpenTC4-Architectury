@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.listeners.wandconsumption.WandConsumptionType;
+import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusBagItem;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
@@ -72,12 +73,13 @@ public class WandManager /*implements IWandTriggerManager*/ {
             changeFocusWithStackInSlot(focusEngine, stackInInv, wandStack, entityChangingFocus, inv, baubleSlotType, slotIndex, atBagIndex);
         } else {
             var stackInBaubleSlot = new EquippedBaubleSlot(baubleSlotType, slotIndex).getEquippedStack(entityChangingFocus);
-            if (stackInBaubleSlot == null) {
-                OpenTC4.LOGGER.warn("failed to find item stack for {}{}", baubleSlotType, slotIndex);
+            if (stackInBaubleSlot == null || stackInBaubleSlot.isEmpty()) {
+                OpenTC4.LOGGER.warn("failed to find item stack for {} {}", baubleSlotType, slotIndex);
                 return;
             }
             changeFocusWithStackInSlot(focusEngine, stackInBaubleSlot, wandStack, entityChangingFocus, inv, baubleSlotType, slotIndex, atBagIndex);
         }
+        entityChangingFocus.level().playSound(null,entityChangingFocus.blockPosition(),ThaumcraftSounds.CAMERA_TICKS,entityChangingFocus.getSoundSource(), 0.3F, 0.9F);
     }
 
     public static void changeFocusWithStackInSlot(
@@ -178,6 +180,7 @@ public class WandManager /*implements IWandTriggerManager*/ {
         }
 
         putRemainingFocus(entityUnloadingFocus, containerToUnloadInto, currentFocusStack);
+        entityUnloadingFocus.level().playSound(null,entityUnloadingFocus.blockPosition(),ThaumcraftSounds.CAMERA_TICKS,entityUnloadingFocus.getSoundSource(), 0.3F, 0.9F);
     }
 
     public static void putRemainingFocus(LivingEntity entityUnloadingFocus, Container containerToUnloadInto, ItemStack currentFocusStack) {

@@ -73,21 +73,6 @@ public class HoleBlockEntity extends TileThaumcraft {
         }
     }
 
-    static {
-        for (var dir: Direction.values()) {
-            for (int i=0;i<9;i++){
-                if (dir.getStepX() != 0){
-                    HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos(dir.getStepX(),(i/3)-1,(i%3)-1);
-                }
-                else if (dir.getStepY() != 0){
-                    HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos((i/3)-1,dir.getStepY(),(i%3)-1);
-                }
-                else if (dir.getStepZ() != 0){
-                    HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos((i/3)-1,(i%3)-1,dir.getStepZ());
-                }
-            }
-        }
-    }
     public void doSpreadHole(){
         if (this.level == null){return;}
         var selfPos = getBlockPos();
@@ -99,6 +84,22 @@ public class HoleBlockEntity extends TileThaumcraft {
 
         public static final BlockPos[][] offsets = new BlockPos[6][9];
 
+
+        static {
+            for (var dir: Direction.values()) {
+                for (int i=0;i<9;i++){
+                    if (dir.getStepX() != 0){
+                        HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos(dir.getStepX(),(i/3)-1,(i%3)-1);
+                    }
+                    else if (dir.getStepY() != 0){
+                        HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos((i/3)-1,dir.getStepY(),(i%3)-1);
+                    }
+                    else if (dir.getStepZ() != 0){
+                        HoleSpreader.offsets[dir.ordinal()][i] = new BlockPos((i/3)-1,(i%3)-1,dir.getStepZ());
+                    }
+                }
+            }
+        }
         public static void doSpreadInitialHoleAt(Level level, BlockPos pos, Direction spreadDirection, int spreadDistance, int tickRemaining){
             var posBase = pos.relative(spreadDirection.getOpposite());
             spreadForward(level, spreadDirection, spreadDistance, tickRemaining, posBase);

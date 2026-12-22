@@ -127,7 +127,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
             }
             refreshTimes++;
             if ((refreshTimes %= 10) == 0) {
-                if (stack.getItem() instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
+                if (stack.getItem() instanceof IWandFocusEngineItem engine && engine.canApplyFocus(stack)) {
                     focus = engine.getFocusItemStack(stack);
                     if (focus.getItem() instanceof IRenderableComponentItem renderable) {
                         focusBaked =

@@ -1,12 +1,15 @@
 package com.linearity.opentc4.mixininjections.client;
 
+import com.linearity.opentc4.KeyBindingEvents;
 import com.linearity.opentc4.client.ClientRenderEventHandlers;
 import com.linearity.opentc4.mixininjections.client.item.ElementalPickaxeItemInjection;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.architectury.event.events.client.ClientGuiEvent;
 import dev.architectury.event.events.client.ClientTickEvent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import thaumcraft.common.lib.effects.effectshaderhandlers.BlurredVisionMobEffectShaderHandler;
@@ -36,6 +39,9 @@ public class EventHandlerEntityInjection {
             public void preRender(DebugRenderer instance, PoseStack arg, MultiBufferSource.BufferSource arg2, double d, double e, double f) {
                 ElementalPickaxeItemInjection.renderElementalPickaxeInfo(Minecraft.getInstance().getDeltaFrameTime(), arg,arg2);
             }
+        });
+        ClientGuiEvent.RENDER_HUD.register((graphics, tickDelta) -> {
+            KeyBindingEvents.prepareAndRenderFocusChange(graphics,tickDelta);
         });
         RENDER_LEVEL_POST.registerListener(new ClientRenderEventHandlers.RenderLevelPost(1000) {
             @Override

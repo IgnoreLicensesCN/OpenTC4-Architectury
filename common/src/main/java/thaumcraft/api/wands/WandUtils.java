@@ -66,7 +66,7 @@ public class WandUtils {
 //            }
         }
 
-        if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
+        if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus(wandStack)) {
             var focus = engine.getFocusItemStack(wandStack);
             var focusItem = focus.getItem();
             if (focusItem instanceof IWandFocusItem<?> wandFocusItem) {
@@ -99,7 +99,7 @@ public class WandUtils {
                 ThaumcraftWandConsumptionTypes.CONSUMPTION_FOCUS);
         String consumptionString = CENTIVIS_DECIMAL_FORMAT.format(mod * 100.0F);
         var focusConsumptionComponent = Component.empty();
-        if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus()) {
+        if (wandItem instanceof IWandFocusEngineItem engine && engine.canApplyFocus(wandStack)) {
             var focusStack = engine.getFocusItemStack(wandStack);
             var focusItem = focusStack.getItem();
             if (focusItem instanceof IWandFocusItem<?> wandFocusItem) {

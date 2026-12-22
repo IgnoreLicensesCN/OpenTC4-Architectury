@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 //which can use wand focus
 //you should drive focus yourself
 public interface IWandFocusEngineItem {
-    default boolean canApplyFocus(){
+    default boolean canApplyFocus(ItemStack wand){
         return true;
     };
 

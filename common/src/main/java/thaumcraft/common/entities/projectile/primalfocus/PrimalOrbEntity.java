@@ -25,7 +25,7 @@ import static com.linearity.opentc4.utils.consts.EntityTypeTests.LIVING_TEST;
 public class PrimalOrbEntity extends ThrowableProjectile {
     protected boolean seeker = false;
     public PrimalOrbEntity(LivingEntity thrower, Level level) {
-        super(ThaumcraftEntities.ThaumcraftEntityTypeInstances.PRIMAL_ORB(), level);
+        super(ThaumcraftEntities.ThaumcraftEntityTypeInstances.PRIMAL_ORB(),thrower, level);
         this.shootFromRotation(thrower,thrower.getXRot(),thrower.getYRot(),0,0.5F,1);
     }
     public PrimalOrbEntity(EntityType<? extends PrimalOrbEntity> entityType, Level level) {

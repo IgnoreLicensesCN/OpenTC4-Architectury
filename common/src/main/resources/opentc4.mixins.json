@@ -8,7 +8,6 @@
   },
   "client": [
     "client.OpenTC4CommonProxyMixin",
-    "client.render.SheetsMixin",
     "client.accessors.BlockColorsAccessor",
     "client.accessors.ClientChunkCacheStorageAccessor",
     "client.accessors.ClientPacketListenerAccessor",
@@ -38,6 +37,7 @@
     "client.component.AspectChatComponentMixin",
     "client.component.AspectWithMarkChatComponentMixin",
     "client.effectinjection.EventHandlerEntityMixin",
+    "client.effectinjection.OpenTC4Mixin",
     "client.effectinjection.block.AbstractCrystalBlockMixin",
     "client.effectinjection.block.AbstractMirrorBlockMixin",
     "client.effectinjection.block.AdvancedAlchemicalFurnaceBaseBlockMixin",
@@ -124,6 +124,7 @@
     "client.render.LevelRendererMixin",
     "client.render.LivingEntityClientMixin",
     "client.render.ModelManagerMixin",
+    "client.render.SheetsMixin",
     "client.render.SimpleBakedModelMixin",
     "client.render.particle.ParticleEngineMixin"
   ],

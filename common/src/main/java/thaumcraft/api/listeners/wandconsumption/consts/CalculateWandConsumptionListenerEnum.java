@@ -98,7 +98,7 @@ public enum CalculateWandConsumptionListenerEnum {
         @Override
         public void onCalculation(ConsumptionModifierCalculationContext context) {
             if (context.casting instanceof IWandFocusEngineItem focusEngine) {
-                if (focusEngine.canApplyFocus()){
+                if (focusEngine.canApplyFocus(context.wandStack)){
                     var focusStack = focusEngine.getFocusItemStack(context.wandStack);
                     if (!focusStack.isEmpty() && context.wandConsumptionType == CONSUMPTION_FOCUS && focusStack.getItem() instanceof IWandFocusItem<?> wandFocusItem) {
                         context.currentConsumption -= (float) wandFocusItem

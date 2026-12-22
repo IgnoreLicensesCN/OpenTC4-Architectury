@@ -7,8 +7,10 @@ import thaumcraft.common.lib.resourcelocations.NodeModifierResourceLocation;
 import thaumcraft.common.tiles.crafted.vis.visnet.EnergizedAuraNodeBlockEntity;
 
 public class BrightNodeModifier extends NodeModifier {
+    public static final NodeModifierResourceLocation ID =
+            NodeModifierResourceLocation.of(OpenTC4.MOD_ID, "bright");
     public static final BrightNodeModifier INSTANCE = new BrightNodeModifier();
-    public static final NodeModifierResourceLocation ID = NodeModifierResourceLocation.of(OpenTC4.MOD_ID, "bright");
+
     protected BrightNodeModifier(
             NodeModifierResourceLocation name
     ) {
@@ -49,11 +51,11 @@ public class BrightNodeModifier extends NodeModifier {
 
     @Override
     public int getRegenValue(INodeBlockEntity node) {
-        return super.getRegenValue(node)*2/3;
+        return super.getRegenValue(node) * 2 / 3;
     }
 
     @Override
     public float getAttackBiggerNodeChanceModifier() {
-        return super.getAttackBiggerNodeChanceModifier()*1.5F;
+        return super.getAttackBiggerNodeChanceModifier() * 1.5F;
     }
 }
