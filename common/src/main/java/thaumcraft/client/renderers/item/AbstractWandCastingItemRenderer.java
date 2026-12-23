@@ -84,7 +84,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     private static class WandComponentsFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
         public boolean initedRodAndCap = false;
         private int refreshTimes = 0;
-        public List<RenderableComponentInfo> ensuredRenderable = new ArrayList<>(2);
+        public List<RenderableComponentInfo> ensuredRenderable = new ArrayList<>(4);
         protected long lastReloadTimestamp = Integer.MIN_VALUE;
 
         public void refresh(ItemStack stack, AbstractWandCastingItemRenderer renderer) {
@@ -133,7 +133,6 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                 }
                 initedRodAndCap = true;
             }
-            refreshTimes++;
             if ((refreshTimes %= 10) == 0) {
                 if (stack.getItem() instanceof IWandFocusEngineItem engine && engine.canApplyFocus(stack)) {
                     focus = engine.getFocusItemStack(stack);
@@ -145,6 +144,7 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
                     }
                 }
             }
+            refreshTimes++;
         }
 
         public ItemStack focus = ItemStack.EMPTY;

@@ -33,7 +33,7 @@ public class EssentiaContainerItemHudRender {
         ClientGuiEvent.RENDER_HUD.register(EssentiaContainerItemHudRender::render);
         ClientTickEvent.CLIENT_POST.register(instance -> {
             var player = instance.player;
-            if (player == null) {
+            if (player == null || player.tickCount%CHECK_PERIOD != 0) {
                 return;
             }
 
@@ -116,6 +116,7 @@ public class EssentiaContainerItemHudRender {
     private static final int CAPACITY_BAR_INNER_END_AT = CAPACITY_BAR_HEIGHT - 8;
     private static final int CAPACITY_BAR_INNER_HEIGHT =
             CAPACITY_BAR_INNER_END_AT - CAPACITY_BAR_INNER_START_AT;
+    private static final int CHECK_PERIOD = 5;
 
     public static void renderPart(
             boolean isMainHand,
@@ -123,6 +124,9 @@ public class EssentiaContainerItemHudRender {
             ICentiVisContainerItem<?> centiVisContainerItem,
             GuiGraphics guiGraphics, float tickDelta, int maxCentiVisCapacity
     ) {
+        var player = Minecraft.getInstance().player;
+        if (player == null) return;
+        float tickDeltaInPeriod = ((player.tickCount+tickDelta)%CHECK_PERIOD)/CHECK_PERIOD;
         var hand = Minecraft.getInstance().options.mainHand().get();
         boolean renderAtLeft = (hand == HumanoidArm.LEFT) == isMainHand;
 //        if (hand == HumanoidArm.LEFT){
@@ -166,7 +170,7 @@ public class EssentiaContainerItemHudRender {
                         int currentCentiVis = centiVisOwning.get(asp);
                         float heightPercentCurrent = capacityAmount / (float) maxCentiVisCapacity;
                         float innerHeightPercent =
-                                (Mth.lerp(tickDelta,recordedCentiVis,currentCentiVis) / (float) capacityAmount);
+                                (Mth.lerp(tickDeltaInPeriod,recordedCentiVis,currentCentiVis) / (float) capacityAmount);
                         if (heightPercentCurrent > 0) {
                             {
                                 final float outerX1, outerY1, outerX2, outerY2, outerX3, outerY3,
