@@ -11,14 +11,22 @@ import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+import thaumcraft.client.renderers.waveanimation.IRenderableWandWaveAnimation;
 import thaumcraft.common.items.abstracts.IRenderableComponentItem;
+import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandComponentsOwnerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
+import thaumcraft.common.items.wands.render.waveanimations.AbstractWandWaveAnimation;
+import thaumcraft.common.items.wands.render.waveanimations.IDefaultWandWaveAnimationOwnerItem;
+import thaumcraft.common.items.wands.render.waveanimations.ThaumcraftWandWaveAnimations;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getCachedObjectFrom;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static net.minecraft.world.item.ItemDisplayContext.GUI;
 import static thaumcraft.client.fx.migrated.Particles.WAND_RUNE_R90;
@@ -204,6 +212,12 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     protected void preRenderComponents(Context context) {
         var poseStack = context.poseStack;
         poseStack.pushPose();
+        LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
+        AbstractWandWaveAnimation animation = tryGetWandWaveAnimationFrom(context,livingUsingWand);
+        if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
+            renderableAnimation.opentc4$preRenderWaveAnimation(context,livingUsingWand);
+        }
+
         var type = context.itemDisplayContext;
         poseStack.translate(0.0F, .625F, 0.0F);
         if (type == GUI) {
@@ -220,9 +234,46 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         poseStack.scale(BASIC_SCALE, BASIC_SCALE, BASIC_SCALE);
     }
 
-    protected void afterRenderComponents(Context context) {
+    private static @Nullable LivingEntity tryGetLivingUsingWand(Context context) {
+        var fakeField = opentc4$getCachedObjectFrom(context.itemStack, ItemStackHeldByEntityFakeField.class);
+        if (fakeField != null){
+            return fakeField.holderRef.get();
+        }
+        return null;
+    }
+    private static @Nullable AbstractWandWaveAnimation tryGetWandWaveAnimationFrom(Context context,@Nullable LivingEntity livingUsingWand) {
+        AbstractWandWaveAnimation animation = null;
+        var stack = context.itemStack;
+        if (livingUsingWand != null) {
+            if (livingUsingWand.isUsingItem() && livingUsingWand.getUseItem() == stack) {
+                var item = stack.getItem();
+                animation = ThaumcraftWandWaveAnimations.CHARGE;
+                if (stack.getItem() instanceof IDefaultWandWaveAnimationOwnerItem defaultWandWaveAnimationOwnerItem) {
+                    animation = defaultWandWaveAnimationOwnerItem.getDefaultWandWaveAnimation(stack);
+                }
+                if (item instanceof IWandFocusEngineItem engineItem) {
+                    if (engineItem.canApplyFocus(stack)) {
+                        var focusStack = engineItem.getFocusItemStack(stack);
+                        if (!focusStack.isEmpty() && focusStack.getItem() instanceof IWandFocusItem<?> focusItem) {
+                            var overrideAnimation = focusItem.getWaveAnimation(focusStack,stack);
+                            if (overrideAnimation != null){
+                                animation = overrideAnimation;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return animation;
+    }
 
+    protected void afterRenderComponents(Context context) {
         context.poseStack.popPose();
+        LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
+        AbstractWandWaveAnimation animation = tryGetWandWaveAnimationFrom(context,livingUsingWand);
+        if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
+            renderableAnimation.opentc4$postRenderWaveAnimation(context,livingUsingWand);
+        }
     }
 
     public static final float DEG_90_RAD = (float) Math.toRadians(90);

@@ -33,7 +33,9 @@ public class SanitySoapItem extends Item {
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
-        player.startUsingItem(interactionHand);
+        if (!player.isUsingItem()){
+            player.startUsingItem(interactionHand);
+        }
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, new ItemStack(this));
     }
 

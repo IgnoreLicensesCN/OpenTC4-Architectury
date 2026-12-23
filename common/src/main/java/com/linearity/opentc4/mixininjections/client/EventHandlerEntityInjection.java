@@ -40,9 +40,7 @@ public class EventHandlerEntityInjection {
                 ElementalPickaxeItemInjection.renderElementalPickaxeInfo(Minecraft.getInstance().getDeltaFrameTime(), arg,arg2);
             }
         });
-        ClientGuiEvent.RENDER_HUD.register((graphics, tickDelta) -> {
-            KeyBindingEvents.prepareAndRenderFocusChange(graphics,tickDelta);
-        });
+        ClientGuiEvent.RENDER_HUD.register(KeyBindingEvents::prepareAndRenderFocusChange);
         RENDER_LEVEL_POST.registerListener(new ClientRenderEventHandlers.RenderLevelPost(1000) {
             @Override
             public void postRender(float tickDelta, PoseStack poseStack) {

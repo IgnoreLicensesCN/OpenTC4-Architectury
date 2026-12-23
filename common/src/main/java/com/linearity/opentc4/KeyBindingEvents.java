@@ -1,23 +1,13 @@
 package com.linearity.opentc4;
 
-import com.linearity.opentc4.mixininjections.client.item.ElementalPickaxeItemInjection;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Axis;
 import dev.architectury.event.events.client.ClientTickEvent;
 import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
-import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -32,48 +22,19 @@ import thaumcraft.common.lib.network.misc.PacketChangeFocusC2S;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.BiFunction;
 
-import static com.linearity.opentc4.mixininjections.client.item.ElementalPickaxeItemInjection.TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN;
 import static com.linearity.opentc4.utils.equip.bauble.BaubleUtils.forEachBauble;
-import static net.minecraft.client.renderer.RenderStateShard.*;
-import static net.minecraft.client.renderer.RenderStateShard.NO_DEPTH_TEST;
 
 public class KeyBindingEvents {
 
-    public static final BiFunction<ResourceLocation, Boolean, RenderType>
-            TC_HOVER_UI_RENDER_TYPE_GEN = Util.memoize(
-            ((resourceLocation, boolean_) -> {
-                RenderType.CompositeState compositeState = RenderType.CompositeState.builder()
-                        .setShaderState(RENDERTYPE_GUI_OVERLAY_SHADER)
-                        .setTextureState(new RenderStateShard.TextureStateShard(resourceLocation, false, false))
-                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
-                        .setCullState(NO_CULL)
-                        .setLightmapState(LIGHTMAP)
-                        .setOverlayState(OVERLAY)
-                        .setDepthTestState(NO_DEPTH_TEST)
-                        .createCompositeState(boolean_);
-                return RenderType.create("thaumcraft_hover_ui", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, true, true, compositeState);
-            })
-    );
     public static final ResourceLocation INNER_RADIAL = new ResourceLocation(
             OpenTC4.MOD_ID,
             "textures/misc/radial.png"
     );
-    public static final RenderType PICKING_FOCUS_BACKGROUND_RENDER_TYPE =
-            TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN.apply(
-                    INNER_RADIAL,
-                    true
-            );
     public static final ResourceLocation OUTER_RADIAL = new ResourceLocation(
             OpenTC4.MOD_ID,
             "textures/misc/radial2.png"
     );
-    public static final RenderType PICKING_FOCUS_BACKGROUND_RENDER_TYPE_2 =
-            TC_ENTITY_TRANSLUCENT_RENDERTYPE_GEN.apply(
-                    OUTER_RADIAL,
-                    true
-            );
     public static final KeyMapping keyH = new KeyMapping(
             "keys.thaumcraft.active_hover_harness",
             GLFW.GLFW_KEY_H,
@@ -101,7 +62,7 @@ public class KeyBindingEvents {
     private static final SimplePair<IChangeFocusPacketC2S, ItemStack>[] EMPTY_PACKET_PAIR_ARR =
             new SimplePair[0];
     private static ItemStack CURRENT_FOCUS_STACK_TO_DISPLAY = ItemStack.EMPTY;
-    private static final int FOCUS_GUI_FULL_EXPAND_REQUIRED_TICKS = 20;
+    private static final int FOCUS_GUI_FULL_EXPAND_REQUIRED_TICKS = 10;
     private static int SELECTED_PACKET_INDEX = Integer.MIN_VALUE;
 
     private static final boolean TEST_FLAG = true;
@@ -145,7 +106,6 @@ public class KeyBindingEvents {
                             if (SELECTED_PACKET_INDEX >= 0 && SELECTED_PACKET_INDEX < PACKETS_CAN_PICK.size()) {
                                 PACKETS_CAN_PICK.get(SELECTED_PACKET_INDEX).a().sendToServer();
                                 PACKETS_CAN_PICK.clear();
-                                KEY_CHANGE_FOCUS_PRESSED_PROGRESS_TICKS = Integer.MIN_VALUE;
                             }
                         } catch (Exception e) {
                             OpenTC4.LOGGER.error(
@@ -156,8 +116,8 @@ public class KeyBindingEvents {
                         SELECTED_PACKET_INDEX = Integer.MIN_VALUE;
                         Minecraft.getInstance().mouseHandler.grabMouse();
                     }
-                    KEY_CHANGE_FOCUS_PRESSED_PROGRESS_TICKS -= 1;
-                }else {
+                    KEY_CHANGE_FOCUS_PRESSED_PROGRESS_TICKS = Integer.MIN_VALUE;
+                } else {
                     SELECTED_PACKET_INDEX = Integer.MIN_VALUE;
                     if (!PACKETS_CAN_PICK.isEmpty()) {
                         PACKETS_CAN_PICK.clear();
@@ -310,7 +270,7 @@ public class KeyBindingEvents {
             float progressTicks
     ) {
 
-        if (progressTicks <= 0) {
+        if (progressTicks <= 0 || KEY_CHANGE_FOCUS_PRESSED_PROGRESS_TICKS <= 0) {
             return;
         }
         var mc = Minecraft.getInstance();

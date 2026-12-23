@@ -7,6 +7,7 @@
     "minVersion": "0.5.5"
   },
   "client": [
+    "client.ClientPacketListenerMixin",
     "client.OpenTC4CommonProxyMixin",
     "client.accessors.BlockColorsAccessor",
     "client.accessors.ClientChunkCacheStorageAccessor",
@@ -90,6 +91,7 @@
     "client.effectinjection.item.ThaumcraftWandCapItemMixin",
     "client.effectinjection.item.ThaumcraftWandRodItemMixin",
     "client.effectinjection.item.ThaumometerItemMixin",
+    "client.effectinjection.item.WandCastingItemMixin",
     "client.effectinjection.packet.PacketFXBeamPulseGolemBossS2CMixin",
     "client.effectinjection.packet.PacketFXBeamPulseS2CMixin",
     "client.effectinjection.packet.PacketFXBlockArcS2CMixin",
@@ -103,6 +105,8 @@
     "client.effectinjection.packet.PacketFXVisDrainS2CMixin",
     "client.effectinjection.packet.PacketFXWispZapS2CMixin",
     "client.effectinjection.packet.PacketFXZapS2CMixin",
+    "client.effectinjection.wandwave.WandChargeAnimationMixin",
+    "client.effectinjection.wandwave.WandWaveAnimationMixin",
     "client.packets.ClientPacketListenerMixin",
     "client.performance.ClientLevelMixin",
     "client.performance.render.BufferBuilderMixin",
@@ -119,6 +123,7 @@
     "client.render.GameRendererMixin",
     "client.render.ItemBlockRenderTypesMixin",
     "client.render.ItemColorMixin",
+    "client.render.ItemInHandRendererMixin",
     "client.render.ItemPropertiesMixin",
     "client.render.ItemRendererMixin",
     "client.render.LevelRendererMixin",

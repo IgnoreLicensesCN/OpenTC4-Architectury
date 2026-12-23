@@ -76,7 +76,9 @@ public class ElementalSwordItem extends SwordItem {
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
-        player.startUsingItem(interactionHand);
+        if (!player.isUsingItem()){
+            player.startUsingItem(interactionHand);
+        }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(interactionHand), level.isClientSide);
     }
 

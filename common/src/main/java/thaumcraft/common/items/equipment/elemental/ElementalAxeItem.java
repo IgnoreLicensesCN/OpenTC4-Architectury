@@ -40,7 +40,9 @@ public class ElementalAxeItem extends AxeItem implements IDropFollowingUserTool,
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
-        player.startUsingItem(interactionHand);
+        if (!player.isUsingItem()){
+            player.startUsingItem(interactionHand);
+        }
         return super.use(level, player, interactionHand);
     }
 

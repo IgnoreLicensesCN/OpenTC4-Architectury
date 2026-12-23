@@ -11,4 +11,11 @@ import static com.linearity.opentc4.Consts.getEmptyWeakRef;
 
 public class ItemStackHeldByEntityFakeField implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
     public @NotNull WeakReference<LivingEntity> holderRef = getEmptyWeakRef();
+
+    @Override
+    public String toString() {
+        return "ItemStackHeldByEntityFakeField{" +
+                "holderRef=" + holderRef.get() +
+                '}';
+    }
 }

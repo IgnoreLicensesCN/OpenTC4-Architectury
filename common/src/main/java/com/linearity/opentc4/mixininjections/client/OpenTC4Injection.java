@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.client.renderer.entity.ZombieRenderer;
 import thaumcraft.client.fx.migrated.Particles;
 import thaumcraft.client.renderers.ThaumcraftRenderers;
+import thaumcraft.client.renderers.entity.EmberRenderer;
 import thaumcraft.client.renderers.item.RenderUtils;
 import thaumcraft.common.blocks.ThaumcraftBlockAndItemColors;
 
@@ -26,6 +27,11 @@ public class OpenTC4Injection {
         ThaumcraftBlockAndItemColors.init();
         ThaumcraftRenderers.init();
         registerRecipesClient();
+        {
+            EntityRendererRegistry.register(
+                    SUPPLIER_EMBER, EmberRenderer::new
+            );
+        }
         EntityRendererRegistry.register(
                 SUPPLIER_THAUMIC_SLIME, SlimeRenderer::new
         );
@@ -42,5 +48,6 @@ public class OpenTC4Injection {
                 SUPPLIER_GIANT_BRAINY_ZOMBIE, ZombieRenderer::new
         );
         KeyBindingEvents.init();
+
     }
 }

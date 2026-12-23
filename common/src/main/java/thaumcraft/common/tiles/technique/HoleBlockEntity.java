@@ -1,6 +1,7 @@
 package thaumcraft.common.tiles.technique;
 
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
+import lombok.Setter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -23,10 +24,13 @@ public class HoleBlockEntity extends TileThaumcraft {
     public HoleBlockEntity(BlockPos blockPos, BlockState blockState) {
         this(ThaumcraftBlockEntities.BlockEntityTypeInstances.HOLE(),blockPos,blockState);
     }
+    @Setter
     private int tickRemaining = 33;
     private @NotNull BlockState storingState = Blocks.AIR.defaultBlockState();
     private CompoundTag storedTag = null;
+    @Setter
     private int spreadDistance = 3;
+    @Setter
     private Direction spreadDirection = Direction.DOWN;
 
     @Override
@@ -127,13 +131,13 @@ public class HoleBlockEntity extends TileThaumcraft {
                 level.setBlockAndUpdate(pos, ThaumcraftBlocks.ThaumcraftBlockInstances.HOLE().defaultBlockState());
                 if (LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof HoleBlockEntity hole){
                     hole.setSpreadDirection(spreadDirection);
-                    hole.mergeSpreadDistanceWithMax(spreadDistance-1);
+                    hole.setSpreadDistance(spreadDistance-1);
                     hole.mergeTickRemainingWithMax(tickRemaining+1);
                     hole.setStoringState(stateToStore);
                 }
             } else if (relatedBE instanceof HoleBlockEntity hole){
                 hole.mergeTickRemainingWithMax(tickRemaining+1);
-                hole.mergeSpreadDistanceWithMax(spreadDistance-1);
+                hole.setSpreadDistance(spreadDistance-1);
                 if (hole.spreadDistance == spreadDistance-1){
                     hole.setSpreadDirection(spreadDirection);
                 }
@@ -157,20 +161,10 @@ public class HoleBlockEntity extends TileThaumcraft {
     }
 
 
-    public void setTickRemaining(int tickRemaining) {
-        this.tickRemaining = tickRemaining;
-    }
     public void mergeTickRemainingWithMax(int tickRemaining) {
         this.tickRemaining = Math.max(this.tickRemaining, tickRemaining);
     }
 
-    public void setSpreadDirection(Direction spreadDirection) {
-        this.spreadDirection = spreadDirection;
-    }
-
-    public void setSpreadDistance(int spreadDistance) {
-        this.spreadDistance = spreadDistance;
-    }
     public void mergeSpreadDistanceWithMax(int spreadDistance) {
         this.spreadDistance = Math.max(this.spreadDistance, spreadDistance);
     }

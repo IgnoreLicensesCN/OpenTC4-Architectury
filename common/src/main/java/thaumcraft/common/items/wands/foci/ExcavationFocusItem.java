@@ -143,7 +143,10 @@ public class ExcavationFocusItem extends BasicFocusItem {
 
     @Override
     public InteractionResultHolder<ItemStack> onFocusRightClick(ItemStack wandStack, ItemStack focusStack, Level level, LivingEntity user, InteractionHand interactionHand) {
-        user.startUsingItem(interactionHand);
+
+        if (!user.isUsingItem()){
+            user.startUsingItem(interactionHand);
+        }
         return new InteractionResultHolder<>(InteractionResult.CONSUME, wandStack);
     }
 
@@ -170,7 +173,7 @@ public class ExcavationFocusItem extends BasicFocusItem {
     public void onUsingFocusTick(ItemStack usingWand, ItemStack focusStack, LivingEntity user, int count) {
 
         if (!checkAndSetCooldown(focusStack,usingWand,user)) {
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
 
@@ -179,7 +182,7 @@ public class ExcavationFocusItem extends BasicFocusItem {
         if (!((wandItem instanceof ICentiVisContainerItem<?> containerNotCasted)
                 && (focusItem instanceof IWandFocusItem<?> wandFocusItem))
         ){
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack, usingWand);
@@ -190,7 +193,7 @@ public class ExcavationFocusItem extends BasicFocusItem {
                 usingWand
                 ,user, getCentiVisCost(focusStack,upgrades),false, CONSUMPTION_FOCUS,serverSideFlag))
         ){
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
         {
@@ -409,10 +412,5 @@ public class ExcavationFocusItem extends BasicFocusItem {
             }
         }
         return false;
-    }
-
-    @Override
-    public AbstractWandWaveAnimation getWaveAnimation(ItemStack focusStack,@Nullable ItemStack wandStack) {
-        return ThaumcraftWandWaveAnimations.CHARGE;
     }
 }

@@ -1,22 +1,12 @@
 package thaumcraft.common.items.wands.wandtypes;
 
-import com.google.common.collect.MapMaker;
 import com.linearity.annotations.Modifiable;
 import com.linearity.annotations.ModifyingFakeFieldAsResult;
 import com.linearity.annotations.ReturnValueFakeFieldOf;
+import com.linearity.annotations.forvalue.PercentageFloatValue;
 import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.obj2intcalc.CalcCacheableCentiVisList;
-import org.jetbrains.annotations.Unmodifiable;
-import org.jetbrains.annotations.UnmodifiableView;
-import thaumcraft.api.IWarpingGear;
-import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.ArrayCentiVisList;
-import thaumcraft.api.listeners.wand.WandInteractionManager;
-import thaumcraft.common.items.abstracts.wandabstraction.component.*;
-import thaumcraft.common.items.abstracts.wandabstraction.wand.*;
-import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
-import thaumcraft.common.items.abstracts.IAttackBlockListenerItem;
-import com.linearity.annotations.forvalue.PercentageFloatValue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -32,17 +22,32 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
+import org.jetbrains.annotations.UnmodifiableView;
+import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
+import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.ArrayCentiVisList;
+import thaumcraft.api.listeners.wand.WandInteractionManager;
+import thaumcraft.common.items.abstracts.IAttackBlockListenerItem;
+import thaumcraft.common.items.abstracts.wandabstraction.component.*;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
+import thaumcraft.common.items.abstracts.wandabstraction.wand.*;
+import thaumcraft.common.items.abstracts.wandabstraction.wandinteractable.IWandInteractableBlockOrBlockEntity;
+import thaumcraft.common.items.wands.foci.AbstractFocusEffectsFakeField;
+import thaumcraft.common.items.wands.render.waveanimations.AbstractWandWaveAnimation;
+import thaumcraft.common.items.wands.render.waveanimations.IDefaultWandWaveAnimationOwnerItem;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static com.linearity.opentc4.Consts.WandCastingCompoundTagAccessors.*;
 import static com.linearity.opentc4.OpenTC4.platformUtils;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static thaumcraft.api.wands.WandUtils.appendWandHoverText;
+import static thaumcraft.common.items.wands.foci.AbstractFocusEffectsFakeField.getOrCreateCachedFocusEffectFieldFrom;
 
 //maybe just an example,you can also make you own one.
 //i will use interface instead of (item instanceof WandCastingItem wandCasting)
@@ -61,15 +66,17 @@ public class WandCastingItem extends Item
         IAttackBlockListenerItem,//maybe some focus would use in some cases
         IInventoryTickableComponentItem,//ticking in inventory.add warp randomly or more?
         IWandBonusAspectOwner,//easier to change(override) than what in listeners
-        IWarpingGear
+        IWarpingGear,
+        IDefaultWandWaveAnimationOwnerItem
 {
 
     public WandCastingItem(
             Properties properties
-    ){
+    ) {
         super(properties);
         platformUtils.registerOnLeftClickBlockListenerForItem(this, this);
     }
+
     public WandCastingItem() {
         this(
                 new Properties().stacksTo(1)
@@ -80,9 +87,9 @@ public class WandCastingItem extends Item
     @Override
     public int getWarp(ItemStack itemstack, @Nullable Entity entityEquipped) {
         int totalWarp = 0;
-        for (var componentStack:getWandComponents(itemstack)) {
+        for (var componentStack : getWandComponents(itemstack)) {
             if (componentStack.getItem() instanceof IWarpingGear warpingGearComponent) {
-                totalWarp += warpingGearComponent.getWarp(componentStack,entityEquipped);
+                totalWarp += warpingGearComponent.getWarp(componentStack, entityEquipped);
             }
         }
         return totalWarp;
@@ -113,9 +120,10 @@ public class WandCastingItem extends Item
     }
 
     public static class WandCastingItemCachedObjectsForItemStack implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
-        public static final Supplier<WandCastingItemCachedObjectsForItemStack> SUPPLIER = () -> new WandCastingItemCachedObjectsForItemStack(
-                new ArrayList<>(3)
-        );
+        public static final Supplier<WandCastingItemCachedObjectsForItemStack> SUPPLIER =
+                () -> new WandCastingItemCachedObjectsForItemStack(
+                        new ArrayList<>(3)
+                );
         public final @Modifiable List<ItemStack> components;
         public final @UnmodifiableView List<ItemStack> componentsView;
 
@@ -124,6 +132,7 @@ public class WandCastingItem extends Item
             this.componentsView = Collections.unmodifiableList(components);
         }
     }
+
     @Override
     public
     @UnmodifiableView
@@ -150,7 +159,7 @@ public class WandCastingItem extends Item
         if (!rod.isEmpty()) {
             items.add(rod);
         }
-        if (this.canApplyFocus(componentOwnerStack)){
+        if (this.canApplyFocus(componentOwnerStack)) {
             var focus = getFocusItemStack(componentOwnerStack);
             if (!focus.isEmpty()) {
                 items.add(focus);
@@ -172,10 +181,16 @@ public class WandCastingItem extends Item
             int finalParentAtContainerIndex,
             boolean parentSelected
     ) {
-        for (var component:getWandComponents(finalParentStack)) {
+        for (var component : getWandComponents(finalParentStack)) {
             if (component.getItem() instanceof IInventoryTickableComponentItem listener) {
                 listener.tickAsComponent(
-                        finalParentStack, selfStack, component, level, owner, finalParentAtContainerIndex, parentSelected
+                        finalParentStack,
+                        selfStack,
+                        component,
+                        level,
+                        owner,
+                        finalParentAtContainerIndex,
+                        parentSelected
                 );
             }
         }
@@ -189,7 +204,7 @@ public class WandCastingItem extends Item
     @Override
     public float getCraftingVisDecreasePercent(ItemStack usingWand, Aspect aspect) {
         double result = 1;
-        for (var componentStack: getWandComponents(usingWand)) {
+        for (var componentStack : getWandComponents(usingWand)) {
             if (componentStack.getItem() instanceof IArcaneCraftingVisMultiplierProviderComponentItem provider) {
                 result *= provider.getCraftingVisMultiplier(usingWand, aspect);
             }
@@ -210,12 +225,16 @@ public class WandCastingItem extends Item
     }
 
     @Override
-    public @Modifiable @NotNull ItemStack changeFocusItemStack(ItemStack wand,@Modifiable ItemStack focus) {
+    public @Modifiable @NotNull ItemStack changeFocusItemStack(
+            ItemStack wand,
+            @Modifiable ItemStack focus
+    ) {
         if (!canApplyFocus(wand)) {
             throw new IllegalStateException("cannot change focus but called changeFocusItemStack!");
         }
-        if (wand.getCount() > 1){
-            throw new  IllegalStateException("cannot change focus with more than one wand at the same time!");
+        if (wand.getCount() > 1) {
+            throw new IllegalStateException(
+                    "cannot change focus with more than one wand at the same time!");
         }
         if (!(focus.getItem() instanceof IWandFocusItem<?>) && !focus.isEmpty()) {
             throw new IllegalStateException("changing into " + focus + " is not IWandFocusItem!");
@@ -226,7 +245,10 @@ public class WandCastingItem extends Item
             return ItemStack.EMPTY;
         }
         var result = WAND_FOCUS_ACCESSOR.readFromCompoundTag(tag);
-        WAND_FOCUS_ACCESSOR.writeToCompoundTag(tag, focus.isEmpty() ? ItemStack.EMPTY : focus.split(1));
+        WAND_FOCUS_ACCESSOR.writeToCompoundTag(
+                tag,
+                focus.isEmpty() ? ItemStack.EMPTY : focus.split(1)
+        );
         return result;
     }
 
@@ -265,7 +287,12 @@ public class WandCastingItem extends Item
 
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            ItemStack stack,
+            @Nullable Level level,
+            List<Component> list,
+            TooltipFlag tooltipFlag
+    ) {
         appendWandHoverText(this, stack, level, list, tooltipFlag, null, false);
     }
 
@@ -292,9 +319,13 @@ public class WandCastingItem extends Item
         return 1728000;
     }
 
-    public static Map<LivingEntity, BlockPos> entityUsingBlockMapping = new MapMaker().weakKeys()
-            .concurrencyLevel(2)
-            .makeMap();
+//    public static Map<LivingEntity, BlockPos> entityUsingBlockMapping = new MapMaker().weakKeys()
+//            .concurrencyLevel(2)
+//            .makeMap();
+
+    public static class EntityUsingBlockPosFakeField extends AbstractFocusEffectsFakeField {
+        public @Nullable BlockPos pos;
+    }
 
     @Override
     public @NotNull InteractionResult useOn(UseOnContext useOnContext) {
@@ -304,7 +335,7 @@ public class WandCastingItem extends Item
         if (!focusStack.isEmpty()) {
             var focusItem = focusStack.getItem();
             if (focusItem instanceof IWandFocusItem<?> focus) {
-                var result = focus.onFocusUseOn(useOnContext,focusStack);
+                var result = focus.onFocusUseOn(useOnContext, focusStack);
                 if (result != null) {
                     return result;
                 }
@@ -318,23 +349,38 @@ public class WandCastingItem extends Item
             InteractionResult result = InteractionResult.PASS;
             if (onBlockState.getBlock() instanceof IWandInteractableBlockOrBlockEntity interactableBlock) {
                 var usedResult = interactableBlock.useOnWandInteractable(useOnContext);
-                if (usedResult == InteractionResult.CONSUME || usedResult ==  InteractionResult.SUCCESS) {
+                if (usedResult == InteractionResult.CONSUME || usedResult == InteractionResult.SUCCESS) {
                     result = usedResult;
-                    entityUsingBlockMapping.put(useOnContext.getPlayer(), useOnContext.getClickedPos());
+                    getOrCreateCachedFocusEffectFieldFrom(
+                            useOnContext.getPlayer(),
+                            EntityUsingBlockPosFakeField.class,
+                            EntityUsingBlockPosFakeField::new
+                    ).pos = useOnContext.getClickedPos();
                 }
             }
-            if (LevelBlockEntityAccessing.getExistingBlockEntity(player.level(), useOnContext.getClickedPos())
+            if (LevelBlockEntityAccessing.getExistingBlockEntity(
+                    player.level(),
+                    useOnContext.getClickedPos()
+            )
                     instanceof IWandInteractableBlockOrBlockEntity interactableBlock) {
                 var usedResult = interactableBlock.useOnWandInteractable(useOnContext);
-                if (usedResult == InteractionResult.CONSUME || usedResult ==  InteractionResult.SUCCESS) {
+                if (usedResult == InteractionResult.CONSUME || usedResult == InteractionResult.SUCCESS) {
                     result = usedResult;
-                    entityUsingBlockMapping.put(useOnContext.getPlayer(), useOnContext.getClickedPos());
+                    getOrCreateCachedFocusEffectFieldFrom(
+                            useOnContext.getPlayer(),
+                            EntityUsingBlockPosFakeField.class,
+                            EntityUsingBlockPosFakeField::new
+                    ).pos = useOnContext.getClickedPos();
                 }
             }
             if (result != InteractionResult.CONSUME && result != InteractionResult.SUCCESS) {
                 if (WandInteractionManager.tryTriggerEventForInteractAtBlockPos(
-                        useOnContext.getLevel(),usingWand,useOnContext.getPlayer(),useOnContext.getClickedPos(),useOnContext.getClickedFace()
-                )){
+                        useOnContext.getLevel(),
+                        usingWand,
+                        useOnContext.getPlayer(),
+                        useOnContext.getClickedPos(),
+                        useOnContext.getClickedFace()
+                )) {
                     result = InteractionResult.sidedSuccess(player.level().isClientSide());
                 }
             }
@@ -344,22 +390,45 @@ public class WandCastingItem extends Item
     }
 
     @Override
-    public void onUseTick(Level level, LivingEntity livingEntity, ItemStack usingWand, int useRemainingCount) {
-        var usingBlockPos = entityUsingBlockMapping.getOrDefault(livingEntity, null);
+    public void onUseTick(
+            Level level,
+            LivingEntity livingEntity,
+            ItemStack usingWand,
+            int useRemainingCount
+    ) {
+
+        var usingBlockField =
+                getOrCreateCachedFocusEffectFieldFrom(
+                        livingEntity,
+                        EntityUsingBlockPosFakeField.class,
+                        EntityUsingBlockPosFakeField::new
+                );
+        var usingBlockPos = usingBlockField.pos;
         if (usingBlockPos != null) {
             var blockState = level.getBlockState(usingBlockPos);
-            var blockEntity = LevelBlockEntityAccessing.getExistingBlockEntity(level, usingBlockPos);
+            var blockEntity =
+                    LevelBlockEntityAccessing.getExistingBlockEntity(level, usingBlockPos);
             var interacting = false;
             if (blockState.getBlock() instanceof IWandInteractableBlockOrBlockEntity wandInteractableBlock) {
-                wandInteractableBlock.interactOnWandInteractable(level, livingEntity, usingWand, useRemainingCount);
+                wandInteractableBlock.interactOnWandInteractable(
+                        level,
+                        livingEntity,
+                        usingWand,
+                        useRemainingCount
+                );
                 interacting = true;
             }
             if (blockEntity instanceof IWandInteractableBlockOrBlockEntity wandInteractableBlock) {
-                wandInteractableBlock.interactOnWandInteractable(level, livingEntity, usingWand, useRemainingCount);
+                wandInteractableBlock.interactOnWandInteractable(
+                        level,
+                        livingEntity,
+                        usingWand,
+                        useRemainingCount
+                );
                 interacting = true;
             }
             if (!interacting) {
-                entityUsingBlockMapping.remove(livingEntity);
+                usingBlockField.pos = null;
             }
         } else if (canApplyFocus(usingWand)) {
             var focusStack = getFocusItemStack(usingWand);
@@ -374,15 +443,26 @@ public class WandCastingItem extends Item
 
     //hope you can replace player with LivingEntity (TLM again?)
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(
+            Level level,
+            Player player,
+            InteractionHand interactionHand
+    ) {
 
         if (canApplyFocus(player.getItemInHand(interactionHand))) {
-            var usingWand = interactionHand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
+            var usingWand =
+                    interactionHand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
                 if (focusItem instanceof IWandFocusItem<?> focus) {
-                    return focus.onFocusRightClick(usingWand, focusStack, level, player, interactionHand);
+                    return focus.onFocusRightClick(
+                            usingWand,
+                            focusStack,
+                            level,
+                            player,
+                            interactionHand
+                    );
                 }
             }
         }
@@ -395,29 +475,60 @@ public class WandCastingItem extends Item
     }
 
     @Override
-    public @NotNull ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity livingEntity) {
-        entityUsingBlockMapping.remove(livingEntity);
+    public @NotNull ItemStack finishUsingItem(
+            ItemStack itemStack,
+            Level level,
+            LivingEntity livingEntity
+    ) {
+        getOrCreateCachedFocusEffectFieldFrom(
+                livingEntity,
+                EntityUsingBlockPosFakeField.class,
+                EntityUsingBlockPosFakeField::new
+        ).pos = null;
         return super.finishUsingItem(itemStack, level, livingEntity);
     }
 
     @Override
-    public void releaseUsing(ItemStack usingWand, Level level, LivingEntity user, int useRemainingTicks) {
-        entityUsingBlockMapping.remove(user);
+    public void releaseUsing(
+            ItemStack usingWand,
+            Level level,
+            LivingEntity user,
+            int useRemainingTicks
+    ) {
+
+        getOrCreateCachedFocusEffectFieldFrom(
+                user,
+                EntityUsingBlockPosFakeField.class,
+                EntityUsingBlockPosFakeField::new
+        ).pos = null;
         if (canApplyFocus(usingWand)) {
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
                 if (focusItem instanceof IWandFocusItem<?> focus) {
-                    focus.onStoppedUsingFocus(usingWand, focusStack, level, user, useRemainingTicks);
+                    focus.onStoppedUsingFocus(
+                            usingWand,
+                            focusStack,
+                            level,
+                            user,
+                            useRemainingTicks
+                    );
                 }
             }
         }
     }
 
     @Override
-    public InteractionResult onLeftClickBlock(Player user, Level level, InteractionHand interactionHand, BlockPos blockPos, Direction direction) {
+    public InteractionResult onLeftClickBlock(
+            Player user,
+            Level level,
+            InteractionHand interactionHand,
+            BlockPos blockPos,
+            Direction direction
+    ) {
         if (canApplyFocus(user.getItemInHand(interactionHand))) {
-            var usingWand = interactionHand == InteractionHand.MAIN_HAND ? user.getMainHandItem() : user.getOffhandItem();
+            var usingWand =
+                    interactionHand == InteractionHand.MAIN_HAND ? user.getMainHandItem() : user.getOffhandItem();
             var focusStack = getFocusItemStack(usingWand);
             if (!focusStack.isEmpty()) {
                 var focusItem = focusStack.getItem();
@@ -463,15 +574,26 @@ public class WandCastingItem extends Item
 
     @Override
     public @NotNull UseAnim getUseAnimation(ItemStack itemStack) {
-        return UseAnim.BOW;
+        return UseAnim.NONE;
     }
 
     @Override
-    public @PercentageFloatValue float getCostDiscountForAspect(ItemStack wandStack, Aspect aspect) {
+    public @PercentageFloatValue float getCostDiscountForAspect(
+            ItemStack wandStack,
+            Aspect aspect
+    ) {
         var cap = getWandCapAsItemStack(wandStack);
         if (cap.getItem() instanceof IVisCostModifierOwnerComponentItem visCostModifierOwner) {
-            return visCostModifierOwner.getSpecialCostModifierAspects(cap).getOrDefault(aspect,visCostModifierOwner.getBaseCostModifier(cap));
+            return visCostModifierOwner.getSpecialCostModifierAspects(cap).getOrDefault(
+                    aspect,
+                    visCostModifierOwner.getBaseCostModifier(cap)
+            );
         }
         return 0;
+    }
+
+    @Override
+    public AbstractWandWaveAnimation getDefaultWandWaveAnimation(ItemStack stack) {
+        return IDefaultWandWaveAnimationOwnerItem.super.getDefaultWandWaveAnimation(stack);
     }
 }

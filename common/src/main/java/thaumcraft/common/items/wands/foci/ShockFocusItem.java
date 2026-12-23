@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -62,9 +63,9 @@ public class ShockFocusItem extends BasicFocusItem{
     }
 
     @Override
-    public AbstractWandWaveAnimation getWaveAnimation(ItemStack focusStack,ItemStack wandStack) {
+    public @Nullable AbstractWandWaveAnimation getWaveAnimation(ItemStack focusStack, ItemStack wandStack) {
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack,wandStack);
-        return isUpgradedWith(focusStack,EARTH_SHOCK,upgrades)? ThaumcraftWandWaveAnimations.WAVE:ThaumcraftWandWaveAnimations.CHARGE;
+        return isUpgradedWith(focusStack,EARTH_SHOCK,upgrades)? ThaumcraftWandWaveAnimations.WAVE:null;
     }
 
     public static final List<FocusUpgradeType> RANK_0_UPGRADES =
@@ -161,7 +162,9 @@ public class ShockFocusItem extends BasicFocusItem{
                 }
             }else {
                 cooldownManager.setCooldown(user,-1);
-                user.startUsingItem(interactionHand);
+                if (!user.isUsingItem()){
+                    user.startUsingItem(interactionHand);
+                }
                 return InteractionResultHolder.sidedSuccess(wandStack,level.isClientSide);
             }
         }
@@ -171,11 +174,11 @@ public class ShockFocusItem extends BasicFocusItem{
     @Override
     public void onUsingFocusTick(ItemStack wandStack, ItemStack focusStack, LivingEntity user, int count) {
         if (!checkAndSetCooldown(focusStack,wandStack,user)){
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
         if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted)) {
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
         var level = user.level();
@@ -189,7 +192,7 @@ public class ShockFocusItem extends BasicFocusItem{
                 ThaumcraftWandConsumptionTypes.CONSUMPTION_FOCUS,
                 !level.isClientSide
         )){
-            user.stopUsingItem();
+//            user.stopUsingItem();
             return;
         }
         var pointedEntityHitResult = EntityUtils.getPointedEntity(user, 20.0F);

@@ -114,7 +114,7 @@ public class PortableHoleFocusItem extends BasicFocusItem{
         if (!level.isClientSide){
             HoleBlockEntity.HoleSpreader.doSpreadInitialHoleAt(
                     level,atPos,
-                    blockHitResult.getDirection(),
+                    blockHitResult.getDirection().getOpposite(),
                     spreadDistance,
                     duration
             );

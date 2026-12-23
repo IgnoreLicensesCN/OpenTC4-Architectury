@@ -56,7 +56,9 @@ public class ThaumometerItem extends Item {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        player.startUsingItem(hand);
+        if (!player.isUsingItem()){
+            player.startUsingItem(hand);
+        }
         return InteractionResultHolder.consume(stack);
     }
 

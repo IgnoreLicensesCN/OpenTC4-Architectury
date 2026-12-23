@@ -185,7 +185,9 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         var usingItem = usingStack.getItem();
         var player = useOnContext.getPlayer();
         if (usingItem instanceof ICentiVisContainerItem<?> && player != null) {
-            player.startUsingItem(useOnContext.getHand());
+            if (!player.isUsingItem()){
+                player.startUsingItem(useOnContext.getHand());
+            }
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;

@@ -110,7 +110,7 @@ public interface IWandFocusItem<Asp extends Aspect> {
     default @Nullable InteractionResult onFocusUseOn(UseOnContext useOnContext,ItemStack focusStack) {
         return null;
     }
-    default AbstractWandWaveAnimation getWaveAnimation(ItemStack focusStack,@Nullable ItemStack wandStack){
+    default @Nullable AbstractWandWaveAnimation getWaveAnimation(ItemStack focusStack,@Nullable ItemStack wandStack){
         return ThaumcraftWandWaveAnimations.WAVE;
     }
 }
