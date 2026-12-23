@@ -8,28 +8,62 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.architectury.event.events.client.ClientGuiEvent;
+import dev.architectury.event.events.client.ClientTickEvent;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
+import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
+
+import java.util.EnumMap;
 
 public class EssentiaContainerItemHudRender {
     public static void init() {
 
         ClientGuiEvent.RENDER_HUD.register(EssentiaContainerItemHudRender::render);
+        ClientTickEvent.CLIENT_POST.register(instance -> {
+            var player = instance.player;
+            if (player == null) {
+                return;
+            }
+
+            for (var hand : InteractionHand.values()) {
+                if (player.getItemInHand(hand).getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItem) {
+                    handRecordedCentiVisLists.put(
+                            hand,
+                            centiVisContainerItem.getAllCentiVisOwning(player.getItemInHand(hand))
+                    );
+                }
+            }
+        });
     }
 
+    private static final EnumMap<InteractionHand, CentiVisList<?>> handRecordedCentiVisLists =
+            new EnumMap<>(InteractionHand.class);
+
+    private static final ResourceLocation CENTIVIS_UP =
+            new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/wand/centivis_up.png");
+    private static final ResourceLocation CENTIVIS_DOWN =
+            new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/wand/centivis_down.png");
     private static final ResourceLocation FOCUS_SLOT_PIC =
             new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/wand/focus_slot.png");
     private static final ResourceLocation CAPACITY_BAR_PIC =
             new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/wand/centivis_capacity_bar.png");
+    private static final ResourceLocation CAPACITY_BAR_MAY_COST_PIC =
+            new ResourceLocation(
+                    OpenTC4.MOD_ID,
+                    "textures/gui/wand/centivis_capacity_could_cost.png"
+            );
     private static final ResourceLocation CAPACITY_BAR_INNER_PIC =
             new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/wand/centivis_bar.png");
 
@@ -74,6 +108,7 @@ public class EssentiaContainerItemHudRender {
     }
 
     private static final int FOCUS_CONTAINER_IMAGE_DISPLAY_SIZE = 32;
+    private static final int ARROW_SIZE = 8;
     private static final int CAPACITY_BAR_WIDTH = 32;
     private static final int CAPACITY_BAR_HEIGHT = 48;
     private static final int CAPACITY_BAR_INNER_START_AT = 8;
@@ -108,6 +143,13 @@ public class EssentiaContainerItemHudRender {
             {
                 var centiVisOwning = centiVisContainerItem.getAllCentiVisOwning(stack);
                 var centiVisCapacity = centiVisContainerItem.getAllCentiVisCapacity(stack);
+                final CentiVisList<?> centiVisCouldCost = getCentiVisCouldCost(stack);
+
+                var centiVisLastRecorded = handRecordedCentiVisLists.getOrDefault(
+                        isMainHand ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND,
+                        UnmodifiableCentiVisList.empty()
+                );
+
                 if (centiVisCapacity.isEmpty()) {
                     return;
                 }
@@ -120,15 +162,17 @@ public class EssentiaContainerItemHudRender {
                     float rot = renderAtLeftSgn * 120 * Mth.DEG_TO_RAD / centiVisCapacity.size();
                     int[] rotationMultiplier = {0};
                     centiVisCapacity.forEach((asp, capacityAmount) -> {
+                        int recordedCentiVis = centiVisLastRecorded.get(asp);
+                        int currentCentiVis = centiVisOwning.get(asp);
                         float heightPercentCurrent = capacityAmount / (float) maxCentiVisCapacity;
-                        float innerHeightPercent = (centiVisOwning.get(asp) / (float) capacityAmount);
+                        float innerHeightPercent =
+                                (Mth.lerp(tickDelta,recordedCentiVis,currentCentiVis) / (float) capacityAmount);
                         if (heightPercentCurrent > 0) {
                             {
-//                                    poseStack.pushPose();
-//                                    poseStack.translate(renderFocusContainerAtX,0,0);
-//                                    poseStack.translate(renderFocusAtX,FOCUS_CONTAINER_IMAGE_DISPLAY_SIZE,0);
                                 final float outerX1, outerY1, outerX2, outerY2, outerX3, outerY3,
                                         outerX4, outerY4;
+                                final float outerX5, outerY5, outerX6, outerY6, outerX7, outerY7,
+                                        outerX8, outerY8;//arrow increase/decrease
                                 final float innerX1, innerY1, innerX2, innerY2, innerX3, innerY3,
                                         innerX4, innerY4;
                                 {
@@ -142,9 +186,19 @@ public class EssentiaContainerItemHudRender {
                                         float x2 = x1 + CAPACITY_BAR_WIDTH;
                                         float y2 = y1;
                                         float x3 = x2;
-                                        float y3 = -(heightPercentCurrent * CAPACITY_BAR_HEIGHT) + y1;
+                                        float y3 =
+                                                -(heightPercentCurrent * CAPACITY_BAR_HEIGHT) + y1;
                                         float x4 = x1;
                                         float y4 = y3;
+
+                                        float x5 = -ARROW_SIZE / 2F;
+                                        float y5 = y4 - ARROW_SIZE;
+                                        float x6 = x5 + ARROW_SIZE;
+                                        float y6 = y5;
+                                        float x7 = x6;
+                                        float y7 = y6 - ARROW_SIZE;
+                                        float x8 = x5;
+                                        float y8 = y7;
                                         outerX1 = x1 * cosA - y1 * sinA;
                                         outerY1 = x1 * sinA + y1 * cosA;
                                         outerX2 = x2 * cosA - y2 * sinA;
@@ -153,16 +207,24 @@ public class EssentiaContainerItemHudRender {
                                         outerY3 = x3 * sinA + y3 * cosA;
                                         outerX4 = x4 * cosA - y4 * sinA;
                                         outerY4 = x4 * sinA + y4 * cosA;
+                                        outerX5 = x5 * cosA - y5 * sinA;
+                                        outerY5 = x5 * sinA + y5 * cosA;
+                                        outerX6 = x6 * cosA - y6 * sinA;
+                                        outerY6 = x6 * sinA + y6 * cosA;
+                                        outerX7 = x7 * cosA - y7 * sinA;
+                                        outerY7 = x7 * sinA + y7 * cosA;
+                                        outerX8 = x8 * cosA - y8 * sinA;
+                                        outerY8 = x8 * sinA + y8 * cosA;
                                     }
                                     {
                                         float x1 = -CAPACITY_BAR_INNER_WIDTH / 2F;
                                         float y1 =
-                                                -CAPACITY_BAR_INNER_START_AT*heightPercentCurrent - FOCUS_CONTAINER_IMAGE_DISPLAY_SIZE / 2F;
+                                                -CAPACITY_BAR_INNER_START_AT * heightPercentCurrent - FOCUS_CONTAINER_IMAGE_DISPLAY_SIZE / 2F;
                                         float x2 = x1 + CAPACITY_BAR_INNER_WIDTH;
                                         float y2 = y1;
                                         float x3 = x2;
                                         float y3 =
-                                                -innerHeightPercent * CAPACITY_BAR_INNER_HEIGHT*heightPercentCurrent + y1;
+                                                -innerHeightPercent * CAPACITY_BAR_INNER_HEIGHT * heightPercentCurrent + y1;
                                         float x4 = x1;
                                         float y4 = y3;
                                         innerX1 = x1 * cosA - y1 * sinA;
@@ -202,7 +264,7 @@ public class EssentiaContainerItemHudRender {
                                                     0
                                             )
                                             .color(r, g, b, 1)
-                                            .uv(0, 1)
+                                            .uv(1, 0)
                                             .endVertex();
                                     bufferBuilder
                                             .vertex(
@@ -211,7 +273,7 @@ public class EssentiaContainerItemHudRender {
                                                     0
                                             )
                                             .color(r, g, b, 1)
-                                            .uv(1, 1)
+                                            .uv(0, 0)
                                             .endVertex();
                                     bufferBuilder
                                             .vertex(
@@ -220,7 +282,7 @@ public class EssentiaContainerItemHudRender {
                                                     0
                                             )
                                             .color(r, g, b, 1)
-                                            .uv(1, 0)
+                                            .uv(0, 1)
                                             .endVertex();
                                     bufferBuilder
                                             .vertex(
@@ -229,40 +291,90 @@ public class EssentiaContainerItemHudRender {
                                                     0
                                             )
                                             .color(r, g, b, 1)
-                                            .uv(0, 0)
+                                            .uv(1, 1)
                                             .endVertex();
                                     BufferUploader.drawWithShader(bufferBuilder.end());
                                 }
-                                //outer bar(container)
+                                //outer bar(container) and arrow
                                 {
-                                    RenderSystem.setShaderTexture(0, CAPACITY_BAR_PIC);
-                                    RenderSystem.setShader(GameRenderer::getPositionTexShader);
-                                    var bufferBuilder = Tesselator.getInstance().getBuilder();
-                                    bufferBuilder.begin(
-                                            VertexFormat.Mode.QUADS,
-                                            DefaultVertexFormat.POSITION_TEX
-                                    );
-                                    bufferBuilder.vertex(
-                                            m4f, outerX1 + xBaseGotoCenterOffset,
-                                            outerY1 + yBaseGotoCenterOffset,
-                                            0
-                                    ).uv(0, 1).endVertex();
-                                    bufferBuilder.vertex(
-                                            m4f, outerX2 + xBaseGotoCenterOffset,
-                                            outerY2 + yBaseGotoCenterOffset,
-                                            0
-                                    ).uv(1, 1).endVertex();
-                                    bufferBuilder.vertex(
-                                            m4f, outerX3 + xBaseGotoCenterOffset,
-                                            outerY3 + yBaseGotoCenterOffset,
-                                            0
-                                    ).uv(1, 0).endVertex();
-                                    bufferBuilder.vertex(
-                                            m4f, outerX4 + xBaseGotoCenterOffset,
-                                            outerY4 + yBaseGotoCenterOffset,
-                                            0
-                                    ).uv(0, 0).endVertex();
-                                    BufferUploader.drawWithShader(bufferBuilder.end());
+                                    {
+                                        RenderSystem.setShaderTexture(
+                                                0,
+                                                centiVisCouldCost.get(asp) > 0 ? CAPACITY_BAR_MAY_COST_PIC : CAPACITY_BAR_PIC
+                                        );
+                                        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+                                        var bufferBuilder = Tesselator.getInstance().getBuilder();
+                                        bufferBuilder.begin(
+                                                VertexFormat.Mode.QUADS,
+                                                DefaultVertexFormat.POSITION_TEX
+                                        );
+                                        bufferBuilder.vertex(
+                                                m4f, outerX1 + xBaseGotoCenterOffset,
+                                                outerY1 + yBaseGotoCenterOffset,
+                                                0
+                                        ).uv(1, 0).endVertex();
+                                        bufferBuilder.vertex(
+                                                m4f, outerX2 + xBaseGotoCenterOffset,
+                                                outerY2 + yBaseGotoCenterOffset,
+                                                0
+                                        ).uv(0, 0).endVertex();
+                                        bufferBuilder.vertex(
+                                                m4f, outerX3 + xBaseGotoCenterOffset,
+                                                outerY3 + yBaseGotoCenterOffset,
+                                                0
+                                        ).uv(0, 1).endVertex();
+                                        bufferBuilder.vertex(
+                                                m4f, outerX4 + xBaseGotoCenterOffset,
+                                                outerY4 + yBaseGotoCenterOffset,
+                                                0
+                                        ).uv(1, 1).endVertex();
+                                        BufferUploader.drawWithShader(bufferBuilder.end());
+                                    }
+                                    //arrow
+                                    {
+                                        final ResourceLocation arrowResourceLocation;
+                                        if (recordedCentiVis < currentCentiVis) {
+                                            arrowResourceLocation = CENTIVIS_UP;
+                                        } else if (recordedCentiVis > currentCentiVis) {
+                                            arrowResourceLocation = CENTIVIS_DOWN;
+                                        }else {
+                                            arrowResourceLocation = null;
+                                        }
+                                        if (arrowResourceLocation != null) {
+                                            RenderSystem.setShaderTexture(
+                                                    0,
+                                                    arrowResourceLocation
+                                            );
+                                            RenderSystem.setShader(GameRenderer::getPositionTexShader);
+                                            var bufferBuilder =
+                                                    Tesselator.getInstance().getBuilder();
+                                            bufferBuilder.begin(
+                                                    VertexFormat.Mode.QUADS,
+                                                    DefaultVertexFormat.POSITION_TEX
+                                            );
+                                            bufferBuilder.vertex(
+                                                    m4f, outerX5 + xBaseGotoCenterOffset,
+                                                    outerY5 + yBaseGotoCenterOffset,
+                                                    0
+                                            ).uv(0, 1).endVertex();
+                                            bufferBuilder.vertex(
+                                                    m4f, outerX6 + xBaseGotoCenterOffset,
+                                                    outerY6 + yBaseGotoCenterOffset,
+                                                    0
+                                            ).uv(1, 1).endVertex();
+                                            bufferBuilder.vertex(
+                                                    m4f, outerX7 + xBaseGotoCenterOffset,
+                                                    outerY7 + yBaseGotoCenterOffset,
+                                                    0
+                                            ).uv(1, 0).endVertex();
+                                            bufferBuilder.vertex(
+                                                    m4f, outerX8 + xBaseGotoCenterOffset,
+                                                    outerY8 + yBaseGotoCenterOffset,
+                                                    0
+                                            ).uv(0, 0).endVertex();
+                                            BufferUploader.drawWithShader(bufferBuilder.end());
+                                        }
+                                    }
                                 }
 
 //                                    poseStack.popPose();
@@ -311,5 +423,26 @@ public class EssentiaContainerItemHudRender {
             }
         }
         poseStack.popPose();
+    }
+
+    private static CentiVisList<?> getCentiVisCouldCost(
+            ItemStack stack
+    ) {
+        final CentiVisList<?> centiVisCouldCost;
+        if (stack.getItem() instanceof IWandFocusEngineItem engineItem && engineItem.canApplyFocus(
+                stack)) {
+            var focus = engineItem.getFocusItemStack(stack);
+            if (focus.getItem() instanceof IWandFocusItem<?> wandFocusItem) {
+                centiVisCouldCost = wandFocusItem.getCentiVisCost(
+                        focus,
+                        wandFocusItem.getAppliedFocusUpgrades(focus)
+                );
+            } else {
+                centiVisCouldCost = UnmodifiableCentiVisList.of();
+            }
+        } else {
+            centiVisCouldCost = UnmodifiableCentiVisList.of();
+        }
+        return centiVisCouldCost;
     }
 }
