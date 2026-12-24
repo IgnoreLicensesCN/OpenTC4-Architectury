@@ -1,7 +1,6 @@
 package thaumcraft.api.aspects.aspectlists.baseimpl.centivis;
 
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
-import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import org.jetbrains.annotations.NotNull;
@@ -23,6 +22,7 @@ public class ArrayCentiVisList<Asp extends Aspect> extends ArrayAspectList<Asp> 
     }
 
 
+    @Override
     public ArrayCentiVisList<Asp> copy() {
         ArrayCentiVisList<Asp> out = new ArrayCentiVisList<>();
         for (var a:this.keySet())

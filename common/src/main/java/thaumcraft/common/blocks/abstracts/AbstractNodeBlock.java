@@ -43,23 +43,23 @@ public abstract class AbstractNodeBlock extends SuppressedWarningBlock implement
                 if (LevelBlockEntityAccessing.getExistingBlockEntity(level, pos) instanceof INodeBlockEntity nodeBE) {
                     var aspectsOwning = nodeBE.getAspects();
                     if (!aspectsOwning.isEmpty()) {
-                        aspectsOwning.forEach(
-                                (aspect, amount) -> {
-                                    if (amount > 0) {
-                                        int dropCount = Math.min(amount / 10, 1);
-                                        var x = pos.getX();
-                                        var y = pos.getY();
-                                        var z = pos.getZ();
-                                        var toDrop = WISP_ESSENCE().ofAspect(aspect);
-                                        toDrop.setCount(dropCount);
-                                        Containers.dropItemStack(
-                                                level,
-                                                x + 0.5, y + 0.5, z + 0.5,
-                                                toDrop
-                                        );
-                                    }
-                                }
-                        );
+                        for (var pair : aspectsOwning) {
+                            var aspect = pair.left();
+                            var amount = pair.rightInt();
+                            if (amount > 0) {
+                                int dropCount = Math.min(amount / 10, 1);
+                                var x = pos.getX();
+                                var y = pos.getY();
+                                var z = pos.getZ();
+                                var toDrop = WISP_ESSENCE().ofAspect(aspect);
+                                toDrop.setCount(dropCount);
+                                Containers.dropItemStack(
+                                        level,
+                                        x + 0.5, y + 0.5, z + 0.5,
+                                        toDrop
+                                );
+                            }
+                        }
                     }
                 }
                 else {

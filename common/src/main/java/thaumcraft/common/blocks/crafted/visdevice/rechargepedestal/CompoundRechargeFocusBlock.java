@@ -56,21 +56,30 @@ public class CompoundRechargeFocusBlock extends SuppressedWarningBlock implement
             CentiVisList<? extends Aspect> requiringCentiVis,
             AbstractNodeBlockEntity nodeBE
     ) {
-        if (metAspect instanceof IAspectReducibleToPrimal reducible){
+        if (metAspect instanceof IAspectReducibleToPrimal reducible) {
             var reduced = reducible.reduceToPrimal();
             AtomicInteger maxDrained = new AtomicInteger(0);
-            reduced.forEach((aspect, amount) -> {
+            for (var pair : reduced) {
+                var aspect = pair.left();
+                var amount = pair.rightInt();
                 int required = requiringCentiVis.get(aspect);
-                if (required != 0){
-                    int maxDrainable = Math.min(1 + additionalMaxDrainAmountOnce(atLevel, pos, state),amount);
-                    if (maxDrainable > 0){
-                        addCentiVisForContainer(aspect,maxDrainable*CENTIVIS_MULTIPLIER,containerStack,container,requiringCentiVis);
+                if (required != 0) {
+                    int maxDrainable =
+                            Math.min(1 + additionalMaxDrainAmountOnce(atLevel, pos, state), amount);
+                    if (maxDrainable > 0) {
+                        addCentiVisForContainer(
+                                aspect,
+                                maxDrainable * CENTIVIS_MULTIPLIER,
+                                containerStack,
+                                container,
+                                requiringCentiVis
+                        );
                         maxDrained.set(
                                 Math.max(maxDrained.get(), maxDrainable)
                         );
                     }
                 }
-            });
+            }
             return maxDrained.get();
         }
         return 0;

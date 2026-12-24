@@ -30,11 +30,11 @@ import static com.linearity.opentc4.Consts.VisAmuletCompoundTagAccessors.VIS_AMU
 
 public class VisAmuletItem extends AccessoryItem implements
         IAugmentationRunicShieldProviderItem,
-        ICentiVisContainerItem<Aspect>
-{
+        ICentiVisContainerItem<Aspect> {
     public VisAmuletItem(Properties properties) {
         super(properties);
     }
+
     public VisAmuletItem() {
         this(new Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
@@ -55,40 +55,54 @@ public class VisAmuletItem extends AccessoryItem implements
 
     @Override
     public void storeCentiVisOwning(ItemStack itemStack, CentiVisList<? extends Aspect> aspects) {
-        VIS_AMULET_OWING_VIS.writeToCompoundTag(itemStack.getOrCreateTag(), (CentiVisList<Aspect>) aspects);
+        VIS_AMULET_OWING_VIS.writeToCompoundTag(
+                itemStack.getOrCreateTag(),
+                (CentiVisList<Aspect>) aspects
+        );
     }
 
     private static final @Unmodifiable CentiVisList<Aspect> CAPACITY = UnmodifiableCentiVisList.of(
-            Aspects.AIR,2500,
-            Aspects.WATER,2500,
-            Aspects.FIRE,2500,
-            Aspects.EARTH,2500,
-            Aspects.ENTROPY,2500,
-            Aspects.ORDER,2500
+            Aspects.AIR, 2500,
+            Aspects.WATER, 2500,
+            Aspects.FIRE, 2500,
+            Aspects.EARTH, 2500,
+            Aspects.ENTROPY, 2500,
+            Aspects.ORDER, 2500
     );
+
     @Override
     public @UnmodifiableView CentiVisList<Aspect> getAllCentiVisCapacity(ItemStack stack) {
         return CAPACITY;
     }
 
-    private static final Component VIS_AMULET_TEXT = Component.translatable("item.ItemAmuletVis.text").withStyle(ChatFormatting.AQUA);
+    private static final Component VIS_AMULET_TEXT =
+            Component.translatable("item.ItemAmuletVis.text").withStyle(ChatFormatting.AQUA);
+
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(
+            ItemStack itemStack,
+            @Nullable Level level,
+            List<Component> list,
+            TooltipFlag tooltipFlag
+    ) {
         super.appendHoverText(itemStack, level, list, tooltipFlag);
         list.add(VIS_AMULET_TEXT);
         var centiVisOwning = getAllCentiVisOwning(itemStack);
-        getAllCentiVisCapacity(itemStack).forEach(
-                (aspect, amount) -> {
-                    int currentOwning = centiVisOwning.get(aspect);
-                    var currentOwningString = new BigDecimal(currentOwning).movePointLeft(2).toPlainString();
-                    var currentCapacityString = new BigDecimal(amount).movePointLeft(2).toPlainString();
+        for (var pair : getAllCentiVisCapacity(itemStack)) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
 
-                    var displayAmountString = currentOwningString + "/" + currentCapacityString;
-                    list.add(aspect.getLatinNameColored().copy().append(
-                            Component.literal(" x " + displayAmountString).withStyle(s -> s.withColor(aspect.getColor()))
-                    ));
-                }
-        );
+            int currentOwning = centiVisOwning.get(aspect);
+            var currentOwningString =
+                    new BigDecimal(currentOwning).movePointLeft(2).toPlainString();
+            var currentCapacityString = new BigDecimal(amount).movePointLeft(2).toPlainString();
+
+            var displayAmountString = currentOwningString + "/" + currentCapacityString;
+            list.add(aspect.getLatinNameColored().copy().append(
+                    Component.literal(" x " + displayAmountString).withStyle(s -> s.withColor(aspect.getColor()))
+            ));
+
+        }
     }
 
     protected int getMaxCentiVisToStoreEachTime(ItemStack selfStack) {
@@ -99,29 +113,35 @@ public class VisAmuletItem extends AccessoryItem implements
     public void tick(ItemStack selfStack, SlotReference reference) {
         super.tick(selfStack, reference);
         var living = reference.entity();
-        if (living == null){
+        if (living == null) {
             return;
         }
-        if (living.tickCount % 5 != 0){
+        if (living.tickCount % 5 != 0) {
             return;
         }
         var selfStackOwningAspect = getAllCentiVisOwning(selfStack);
         boolean[] selfModified = {false};
-        var holdingStacks = new ItemStack[]{living.getMainHandItem(),living.getOffhandItem()};
+        var holdingStacks = new ItemStack[]{living.getMainHandItem(), living.getOffhandItem()};
         for (var holdingStack : holdingStacks) {
             if (!holdingStack.isEmpty()
                     && holdingStack.getItem() instanceof ICentiVisContainerItem<?> containerToFillNotCasted) {
                 var containerToFill = (ICentiVisContainerItem<Aspect>) containerToFillNotCasted;
-                selfModified[0] |= fillCentiVisContainerHolding(selfStack, holdingStack, containerToFill, selfStackOwningAspect);
+                selfModified[0] |= fillCentiVisContainerHolding(
+                        selfStack,
+                        holdingStack,
+                        containerToFill,
+                        selfStackOwningAspect
+                );
             }
         }
 
         var selfCapacity = getAllCentiVisCapacity(selfStack);
         var drainPos = living.blockPosition();
         var level = living.level();
-        selfModified[0] |= drainCentiVisFromNearVisNet(selfCapacity, selfStackOwningAspect, level, drainPos);
-        if (selfModified[0]){
-            this.storeCentiVisOwning(selfStack,selfStackOwningAspect);
+        selfModified[0] |=
+                drainCentiVisFromNearVisNet(selfCapacity, selfStackOwningAspect, level, drainPos);
+        if (selfModified[0]) {
+            this.storeCentiVisOwning(selfStack, selfStackOwningAspect);
         }
     }
 
@@ -133,20 +153,21 @@ public class VisAmuletItem extends AccessoryItem implements
             BlockPos drainPos
     ) {
         boolean[] selfModified = {false};
-        selfCapacity.forEach(
-                (aspect,capacity) -> {
-                    var canFill = capacity - selfStackOwningAspect.get(aspect);
-                    if (canFill > 0){
-                        int drained = VisNetHandler.drainCentiVis(level, drainPos,aspect,canFill, 8);
-                        if (drained > 0){
-                            selfStackOwningAspect.addAll(aspect, drained);
-                            selfModified[0] = true;
-                        }
-                    }
+        for (var pair : selfCapacity) {
+            var aspect = pair.left();
+            var capacity = pair.rightInt();
+            var canFill = capacity - selfStackOwningAspect.get(aspect);
+            if (canFill > 0) {
+                int drained = VisNetHandler.drainCentiVis(level, drainPos, aspect, canFill, 8);
+                if (drained > 0) {
+                    selfStackOwningAspect.addAll(aspect, drained);
+                    selfModified[0] = true;
                 }
-        );
+            }
+        }
         return selfModified[0];
     }
+
     //true if modified self
     protected boolean fillCentiVisContainerHolding(
             ItemStack selfStack,
@@ -160,33 +181,36 @@ public class VisAmuletItem extends AccessoryItem implements
         var allVisToSaveForFilling = containerToFill.getAllCentiVisOwning(holdingStack);
         var capacity = containerToFill.getAllCentiVisCapacity(holdingStack);
 
-        CentiVisList<Aspect> centiVisListNeededToFill = new LinkedHashCentiVisList<>(allVisToSaveForFilling.size());
+        CentiVisList<Aspect> centiVisListNeededToFill =
+                new LinkedHashCentiVisList<>(allVisToSaveForFilling.size());
 
-        allVisToSaveForFilling.forEach((aspect,vis)->{
-            var remainingRoom = capacity.getOrDefault(aspect,0) - vis;
-            if (remainingRoom > 0){
-                centiVisListNeededToFill.put(aspect,remainingRoom);
+        for (var pair : allVisToSaveForFilling) {
+            var aspect = pair.left();
+            var vis = pair.rightInt();
+            var remainingRoom = capacity.getOrDefault(aspect, 0) - vis;
+            if (remainingRoom > 0) {
+                centiVisListNeededToFill.put(aspect, remainingRoom);
             }
-        });
+        }
 
-        selfStackOwningAspect.forEach(
-                (canMigrateAspect, canMigrateAmount) -> {
-                    int canFill = centiVisListNeededToFill.get(canMigrateAspect);
-                    if (canFill > 0){
-                        int shouldFill = Math.min(canFill, canMigrateAmount);
-                        shouldFill = Math.min(shouldFill, getMaxCentiVisToStoreEachTime(selfStack));
-                        if (shouldFill > 0){
-                            centiVisToMigrate.addAll(canMigrateAspect, shouldFill);
-                            selfModified[0] = true;
-                            allVisToSaveForFilling.addAll(canMigrateAspect,shouldFill);
-                        }
-                    }
+        for (var pair : selfStackOwningAspect) {
+            var canMigrateAspect = pair.left();
+            var canMigrateAmount = pair.rightInt();
+            int canFill = centiVisListNeededToFill.get(canMigrateAspect);
+            if (canFill > 0) {
+                int shouldFill = Math.min(canFill, canMigrateAmount);
+                shouldFill = Math.min(shouldFill, getMaxCentiVisToStoreEachTime(selfStack));
+                if (shouldFill > 0) {
+                    centiVisToMigrate.addAll(canMigrateAspect, shouldFill);
+                    selfModified[0] = true;
+                    allVisToSaveForFilling.addAll(canMigrateAspect, shouldFill);
                 }
-        );
+            }
+        }
         centiVisToMigrate.forEach(
                 selfStackOwningAspect::reduceAndRemoveIfNotPositive
         );
-        containerToFill.storeCentiVisOwning(holdingStack,allVisToSaveForFilling);
+        containerToFill.storeCentiVisOwning(holdingStack, allVisToSaveForFilling);
         return selfModified[0];
     }
 }

@@ -154,11 +154,11 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
         }
         //checked
         //consume
-        aspectsToCopy.forEach(
-                (aspect,count) -> {
-                    info.addResearchAspectAndTrySyncToPlayer(aspect, -count, player);
-                }
-        );
+        for (var pair:aspectsToCopy){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            info.addResearchAspectAndTrySyncToPlayer(aspect, -amount, player);
+        }
         playerInventory.items.get(paperIndex).shrink(1);
         if (playerInventory.items.get(paperIndex).isEmpty()){
             playerInventory.items.set(paperIndex, ItemStack.EMPTY);

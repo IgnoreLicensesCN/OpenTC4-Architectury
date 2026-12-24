@@ -37,10 +37,14 @@ public class SceptreCastingItem extends WandCastingItem implements IArcaneCrafti
         return convertedCapacity.computeIfAbsent(
                 super.getAllCentiVisCapacity(usingWand),originalResult -> {
                     Object2IntLinkedOpenHashMap<Aspect> centiVisCapacity = new Object2IntLinkedOpenHashMap<>(originalResult.size());
-                    originalResult.forEach((key, value) -> centiVisCapacity.put(
-                            key,
-                            (int) (value*SCEPTRE_CENTIVIS_CAPACITY_MULTIPLIER)
-                    ));
+                    for (var pair:originalResult){
+                        var key = pair.left();
+                        var value = pair.rightInt();
+                        centiVisCapacity.put(
+                                key,
+                                (int) (value*SCEPTRE_CENTIVIS_CAPACITY_MULTIPLIER)
+                        );
+                    }
                     return UnmodifiableCentiVisList.of(centiVisCapacity);
                 }
         );

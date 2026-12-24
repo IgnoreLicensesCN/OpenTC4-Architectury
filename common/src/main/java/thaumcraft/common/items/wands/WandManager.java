@@ -32,9 +32,9 @@ public class WandManager /*implements IWandTriggerManager*/ {
     }
 
     //do some mixin?
-    public static boolean consumeCentiVisFromInventory(
+    public static <A extends Aspect> boolean consumeCentiVisFromInventory(
             Entity entity,
-            CentiVisList<Aspect> cost,
+            CentiVisList<A> cost,
             Function<ItemStack, Boolean> checkCondition,
             WandConsumptionType consumptionType
     ) {
@@ -44,7 +44,7 @@ public class WandManager /*implements IWandTriggerManager*/ {
                         if (!checkCondition.apply(stack)) {
                             return false;
                         }
-                        return centiVisContainerItem.consumeAllCentiVis(
+                        return ((ICentiVisContainerItem<?>)centiVisContainerItem).consumeAllCentiVis(
                                 stack, living, cost, true, consumptionType, !living.level().isClientSide);
                     }
             );
@@ -117,17 +117,17 @@ public class WandManager /*implements IWandTriggerManager*/ {
         }
     }
 
-    public static void changeFocusFromBag(
-            IWandFocusEngineItem focusEngine,
-            IWandFocusBagItem bag,
-            ItemStack bagStack,
-            ItemStack wandStack,
-            LivingEntity entityChangingFocus,
-            Container inv,
-            int atBagIndex
-    ) {
-        changeFocusFromBag(focusEngine, bag, bagStack, wandStack, entityChangingFocus, inv, "unknown", -1, atBagIndex);
-    }
+//    public static void changeFocusFromBag(
+//            IWandFocusEngineItem focusEngine,
+//            IWandFocusBagItem bag,
+//            ItemStack bagStack,
+//            ItemStack wandStack,
+//            LivingEntity entityChangingFocus,
+//            Container inv,
+//            int atBagIndex
+//    ) {
+//        changeFocusFromBag(focusEngine, bag, bagStack, wandStack, entityChangingFocus, inv, "unknown", -1, atBagIndex);
+//    }
 
     public static void changeFocusFromBag(
             IWandFocusEngineItem focusEngine,

@@ -112,19 +112,23 @@ public class AspectOrbEntity extends Entity {
     }
 
     protected void refreshColor() {
-        int[] rgb = {0,0,0};
+        long r = 0;
+        long g = 0;
+        long b = 0;
         if (owningAspect.isEmpty()){return;}
-        this.owningAspect.forEach((aspect,amount) -> {
-            var color = new Color(aspect.color);
-            rgb[0] += color.r() *amount;
-            rgb[1] += color.g() *amount;
-            rgb[2] += color.b() *amount;
-        });
-        rgb[0] /= owningAspect.visSize();
-        rgb[1] /= owningAspect.visSize();
-        rgb[2] /= owningAspect.visSize();
+        for (var pair:this.owningAspect){
+            var aspect = pair.left();
+            long amount = pair.rightInt();
 
-        this.entityData.set(DATA_ID_COLOR,new Color(rgb[0],rgb[1],rgb[2]).getRGB());
+            r += Color.getRedFromRGB(aspect.color) *amount;
+            g += Color.getGreenFromRGB(aspect.color) *amount;
+            b += Color.getBlueFromRGB(aspect.color) *amount;
+        }
+        r /= owningAspect.visSize();
+        g /= owningAspect.visSize();
+        b /= owningAspect.visSize();
+
+        this.entityData.set(DATA_ID_COLOR,new Color((Math.clamp(r,0,255)),(Math.clamp(g,0,255)),(Math.clamp(b,0,255))).getRGB());
     }
 
     public void setOwningAspect(AspectList<Aspect> aspect){
@@ -240,26 +244,35 @@ public class AspectOrbEntity extends Entity {
         super.playerTouch(player);
 
         var level = level();
-        if (!level.isClientSide){
+        if (!level.isClientSide) {
             AspectList<Aspect> tookAspect = new HashAspectList<>();
-            owningAspect.forEach((aspect,amount) -> {
-                var stack = InventoryUtils.isOwningCentiVisContainerWithRoom(aspect, amount, player);
-                if (this.orbCooldown == 0 && player.takeXpDelay == 0 && stack != null && stack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted) {
-                    var centiVisContainerCasted = (ICentiVisContainerItem<Aspect>) centiVisContainerNotCasted;
-                    int remaining = centiVisContainerCasted.addCentiVis(stack, aspect, amount, true);
-                    tookAspect.put(aspect,remaining);
+            for (var pair : owningAspect) {
+                var aspect = pair.left();
+                var amount = pair.rightInt();
+                var stack =
+                        InventoryUtils.isOwningCentiVisContainerWithRoom(aspect, amount, player);
+                if (this.orbCooldown == 0 && player.takeXpDelay == 0 && stack != null && stack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer) {
+                    int remaining =
+                            centiVisContainer.addCentiVis(stack, aspect, amount, true);
+                    tookAspect.put(aspect, remaining);
                 }
-            });
-            if (!tookAspect.isEmpty()){
-                tookAspect.forEach((aspect,amount) -> {
-                    if (amount == 0){
-                        owningAspect.reduceAndRemoveIfNotPositive(aspect,amount);
+            }
+            if (!tookAspect.isEmpty()) {
+                for (var pair : tookAspect) {
+                    var aspect = pair.left();
+                    var amount = pair.rightInt();
+                    if (amount == 0) {
+                        owningAspect.reduceAndRemoveIfNotPositive(aspect, amount);
                     }
-                });
-                if (owningAspect.isEmpty()){
+                }
+                if (owningAspect.isEmpty()) {
                     this.discard();
                 }
-                this.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.1F, 0.5F * ((this.random.nextFloat()*2-1) * 0.7F + 1.8F));
+                this.playSound(
+                        SoundEvents.EXPERIENCE_ORB_PICKUP,
+                        0.1F,
+                        0.5F * ((this.random.nextFloat() * 2 - 1) * 0.7F + 1.8F)
+                );
                 player.takeXpDelay = 2;
             }
         }

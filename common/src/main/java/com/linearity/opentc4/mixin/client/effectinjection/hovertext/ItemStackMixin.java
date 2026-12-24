@@ -45,7 +45,11 @@ public abstract class ItemStackMixin {
                 if (Minecraft.getInstance().player instanceof Player player
                         && ResearchAndScannedInfo.getFromLiving(player).hasScannedForType(ITEM,this.getItem().arch$registryName())){
                     var result = Component.empty();
-                    aspects.forEach((asp, amt) -> result.append(asp.getImageComponentWithMark(String.valueOf(amt))));
+                    for (var pair:aspects){
+                        var asp = pair.left();
+                        var amt = pair.rightInt();
+                        result.append(asp.getImageComponentWithMark(String.valueOf(amt)));
+                    }
                     list.add(result);
                 }else {
                     list.add(Aspect.UNKNOWN.getImageComponent());

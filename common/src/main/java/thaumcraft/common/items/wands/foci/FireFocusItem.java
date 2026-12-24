@@ -139,9 +139,7 @@ public class FireFocusItem extends BasicFocusItem {
             return InteractionResultHolder.pass(wandStack);
         }
         var wandItem = wandStack.getItem();
-        if (wandItem instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted) {
-            ICentiVisContainerItem<Aspect> centiVisContainer =
-                    (ICentiVisContainerItem<Aspect>) centiVisContainerItemNotCasted;
+        if (wandItem instanceof ICentiVisContainerItem<?> centiVisContainer) {
             var upgrades = getFocusUpgradesWithWandModifiers(focusStack, wandStack);
             if (upgrades.getInt(FIREBALL) <= 0) {
                 if (!user.isUsingItem()){
@@ -193,11 +191,10 @@ public class FireFocusItem extends BasicFocusItem {
             return;
         }
 
-        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted)) {
+        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer)) {
 //            user.stopUsingItem();
             return;
         }
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerItemNotCasted;
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack, wandStack);
         var cost = getCentiVisCost(focusStack, upgrades);
         if (!centiVisContainer.consumeAllCentiVis(

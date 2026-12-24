@@ -38,11 +38,13 @@ public class LinkedHashAspectList<Asp extends Aspect>
         super(new Object2IntLinkedOpenHashMap<>(another.aspects));
     }
 
+    @Override
     public void forEach(ObjectIntBiConsumer<Asp> action) {
         aspects.object2IntEntrySet().fastForEach((entry) -> action.accept(entry.getKey(), entry.getIntValue()));
     }
 
     //true if action returns true(and will break loop)
+    @Override
     public boolean forEachWithBreak(ObjInt2BooleanFunction<Asp> action) {
         var iterator = aspects.object2IntEntrySet().fastIterator();
         while (iterator.hasNext()) {
@@ -54,6 +56,7 @@ public class LinkedHashAspectList<Asp extends Aspect>
         return false;
     }
 
+    @Override
     public void acceptForIndex(int index, ObjectIntBiConsumer<Asp> action) {
         if (aspects.size() <= index) {
             throw new IndexOutOfBoundsException(

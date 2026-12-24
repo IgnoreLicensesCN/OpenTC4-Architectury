@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 @Environment(EnvType.CLIENT)
 @InterfaceShouldAttachTo(Block.class)
 public interface IRenderTypeProvidedBlock {
-    default RenderType getRenderTypeForRendering(){
+    default RenderType opentc4$getRenderTypeForRendering(){
         return RenderType.translucent();
     }
 }

@@ -5,7 +5,7 @@ import thaumcraft.client.renderers.block.EldritchVoidRenderer;
 import thaumcraft.client.renderers.block.HungryChestRenderer;
 import thaumcraft.client.renderers.block.InfusionMatrixRenderer;
 import thaumcraft.client.renderers.block.SimplePedestalItemRenderer;
-import thaumcraft.client.renderers.hud.EssentiaContainerItemHudRender;
+import thaumcraft.client.renderers.hud.CentiVisContainerItemHudRender;
 import thaumcraft.client.renderers.item.itembe.HungryChestItemRenderer;
 import thaumcraft.client.renderers.item.itembe.InfusionMatrixItemRenderer;
 import thaumcraft.common.items.ThaumcraftItemInstances;
@@ -23,7 +23,7 @@ public class ThaumcraftRenderers {
     public static void init(){
         initBlocks();
         initItems();
-        EssentiaContainerItemHudRender.init();
+        CentiVisContainerItemHudRender.init();
     }
     public static void initBlocks(){
         BlockEntityRendererRegistry.register(

@@ -167,7 +167,11 @@ public class RunicAugmentationRecipe extends InfusionRecipe {
         while (augToCalculate <= augmentation){
             augToCalculate++;
             var newResult = new LinkedHashAspectList<>();
-            currentRequired.forEach((a,i) -> newResult.addAll(a,Math.clamp(i*2L, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+            for (var pair:currentRequired){
+                var a = pair.left();
+                var i = pair.rightInt();
+                newResult.addAll(a,Math.clamp(i*2L, 1, Integer.MAX_VALUE));
+            }
             if (!newResult.forEachWithBreak((a,i) -> i != Integer.MAX_VALUE)){
                 allRequiredAspectsAreFulllWhen = augToCalculate;
                 return BASIC_ESSENTIA_REQUIRED_ALL_FULL;

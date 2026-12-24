@@ -163,6 +163,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
      * Used to check if a recipe matches current crafting inventory
      *
      */
+    @Override
     public boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos) {
         if (!simpleMatch(input, central, entityExecutingRecipe, research, components, matcher)) {
             return false;
@@ -267,10 +268,12 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     }
 
 
+    @Override
     public AspectList<Aspect> getAspectsExample() {
         return basicCostAspects;
     }
 
+    @Override
     public int getInstability(ItemStack recipeInput) {
         int i = 0;
         Map<Enchantment, Integer> map1 = EnchantmentHelper.getEnchantments(recipeInput);
@@ -301,8 +304,11 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         var cached = this.cachedResultMap.get(index);
         if (cached == null) {
             AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size());
-            final float finalMod = mod;
-            basicCostAspects.forEach((asp, amount) -> aspsResult.put(asp, (int) (amount * finalMod)));
+            for (var pair:basicCostAspects){
+                var asp = pair.left();
+                var amount = pair.rightInt();
+                aspsResult.put(asp, (int) (amount * mod));
+            }
             cached = new UnmodifiableAspectView<>(aspsResult);
             cachedResultMap.put(index, cached);
         }

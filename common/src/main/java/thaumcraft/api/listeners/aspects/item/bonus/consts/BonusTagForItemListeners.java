@@ -211,7 +211,11 @@ public enum BonusTagForItemListeners {
 
                 AspectList<Aspect> aspects = ENCHANTMENT_ASPECT_MAP.get(ench);
                 if (aspects != null) {
-                    aspects.forEach((asp, amt) -> currentAspects.mergeWithHighest(asp, lvl * amt));
+                    for (var pair:aspects){
+                        var asp = pair.left();
+                        var amt = pair.rightInt();
+                        currentAspects.mergeWithHighest(asp, lvl * amt);
+                    }
                 }
 
                 totalLevel += lvl;
@@ -251,7 +255,11 @@ public enum BonusTagForItemListeners {
                 currentAspects.mergeWithHighest(Aspects.MAGIC, effectLvl * 2);
                 var aspectForEffect = ASPECTS_FOR_EFFECT_PER_LEVEL.getOrDefault(effect, UnmodifiableAspectList.EMPTY);
                 if (!aspectForEffect.isEmpty()) {
-                    aspectForEffect.forEach(((asp, amt) -> currentAspects.mergeWithHighest(asp, amt * effectLvl)));
+                    for (var pair:aspectForEffect){
+                        var asp = pair.left();
+                        var amt = pair.rightInt();
+                        currentAspects.mergeWithHighest(asp, amt * effectLvl);
+                    }
                 }
             }
         }
@@ -266,13 +274,13 @@ public enum BonusTagForItemListeners {
         if (item instanceof IBonusAspectOwnerItem<?> owner) {
             var aspectsFromContainer = owner.opentc4$getOwningBonusAspects(itemstack);
             if (!aspectsFromContainer.isEmpty()) {
-                aspectsFromContainer.forEach(
-                        (aspect, value) -> {
-                            if (value > 0) {
-                                currentAspects.addAll(aspect, value);
-                            }
-                        }
-                );
+                for (var pair : aspectsFromContainer) {
+                    var aspect = pair.left();
+                    var value = pair.rightInt();
+                    if (value > 0) {
+                        currentAspects.addAll(aspect, value);
+                    }
+                }
             }
             currentAspects.removeIfNotPositive();
         }

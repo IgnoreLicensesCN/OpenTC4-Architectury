@@ -9,9 +9,11 @@ public class InfusionRecipeResolver extends IAspectCalculableRecipeResolver {
         super(weight, InfusionRecipe.INFUSION_RECIPES_VIEW::values,(recipe, aspList) -> {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
-            aspListAdditional.forEach((asp,amount) ->
-                    aspList.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))))
-            );
+            for (var pair:aspListAdditional){
+                var asp = pair.left();
+                var amount = pair.rightInt();
+                aspList.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))));
+            }
             return aspList;
         });
     }

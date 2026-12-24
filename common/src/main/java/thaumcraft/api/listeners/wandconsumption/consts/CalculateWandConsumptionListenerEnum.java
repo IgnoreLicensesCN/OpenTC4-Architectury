@@ -33,7 +33,7 @@ public enum CalculateWandConsumptionListenerEnum {
     CASTING_MODIFIER_CRAFTING(new CalculateWandConsumptionListener(5) {
         @Override
         public void onCalculation(ConsumptionModifierCalculationContext context) {
-            if (context.wandConsumptionType != CONSUMPTION_CRAFTING) {
+            if (!context.wandConsumptionType.is(CONSUMPTION_CRAFTING)) {
                 return;
             }
             var casting = context.casting;
@@ -100,7 +100,7 @@ public enum CalculateWandConsumptionListenerEnum {
             if (context.casting instanceof IWandFocusEngineItem focusEngine) {
                 if (focusEngine.canApplyFocus(context.wandStack)){
                     var focusStack = focusEngine.getFocusItemStack(context.wandStack);
-                    if (!focusStack.isEmpty() && context.wandConsumptionType == CONSUMPTION_FOCUS && focusStack.getItem() instanceof IWandFocusItem<?> wandFocusItem) {
+                    if (!focusStack.isEmpty() && context.wandConsumptionType.is(CONSUMPTION_FOCUS) && focusStack.getItem() instanceof IWandFocusItem<?> wandFocusItem) {
                         context.currentConsumption -= (float) wandFocusItem
                                 .getFocusUpgradesWithWandModifiers(focusStack,context.wandStack)
                                 .getOrDefault(ThaumcraftFocusUpgradeTypes.FRUGAL,0) / 10.0F;

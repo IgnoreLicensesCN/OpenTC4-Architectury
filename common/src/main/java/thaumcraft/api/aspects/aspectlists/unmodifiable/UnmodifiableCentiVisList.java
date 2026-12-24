@@ -1,9 +1,7 @@
 package thaumcraft.api.aspects.aspectlists.unmodifiable;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
-import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -13,7 +11,6 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
 import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
-import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
@@ -23,31 +20,37 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @UnmodifiableView
 public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAspectList<Asp> implements CentiVisList<Asp> {
-    public static final UnmodifiableCentiVisList<Aspect> EMPTY = new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> empty(){
+    public static final UnmodifiableCentiVisList<Aspect> EMPTY =
+            new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
+
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> empty() {
         return (UnmodifiableCentiVisList<Asp>) EMPTY;
     }
-    public static final UnmodifiableCentiVisList<PrimalAspect> EMPTY_PRIMAL = new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
-    public static final UnmodifiableCentiVisList<CompoundAspect> EMPTY_COMPOUND = new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()){
-        @Override
-        public boolean isEmpty() {
-            return true;
-        }
-    };
+
+    public static final UnmodifiableCentiVisList<PrimalAspect> EMPTY_PRIMAL =
+            new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
+    public static final UnmodifiableCentiVisList<CompoundAspect> EMPTY_COMPOUND =
+            new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()) {
+                @Override
+                public boolean isEmpty() {
+                    return true;
+                }
+            };
 
     protected UnmodifiableCentiVisList(@NotNull CentiVisList<Asp> viewingList) {
         super(viewingList);
     }
+
     protected UnmodifiableCentiVisList(@NotNull AspectList<Asp> viewingList) {
         super(viewingList);
     }
@@ -56,60 +59,69 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         super(aspects);
     }
 
-    private static final Map<Aspect,UnmodifiableCentiVisList<Aspect>> aspectMapOfSingleAspect = new HashMap<>();
+    private static final Map<Aspect, UnmodifiableCentiVisList<Aspect>> aspectMapOfSingleAspect =
+            new HashMap<>();
+
     //reducing CME in case someone wants multi-threading
     static {
         Aspects.ALL_ASPECTS.forEach((aspectKey, aspect) -> {
             var map = new Object2IntLinkedOpenHashMap<Aspect>();
-            map.put(aspect,1);
+            map.put(aspect, 1);
             var listToPut = new UnmodifiableCentiVisList<>(map);
-            aspectMapOfSingleAspect.put(aspect,listToPut);
+            aspectMapOfSingleAspect.put(aspect, listToPut);
         });
     }
-    @NotThreadSafe//at least for writing unless you've already created those instances in someway like during loading?
+
+    @NotThreadSafe
+//at least for writing unless you've already created those instances in someway like during loading?
     @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> ofSingle(Asp aspect){
-        return (UnmodifiableCentiVisList<Asp>) aspectMapOfSingleAspect.computeIfAbsent(aspect, asp -> {
-            var map = new Object2IntLinkedOpenHashMap<Aspect>();
-            map.put(asp,1);
-            return new UnmodifiableCentiVisList<>(map);
-        });
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> ofSingle(Asp aspect) {
+        return (UnmodifiableCentiVisList<Asp>) aspectMapOfSingleAspect.computeIfAbsent(
+                aspect, asp -> {
+                    var map = new Object2IntLinkedOpenHashMap<Aspect>();
+                    map.put(asp, 1);
+                    return new UnmodifiableCentiVisList<>(map);
+                }
+        );
     }
-    private static final Map<Aspect, Int2ObjectMap<UnmodifiableCentiVisList<Aspect>>> aspectMapOfSingleAspectMultiValue = new ConcurrentHashMap<>();
+
+    private static final Map<Aspect, Int2ObjectMap<UnmodifiableCentiVisList<Aspect>>>
+            aspectMapOfSingleAspectMultiValue = new ConcurrentHashMap<>();
 
     @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(){
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of() {
         return (UnmodifiableCentiVisList<Asp>) UnmodifiableCentiVisList.EMPTY;
     }
 
     @SafeVarargs
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp... aspects){
-        if (aspects.length == 1){
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp... aspects) {
+        if (aspects.length == 1) {
             return ofSingle(aspects[0]);
         }
         CentiVisList<Asp> out = new LinkedHashCentiVisList<>();
-        for (var aspect : aspects){
-            if (aspect != null){
-                out.addAll(aspect,1);
+        for (var aspect : aspects) {
+            if (aspect != null) {
+                out.addAll(aspect, 1);
             }
         }
         return new UnmodifiableCentiVisList<>(out);
     }
 
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(@NotNull CentiVisList<Asp> aspects) {
-        if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList){
+        if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList) {
             return UnmodifiableCentiVisList;
         }
-        if (aspects.isEmpty()){
+        if (aspects.isEmpty()) {
             return of();
         }
         return new UnmodifiableCentiVisList<>(aspects);
     }
+
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> ofDirectly(@NotNull AspectList<Asp> aspects) {
-        if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList){
+        if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList) {
             return UnmodifiableCentiVisList;
         }
-        if (aspects.isEmpty()){
+        if (aspects.isEmpty()) {
             return of();
         }
         return new UnmodifiableCentiVisList<>(aspects);
@@ -117,7 +129,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
 
     @NotThreadSafe//unless you've already created those instances via this.
     @SuppressWarnings("unchecked")
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp aspect,int value){
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp aspect, int value) {
         return (UnmodifiableCentiVisList<Asp>) aspect.getAsCentiVisListWithAmount(value);
     }
 
@@ -128,84 +140,100 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
 
 
     //you should cache it yourself now.
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp aspect,int value,Asp aspect2,int value2){
-
-        var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        return new UnmodifiableCentiVisList<>(map);
-    }
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(Asp aspect,int value,Asp aspect2,int value2,Asp aspect3,int value3){
-
-        var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        return new UnmodifiableCentiVisList<>(map);
-    }
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4
-    ){
+            Asp aspect,
+            int value,
+            Asp aspect2,
+            int value2
+    ) {
+
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
+        map.put(aspect, value);
+        map.put(aspect2, value2);
         return new UnmodifiableCentiVisList<>(map);
     }
 
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5
-    ){
+            Asp aspect,
+            int value,
+            Asp aspect2,
+            int value2,
+            Asp aspect3,
+            int value3
+    ) {
+
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
         return new UnmodifiableCentiVisList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5,
-            Asp aspect6,int value6
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.put(aspect6,value6);
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
         return new UnmodifiableCentiVisList<>(map);
     }
+
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
-            Asp aspect,int value,
-            Asp aspect2,int value2,
-            Asp aspect3,int value3,
-            Asp aspect4,int value4,
-            Asp aspect5,int value5,
-            Asp aspect6,int value6,
-            Asp aspect7,int value7
-    ){
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5
+    ) {
         var map = new Object2IntLinkedOpenHashMap<Asp>();
-        map.put(aspect,value);
-        map.put(aspect2,value2);
-        map.put(aspect3,value3);
-        map.put(aspect4,value4);
-        map.put(aspect5,value5);
-        map.put(aspect6,value6);
-        map.put(aspect7,value7);
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        return new UnmodifiableCentiVisList<>(map);
+    }
+
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5,
+            Asp aspect6, int value6
+    ) {
+        var map = new Object2IntLinkedOpenHashMap<Asp>();
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.put(aspect6, value6);
+        return new UnmodifiableCentiVisList<>(map);
+    }
+
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> of(
+            Asp aspect, int value,
+            Asp aspect2, int value2,
+            Asp aspect3, int value3,
+            Asp aspect4, int value4,
+            Asp aspect5, int value5,
+            Asp aspect6, int value6,
+            Asp aspect7, int value7
+    ) {
+        var map = new Object2IntLinkedOpenHashMap<Asp>();
+        map.put(aspect, value);
+        map.put(aspect2, value2);
+        map.put(aspect3, value3);
+        map.put(aspect4, value4);
+        map.put(aspect5, value5);
+        map.put(aspect6, value6);
+        map.put(aspect7, value7);
         return new UnmodifiableCentiVisList<>(map);
     }
 
@@ -223,10 +251,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
 
 
     public UnmodifiableCentiVisList<Asp> addAllAsNew(CentiVisList<Asp> aspects) {
-        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
-        aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
-        this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
-        return new UnmodifiableCentiVisList<>(resultMap);
+        return new UnmodifiableCentiVisList<>(combineIntoMap(aspects, this));
     }
 
     @Override
@@ -235,40 +260,74 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
             return UnmodifiableCentiVisList.empty();
         }
         Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, amount*multiplier));
-        return new UnmodifiableCentiVisList<>(resultMap);
-    }
-    @Override
-    public UnmodifiableCentiVisList<Asp> divideAndCeilAsNew(int divisor) {
-        if (divisor == 0){
-            throw new IllegalArgumentException("divided by zero!");
+        for (var pair:this){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.put(aspect, amount * multiplier);
         }
-        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, (amount + divisor - 1)/divisor));
         return new UnmodifiableCentiVisList<>(resultMap);
     }
 
-    public static <A extends Aspect> UnmodifiableCentiVisList<A> combine(CentiVisList<A> aspectsA, CentiVisList<A> aspectsB) {
+    @Override
+    public UnmodifiableCentiVisList<Asp> divideAndCeilAsNew(int divisor) {
+        if (divisor == 0) {
+            throw new IllegalArgumentException("divided by zero!");
+        }
+        Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
+        for (var pair:this){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.put(aspect, (amount + divisor - 1) / divisor);
+        }
+        return new UnmodifiableCentiVisList<>(resultMap);
+    }
+
+    public static <A extends Aspect> UnmodifiableCentiVisList<A> combine(
+            CentiVisList<A> aspectsA,
+            CentiVisList<A> aspectsB
+    ) {
         if (aspectsA == null) {
             return new UnmodifiableCentiVisList<>(aspectsB);
         }
         if (aspectsB == null) {
             return new UnmodifiableCentiVisList<>(aspectsA);
         }
-        Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
-        aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
-        aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount,Integer::sum));
+        Object2IntLinkedOpenHashMap<A> resultMap = combineIntoMap(aspectsA, aspectsB);
+
         return new UnmodifiableCentiVisList<>(resultMap);
     }
 
-    @ApiStatus.Internal
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(Asp instance){
-        return forInstance(instance,1);
+    private static <A extends Aspect> @NotNull Object2IntLinkedOpenHashMap<A> combineIntoMap(
+            CentiVisList<A> aspectsA,
+            CentiVisList<A> aspectsB
+    ) {
+        Object2IntLinkedOpenHashMap<A> resultMap =
+                new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
+        for (var pair : aspectsA) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.mergeInt(aspect, amount, Integer::sum);
+        }
+        for (var pair : aspectsB) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.mergeInt(aspect, amount, Integer::sum);
+        }
+        return resultMap;
     }
+
     @ApiStatus.Internal
-    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(Asp instance,int amount){
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(Asp instance) {
+        return forInstance(instance, 1);
+    }
+
+    @ApiStatus.Internal
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> forInstance(
+            Asp instance,
+            int amount
+    ) {
         Object2IntLinkedOpenHashMap<Asp> map = new Object2IntLinkedOpenHashMap<>();
-        map.put(instance,amount);
+        map.put(instance, amount);
         return new UnmodifiableCentiVisList<>(map);
     }
 

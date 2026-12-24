@@ -43,7 +43,9 @@ public class WandUtils {
         return primalAspectAmount2AspectsMap.computeIfAbsent(
                 value,val -> {
                     Object2IntLinkedOpenHashMap<PrimalAspect> map = new Object2IntLinkedOpenHashMap<>();
-                    Aspects.getPrimalAspects().forEach(aspect -> map.put(aspect,val));
+                    for (var aspect:Aspects.getPrimalAspects()){
+                        map.put(aspect,val);
+                    }
                     return UnmodifiableCentiVisList.of(map);
                 }
         );
@@ -56,10 +58,11 @@ public class WandUtils {
             var visOwning = centiVisContainer.getAllCentiVisOwning(wandStack);
             var visCapacity = centiVisContainer.getAllCentiVisCapacity(wandStack);
 
-            LivingEntity finalLivingEntity = livingEntity;
-            visOwning.forEach(
-                    (aspect, value) -> addAspectSpecificText(wandItem, wandStack, list, finalLivingEntity, aspect,value, visCapacity, tt)
-            );
+            for (var pair:visOwning){
+                var aspect = pair.left();
+                var value = pair.rightInt();
+                addAspectSpecificText(wandItem, wandStack, list, livingEntity, aspect,value, visCapacity, tt);
+            }
 
 //            if (!shiftKeyDownFlag){
             list.add(tt);

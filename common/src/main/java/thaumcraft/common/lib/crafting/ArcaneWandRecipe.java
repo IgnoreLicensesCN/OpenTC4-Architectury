@@ -95,12 +95,16 @@ public class ArcaneWandRecipe extends AbstractArcaneRecipe {
             return null;
         }
         var requiredCentiVis = new HashCentiVisList<>();
-        capCostOwner.getCraftingCostCentiVis().forEach((aspect,amount) -> requiredCentiVis.merge(
-                aspect,amount,(a,b) -> (a*b)/100
-        ));
-        rodCostOwner.getCraftingCostCentiVis().forEach((aspect,amount) -> requiredCentiVis.merge(
-                aspect,amount,(a,b) -> (a*b)/100
-        ));
+        for (var pair:capCostOwner.getCraftingCostCentiVis()){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            requiredCentiVis.merge(aspect,amount,(a,b) -> (a*b)/100);
+        }
+        for (var pair:rodCostOwner.getCraftingCostCentiVis()){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            requiredCentiVis.merge(aspect,amount,(a,b) -> (a*b)/100);
+        }
         var wandResult = getItemOfResult().getDefaultInstance();
         var tag = wandResult.getOrCreateTag();
         WAND_CAP_ACCESSOR.writeToCompoundTag(tag,cap);

@@ -5,6 +5,8 @@ import com.linearity.annotations.RecommendedLogicalSide;
 import com.linearity.opentc4.mixinattachments.client.clientbe.ArcaneBoreBlockEntityClientAccessor;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.vanilla1710.MathHelper;
+import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -428,15 +430,22 @@ public class ArcaneBoreBlockEntity
             }
 
             if (!this.repairCost.isEmpty() && this.repairCounter % 5L == 0L) {
-                this.repairCost.forEach(
-                        (aspect,requiredAmount) -> {
-                            if (this.currentRepairVis.get(aspect) < requiredAmount) {
-                                this.currentRepairVis.addAll(aspect,
-                                        VisNetHandler.drainCentiVis(this.level, selfPos, aspect, requiredAmount, 8)
-                                );
-                            }
-                        }
-                );
+                for (var pair : this.repairCost) {
+                    var aspect = pair.left();
+                    var requiredAmount = pair.rightInt();
+                    if (this.currentRepairVis.get(aspect) < requiredAmount) {
+                        this.currentRepairVis.addAll(
+                                aspect,
+                                VisNetHandler.drainCentiVis(
+                                        this.level,
+                                        selfPos,
+                                        aspect,
+                                        requiredAmount,
+                                        8
+                                )
+                        );
+                    }
+                }
             }
         }
     }
@@ -457,7 +466,9 @@ public class ArcaneBoreBlockEntity
                         ((primalAspect, requiredAmount)
                                 -> this.currentRepairVis.get(primalAspect) < requiredAmount)
                 )){
-                    repairCostForStack.forEach(this.currentRepairVis::reduceAndRemoveIfNotPositive);
+                    for (var pair:repairCostForStack){
+                        this.currentRepairVis.reduceAndRemoveIfNotPositive(pair.left(),pair.rightInt());
+                    }
                     is.setDamageValue(is.getDamageValue()-enchantmentRepairLevel);
                     this.setChanged();
                 }
@@ -594,9 +605,8 @@ public class ArcaneBoreBlockEntity
         this.toDig = false;
     }
 
+    @Getter
     public static class ClientTickContext {
-
-
 
         public ClientTickContext(ArcaneBoreBlockEntity be) {
             beWeakRef = new WeakReference<>(be);
@@ -675,30 +685,13 @@ public class ArcaneBoreBlockEntity
         private int beamLength = 0;
         private final WeakReference<ArcaneBoreBlockEntity> beWeakRef;
         public final BlockPos blockPos;
-        private static class RotationManager {
+        @Getter
+        public static class RotationManager {
+            @Setter
             private int rotation = 0;
+            @Setter
             private int targetRotation = 0;
             private int rotationSpeed = 0;
-
-            public int getRotation() {
-                return rotation;
-            }
-
-            public int getTargetRotation() {
-                return targetRotation;
-            }
-
-            public void setTargetRotation(int targetRotation) {
-                this.targetRotation = targetRotation;
-            }
-
-            public int getRotationSpeed() {
-                return rotationSpeed;
-            }
-
-            public void setRotation(int rotation) {
-                this.rotation = rotation;
-            }
 
             public void moveRotation(){
 
@@ -728,68 +721,8 @@ public class ArcaneBoreBlockEntity
         private final RotationManager rotationManagerX = new RotationManager();
         private final RotationManager rotationManagerZ = new RotationManager();
 
-        public FXBeamBore getBeam1() {
-            return beam1;
-        }
-
-        public FXBeamBore getBeam2() {
-            return beam2;
-        }
-
-        public float getvRadX() {
-            return vRadX;
-        }
-
-        public float getvRadZ() {
-            return vRadZ;
-        }
-
-        public float gettRadX() {
-            return tRadX;
-        }
-
-        public float gettRadZ() {
-            return tRadZ;
-        }
-
-        public float getmRadX() {
-            return mRadX;
-        }
-
-        public float getmRadZ() {
-            return mRadZ;
-        }
-
-        public boolean isToDig() {
-            return toDig;
-        }
-
-        public int getPaused() {
-            return paused;
-        }
-
-        public int getTopRotation() {
-            return topRotation;
-        }
-
-        public int getMaxPause() {
-            return maxPause;
-        }
-
-        public long getSoundDelay() {
-            return soundDelay;
-        }
-
-        public int getBeamLength() {
-            return beamLength;
-        }
-
         public WeakReference<ArcaneBoreBlockEntity> getBEWeakRef() {
             return beWeakRef;
-        }
-
-        public BlockPos getBlockPos() {
-            return blockPos;
         }
 
         public int getRotX(){

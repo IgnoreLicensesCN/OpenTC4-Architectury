@@ -31,18 +31,25 @@ public interface IAspectReducibleToPrimal {
         return usingMap.computeIfAbsent(
                 aspectsIn, toReduce -> {
                     AspectList<PrimalAspect> out = new LinkedHashAspectList<>();
-                    toReduce.forEach((aspectToReduce, amountToReduce) -> {
+                    for (var pair : toReduce) {
+                        var aspectToReduce = pair.left();
+                        var amountToReduce = pair.rightInt();
                         if (aspectToReduce instanceof IAspectReducibleToPrimal reducibleToPrimal) {
                             var reduced = reducibleToPrimal.reduceToPrimal(merge);
-                            reduced.forEach(((primalAspect, primalAmount) -> {
+                            for (var pair1 : reduced) {
+                                var primalAspect = pair1.left();
+                                var primalAmount = pair1.rightInt();
                                 if (merge) {
-                                    out.mergeWithHighest(primalAspect, primalAmount * amountToReduce);
+                                    out.mergeWithHighest(
+                                            primalAspect,
+                                            primalAmount * amountToReduce
+                                    );
                                 } else {
                                     out.addAll(primalAspect, primalAmount * amountToReduce);
                                 }
-                            }));
+                            }
                         }
-                    });
+                    }
                     return out;
                 }
         );

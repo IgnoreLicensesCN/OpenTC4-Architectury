@@ -83,10 +83,12 @@ public class EssentiaJarBlockItem extends BlockItem implements IEssentiaFuelProv
             throw new IllegalArgumentException("More than one aspect to set");
         }
         var tag = itemstack.getOrCreateTag();
-        aspects.forEach((aspect, aspectValue) -> {
+        for (var pair : aspects) {
+            var aspect = pair.left();
+            var aspectValue = pair.rightInt();
             ASPECT.writeToCompoundTag(tag, aspect);
             AMOUNT.writeIntToCompoundTag(tag, aspectValue);
-        });
+        }
     }
 
 

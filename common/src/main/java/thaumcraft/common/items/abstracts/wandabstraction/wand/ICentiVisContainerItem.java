@@ -52,7 +52,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
     //amount 1 -> showing 0.01
     //return overflow amount
 
-    default int addCentiVis(ItemStack stack, Asp aspect, int centiVisAmount /*alert:not multiplied by CENTIVIS_MULTIPLIER*/){
+    default int addCentiVis(ItemStack stack, Aspect aspect, int centiVisAmount /*alert:not multiplied by CENTIVIS_MULTIPLIER*/){
         return addCentiVis(stack, aspect, centiVisAmount, true);
     }
     /**
@@ -62,7 +62,8 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
      * @param centiVisAmount to add (centiVisAmount 1 -> showing 0.01)
      * @return overflow centiVis Amount
      */
-    default @CentiVisAmount int addCentiVis(ItemStack stack, Asp aspect, int centiVisAmount /*alert:not multiplied by CENTIVIS_MULTIPLIER*/, boolean doIt) {
+    @SuppressWarnings("unchecked")
+    default @CentiVisAmount int addCentiVis(ItemStack stack, Aspect aspect, int centiVisAmount /*alert:not multiplied by CENTIVIS_MULTIPLIER*/, boolean doIt) {
         int capacity = getAllCentiVisCapacity(stack).getOrDefault(aspect,0);
         if (capacity == 0){
             return centiVisAmount;
@@ -72,7 +73,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         currentVis += centiVisAmount;
         int result = Math.max(currentVis - capacity, 0);
         currentVis = Math.min(capacity,currentVis);
-        visOwning.put(aspect,currentVis);
+        visOwning.put((Asp/*owns capacity means we have this aspect*/)aspect,currentVis);
         if (doIt){
             storeCentiVisOwning(stack, visOwning);
         }
@@ -93,10 +94,12 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         var capacity = getAllCentiVisCapacity(stack);
         var visOwning = getAllCentiVisOwning(stack);
         CentiVisList<Asp> remainingVis = new LinkedHashCentiVisList<>();
-        addInto.forEach((aspect,amount) -> {
+        for (var pair:addInto){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
             int currentCapacity = capacity.getOrDefault(aspect,0);
             if (currentCapacity == 0){
-                return;
+                continue;
             }
             int currentVis = visOwning.getOrDefault(aspect,0);
             currentVis += addInto.get(aspect);
@@ -104,7 +107,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
             currentVis = Math.min(currentVis,currentCapacity);
             remainingVis.put(aspect,remaining);
             visOwning.put(aspect,currentVis);
-        });
+        }
         storeCentiVisOwning(stack, visOwning);
         return remainingVis;
     }
@@ -116,12 +119,14 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
 
         CentiVisList<Asp> res = new LinkedHashCentiVisList<>(allVis.size());
 
-        allVis.forEach((aspect,vis)->{
-            var remainingRoom = capacity.getOrDefault(aspect,0) - vis;
-            if (remainingRoom > 0){
-                res.put(aspect,remainingRoom);
+        for (var pair : allVis) {
+            var aspect = pair.left();
+            var vis = pair.rightInt();
+            var remainingRoom = capacity.getOrDefault(aspect, 0) - vis;
+            if (remainingRoom > 0) {
+                res.put(aspect, remainingRoom);
             }
-        });
+        }
 
         return res;
     }
@@ -144,7 +149,7 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         }
     }
 
-    default boolean consumeAllCentiVisWithoutModifier(@NotNull ItemStack is, @NotNull CentiVisList<Asp> aspectsToConsume, boolean doit,boolean serverLevel) {
+    default <A extends Aspect> boolean consumeAllCentiVisWithoutModifier(@NotNull ItemStack is, @NotNull CentiVisList<A> aspectsToConsume, boolean doit,boolean serverLevel) {
         if (!aspectsToConsume.isEmpty()) {
             var allCentiVis = getAllCentiVisOwning(is);//it's a copy so do it
             boolean notEnoughCentiVis = aspectsToConsume.forEachWithBreak(((asp, i) -> !allCentiVis.tryReduce(asp,i)));
@@ -162,20 +167,17 @@ public interface ICentiVisContainerItem<Asp extends Aspect> {
         }
     }
 
-    default boolean consumeAllCentiVisCrafting(ItemStack is, @Nullable LivingEntity user, CentiVisList<?> aspects, boolean doit,boolean serverSide) {
-        return this.consumeAllCentiVis(is, user, aspects, doit, ThaumcraftWandConsumptionTypes.CONSUMPTION_CRAFTING,serverSide);
-    }
-
-    default boolean consumeAllCentiVis(
+    default <A/*you may not be able to cost any kind of aspect,
+    but you can try it.however if i use "?" here it wont be available--you still need to cast everywhere*/
+            extends Aspect> boolean consumeAllCentiVis(
             @NotNull ItemStack is,
             @Nullable LivingEntity user,
-            @NotNull CentiVisList<?> aspectsCost,
+            @NotNull CentiVisList<A> aspectsCost,
             boolean doit,
             WandConsumptionType consumptionType,
             boolean serverSide) {
         if (!aspectsCost.isEmpty()) {
             var allCentiVis = getAllCentiVisOwning(is);
-
             boolean notEnoughCentiVis = aspectsCost.forEachWithBreak((aspect,cost) -> {
                 cost = (int) ((float) cost * getConsumptionModifier(is.getItem(),is, user, aspect, consumptionType));
                 return !allCentiVis.tryReduce(aspect, cost);

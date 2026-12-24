@@ -64,15 +64,20 @@ public class PrimalFocusItem extends BasicFocusItem implements IWarpingGear {
 
     @Override
     public InteractionResultHolder<ItemStack> onFocusRightClick(ItemStack wandStack, ItemStack focusStack, Level level, LivingEntity user, InteractionHand interactionHand) {
-        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted)) {
+        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer)) {
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
         if (!checkAndSetCooldown(focusStack,wandStack,user)){
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerItemNotCasted;
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack,wandStack);
-        if (!centiVisContainer.consumeAllCentiVis(wandStack,user,getCentiVisCost(focusStack,upgrades),!level.isClientSide,CONSUMPTION_FOCUS,!level.isClientSide)){
+        if (!centiVisContainer.consumeAllCentiVis(
+                wandStack,user,getCentiVisCost(focusStack,upgrades),
+                !level.isClientSide,
+                CONSUMPTION_FOCUS,
+                !level.isClientSide
+        )
+        ){
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
         if (!level.isClientSide) {

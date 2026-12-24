@@ -111,14 +111,16 @@ public class EnergizedAuraNodeBlockEntity extends VisNetNodeBlockEntity {
     public void setupNode(){
         this.centiVisBase = new LinkedHashCentiVisList<>();
         var temp = IAspectReducibleToPrimal.reduceToPrimals(auraBase, true);
-        temp.forEach((aspect,amount) -> {
+        for (var pair:temp){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
             int amt = EnergizedAuraNodeBlockEntity.this.nodeModifier.onSetupEnergizedNodeAspectAmount(this,aspect,amount);
             amt = EnergizedAuraNodeBlockEntity.this.nodeType.onSetupEnergizedNodeAspectAmount(this,aspect,amt);
 
             if (amt >= 1) {
                 EnergizedAuraNodeBlockEntity.this.centiVisBase.mergeWithHighest(aspect, amt);
             }
-        });
+        }
 
         this.markDirtyAndUpdateSelf();
     }

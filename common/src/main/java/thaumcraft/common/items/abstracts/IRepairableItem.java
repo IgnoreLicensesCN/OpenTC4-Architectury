@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
-import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspect.IAspectReducibleToPrimal;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -40,15 +39,14 @@ public interface IRepairableItem {
 			var cost = getRepairCost(is,enchantlevel);
 			if (!cost.isEmpty()) {
 				boolean doRepair = WandManager.consumeCentiVisFromInventory(
-						living, (CentiVisList<Aspect>)(Object)cost, checkIfCanConsumeForRepair, ThaumcraftWandConsumptionTypes.CONSUMPTION_REPAIRING_ITEM
+						living, cost, checkIfCanConsumeForRepair, ThaumcraftWandConsumptionTypes.CONSUMPTION_REPAIRING_ITEM
 				);
                 if (doRepair) {
-					if (living != null) {
-						is.hurtAndBreak(-level, living,(p) -> {});
-					} else {
-						is.setDamageValue(is.getDamageValue() - level);
-					}
-					return true;
+                    is.hurtAndBreak(
+                            -level, living, (p) -> {
+                            }
+                    );
+                    return true;
 				}
 			}
 		}
@@ -72,12 +70,14 @@ public interface IRepairableItem {
 			}
 			var reduced = IAspectReducibleToPrimal.reduceToPrimals(basic);
 			CentiVisList<PrimalAspect> cost = new LinkedHashCentiVisList<>();
-			reduced.forEach(
-					(aspect, amount) -> cost.addAll(
-							aspect,
-							Math.max(repairCentiVisAmountForPrimalAspectDefault(is,aspect,amount,repairLevel),amount)
-					)
-			);
+			for (var pair:reduced){
+				var aspect = pair.left();
+				var amount = pair.rightInt();
+				cost.addAll(
+						aspect,
+						Math.max(repairCentiVisAmountForPrimalAspectDefault(is,aspect,amount,repairLevel),amount)
+				);
+			}
 
 			return UnmodifiableCentiVisList.of(cost);
 		});

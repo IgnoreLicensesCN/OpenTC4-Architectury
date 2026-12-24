@@ -29,12 +29,12 @@ public enum NodeScanListeners {
     public static AspectList<Aspect> getNodeScanAspectsForNodeInfo(NodeInfo info){
         var nodeBase = info.nodeAspectsBase;
         AspectList<Aspect> result = new HashAspectList<>();
-        nodeBase.forEach(
-                (aspect,amount) -> result.mergeWithHighest(aspect, Math.max(4, amount / 10))
-        );
-        info.nodeType.getScanAdditionalAspects().forEach(
-                result::mergeWithHighest
-        );
+        for (var pair:nodeBase){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            result.mergeWithHighest(aspect, Math.max(4, amount / 10));
+        }
+        info.nodeType.getScanAdditionalAspects().forEach(result::mergeWithHighest);
         return result;
     }
     public static void onScanAuraNode(NodeScanContext ctx){

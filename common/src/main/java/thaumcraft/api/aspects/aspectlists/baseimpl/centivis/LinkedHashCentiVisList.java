@@ -38,6 +38,7 @@ public class LinkedHashCentiVisList<Asp extends Aspect>
         super(another);
     }
 
+    @Override
     public LinkedHashCentiVisList<Asp> copy() {
         LinkedHashCentiVisList<Asp> out = new LinkedHashCentiVisList<>();
         for (var a:this.keySet())

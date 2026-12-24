@@ -4,6 +4,7 @@ import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
+import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.ApiStatus;
@@ -19,13 +20,13 @@ import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 import thaumcraft.codechicken.lib.util.Copyable;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
 
 //usually it's not considered as a view so it shouldn't been changed
 public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmodifiableDefault<A>, Copyable<AspectList<A>> {
-
+    public static final boolean SAFETY_CHECK = true;
     public static final UnmodifiableAspectList<Aspect> EMPTY =
             new UnmodifiableAspectList<>(new LinkedHashAspectList<>()) {
                 @Override
@@ -61,14 +62,14 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         this.internalList = viewingList.copy();
         //init hash
         {
-            var hashTemp = new AtomicInteger(0);
-            internalList.forEach(
-                    (asp, amt) -> {
-                        hashTemp.set(hashTemp.get() * 31);
-                        hashTemp.addAndGet(asp.hashCode() + amt);
-                    }
-            );
-            this.hash = hashTemp.get();
+            int hashTemp = 0;
+
+            for (var pair : internalList) {
+                var asp = pair.left();
+                var amt = pair.rightInt();
+                hashTemp = (hashTemp * 31) + (asp.hashCode() + amt);
+            }
+            this.hash = hashTemp;
         }
     }
 
@@ -77,14 +78,13 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         this.internalList = new LinkedHashAspectList<>(aspects).copy();
         //init hash
         {
-            var hashTemp = new AtomicInteger(0);
-            internalList.forEach(
-                    (asp, amt) -> {
-                        hashTemp.set(hashTemp.get() * 31);
-                        hashTemp.addAndGet(asp.hashCode() + amt);
-                    }
-            );
-            this.hash = hashTemp.get();
+            int hashTemp = 0;
+            for (var pair : internalList) {
+                var asp = pair.left();
+                var amt = pair.rightInt();
+                hashTemp = (hashTemp * 31) + asp.hashCode() + amt;
+            }
+            this.hash = hashTemp;
         }
     }
 
@@ -100,12 +100,12 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
     }
 
     private @NotNull Object2IntLinkedOpenHashMap<A> addWithThisIntoOneMap(AspectList<A> aspects) {
-        aspects.forEach((aspect, amount) -> AspectList.checkAspectNullOrEmpty(aspect));
-        Object2IntLinkedOpenHashMap<A> resultMap =
-                new Object2IntLinkedOpenHashMap<>(aspects.size() + this.size());
-        aspects.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
-        this.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
-        return resultMap;
+        if (SAFETY_CHECK){
+            for (var pair:aspects){
+                AspectList.checkAspectNullOrEmpty(pair.left());
+            }
+        }
+        return combineIntoMap(aspects,this);
     }
 
     public UnmodifiableAspectList<A> addAllAsNewKeepPositive(AspectList<A> aspects) {
@@ -125,7 +125,11 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             return UnmodifiableAspectList.empty();
         }
         Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, amount * multiplier));
+        for (var pair:this){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.put(aspect, amount * multiplier);
+        }
         return new UnmodifiableAspectList<>(resultMap);
     }
 
@@ -134,7 +138,11 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             throw new IllegalArgumentException("divided by zero!");
         }
         Object2IntLinkedOpenHashMap<A> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        this.forEach((aspect, amount) -> resultMap.put(aspect, (amount + divisor - 1) / divisor));
+        for (var pair:this){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.put(aspect, (amount + divisor - 1) / divisor);
+        }
         return new UnmodifiableAspectList<>(resultMap);
     }
 
@@ -148,11 +156,27 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
         if (aspectsB == null) {
             return new UnmodifiableAspectList<>(aspectsA);
         }
+
+        return new UnmodifiableAspectList<>(combineIntoMap(aspectsA, aspectsB));
+    }
+
+    private static <A extends Aspect> @NotNull Object2IntLinkedOpenHashMap<A> combineIntoMap(
+            AspectList<A> aspectsA,
+            AspectList<A> aspectsB
+    ) {
         Object2IntLinkedOpenHashMap<A> resultMap =
                 new Object2IntLinkedOpenHashMap<>(aspectsA.size() + aspectsB.size());
-        aspectsA.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
-        aspectsB.forEach((aspect, amount) -> resultMap.mergeInt(aspect, amount, Integer::sum));
-        return new UnmodifiableAspectList<>(resultMap);
+        for (var pair : aspectsA) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.mergeInt(aspect, amount, Integer::sum);
+        }
+        for (var pair : aspectsB) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            resultMap.mergeInt(aspect, amount, Integer::sum);
+        }
+        return resultMap;
     }
 
 
@@ -451,5 +475,10 @@ public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmod
             aspectCacheToDisplay = AspectListUnmodifiableDefault.super.getAspectsToDisplay();
         }
         return aspectCacheToDisplay;
+    }
+
+    @Override
+    public @NotNull Iterator<ObjectIntPair<A>> iterator() {
+        return internalList.iterator();
     }
 }

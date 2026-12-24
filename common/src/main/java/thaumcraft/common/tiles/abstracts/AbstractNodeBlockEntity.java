@@ -346,11 +346,13 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         int min = preserve ? 1 : 0;
         ArrayList<Aspect> validaspects = new ArrayList<>();
 
-        this.aspects.forEach((prim, amount) -> {
+        for (var pair : this.aspects) {
+            var prim = pair.left();
+            var amount = pair.rightInt();
             if (filter.get(prim) > 0 && amount > min) {
                 validaspects.add(prim);
             }
-        });
+        }
 
         if (this.level != null && !validaspects.isEmpty()) {
             Aspect asp = validaspects.get(this.level.random.nextInt(validaspects.size()));
@@ -625,13 +627,13 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
 
     private List<Aspect> getVisCanRegen() {
         List<Aspect> result = new ArrayList<>(this.getAspects().size());
-        this.getAspects().forEach(
-                (aspect, amount) -> {
-                    if (amount < this.getNodeVisBase(aspect)) {
-                        result.add(aspect);
-                    }
-                }
-        );
+        for (var pair : this.getAspects()) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            if (amount < this.getNodeVisBase(aspect)) {
+                result.add(aspect);
+            }
+        }
         return result;
     }
 

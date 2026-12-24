@@ -1,7 +1,9 @@
 package thaumcraft.api.aspects.aspectlists.baseimpl;
 
+import com.linearity.opentc4.utils.collectionlike.iterator.WrappedObjIntEntryIterator;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
+import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -15,7 +17,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.IntBinaryOperator;
 import java.util.function.Predicate;
 
-public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Object2IntMap<Asp>> implements AspectList<Asp> {
+import static thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList.SAFETY_CHECK;
+
+public abstract class AbstractAspectList<Asp extends Aspect, MapClass extends Object2IntMap<Asp>> implements AspectList<Asp> {
 
     private int visSize;
     protected final MapClass aspects;
@@ -23,7 +27,9 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     private final Object2IntMap<Asp> aspectView;
 
     protected AbstractAspectList(@NotNull MapClass aspects) {
-        aspects.forEach((aspect, value) -> AspectList.checkAspectNullOrEmpty(aspect));
+        if (SAFETY_CHECK){
+            aspects.forEach((aspect, value) -> AspectList.checkAspectNullOrEmpty(aspect));
+        }
         this.aspects = aspects;
         this.aspectView = Object2IntMaps.unmodifiable(this.aspects);
         recalculateVisSize();
@@ -43,11 +49,13 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 //        }
 //    }
 
+    @Override
     public int getOrDefault(Aspect aspect, int defaultValue) {
         AspectList.checkAspectNullOrEmpty(aspect);
         return aspects.getOrDefault(aspect, defaultValue);
     }
 
+    @Override
     public int put(Asp aspect, int amount) {
         AspectList.checkAspectNullOrEmpty(aspect);
         int decreased = aspects.put(aspect, amount);
@@ -56,6 +64,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
         return decreased;
     }
 
+    @Override
     public AspectList<Asp> copy() {
         var out = new LinkedHashAspectList<Asp>();
         for (var a : this.keySet()) {
@@ -64,6 +73,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
         return out;
     }
 
+    @Override
     @UnmodifiableView
     public Set<Asp> keySet() {
         return aspectView.keySet();
@@ -72,6 +82,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * @return the amount of different aspects in this collection
      */
+    @Override
     public int size() {
         return aspects.size();
     }
@@ -79,6 +90,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * @return the amount of total vis in this collection
      */
+    @Override
     public int visSize() {
         return visSize;
     }
@@ -86,6 +98,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * @return an array of all the primal aspects in this collection
      */
+    @Override
     public LinkedHashAspectList<PrimalAspect> getPrimalAspects() {
         LinkedHashAspectList<PrimalAspect> result = new LinkedHashAspectList<>();
         for (var aspectAndAmount : aspects.object2IntEntrySet()) {
@@ -102,6 +115,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * @return an array(a list now because Asp[] is not so fine) of all the aspects in this collection sorted by name
      * --from Hodgepodge
      */
+    @Override
     public List<Asp> getAspectsSorted() {
         return aspectView.keySet()
                 .stream()
@@ -115,6 +129,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * @return an array(a list now because Asp[] is not so fine) of all the aspects in this collection sorted by amount
      */
+    @Override
     public List<Asp> getAspectsSortedAmount() {
         return aspectView.keySet()
                 .stream()
@@ -127,6 +142,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * @param key aspect as key
      * @return the amount associated with the given aspect in this collection
      */
+    @Override
     public int get(Aspect key) {
         return aspects.getInt(key);
     }
@@ -134,16 +150,18 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     /**
      * Reduces the amount of an aspect in this collection by the given amount.
      *
-     * @param aspect    to remove
+     * @param aspect to remove
      * @param amount to remove
      * @return succeed(false if will lead to negative)
      */
+    @SuppressWarnings({"unchecked"})
+    @Override
     public boolean tryReduce(Aspect aspect, int amount) {
         AspectList.checkAspectNullOrEmpty(aspect);
         var currentAmount = this.get(aspect);
         if (currentAmount >= amount) {
             int am = currentAmount - amount;
-            aspects.put((Asp) aspect, am);
+            aspects.put((Asp/*if you can reduce you should already own this*/) aspect, am);
             visSize -= amount;
             return true;
         }
@@ -154,11 +172,13 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * Reduces the amount of an aspect in this collection by the given amount.
      * If reduced to 0 or less the aspect will be removed completely.
      *
-     * @param aspect    to remove
+     * @param aspect to remove
      * @param amount to remove
      */
 
-    public void reduceAndRemoveIfNotPositive(Asp aspect, int amount) {
+    @SuppressWarnings({"unchecked"})
+    @Override
+    public void reduceAndRemoveIfNotPositive(Aspect aspect, int amount) {
         AspectList.checkAspectNullOrEmpty(aspect);
         var currentAmount = this.get(aspect);
         int reducedResult = currentAmount - amount;
@@ -166,7 +186,10 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
             aspects.removeInt(aspect);
             this.visSize -= currentAmount;
         } else {
-            this.aspects.put(aspect, reducedResult);
+            this.aspects.put(
+                    (Asp/*if you can reduce you should already own this*/) aspect,
+                    reducedResult
+            );
             this.visSize -= amount;
         }
     }
@@ -177,13 +200,15 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      * @param aspect to remove
      *
      */
-    public int remove(Asp aspect) {
+    @Override
+    public int remove(Aspect aspect) {
         AspectList.checkAspectNullOrEmpty(aspect);
         var result = aspects.removeInt(aspect);
         this.visSize -= result;
         return result;
     }
 
+    @Override
     public void removeIf(Predicate<Object2IntMap.Entry<Asp>> filter) {
         aspects.object2IntEntrySet().removeIf(entry -> {
             if (filter.test(entry)) {
@@ -203,12 +228,14 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      *
      */
 
+    @Override
     public void addAll(Asp aspect, int amount) {
         AspectList.checkAspectNullOrEmpty(aspect);
         this.aspects.merge(aspect, amount, Integer::sum);
         this.visSize += amount;
     }
 
+    @Override
     public void set(Asp aspect, int amount) {
         AspectList.checkAspectNullOrEmpty(aspect);
         var oldValue = this.aspects.put(aspect, amount);
@@ -216,19 +243,21 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 
     }
 
+    @Override
     public void divideAndCeil(int divideBy) {
         if (divideBy == 0) {
             throw new IllegalArgumentException("divided by zero");
         }
         for (Map.Entry<Asp, Integer> entry : aspects.object2IntEntrySet()) {
             int oldValue = entry.getValue();
-            int divided = Math.ceilDiv(oldValue,divideBy);
+            int divided = Math.ceilDiv(oldValue, divideBy);
             entry.setValue(divided);
             this.visSize += divided - oldValue;
         }
 
     }
 
+    @Override
     public void multiply(int multiplier) {
         for (Map.Entry<Asp, Integer> entry : aspects.object2IntEntrySet()) {
             int oldValue = entry.getValue();
@@ -239,6 +268,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 
     }
 
+    @Override
     public void multiplyAndCeil(float multiplier) {
         for (Map.Entry<Asp, Integer> entry : aspects.object2IntEntrySet()) {
             int oldValue = entry.getValue();
@@ -259,6 +289,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
      *
      */
 
+    @Override
     public void mergeWithHighest(Asp aspect, int amount) {
         if (aspect == null || aspect.isEmpty()) {
             throw new NullPointerException("aspect is null or empty");
@@ -272,6 +303,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
 
     }
 
+    @Override
     public int merge(Asp aspect, int amount, IntBinaryOperator chooser) {
         if (aspect == null || aspect.isEmpty()) {
             throw new NullPointerException("aspect is null or empty");
@@ -284,6 +316,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     }
 
 
+    @Override
     public void addAll(AspectList<Asp> in) {
         for (var a : in.keySet()) {
             this.addAll(a, in.get(a));
@@ -291,20 +324,22 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
     }
 
 
+    @Override
     public void mergeWithHighest(AspectList<Asp> in) {
-        in.forEach(this::mergeWithHighest);
-//		recalculateVisSize();//calculated each loop above
-
+        for (var pair:in){
+            this.mergeWithHighest(pair.left(),pair.rightInt());
+        }
     }
 
+    @Override
     public void overrideAllAspects(AspectList<Asp> aspects) {
         AtomicInteger visSizeChange = new AtomicInteger();
-        aspects.forEach(
-                (aspect, amount) -> {
-                    visSizeChange.addAndGet(amount);
-                    visSizeChange.addAndGet(-this.aspects.put(aspect, amount));
-                }
-        );
+        for (var pair : aspects) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            visSizeChange.addAndGet(amount);
+            visSizeChange.addAndGet(-this.aspects.put(aspect, amount));
+        }
         this.visSize += visSizeChange.get();
     }
 
@@ -314,9 +349,11 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
             int newValue = biFunction.apply(entry.getKey(), entry.getIntValue());
             entry.setValue(newValue);
         });
+        recalculateVisSize();
     }
 
 
+    @Override
     public @Nullable("if empty") Asp randomAspect(RandomSource randomSource) {
         if (this.size() == 0) {
             return null;
@@ -325,6 +362,7 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
         return list.get(randomSource.nextInt(list.size()));
     }
 
+    @Override
     public @Nullable("if empty") Asp randomWeightedAspect(RandomSource randomSource) {
         if (visSize <= 0 || aspects.isEmpty()) {
             return null;
@@ -337,11 +375,14 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
                 return entry.getKey();
             }
         }
-
-        return (Asp) aspects.keySet().toArray()[0];
+        for (var a : aspects.object2IntEntrySet()) {
+            return a.getKey();
+        }
+        return null;
     }
 
 
+    @Override
     public boolean isEmpty() {
         return this.aspects.isEmpty();
     }
@@ -361,14 +402,20 @@ public abstract class AbstractAspectList<Asp extends Aspect,MapClass extends Obj
         this.aspectView.values().forEach(i -> this.visSize += i);
     }
 
+    @Override
     public void clear() {
         this.visSize = 0;
         this.aspects.clear();
     }
 
 
+    @Override
     public boolean containsKey(Aspect aspect) {
         return this.aspects.containsKey(aspect);
     }
 
+    @Override
+    public @NotNull Iterator<ObjectIntPair<Asp>> iterator() {
+        return new WrappedObjIntEntryIterator<>(aspects.object2IntEntrySet().iterator());
+    }
 }

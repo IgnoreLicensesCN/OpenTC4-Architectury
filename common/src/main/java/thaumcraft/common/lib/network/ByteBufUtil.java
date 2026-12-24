@@ -31,37 +31,47 @@ import static thaumcraft.common.lib.network.gamedata.PacketSyncPaletteS2C.*;
 import static thaumcraft.common.runicshield.ThaumcraftRunicShieldTypes.*;
 
 public class ByteBufUtil {
-    public static final FriendlyByteBuf.Writer<Item> ITEM_WRITER = (buf,item) -> {
+    public static final FriendlyByteBuf.Writer<Item> ITEM_WRITER = (buf, item) -> {
         buf.writeId(BuiltInRegistries.ITEM, item);
     };
-    public static final FriendlyByteBuf.Reader<Item> ITEM_READER = buf -> buf.readById(BuiltInRegistries.ITEM);
-    public static final FriendlyByteBuf.Writer<AspectList<Aspect>> ASPECT_LIST_WRITER = ByteBufUtil::writeAspectList;
+    public static final FriendlyByteBuf.Reader<Item> ITEM_READER =
+            buf -> buf.readById(BuiltInRegistries.ITEM);
+    public static final FriendlyByteBuf.Writer<AspectList<Aspect>> ASPECT_LIST_WRITER =
+            ByteBufUtil::writeAspectList;
 
-    private static void writeAspectList(FriendlyByteBuf friendlyByteBuf, AspectList<Aspect> aspectList) {
+    private static void writeAspectList(
+            FriendlyByteBuf friendlyByteBuf,
+            AspectList<Aspect> aspectList
+    ) {
         friendlyByteBuf.writeInt(aspectList.size());
-        aspectList.forEach(
-                (aspect, amount) -> {
-                    writeAspect(friendlyByteBuf,aspect);
-                    friendlyByteBuf.writeInt(amount);
-                }
-        );
+        for (var pair : aspectList) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            writeAspect(friendlyByteBuf, aspect);
+            friendlyByteBuf.writeInt(amount);
+        }
     }
 
     public static final FriendlyByteBuf.Reader<AspectList<Aspect>> LINKED_ASPECT_LIST_READER =
             friendlyByteBuf ->
-                    new LinkedHashAspectList<>(readAspectListAsObject2IntLinkedOpenHashMap(friendlyByteBuf));
-    public static final FriendlyByteBuf.Reader<AspectList<Aspect>> LINKED_UNMODIFIABLE_ASPECT_LIST_READER =
+                    new LinkedHashAspectList<>(readAspectListAsObject2IntLinkedOpenHashMap(
+                            friendlyByteBuf));
+    public static final FriendlyByteBuf.Reader<AspectList<Aspect>>
+            LINKED_UNMODIFIABLE_ASPECT_LIST_READER =
             friendlyByteBuf ->
-                    new UnmodifiableAspectView<>(readAspectListAsObject2IntLinkedOpenHashMap(friendlyByteBuf));
-    public static final FriendlyByteBuf.Writer<Map<Item, AspectList<Aspect>>> ITEM_ASPECTS_MAP_WRITER_SERVER_PALETTE = (friendlyByteBuf, map) -> {
+                    new UnmodifiableAspectView<>(readAspectListAsObject2IntLinkedOpenHashMap(
+                            friendlyByteBuf));
+    public static final FriendlyByteBuf.Writer<Map<Item, AspectList<Aspect>>>
+            ITEM_ASPECTS_MAP_WRITER_SERVER_PALETTE = (friendlyByteBuf, map) -> {
 //        writeAspectReadPalette(friendlyByteBuf);
         friendlyByteBuf.writeInt(map.size());
-        for (var entry:map.entrySet()) {
+        for (var entry : map.entrySet()) {
             ITEM_WRITER.accept(friendlyByteBuf, entry.getKey());
             writeAspectListWithServerPalette(friendlyByteBuf, entry.getValue());
         }
     };
-    public static final FriendlyByteBuf.Reader<Map<Item,AspectList<Aspect>>> ITEM_ASPECT_MAP_READER_CLIENT_PALETTE = friendlyByteBuf -> {
+    public static final FriendlyByteBuf.Reader<Map<Item, AspectList<Aspect>>>
+            ITEM_ASPECT_MAP_READER_CLIENT_PALETTE = friendlyByteBuf -> {
         int size = friendlyByteBuf.readInt();
         Map<Item, AspectList<Aspect>> result = new HashMap<>(size);
         for (int i = 0; i < size; i++) {
@@ -71,7 +81,11 @@ public class ByteBufUtil {
         }
         return result;
     };
-    public static AspectList<Aspect> readAspectListWithPalette(FriendlyByteBuf friendlyByteBuf, Int2ObjectMap<AspectResourceLocation> palette) {
+
+    public static AspectList<Aspect> readAspectListWithPalette(
+            FriendlyByteBuf friendlyByteBuf,
+            Int2ObjectMap<AspectResourceLocation> palette
+    ) {
         int size = friendlyByteBuf.readInt();
         Object2IntLinkedOpenHashMap<Aspect> result = new Object2IntLinkedOpenHashMap<>(size);
         for (int i = 0; i < size; i++) {
@@ -81,24 +95,28 @@ public class ByteBufUtil {
                 throw new IllegalArgumentException("Unknown aspect id " + id);
             }
             int amount = friendlyByteBuf.readInt();
-            result.put(Aspect.getAspect(palette.get(id)),amount);
+            result.put(Aspect.getAspect(palette.get(id)), amount);
         }
         return new UnmodifiableAspectView<>(result);
     }
 
 
-
-    public static @NotNull Object2IntLinkedOpenHashMap<Aspect> readAspectListAsObject2IntLinkedOpenHashMap(FriendlyByteBuf friendlyByteBuf) {
+    public static @NotNull Object2IntLinkedOpenHashMap<Aspect> readAspectListAsObject2IntLinkedOpenHashMap(
+            FriendlyByteBuf friendlyByteBuf
+    ) {
         int size = friendlyByteBuf.readInt();
         Object2IntLinkedOpenHashMap<Aspect> resultInner = new Object2IntLinkedOpenHashMap<>(size);
-        for (var _i=0;_i<size;_i++){
+        for (var _i = 0; _i < size; _i++) {
             var aspect = readAspect(friendlyByteBuf);
             resultInner.put(aspect, friendlyByteBuf.readInt());
         }
         return resultInner;
     }
 
-    public static void writeRunicShield(FriendlyByteBuf buf, AbstractRunicShieldType<?> runicShieldType){
+    public static void writeRunicShield(
+            FriendlyByteBuf buf,
+            AbstractRunicShieldType<?> runicShieldType
+    ) {
         writeVariedResLocReferredViaPalette(
                 buf,
                 runicShieldType,
@@ -117,6 +135,7 @@ public class ByteBufUtil {
                 Aspect::getAspectKey
         );
     }
+
     public static @NotNull AbstractRunicShieldType<?> readRunicShield(FriendlyByteBuf buf) {
         return readVariedResLocReferredViaPalette(
                 buf,
@@ -137,90 +156,102 @@ public class ByteBufUtil {
         );
     }
 
-    public static void writeAspectListWithServerPalette(FriendlyByteBuf friendlyByteBuf, AspectList<Aspect> aspectList) {
+    public static void writeAspectListWithServerPalette(
+            FriendlyByteBuf friendlyByteBuf,
+            AspectList<Aspect> aspectList
+    ) {
         friendlyByteBuf.writeInt(aspectList.size());
-        aspectList.forEach(
-                (aspect, amount) -> {
-                    var id2write = ASPECT_WRITE_PALETTE_VIEW.getInt(aspect.aspectKey);
-                    if (id2write == 0){
-                        throw new IllegalArgumentException("Unknown aspect id " + aspect.aspectKey + "\n" + ASPECT_WRITE_PALETTE_VIEW);
-                    }
-                    friendlyByteBuf.writeInt(id2write);
-                    friendlyByteBuf.writeInt(amount);
-                }
-        );
+        for (var pair : aspectList) {
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+
+            var id2write = ASPECT_WRITE_PALETTE_VIEW.getInt(aspect.aspectKey);
+            if (id2write == 0) {
+                throw new IllegalArgumentException("Unknown aspect id " + aspect.aspectKey + "\n" + ASPECT_WRITE_PALETTE_VIEW);
+            }
+            friendlyByteBuf.writeInt(id2write);
+            friendlyByteBuf.writeInt(amount);
+
+        }
     }
 
-    public static <O,R extends VariedResourceLocation<O,R>> void writeVariedResLocBasedMap(
+    public static <O, R extends VariedResourceLocation<O, R>> void writeVariedResLocBasedMap(
             FriendlyByteBuf buf,
             Object2IntMap<O> toWrite,
-            BiConsumer<FriendlyByteBuf,O> keyWriter
-    ){
+            BiConsumer<FriendlyByteBuf, O> keyWriter
+    ) {
         buf.writeInt(toWrite.size());
         for (var entry : toWrite.object2IntEntrySet()) {
-            keyWriter.accept(buf,entry.getKey());
+            keyWriter.accept(buf, entry.getKey());
             buf.writeInt(entry.getIntValue());
         }
     }
-    public static <O,R extends VariedResourceLocation<O,R>> Object2IntMap<O> readVariedResLocBasedMap(
+
+    public static <O, R extends VariedResourceLocation<O, R>> Object2IntMap<O> readVariedResLocBasedMap(
             FriendlyByteBuf buf,
-            Function<FriendlyByteBuf,O> keyReader
+            Function<FriendlyByteBuf, O> keyReader
     ) {
         int size = buf.readInt();
         Object2IntMap<O> decoded = new Object2IntOpenHashMap<>(size);
         for (int i = 0; i < size; i++) {
             var key = keyReader.apply(buf);
             var value = buf.readInt();
-            decoded.put(key,value);
+            decoded.put(key, value);
         }
         return decoded;
     }
-    public static <O,R extends VariedResourceLocation<O,R>> void writeVariedResLocReferredViaPalette(
+
+    public static <O, R extends VariedResourceLocation<O, R>> void writeVariedResLocReferredViaPalette(
             FriendlyByteBuf buf,
             O toWrite,
             Object2IntMap<R> serverPalette,
             Object2IntMap<R> clientPalette,
-            Function<O,R> resLocGetter
+            Function<O, R> resLocGetter
     ) {
         if (Platform.getEnvironment() == Env.SERVER) {
             buf.writeInt(serverPalette.getInt(resLocGetter.apply(toWrite)));
-        }else {
+        } else {
             buf.writeInt(clientPalette.getInt(resLocGetter.apply(toWrite)));
         }
     }
-    public static <O,R extends VariedResourceLocation<O,R>> @NotNull O readVariedResLocReferredViaPalette(
+
+    public static <O, R extends VariedResourceLocation<O, R>> @NotNull O readVariedResLocReferredViaPalette(
             FriendlyByteBuf buf,
             Int2ObjectMap<R> serverPalette,
             Int2ObjectMap<R> clientPalette,
-            Function<ResourceLocation,@Nullable R> variedResLocFormer,
-            Map<R,O> fetchObjectFrom
-    ){
+            Function<ResourceLocation, @Nullable R> variedResLocFormer,
+            Map<R, O> fetchObjectFrom
+    ) {
         var paletteValue = buf.readInt();
         R resLoc = null;
         if (Platform.getEnvironment() == Env.SERVER) {
             resLoc = serverPalette.get(paletteValue);
-        }else {
+        } else {
             resLoc = clientPalette.get(paletteValue);
         }
         return verifyVariedResLocAndGetReferredObject(variedResLocFormer, fetchObjectFrom, resLoc);
     }
 
-    public static <O, R extends VariedResourceLocation<O,R>> @NotNull O verifyVariedResLocAndGetReferredObject(
+    public static <O, R extends VariedResourceLocation<O, R>> @NotNull O verifyVariedResLocAndGetReferredObject(
             Function<ResourceLocation, @Nullable R> variedResLocFormer,
             Map<R, O> fetchObjectFrom,
             R resLoc
     ) {
         var referredObject = fetchObjectFrom.get(variedResLocFormer.apply(resLoc));
-        if (referredObject == null){
+        if (referredObject == null) {
             throw new IllegalArgumentException("Invalid referredObject " + resLoc);
         }
         return referredObject;
     }
 
-    public static void writeRunicShieldsMap(FriendlyByteBuf buf, Object2IntMap<AbstractRunicShieldType<?>> shields) {
-        writeVariedResLocBasedMap(buf,shields,ByteBufUtil::writeRunicShield);
+    public static void writeRunicShieldsMap(
+            FriendlyByteBuf buf,
+            Object2IntMap<AbstractRunicShieldType<?>> shields
+    ) {
+        writeVariedResLocBasedMap(buf, shields, ByteBufUtil::writeRunicShield);
     }
+
     public static Object2IntMap<AbstractRunicShieldType<?>> readRunicShieldsMap(FriendlyByteBuf buf) {
-        return readVariedResLocBasedMap(buf,ByteBufUtil::readRunicShield);
+        return readVariedResLocBasedMap(buf, ByteBufUtil::readRunicShield);
     }
 }

@@ -84,41 +84,50 @@ public class FocalManipulatorBlockEntity
             return;
         }
         tickCount+=1;
-        if (tickCount%5==0){
+        if (tickCount%5==0) {
             var stack = getItem(0);
-            if (!(stack.getItem() instanceof IWandFocusItem<?> focus)){
+            if (!(stack.getItem() instanceof IWandFocusItem<?> focus)) {
                 this.centiVisRequiring.clear();
                 this.upgradeToApply = FocusUpgradeTypeResourceLocation.EMPTY;
                 return;
             }
-            if (this.centiVisRequiring.isEmpty()){//finish upgrading
+            if (this.centiVisRequiring.isEmpty()) {//finish upgrading
                 FocusUpgradeType upgrade = FocusUpgradeType.getType(upgradeToApply);
                 if (upgrade != null) {
                     focus.addFocusUpgrade(stack, upgrade);
                     this.centiVisRequiring.clear();
                     this.upgradeToApply = FocusUpgradeTypeResourceLocation.EMPTY;
-                    this.level.playSound(null,getBlockPos(), ThaumcraftSounds.WAND,SoundSource.BLOCKS, 1.0F, 1.0F);
+                    this.level.playSound(
+                            null,
+                            getBlockPos(),
+                            ThaumcraftSounds.WAND,
+                            SoundSource.BLOCKS,
+                            1.0F,
+                            1.0F
+                    );
                 }
                 markDirtyAndUpdateSelf();
                 return;
             }
             //drain centivis
-            CentiVisList<Aspect> drained = new LinkedHashCentiVisList<>(this.centiVisRequiring.size());
-            this.centiVisRequiring.forEach(
-                    (aspectRequiring,amountRequiring) -> {
-                        int amountDrained =
-                                VisNetHandler.drainCentiVis(
-                                        this.level,
-                                        getBlockPos(),
-                                        aspectRequiring,
-                                        Math.min(getMaxCentiVisPerDrain(),amountRequiring),
-                                        8);
-                        if (amountDrained > 0){
-                            drained.addAll(aspectRequiring,amountDrained);
-                        }
-                    }
-            );
-            if (!drained.isEmpty()){
+            CentiVisList<Aspect> drained =
+                    new LinkedHashCentiVisList<>(this.centiVisRequiring.size());
+            for (var pair : this.centiVisRequiring) {
+                var aspectRequiring = pair.left();
+                var amountRequiring = pair.rightInt();
+                int amountDrained =
+                        VisNetHandler.drainCentiVis(
+                                this.level,
+                                getBlockPos(),
+                                aspectRequiring,
+                                Math.min(getMaxCentiVisPerDrain(), amountRequiring),
+                                8
+                        );
+                if (amountDrained > 0) {
+                    drained.addAll(aspectRequiring, amountDrained);
+                }
+            }
+            if (!drained.isEmpty()) {
                 drained.forEach(this.centiVisRequiring::reduceAndRemoveIfNotPositive);
                 markDirtyAndUpdateSelf();
             }

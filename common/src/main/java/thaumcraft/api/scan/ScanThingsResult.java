@@ -81,7 +81,9 @@ public record ScanThingsResult(ScannedTypeResourceLocation type,
             return false;
         }
         if (scanCanAddAspects(living)) {
-            aspectsCanGain.forEach(((aspect, amount) -> {
+            for (var pair : aspectsCanGain) {
+                var aspect = pair.left();
+                var amount = pair.rightInt();
                 if (livingCanDiscoverAspect(living, aspect)) {
                     info.addResearchAspectAndTrySyncToPlayer(aspect, 2, living);
                     if (living instanceof ServerPlayer serverPlayer) {
@@ -89,7 +91,7 @@ public record ScanThingsResult(ScannedTypeResourceLocation type,
                     }
                 }
                 info.addResearchAspectAndTrySyncToPlayer(aspect, amount, living);
-            }));
+            }
             return true;
         }
         return false;

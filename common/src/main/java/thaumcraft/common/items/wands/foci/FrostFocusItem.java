@@ -98,10 +98,9 @@ public class FrostFocusItem extends BasicFocusItem {
             Level level,
             LivingEntity user,
             InteractionHand interactionHand) {
-        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted)){
+        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer)){
             return InteractionResultHolder.pass(wandStack);
         }
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>)centiVisContainerItemNotCasted;
         if (!checkAndSetCooldown(focusStack,wandStack,user)){
             return InteractionResultHolder.pass(wandStack);
         }

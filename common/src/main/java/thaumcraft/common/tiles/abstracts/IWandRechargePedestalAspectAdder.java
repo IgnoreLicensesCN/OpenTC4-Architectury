@@ -9,14 +9,13 @@ import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainer
 
 import static thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem.CENTIVIS_MULTIPLIER;
 
-@SuppressWarnings("unchecked")
 @UtilityLikeAbstraction(reason = "easy overriding")
 public interface IWandRechargePedestalAspectAdder {
     //return remaining amount
     default @VisAmount int addCentiVisForContainer(Aspect toAdd, int centiVisAmount, ItemStack containerStack, ICentiVisContainerItem<? extends Aspect> container, CentiVisList<? extends Aspect> requiringCentiVis){
-        int remainingCentiVis = ((ICentiVisContainerItem<Aspect>)container).addCentiVis(containerStack,toAdd,centiVisAmount);
+        int remainingCentiVis = container.addCentiVis(containerStack,toAdd,centiVisAmount);
         int addedCentiVis = centiVisAmount - remainingCentiVis;
-        ((CentiVisList<Aspect>)requiringCentiVis).reduceAndRemoveIfNotPositive(toAdd,addedCentiVis);
+        requiringCentiVis.reduceAndRemoveIfNotPositive(toAdd,addedCentiVis);
         return Math.floorDiv(remainingCentiVis,CENTIVIS_MULTIPLIER);
     }
 }

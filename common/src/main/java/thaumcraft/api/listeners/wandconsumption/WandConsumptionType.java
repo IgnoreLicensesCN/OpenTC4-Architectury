@@ -26,6 +26,10 @@ public class WandConsumptionType {
         }
     }
 
+    public boolean is(WandConsumptionType wandConsumptionType){
+        return wandConsumptionType == this;
+    }
+
     private static final Map<WandConsumptionTypeResourceLocation,WandConsumptionType> WAND_CONSUMPTION_TYPES = new ConcurrentHashMap<>();
     public static final Map<WandConsumptionTypeResourceLocation,WandConsumptionType> WAND_CONSUMPTION_TYPES_VIEW = Collections.unmodifiableMap(WAND_CONSUMPTION_TYPES);
 }

@@ -130,8 +130,7 @@ public class ShockFocusItem extends BasicFocusItem{
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
 
-        if (wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted) {
-            var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerItemNotCasted;
+        if (wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer) {
             var upgrades = getAppliedFocusUpgrades(focusStack);
             if (upgrades.getInt(EARTH_SHOCK) > 0){
                 if (centiVisContainer.consumeAllCentiVis(
@@ -177,12 +176,11 @@ public class ShockFocusItem extends BasicFocusItem{
 //            user.stopUsingItem();
             return;
         }
-        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerItemNotCasted)) {
+        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer)) {
 //            user.stopUsingItem();
             return;
         }
         var level = user.level();
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerItemNotCasted;
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack,wandStack);
         if (!centiVisContainer.consumeAllCentiVis(
                 wandStack,

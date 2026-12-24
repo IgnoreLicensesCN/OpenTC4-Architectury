@@ -2,7 +2,6 @@ package thaumcraft.common.items.wands.foci;
 
 import com.linearity.annotations.Modifiable;
 import com.linearity.opentc4.mixin.accessors.DropExperienceBlockAccessor;
-import com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.random.EasyLCGGenerator;
 import dev.architectury.platform.Platform;
@@ -20,7 +19,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -51,8 +49,6 @@ import thaumcraft.common.ThaumcraftSounds;
 import thaumcraft.common.items.abstracts.wandabstraction.focus.IWandFocusItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.ICentiVisContainerItem;
 import thaumcraft.common.items.abstracts.wandabstraction.wand.IWandFocusEngineItem;
-import thaumcraft.common.items.wands.render.waveanimations.AbstractWandWaveAnimation;
-import thaumcraft.common.items.wands.render.waveanimations.ThaumcraftWandWaveAnimations;
 
 import java.util.HashMap;
 import java.util.List;
@@ -60,7 +56,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
 import static com.linearity.opentc4.utils.consts.DirectionShuffles.DIRECTIONS_SHUFFLED;
 import static net.minecraft.world.level.block.Block.getDrops;
 import static thaumcraft.api.listeners.wandconsumption.ThaumcraftWandConsumptionTypes.CONSUMPTION_FOCUS;
@@ -73,25 +68,30 @@ import static thaumcraft.api.wands.focus.upgrade.ThaumcraftFocusUpgradeTypes.TRE
 import static thaumcraft.common.lib.enchantment.ThaumcraftEnchantments.ThaumcraftEnchantmentInstances.DOWSING;
 
 public class ExcavationFocusItem extends BasicFocusItem {
-    public static final CentiVisList<Aspect> BASIC_COST = UnmodifiableCentiVisList.of(Aspects.EARTH, 15);
+    public static final CentiVisList<Aspect> BASIC_COST =
+            UnmodifiableCentiVisList.of(Aspects.EARTH, 15);
 
-    public static final CentiVisList<Aspect> WITH_SILKTOUCH_OR_DOWSING = UnmodifiableCentiVisList.of(
-            Aspects.AIR, 1,
-            Aspects.FIRE, 1,
-            Aspects.EARTH, 16,
-            Aspects.WATER, 1,
-            Aspects.ORDER, 1,
-            Aspects.ENTROPY, 1
-    );
+    public static final CentiVisList<Aspect> WITH_SILKTOUCH_OR_DOWSING =
+            UnmodifiableCentiVisList.of(
+                    Aspects.AIR, 1,
+                    Aspects.FIRE, 1,
+                    Aspects.EARTH, 16,
+                    Aspects.WATER, 1,
+                    Aspects.ORDER, 1,
+                    Aspects.ENTROPY, 1
+            );
 
     public ExcavationFocusItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
 
     @Override
-    public CentiVisList<Aspect> getCentiVisCost(ItemStack focusStack, Object2IntMap<FocusUpgradeType> upgrades) {
-        if (isUpgradedWith(focusStack,SILKTOUCH,upgrades)
-                || isUpgradedWith(focusStack,DOWSING,upgrades)
+    public CentiVisList<Aspect> getCentiVisCost(
+            ItemStack focusStack,
+            Object2IntMap<FocusUpgradeType> upgrades
+    ) {
+        if (isUpgradedWith(focusStack, SILKTOUCH, upgrades)
+                || isUpgradedWith(focusStack, DOWSING, upgrades)
         ) {
             return WITH_SILKTOUCH_OR_DOWSING;
         }
@@ -119,10 +119,14 @@ public class ExcavationFocusItem extends BasicFocusItem {
             List.of(FRUGAL, POTENCY, TREASURE, SILKTOUCH);
 
 
-
     @Override
-    public @NotNull List<FocusUpgradeType> getPossibleUpgradesByRank(ItemStack focusStack, int rank) {
-        if (focusStack == null) {return List.of();}
+    public @NotNull List<FocusUpgradeType> getPossibleUpgradesByRank(
+            ItemStack focusStack,
+            int rank
+    ) {
+        if (focusStack == null) {
+            return List.of();
+        }
         if (rank == 0) return RANK_0_UPGRADES;
         if (rank == 1) return RANK_1_UPGRADES;
         if (rank == 2) return RANK_2_UPGRADES;
@@ -137,14 +141,23 @@ public class ExcavationFocusItem extends BasicFocusItem {
 //    }
 
     @Override
-    public boolean isCentiVisCostPerTick(ItemStack focusStack, @NotNull("null -> empty") ItemStack wandStack) {
+    public boolean isCentiVisCostPerTick(
+            ItemStack focusStack,
+            @NotNull("null -> empty") ItemStack wandStack
+    ) {
         return true;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> onFocusRightClick(ItemStack wandStack, ItemStack focusStack, Level level, LivingEntity user, InteractionHand interactionHand) {
+    public InteractionResultHolder<ItemStack> onFocusRightClick(
+            ItemStack wandStack,
+            ItemStack focusStack,
+            Level level,
+            LivingEntity user,
+            InteractionHand interactionHand
+    ) {
 
-        if (!user.isUsingItem()){
+        if (!user.isUsingItem()) {
             user.startUsingItem(interactionHand);
         }
         return new InteractionResultHolder<>(InteractionResult.CONSUME, wandStack);
@@ -155,44 +168,63 @@ public class ExcavationFocusItem extends BasicFocusItem {
 //    private static final Map<Entity, FXBeamWand> beam = new MapMaker().weakKeys().concurrencyLevel(2).makeMap();
 //    private static final Map<Entity, Float> breakCount = new MapMaker().weakKeys().concurrencyLevel(2).makeMap();
 
-    public static class ExcavationFocusFakeField implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<Entity> {
-        BlockPos.MutableBlockPos lastUsingAtCoords = new BlockPos.MutableBlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
-        int soundTickDelay = 0;
-        float breakCount = 0.0F;
+    public static class ExcavationFocusFakeField extends AbstractFocusEffectsFakeField {
+        public BlockPos.MutableBlockPos lastUsingAtCoords = new BlockPos.MutableBlockPos(
+                Integer.MAX_VALUE,
+                Integer.MAX_VALUE,
+                Integer.MAX_VALUE
+        );
+        public int soundTickDelay = 0;
+        public float breakCount = 0.0F;
         @Environment(EnvType.CLIENT)
-        @Nullable FXBeamWand fxBeamWand = null;
+        public @Nullable FXBeamWand fxBeamWand = null;
 
-        public static ExcavationFocusFakeField getExcavationEffectField(Entity entity) {
-            return opentc4$getOrCreateCachedObjectFrom(entity, ExcavationFocusFakeField.class, ExcavationFocusFakeField::new);
+        public static ExcavationFocusFakeField getExcavationEffectField(LivingEntity living) {
+            return AbstractFocusEffectsFakeField.getOrCreateCachedFocusEffectFieldFrom(
+                    living,
+                    ExcavationFocusFakeField.class,
+                    ExcavationFocusFakeField::new
+            );
         }
     }
+
     private static final BlockPos ZERO = new BlockPos(0, 0, 0);
-    private static final BlockPos MAX = new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+    private static final BlockPos MAX =
+            new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
 
     @Override
-    public void onUsingFocusTick(ItemStack usingWand, ItemStack focusStack, LivingEntity user, int count) {
+    public void onUsingFocusTick(
+            ItemStack usingWand,
+            ItemStack focusStack,
+            LivingEntity user,
+            int count
+    ) {
 
-        if (!checkAndSetCooldown(focusStack,usingWand,user)) {
+        if (!checkAndSetCooldown(focusStack, usingWand, user)) {
 //            user.stopUsingItem();
             return;
         }
 
         var wandItem = usingWand.getItem();
         var focusItem = focusStack.getItem();
-        if (!((wandItem instanceof ICentiVisContainerItem<?> containerNotCasted)
+        if (!((wandItem instanceof ICentiVisContainerItem<?> container)
                 && (focusItem instanceof IWandFocusItem<?> wandFocusItem))
-        ){
+        ) {
 //            user.stopUsingItem();
             return;
         }
         var upgrades = getFocusUpgradesWithWandModifiers(focusStack, usingWand);
-        var container = (ICentiVisContainerItem<Aspect>) containerNotCasted;
         var level = user.level();
         var serverSideFlag = !level.isClientSide();
         if (!(container.consumeAllCentiVis(
-                usingWand
-                ,user, getCentiVisCost(focusStack,upgrades),false, CONSUMPTION_FOCUS,serverSideFlag))
-        ){
+                usingWand,
+                user,
+                getCentiVisCost(focusStack, upgrades),
+                false,
+                CONSUMPTION_FOCUS,
+                serverSideFlag
+        ))
+        ) {
 //            user.stopUsingItem();
             return;
         }
@@ -201,37 +233,37 @@ public class ExcavationFocusItem extends BasicFocusItem {
             var effectField = ExcavationFocusFakeField.getExcavationEffectField(user);
             HitResult mop = user.pick(5, 0, false);
             Vec3 v = user.getLookAngle();
-            double tx = user.getX() + v.x() * (double)10.0F;
-            double ty = user.getY() + v.y() * (double)10.0F;
-            double tz = user.getZ() + v.z() * (double)10.0F;
+            double tx = user.getX() + v.x() * (double) 10.0F;
+            double ty = user.getY() + v.y() * (double) 10.0F;
+            double tz = user.getZ() + v.z() * (double) 10.0F;
             int impact = 0;
 
-            if (Platform.getEnvironment() == Env.CLIENT && level.isClientSide && mop.getType() == HitResult.Type.MISS) {
-                if (level instanceof ClientLevel clientLevel) {
-                    effectField.lastUsingAtCoords.set(MAX);
-                    effectField.breakCount = 0;
-                    effectField.soundTickDelay = 0;
-                    effectField.fxBeamWand = ClientFXUtils.beamCont(clientLevel, user, tx, ty, tz, 2, 65382, false, 0.0F, effectField.fxBeamWand, impact);
-                }
+            if (level.isClientSide && mop.getType() == HitResult.Type.MISS) {
+                clientResetEffect(user, level, effectField, tx, ty, tz, impact);
                 return;
             }
             var mopVec = mop.getLocation();
             tx = mopVec.x();
             ty = mopVec.y();
             tz = mopVec.z();
-            var mopBlockPos = new BlockPos((int)mopVec.x(),(int) mopVec.y(),(int)mopVec.z());
+            var mopBlockPos = new BlockPos((int) mopVec.x(), (int) mopVec.y(), (int) mopVec.z());
             impact = 5;
             if (serverSideFlag && effectField.soundTickDelay < user.tickCount) {
-                level.playSound(user,mopBlockPos, ThaumcraftSounds.RUMBLE, SoundSource.BLOCKS,.3F,1.F);
+                level.playSound(
+                        null,
+                        mopBlockPos,
+                        ThaumcraftSounds.RUMBLE,
+                        user.getSoundSource(),
+                        .3F,
+                        1.F
+                );
                 effectField.soundTickDelay = user.tickCount + 24;
             }
             if (Platform.getEnvironment() == Env.CLIENT) {
-                if (level instanceof ClientLevel clientLevel) {
-                    effectField.fxBeamWand = ClientFXUtils.beamCont(clientLevel, user, tx, ty, tz, 2, 65382, false, 2.0F, effectField.fxBeamWand, impact);
-                }
+                clientAddEffect(user, level, effectField, tx, ty, tz, impact);
             }
 
-            if (mop.getType() != HitResult.Type.BLOCK || !(user instanceof Player player)){
+            if (mop.getType() != HitResult.Type.BLOCK || !(user instanceof Player player)) {
                 effectField.lastUsingAtCoords.set(MAX);
                 effectField.breakCount = 0;
                 return;
@@ -241,10 +273,13 @@ public class ExcavationFocusItem extends BasicFocusItem {
                 BlockState blockState = level.getBlockState(mopBlockPos);
                 float hardness = blockState.getDestroySpeed(level, mopBlockPos);
                 if (hardness >= 0.0F) {
-                    int pot = wandFocusItem.getFocusUpgradesWithWandModifiers(focusStack,usingWand).getOrDefault(POTENCY, 0);
-                    float speed = 0.05F + (float)pot * 0.1F;
+                    int pot = wandFocusItem.getFocusUpgradesWithWandModifiers(
+                            focusStack,
+                            usingWand
+                    ).getOrDefault(POTENCY, 0);
+                    float speed = 0.05F + (float) pot * 0.1F;
                     if (blockState.is(BlockTags.BASE_STONE_OVERWORLD) ||
-                            blockState.is(BlockTags.DIRT)  ||
+                            blockState.is(BlockTags.DIRT) ||
                             blockState.is(BlockTags.SAND)) {
 
                         speed = 0.25F + pot * 0.25F;
@@ -253,12 +288,12 @@ public class ExcavationFocusItem extends BasicFocusItem {
                         speed *= 3.0F;
                     }
 
-                    if (Objects.equals(mopBlockPos,effectField.lastUsingAtCoords)
+                    if (Objects.equals(mopBlockPos, effectField.lastUsingAtCoords)
                     ) {
                         float bc = effectField.breakCount;
                         if (!serverSideFlag && bc > 0.0F && !blockState.isAir()) {
-                            int progress = (int)(bc / hardness * 9.0F);
-                            ClientFXUtils.excavateFX(mopBlockPos, user, blockState.getBlock().arch$registryName(), progress);
+                            int progress = (int) (bc / hardness * 9.0F);
+                            clientExcavateFX(user, mopBlockPos, blockState, progress);
                         }
 
                         if (!serverSideFlag) {
@@ -268,13 +303,37 @@ public class ExcavationFocusItem extends BasicFocusItem {
                                 effectField.breakCount = bc + speed;
                             }
                         } else if (bc >= hardness
-                                && container.consumeAllCentiVis(usingWand, user, getCentiVisCost(focusStack,upgrades),
-                                true, CONSUMPTION_FOCUS, true)) {
+                                && container.consumeAllCentiVis(
+                                usingWand, user, getCentiVisCost(focusStack, upgrades),
+                                true, CONSUMPTION_FOCUS, true
+                        )) {
                             if (this.excavate(level, usingWand, user, blockState, mopBlockPos)) {
-                                for(int a = 0; a < wandFocusItem.getFocusUpgradesWithWandModifiers(focusStack,usingWand).getOrDefault(ENLARGE,0); ++a) {
-                                    if (container.consumeAllCentiVis(usingWand, user, getCentiVisCost(focusStack,upgrades), false, CONSUMPTION_FOCUS, true)
-                                            && this.breakNeighbour(user, mopBlockPos, blockState, usingWand)) {
-                                        container.consumeAllCentiVis(usingWand, user, getCentiVisCost(focusStack,upgrades), true, CONSUMPTION_FOCUS, true);
+                                for (int a = 0; a < wandFocusItem.getFocusUpgradesWithWandModifiers(
+                                        focusStack,
+                                        usingWand
+                                ).getOrDefault(ENLARGE, 0); ++a) {
+                                    if (container.consumeAllCentiVis(
+                                            usingWand,
+                                            user,
+                                            getCentiVisCost(focusStack, upgrades),
+                                            false,
+                                            CONSUMPTION_FOCUS,
+                                            true
+                                    )
+                                            && this.breakNeighbour(
+                                            user,
+                                            mopBlockPos,
+                                            blockState,
+                                            usingWand
+                                    )) {
+                                        container.consumeAllCentiVis(
+                                                usingWand,
+                                                user,
+                                                getCentiVisCost(focusStack, upgrades),
+                                                true,
+                                                CONSUMPTION_FOCUS,
+                                                true
+                                        );
                                     }
                                 }
                             }
@@ -296,8 +355,17 @@ public class ExcavationFocusItem extends BasicFocusItem {
         }
     }
 
-    protected boolean excavate(Level level, ItemStack usingWand, LivingEntity user, BlockState state,BlockPos pos) {
-        if (!(user instanceof Player player)) {return false;}
+
+    protected boolean excavate(
+            Level level,
+            ItemStack usingWand,
+            LivingEntity user,
+            BlockState state,
+            BlockPos pos
+    ) {
+        if (!(user instanceof Player player)) {
+            return false;
+        }
         GameType gt = GameType.SURVIVAL;
 
         if (player instanceof ServerPlayer sp) {
@@ -310,11 +378,11 @@ public class ExcavationFocusItem extends BasicFocusItem {
         var wandItem = usingWand.getItem();
         if (!(
                 (wandItem instanceof ICentiVisContainerItem<?> centiVisContainer)
-                && (wandItem instanceof IWandFocusEngineItem focusEngine)
-        )){
+                        && (wandItem instanceof IWandFocusEngineItem focusEngine)
+        )) {
             return false;
         }
-        if (!focusEngine.canApplyFocus(usingWand)){
+        if (!focusEngine.canApplyFocus(usingWand)) {
             return false;
         }
         var focusStack = focusEngine.getFocusItemStack(usingWand);
@@ -322,7 +390,14 @@ public class ExcavationFocusItem extends BasicFocusItem {
             return false;
         }
         {
-            getResourceFromBlock(focusStack,usingWand,level, state, pos,stack -> Block.popResource(level, pos, stack));
+            getResourceFromBlock(
+                    focusStack,
+                    usingWand,
+                    level,
+                    state,
+                    pos,
+                    stack -> Block.popResource(level, pos, stack)
+            );
 
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 
@@ -331,30 +406,54 @@ public class ExcavationFocusItem extends BasicFocusItem {
             return true;
         }
     }
-    protected ItemStack getFakePickaxeStackForFocus(ItemStack focusStack,@Nullable ItemStack wandStack) {
-        return getFakePickaxeStackForFocusFromPickaxe(focusStack,wandStack,new ItemStack(Items.DIAMOND_PICKAXE));
+
+    protected ItemStack getFakePickaxeStackForFocus(
+            ItemStack focusStack,
+            @Nullable ItemStack wandStack
+    ) {
+        return getFakePickaxeStackForFocusFromPickaxe(
+                focusStack,
+                wandStack,
+                new ItemStack(Items.DIAMOND_PICKAXE)
+        );
     }
-    protected ItemStack getFakePickaxeStackForFocusFromPickaxe(ItemStack focusStack,@Nullable ItemStack wandStack,ItemStack pickaxeStack) {
+
+    protected ItemStack getFakePickaxeStackForFocusFromPickaxe(
+            ItemStack focusStack,
+            @Nullable ItemStack wandStack,
+            ItemStack pickaxeStack
+    ) {
         ItemStack fakeDiamondPickaxeStack = pickaxeStack.copy();
         var enchantments = new HashMap<>(EnchantmentHelper.getEnchantments(focusStack));
-        getEnchantmentsFromFocus(focusStack,wandStack).forEach((enchantment, level) -> enchantments.merge(enchantment,level,Integer::sum));
-        EnchantmentHelper.setEnchantments(enchantments,fakeDiamondPickaxeStack);
+        getEnchantmentsFromFocus(
+                focusStack,
+                wandStack
+        ).forEach((enchantment, level) -> enchantments.merge(enchantment, level, Integer::sum));
+        EnchantmentHelper.setEnchantments(enchantments, fakeDiamondPickaxeStack);
         return fakeDiamondPickaxeStack;
     }
-    protected @Modifiable Map<Enchantment,Integer> getEnchantmentsFromFocus(ItemStack focusStack,@Nullable ItemStack wandStack){
-        var wandUpgrades = this.getFocusUpgradesWithWandModifiers(focusStack,wandStack == null?ItemStack.EMPTY:wandStack);
+
+    protected @Modifiable Map<Enchantment, Integer> getEnchantmentsFromFocus(
+            ItemStack focusStack,
+            @Nullable ItemStack wandStack
+    ) {
+        var wandUpgrades = this.getFocusUpgradesWithWandModifiers(
+                focusStack,
+                wandStack == null ? ItemStack.EMPTY : wandStack
+        );
         int fortune = wandUpgrades.getOrDefault(TREASURE, 0);
         int silk = wandUpgrades.getOrDefault(SILKTOUCH, 0);
-        int dowsing = wandUpgrades.getOrDefault(DOWSING,0);
+        int dowsing = wandUpgrades.getOrDefault(DOWSING, 0);
 
-        Map<Enchantment,Integer> enchantments = new HashMap<>();
-        if (fortune != 0){
+        Map<Enchantment, Integer> enchantments = new HashMap<>();
+        if (fortune != 0) {
             enchantments.put(Enchantments.BLOCK_FORTUNE, fortune);
             enchantments.put(Enchantments.SILK_TOUCH, silk);
             enchantments.put(DOWSING(), dowsing);
         }
         return enchantments;
     }
+
     public void getResourceFromBlock(
             ItemStack focusStack,
             @Nullable ItemStack wandStack,
@@ -363,9 +462,16 @@ public class ExcavationFocusItem extends BasicFocusItem {
             BlockPos pos,
             ItemStack pickaxeStack,
             Consumer<ItemStack> resourceConsumer
-    ){
-        getResourceFromBlock(level,state,pos,getFakePickaxeStackForFocusFromPickaxe(focusStack,wandStack,pickaxeStack),resourceConsumer);
+    ) {
+        getResourceFromBlock(
+                level,
+                state,
+                pos,
+                getFakePickaxeStackForFocusFromPickaxe(focusStack, wandStack, pickaxeStack),
+                resourceConsumer
+        );
     }
+
     public void getResourceFromBlock(
             ItemStack focusStack,
             @Nullable ItemStack wandStack,
@@ -373,9 +479,16 @@ public class ExcavationFocusItem extends BasicFocusItem {
             BlockState state,
             BlockPos pos,
             Consumer<ItemStack> resourceConsumer
-    ){
-        getResourceFromBlock(level,state,pos,getFakePickaxeStackForFocus(focusStack,wandStack),resourceConsumer);
+    ) {
+        getResourceFromBlock(
+                level,
+                state,
+                pos,
+                getFakePickaxeStackForFocus(focusStack, wandStack),
+                resourceConsumer
+        );
     }
+
     public static void getResourceFromBlock(
             Level level,
             BlockState state,
@@ -384,33 +497,125 @@ public class ExcavationFocusItem extends BasicFocusItem {
             Consumer<ItemStack> resourceConsumer
     ) {
         if (level instanceof ServerLevel serverLevel) {
-            var drops = getDrops(state, serverLevel, pos, LevelBlockEntityAccessing.getExistingBlockEntity(serverLevel, pos), null, pickaxeStack);
+            var drops = getDrops(
+                    state,
+                    serverLevel,
+                    pos,
+                    LevelBlockEntityAccessing.getExistingBlockEntity(serverLevel, pos),
+                    null,
+                    pickaxeStack
+            );
             drops.forEach(resourceConsumer);
 
             var block = state.getBlock();
             if (block instanceof DropExperienceBlockAccessor accessor) {
                 var enchantments = EnchantmentHelper.getEnchantments(pickaxeStack);
                 if (serverLevel.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
-                    ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), (accessor).opentc4$getRandomXp(
-                            state,
-                            level,
-                            level.getRandom(),
-                            pos,
-                            enchantments.getOrDefault(Enchantments.BLOCK_FORTUNE,0),
-                            enchantments.getOrDefault(Enchantments.SILK_TOUCH,0)));
+                    ExperienceOrb.award(
+                            serverLevel, Vec3.atCenterOf(pos), (accessor).opentc4$getRandomXp(
+                                    state,
+                                    level,
+                                    level.getRandom(),
+                                    pos,
+                                    enchantments.getOrDefault(Enchantments.BLOCK_FORTUNE, 0),
+                                    enchantments.getOrDefault(Enchantments.SILK_TOUCH, 0)
+                            )
+                    );
                 }
             }
         }
     }
 
     protected EasyLCGGenerator LCGGen = new EasyLCGGenerator(720);
-    protected boolean breakNeighbour(LivingEntity p, BlockPos pos, BlockState state, ItemStack usingWand) {
-        for(var dir:DIRECTIONS_SHUFFLED[LCGGen.next()]) {
-            if (p.level().getBlockState(pos.relative(dir)) == state && excavate(p.level(), usingWand, p, state, pos.relative(dir))
+
+    protected boolean breakNeighbour(
+            LivingEntity p,
+            BlockPos pos,
+            BlockState state,
+            ItemStack usingWand
+    ) {
+        for (var dir : DIRECTIONS_SHUFFLED[LCGGen.next()]) {
+            if (p.level().getBlockState(pos.relative(dir)) == state && excavate(
+                    p.level(),
+                    usingWand,
+                    p,
+                    state,
+                    pos.relative(dir)
+            )
             ) {
                 return true;
             }
         }
         return false;
+    }
+
+
+    private static void clientResetEffect(
+            LivingEntity user,
+            Level level,
+            ExcavationFocusFakeField effectField,
+            double tx,
+            double ty,
+            double tz,
+            int impact
+    ) {
+        if (level instanceof ClientLevel clientLevel) {
+            effectField.lastUsingAtCoords.set(MAX);
+            effectField.breakCount = 0;
+            effectField.soundTickDelay = 0;
+            effectField.fxBeamWand = ClientFXUtils.beamCont(
+                    clientLevel,
+                    user,
+                    tx,
+                    ty,
+                    tz,
+                    2,
+                    65382,
+                    false,
+                    0.0F,
+                    effectField.fxBeamWand,
+                    impact
+            );
+        }
+    }
+
+    private static void clientExcavateFX(
+            LivingEntity user,
+            BlockPos mopBlockPos,
+            BlockState blockState,
+            int progress
+    ) {
+        ClientFXUtils.excavateFX(
+                mopBlockPos,
+                user,
+                blockState.getBlock().arch$registryName(),
+                progress
+        );
+    }
+
+    private static void clientAddEffect(
+            LivingEntity user,
+            Level level,
+            ExcavationFocusFakeField effectField,
+            double tx,
+            double ty,
+            double tz,
+            int impact
+    ) {
+        if (level instanceof ClientLevel clientLevel) {
+            effectField.fxBeamWand = ClientFXUtils.beamCont(
+                    clientLevel,
+                    user,
+                    tx,
+                    ty,
+                    tz,
+                    2,
+                    65382,
+                    false,
+                    2.0F,
+                    effectField.fxBeamWand,
+                    impact
+            );
+        }
     }
 }

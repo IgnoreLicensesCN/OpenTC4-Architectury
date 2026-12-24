@@ -149,19 +149,19 @@ public class ThaumcraftEntityEvents {
                 var aspectOwning = EntityBasicAspectGetters.getBasicAspectsForEntityType(living.getType());
                 if (!aspectOwning.isEmpty()) {
                     var random = living.getRandom();
-                    IAspectReducibleToPrimal.reduceToPrimalsAndCast(aspectOwning).forEach(
-                            (aspect, amount) -> {
-                                if (random.nextBoolean()) {
-                                    int size = 1 + random.nextInt(amount);
-                                    size = Math.max(1, size / 2);
-                                    var stack = new ItemStack(CRYSTAL_ESSENCE(),size);
-                                    CRYSTAL_ESSENCE().setOwningAspect(stack, aspect);
-                                    living.spawnAtLocation(
-                                            stack
-                                    );
-                                }
-                            }
-                    );
+                    for (var pair : IAspectReducibleToPrimal.reduceToPrimalsAndCast(aspectOwning)) {
+                        var aspect = pair.left();
+                        var amount = pair.rightInt();
+                        if (random.nextBoolean()) {
+                            int size = 1 + random.nextInt(amount);
+                            size = Math.max(1, size / 2);
+                            var stack = new ItemStack(CRYSTAL_ESSENCE(), size);
+                            CRYSTAL_ESSENCE().setOwningAspect(stack, aspect);
+                            living.spawnAtLocation(
+                                    stack
+                            );
+                        }
+                    }
                 }
             }
         }

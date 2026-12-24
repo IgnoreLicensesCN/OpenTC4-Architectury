@@ -9,9 +9,12 @@ public class CrucibleRecipeResolver extends IAspectCalculableRecipeResolver {
         super(weight, CrucibleRecipe.CRUCIBLE_RECIPES_VIEW::values,(recipe, result) -> {
             var count = recipe.getAspectCalculationOutput().getCount();
             var aspListAdditional = recipe.getAspectCalculationAspectsList();
-            aspListAdditional.forEach((asp,amount) ->
-                            result.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))))
-                    );
+
+            for (var pair:aspListAdditional){
+                var asp = pair.left();
+                var amount = pair.rightInt();
+                result.addAll(asp,Math.max(1,(int)Math.ceil(Math.sqrt((double) amount /(double) count))));
+            }
             return result;
         });
     }

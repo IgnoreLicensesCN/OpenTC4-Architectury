@@ -26,7 +26,7 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
         super(properties);
     }
     public EssentiaPhialItem() {
-        super(new Properties());
+        this(new Properties());
     }
 
 
@@ -39,8 +39,7 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
         var stack = useOnContext.getItemInHand();
         var essentiaOwning = getAspect(stack);
         if (essentiaOwning.isEmpty()){
-            if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock fillerNotCasted) {
-                var filler = (IEssentiaContainerItemFillerBlock) fillerNotCasted;
+            if (state.getBlock() instanceof IEssentiaContainerItemFillerBlock filler) {
                 if (filler.canFillEssentiaContainerItem(
                         level, pos, state, stack, this, Aspects.EMPTY)
                 ) {
@@ -99,12 +98,14 @@ public class EssentiaPhialItem extends Item implements IEssentiaContainerItem<As
             throw new IllegalArgumentException("More than one aspect to set");
         }
         var tag = itemstack.getOrCreateTag();
-        aspects.forEach((aspect, aspectValue) -> {
-            if (aspectValue != 8){
+        for (var pair : aspects) {
+            var aspect = pair.left();
+            var aspectValue = pair.rightInt();
+            if (aspectValue != 8) {
                 throw new IllegalArgumentException("not satisfied to item");
             }
             ASPECT.writeToCompoundTag(tag, aspect);
-        });
+        }
     }
 
 

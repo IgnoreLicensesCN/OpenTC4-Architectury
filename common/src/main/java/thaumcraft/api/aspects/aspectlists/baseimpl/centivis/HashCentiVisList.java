@@ -1,6 +1,5 @@
 package thaumcraft.api.aspects.aspectlists.baseimpl.centivis;
 
-import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import org.jetbrains.annotations.NotNull;
@@ -26,6 +25,7 @@ public class HashCentiVisList<Asp extends Aspect>
     }
 
 
+    @Override
     public HashCentiVisList<Asp> copy() {
         HashCentiVisList<Asp> out = new HashCentiVisList<>();
         for (var a:this.keySet())

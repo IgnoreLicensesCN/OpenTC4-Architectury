@@ -201,13 +201,13 @@ public class ThaumometerItemRenderer extends ItemRenderListener {
             this.aspectsToRender = aspects;
             aspectComponentsToRender = Component.empty();
             aspectAmountsToRender.clear();
-            aspects.forEach(
-                    (asp, amt) -> {
-                        assert aspectComponentsToRender != null;
-                        aspectComponentsToRender.append(asp.getImageComponentWithMark(String.valueOf(
-                                amt)));
-                    }
-            );
+            for (var pair : aspects) {
+                var asp = pair.left();
+                var amt = pair.rightInt();
+                assert aspectComponentsToRender != null;
+                aspectComponentsToRender.append(asp.getImageComponentWithMark(String.valueOf(
+                        amt)));
+            }
         }
 
         public void setUnknownAspectToRender() {

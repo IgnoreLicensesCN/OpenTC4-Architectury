@@ -335,21 +335,24 @@ public abstract class VanillaTypedRecipeResolver<T extends Recipe<C>, C extends 
             boolean[] notEnoughAspects
     ) {
         AspectList<Aspect> cached = new HashAspectList<>();
-        remainingItemAspects.forEach(
-                (remainingAspect, remaining) -> {
-                    int owned = minimizedButNotEmpty.get(remainingAspect);
-                    if (owned < remaining) {
-                        notEnoughAspects[0] = true;
-                        return;
-                    }
-                    cached.put(remainingAspect, owned - remaining);
-                }
-        );
-        minimizedButNotEmpty.forEach((owned, ownedAmount) -> {
+        for (var pair:remainingItemAspects){
+            var remainingAspect = pair.left();
+            var remaining = pair.right();
+
+            int owned = minimizedButNotEmpty.get(remainingAspect);
+            if (owned < remaining) {
+                notEnoughAspects[0] = true;
+                continue;
+            }
+            cached.put(remainingAspect, owned - remaining);
+        }
+        for (var pair : minimizedButNotEmpty) {
+            var owned = pair.left();
+            var ownedAmount = pair.rightInt();
             if (!cached.containsKey(owned)) {
                 cached.put(owned, ownedAmount);
             }
-        });
+        }
         return cached;
     }
 

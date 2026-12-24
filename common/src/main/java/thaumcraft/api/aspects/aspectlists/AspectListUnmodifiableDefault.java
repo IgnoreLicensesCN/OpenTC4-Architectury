@@ -13,12 +13,12 @@ public interface AspectListUnmodifiableDefault<Asp extends Aspect> extends Aspec
     }
 
     @Override
-    default void reduceAndRemoveIfNotPositive(Asp key, int amount){
+    default void reduceAndRemoveIfNotPositive(Aspect aspect, int amount){
         throw new UnsupportedOperationException("Unmodifiable!");
     }
 
     @Override
-    default int remove(Asp key){
+    default int remove(Aspect key){
         throw new UnsupportedOperationException("Unmodifiable!");
     }
 

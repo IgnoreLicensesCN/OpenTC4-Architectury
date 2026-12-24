@@ -85,13 +85,12 @@ public class PechFocusItem extends BasicFocusItem {
 
     @Override
     public InteractionResultHolder<ItemStack> onFocusRightClick(ItemStack wandStack, ItemStack focusStack, Level level, LivingEntity user, InteractionHand interactionHand) {
-        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted)) {
+        if (!(wandStack.getItem() instanceof ICentiVisContainerItem<?> centiVisContainer)) {
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
         if (checkAndSetCooldown(focusStack,wandStack,user)){
             return super.onFocusRightClick(wandStack, focusStack, level, user, interactionHand);
         }
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerNotCasted;
         if (!level.isClientSide()) {
             var upgrades = getFocusUpgradesWithWandModifiers(focusStack,wandStack);
             if (centiVisContainer.consumeAllCentiVis(

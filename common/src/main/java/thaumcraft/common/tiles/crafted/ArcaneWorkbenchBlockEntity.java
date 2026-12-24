@@ -130,12 +130,18 @@ public class ArcaneWorkbenchBlockEntity extends TileThaumcraftWithMenu<ArcaneWor
             return false;
         }
         var wandItem = wandStack.getItem();
-        if (!(wandItem instanceof ICentiVisContainerItem<?> visContainerNotCasted)){
+        if (!(wandItem instanceof ICentiVisContainerItem<?> visContainer)){
             return false;
         }
-        var visContainer = (ICentiVisContainerItem<Aspect>) visContainerNotCasted;
         var visOwning = visContainer.getAllCentiVisOwning(wandStack);
-        return !centiVisList.forEachWithBreak((asp, amount) -> visOwning.get(asp) < amount);
+        for (var pair:centiVisList){
+            var asp = pair.left();
+            var amount = pair.rightInt();
+            if (visOwning.get(asp) < amount){
+                return false;
+            }
+        }
+        return true;
     }
 
     public @NotNull AbstractArcaneRecipeResourceLocation getRecipeResourceLocation() {
@@ -160,7 +166,7 @@ public class ArcaneWorkbenchBlockEntity extends TileThaumcraftWithMenu<ArcaneWor
             return false;
         }
         var wandItem = wandStack.getItem();
-        if (!(wandItem instanceof ICentiVisContainerItem<?> centiVisContainerNotCasted)){
+        if (!(wandItem instanceof ICentiVisContainerItem<?> centiVisContainer)){
             OpenTC4.LOGGER.warn("wand not found but centiVis cost required:" + centiVisList
                     + " player:" + player.getStringUUID()
                     + "(" + player.getGameProfile().getName() + ")"
@@ -168,7 +174,6 @@ public class ArcaneWorkbenchBlockEntity extends TileThaumcraftWithMenu<ArcaneWor
             );
             return false;
         }
-        var centiVisContainer = (ICentiVisContainerItem<Aspect>) centiVisContainerNotCasted;
         if (!centiVisContainer.consumeAllCentiVisWithoutModifier(wandStack,centiVisList,true,player instanceof ServerPlayer)){
             OpenTC4.LOGGER.warn("wand vis not enough but centiVis cost required:" + centiVisList
                     + " required" + centiVisList

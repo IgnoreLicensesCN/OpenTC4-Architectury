@@ -63,17 +63,19 @@ public class PrimalStaffRodItem extends ThaumcraftAspectRegenStaffRodItem implem
             if (owner.tickCount % 50 == 0) {
                 var owningVis = container.getAllCentiVisOwning(usingWand);
                 List<Aspect> candidates = new ArrayList<>(canRegenCentiVisAndValue.size());
-                canRegenCentiVisAndValue.forEach(((aspect, maxValue) -> {
+                for (var pair : canRegenCentiVisAndValue) {
+                    var aspect = pair.left();
+                    var maxValue = pair.rightInt();
                     var current = owningVis.getOrDefault(aspect, 0);
-
                     if (current < maxValue) {
                         candidates.add(aspect);
                     }
-                }));
+                }
 
                 if (!candidates.isEmpty()) {
                     Aspect chosen = candidates.get(level.random.nextInt(candidates.size()));
-                    owningVis.merge(chosen, CENTIVIS_MULTIPLIER,
+                    owningVis.merge(
+                            chosen, CENTIVIS_MULTIPLIER,
                             (oldValue, newValue) -> Math.min(
                                     oldValue + newValue,
                                     canRegenCentiVisAndValue.getOrDefault(chosen, 0)

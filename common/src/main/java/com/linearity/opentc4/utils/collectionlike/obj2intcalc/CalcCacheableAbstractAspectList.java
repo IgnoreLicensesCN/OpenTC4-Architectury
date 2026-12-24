@@ -87,7 +87,11 @@ public abstract class CalcCacheableAbstractAspectList<
     ) {
         var map = newMapSupplier.get();
         map.addAll(a);
-        b.forEach((k, v) -> map.merge(k, v, Integer::sum));
+        for (var pair:b){
+            var k = pair.left();
+            var v = pair.rightInt();
+            map.merge(k, v, Integer::sum);
+        }
         return wrapAsUnmodifiable(map);
     }
 
@@ -105,12 +109,16 @@ public abstract class CalcCacheableAbstractAspectList<
         var newMap = newMapSupplier.get();
         var bClone = newMapSupplier.get();
         bClone.addAll(b);
-        a.forEach((k, v) -> {
+        for (var pair:a){
+            var k = pair.left();
+            var v = pair.rightInt();
             newMap.addAll(k,oper.applyAsInt(v,bClone.remove(k)));
-        });
-        b.forEach((k, v) -> {
+        }
+        for (var pair:b){
+            var k = pair.left();
+            var v = pair.rightInt();
             newMap.addAll(k,oper.applyAsInt(0,v));
-        });
+        }
         return wrapAsUnmodifiable(newMap);
     }
 }

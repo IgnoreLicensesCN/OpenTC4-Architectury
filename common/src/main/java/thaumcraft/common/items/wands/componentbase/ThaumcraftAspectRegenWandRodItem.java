@@ -28,19 +28,21 @@ public abstract class ThaumcraftAspectRegenWandRodItem extends ThaumcraftWandRod
         var wandStackItem = usingWand.getItem();
         if (wandStackItem instanceof ICentiVisContainerItem<?> containerNotCasted && containerNotCasted.tryCastAspectClass(Aspect.class)) {
             var container = (ICentiVisContainerItem<Aspect>) containerNotCasted;
-            if (owner.tickCount % 200 == 0){
+            if (owner.tickCount % 200 == 0) {
                 var owningVis = container.getAllCentiVisOwning(usingWand);
-                canRegenCentiVisAndValue.forEach(
-                        ((aspect, upperBound) -> {
-                            var owningAspectValue = owningVis.getOrDefault(aspect,0);
-                            if (owningAspectValue < upperBound) {
-                                owningVis.merge(aspect,
-                                        CENTIVIS_MULTIPLIER,
-                                        (oldValue, newValue) ->
-                                                Math.min(oldValue + newValue, upperBound));
-                            }
-                        })
-                );
+                for (var pair : canRegenCentiVisAndValue) {
+                    var aspect = pair.left();
+                    var upperBound = pair.rightInt();
+                    var owningAspectValue = owningVis.getOrDefault(aspect, 0);
+                    if (owningAspectValue < upperBound) {
+                        owningVis.merge(
+                                aspect,
+                                CENTIVIS_MULTIPLIER,
+                                (oldValue, newValue) ->
+                                        Math.min(oldValue + newValue, upperBound)
+                        );
+                    }
+                }
                 container.storeCentiVisOwning(usingWand, owningVis);
             }
         }

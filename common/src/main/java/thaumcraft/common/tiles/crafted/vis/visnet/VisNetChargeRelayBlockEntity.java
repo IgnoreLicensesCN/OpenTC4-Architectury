@@ -39,15 +39,20 @@ public class VisNetChargeRelayBlockEntity extends VisNetRelayBlockEntity {
                         var centiVisContainer = (ICentiVisContainerItem<Aspect>)centiVisContainerNotCasted;
                         var aspRoomRemaining = centiVisContainer.getAspectsWithRoomRemaining(stackToCharge);
                         if (!aspRoomRemaining.isEmpty()) {
-                            aspRoomRemaining.forEach(
-                                    (aspToCharge,aspAmountCanCharge) -> {
-                                        int drain = Math.min(getCentiVisChargeRate(),aspAmountCanCharge);
-                                        if (drain > 0) {
-                                            var canProvide = this.consumeCentiVis(aspToCharge,drain);
-                                            centiVisContainer.addCentiVis(stackToCharge,aspToCharge,canProvide,true);
-                                        }
-                                    }
-                            );
+                            for (var pair : aspRoomRemaining) {
+                                var aspToCharge = pair.left();
+                                var aspAmountCanCharge = pair.rightInt();
+                                int drain = Math.min(getCentiVisChargeRate(), aspAmountCanCharge);
+                                if (drain > 0) {
+                                    var canProvide = this.consumeCentiVis(aspToCharge, drain);
+                                    centiVisContainer.addCentiVis(
+                                            stackToCharge,
+                                            aspToCharge,
+                                            canProvide,
+                                            true
+                                    );
+                                }
+                            }
                         }
                     }
                 }

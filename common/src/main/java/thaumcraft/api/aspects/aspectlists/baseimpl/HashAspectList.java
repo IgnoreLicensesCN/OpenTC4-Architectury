@@ -20,11 +20,13 @@ public class HashAspectList<Asp extends Aspect> extends AbstractAspectList<Asp, 
     }
 
 
+    @Override
     public void forEach(ObjectIntBiConsumer<Asp> action) {
         aspects.forEach(action);
     }
 
     //true if action returns true(and will break loop)
+    @Override
     public boolean forEachWithBreak(ObjInt2BooleanFunction<Asp> action) {
         var iterator = aspects.object2IntEntrySet().fastIterator();
         while (iterator.hasNext()) {
@@ -36,6 +38,7 @@ public class HashAspectList<Asp extends Aspect> extends AbstractAspectList<Asp, 
         return false;
     }
 
+    @Override
     public void acceptForIndex(int index, ObjectIntBiConsumer<Asp> action) {
         if (aspects.size() <= index) {
             throw new IndexOutOfBoundsException(

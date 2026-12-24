@@ -1,6 +1,5 @@
 package thaumcraft.common.items.abstracts.wandabstraction.wand;
 
-import com.google.common.util.concurrent.AtomicDouble;
 import com.linearity.annotations.UtilityLikeAbstraction;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -18,25 +17,28 @@ import java.util.Set;
 @UtilityLikeAbstraction(reason = "migrated from listener,this name for better reading")
 public interface IWandBonusAspectOwner extends IBonusAspectOwnerItem<Aspect>, IWandComponentsOwnerItem {
 
+    @Override
     @Unmodifiable//usually
     @NotNull
     default AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack){
         double totalCraftingCostCentiVisDividedByType = 0;
         for (var component:getWandComponents(stack)){
-            AtomicDouble craftingCostCentiVis = new AtomicDouble( 0);
+            double craftingCostCentiVis = 0;
             Set<Aspect> totalCraftingAspectTypes = new HashSet<>(6);
 
-            if (component.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> craftingCostOwner){
-                craftingCostOwner.getCraftingCostCentiVis().forEach((costAspect,costAmount) -> {
+            if (component.getItem() instanceof ICraftingCostAspectOwnerComponentItem<?> craftingCostOwner) {
+                for (var pair : craftingCostOwner.getCraftingCostCentiVis()) {
+                    var costAspect = pair.left();
+                    var costAmount = pair.rightInt();
                     totalCraftingAspectTypes.add(costAspect);
-                    craftingCostCentiVis.updateAndGet(v ->  (v + costAmount));
-                });
+                    craftingCostCentiVis += costAmount;
+                }
             }
 
             if (totalCraftingAspectTypes.isEmpty()){
                 continue;
             }
-            totalCraftingCostCentiVisDividedByType += craftingCostCentiVis.get() /totalCraftingAspectTypes.size();
+            totalCraftingCostCentiVisDividedByType += craftingCostCentiVis /totalCraftingAspectTypes.size();
         }
         if (totalCraftingCostCentiVisDividedByType < 0){return UnmodifiableAspectList.EMPTY;}
         return UnmodifiableAspectList.of(

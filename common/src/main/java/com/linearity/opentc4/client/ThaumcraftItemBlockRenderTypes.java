@@ -17,7 +17,7 @@ public class ThaumcraftItemBlockRenderTypes {
         byBlock.put(SILVERWOOD_SAPLING(),RenderType.cutout());
         for (var b:ThaumcraftBlocks.Registry.BLOCKS){
             if (b.get() instanceof IRenderTypeProvidedBlock provided){
-                byBlock.put(b.get(),provided.getRenderTypeForRendering());
+                byBlock.put(b.get(),provided.opentc4$getRenderTypeForRendering());
             }
         }
 
