@@ -53,6 +53,6 @@ public interface IClickableCategory extends ISwitchPageCategory{
         return value >= min && value <= max;
     }
     static boolean inRangeByCenterAndOffset(double value,double center,double offset){
-        return value >= center-offset && value <= center+offset;
+        return center-offset <= value && value <= center+offset;
     }
 }

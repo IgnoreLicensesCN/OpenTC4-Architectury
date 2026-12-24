@@ -3,6 +3,7 @@ package thaumcraft.client.gui.thaumonomicon;
 import com.linearity.opentc4.OpenTC4;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.RenderableResearchItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +33,10 @@ public class ThaumonomiconScreenManager {
     static {
         for (int i=0;i<100;i++){
             CATEGORIES.add(new ThaumonomiconRenderableCategory() {
+                @Override
+                public List<RenderableResearchItem> getResearchesToRender() {
+                    return List.of();
+                }
             });//TEST ONLY
         }
     }

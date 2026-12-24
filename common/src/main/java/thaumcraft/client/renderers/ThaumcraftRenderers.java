@@ -1,6 +1,8 @@
 package thaumcraft.client.renderers;
 
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.RenderableResearchItem;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.icontype.RenderableResearchIcon;
 import thaumcraft.client.renderers.block.EldritchVoidRenderer;
 import thaumcraft.client.renderers.block.HungryChestRenderer;
 import thaumcraft.client.renderers.block.InfusionMatrixRenderer;
@@ -24,6 +26,7 @@ public class ThaumcraftRenderers {
         initBlocks();
         initItems();
         CentiVisContainerItemHudRender.init();
+        RenderableResearchItem.init();
     }
     public static void initBlocks(){
         BlockEntityRendererRegistry.register(

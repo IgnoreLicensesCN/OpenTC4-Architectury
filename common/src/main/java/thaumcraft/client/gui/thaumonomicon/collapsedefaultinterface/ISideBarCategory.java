@@ -3,27 +3,17 @@ package thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.client.gui.thaumonomicon.ThaumonomiconRenderableCategory;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconRenderableCategory.blitWithCenteredCoords;
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 
-public interface ISideBarCategory extends IFramedCategory {
+public interface ISideBarCategory extends IFramedCategory, ICategoryIterable {
 
 
-    interface ForEachCategoryPositionAction {
-        boolean accept(
-                ThaumonomiconRenderableCategory category,
-                GuiGraphics guiGraphics,
-                int centerX,
-                int centerY,
-                boolean isOnLeft
-        );
-    }
-
+    @Override
     default boolean forEachCategoryWithCenterCoords(
             @Nullable("then your consumer will receive null") GuiGraphics guiGraphics,
-            ThaumonomiconRenderableCategory.ForEachCategoryPositionAction action
+            ForEachCategoryPositionAction action
     ) {
         int sideCanHoldCategories = getSideCanHoldCategories();
         int remainingPixels = getSideHoldCategoriesRemainingPixels();

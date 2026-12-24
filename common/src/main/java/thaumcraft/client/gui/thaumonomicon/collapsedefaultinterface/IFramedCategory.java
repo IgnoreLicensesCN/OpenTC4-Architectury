@@ -19,9 +19,14 @@ public interface IFramedCategory {
     default int getCategoryFrameWidth() {
         return 256;
     }
-
     default int getCategoryFrameHeight() {
         return 230;
+    }
+    default int getCategoryFrameInnerWidth() {
+        return 224;
+    }
+    default int getCategoryFrameInnerHeight() {
+        return 196;
     }
 
     default void renderBackground(GuiGraphics guiGraphics, float partialTicks) {
@@ -35,6 +40,23 @@ public interface IFramedCategory {
                 categoryWidth,
                 categoryHeight
         );
+    }
+
+    default void enableResearchRenderScissor(GuiGraphics guiGraphics){
+        int centerX = guiGraphics.guiWidth() / 2;
+        int centerY = guiGraphics.guiHeight() / 2;
+
+        int boxWidth = getCategoryFrameInnerWidth();
+        int boxHeight = getCategoryFrameInnerHeight();
+
+        int minX = centerX - (boxWidth / 2);
+        int minY = centerY - (boxHeight / 2);
+        int maxX = centerX + (boxWidth / 2);
+        int maxY = centerY + (boxHeight / 2);
+        guiGraphics.enableScissor(minX, minY, maxX, maxY);
+    }
+    default void disableResearchRenderScissor(GuiGraphics guiGraphics){
+        guiGraphics.disableScissor();
     }
 
     default void renderCategoryFrame(GuiGraphics guiGraphics, float partialTicks) {

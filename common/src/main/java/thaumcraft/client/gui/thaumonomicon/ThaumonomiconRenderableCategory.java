@@ -4,13 +4,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface.IClickableCategory;
+import thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface.IRenderableCategory;
 import thaumcraft.common.ThaumcraftSounds;
 
-public interface ThaumonomiconRenderableCategory extends IClickableCategory {
-    default boolean categoryCanDisplay() {
-        return true;//eldritch category might need this
-    }
-
+public interface ThaumonomiconRenderableCategory extends IClickableCategory , IRenderableCategory {
 
     default void renderCurrentCategory(
             GuiGraphics guiGraphics,
@@ -18,13 +15,16 @@ public interface ThaumonomiconRenderableCategory extends IClickableCategory {
             int mouseY,
             float partialTicks
     ) {
-        renderBackground(guiGraphics,partialTicks);
-        renderSideCategories(guiGraphics,partialTicks);
-        renderCategoryFrame(guiGraphics,partialTicks);
-        renderPrevNextPage(guiGraphics,partialTicks);
+        renderSideCategories(guiGraphics, partialTicks);
+        renderPrevNextPage(guiGraphics, partialTicks);
 
+
+        renderBackground(guiGraphics, partialTicks);
+        enableResearchRenderScissor(guiGraphics);
+        renderResearchItems(guiGraphics,partialTicks);
+        disableResearchRenderScissor(guiGraphics);
+        renderCategoryFrame(guiGraphics, partialTicks);
     }
-
 
     default void playClickedSound() {
         var player = Minecraft.getInstance().player;
@@ -62,8 +62,8 @@ public interface ThaumonomiconRenderableCategory extends IClickableCategory {
     ) {
         guiGraphics.blit(
                 toRender,
-                (-renderAsWidth / 2) + centerCoordX,
-                (-renderAsHeight / 2) + centerCoordY,
+                ((centerCoordX*2-renderAsWidth) / 2) ,
+                ((centerCoordY*2-renderAsHeight) / 2),
                 0, 0,
                 renderAsWidth, renderAsHeight,
                 wantedSizeWidth, wantedSizeHeight
@@ -71,7 +71,10 @@ public interface ThaumonomiconRenderableCategory extends IClickableCategory {
     }
 
     default boolean mouseClicked(double mouseX, double mouseY, int button) {
-        return checkIfSwitchPageClicked(mouseX, mouseY, button)||checkIfCategoryClicked(mouseX, mouseY, button);
+        if (checkIfSwitchPageClicked(mouseX, mouseY, button)) {
+            return true;
+        }
+        return checkIfCategoryClicked(mouseX, mouseY, button);
     }
 
 }
