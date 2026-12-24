@@ -3,6 +3,7 @@ package thaumcraft.common.tiles.crafted.essentiabe;
 import com.linearity.annotations.Modifiable;
 import com.linearity.opentc4.mixinattachments.client.clientbe.EssentiaReservoirBlockEntityClientAccessor;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
+import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -231,30 +232,30 @@ public class EssentiaReservoirBlockEntity extends TileThaumcraft
         if (this.level == null){
             return false;
         }
-        return owningAspects.forEachWithBreak(
-                (aspect,amountBefore) -> {
-                    if (amountBefore >= minAmount) {
-                        int remaining = itemToFill.storeEssentia(this.level,getBlockPos(),stackToFill, aspect, amountBefore);
-                        setAspectAmount(aspect,remaining);
+        for (var pair:owningAspects){
+            var aspect = pair.left();
+            var amountBefore = pair.rightInt();
+            if (amountBefore >= minAmount) {
+                int remaining = itemToFill.storeEssentia(this.level,getBlockPos(),stackToFill, aspect, amountBefore);
+                setAspectAmount(aspect,remaining);
 
-                        if (remaining != amountBefore) {
-                            markDirtyAndUpdateSelf();
-                            level.playSound(
-                                    null,
-                                    getBlockPos(),
-                                    SoundEvents.PLAYER_SWIM,
-                                    SoundSource.BLOCKS,
-                                    .5F,
-                                    1.F + (level.getRandom()
-                                            .nextFloat() - level.getRandom()
-                                            .nextFloat()) * 0.3F
-                            );
-                        }
-                        return true;
-                    }
-                    return false;
+                if (remaining != amountBefore) {
+                    markDirtyAndUpdateSelf();
+                    level.playSound(
+                            null,
+                            getBlockPos(),
+                            SoundEvents.PLAYER_SWIM,
+                            SoundSource.BLOCKS,
+                            .5F,
+                            1.F + (level.getRandom()
+                                    .nextFloat() - level.getRandom()
+                                    .nextFloat()) * 0.3F
+                    );
                 }
-        );
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -288,6 +289,7 @@ public class EssentiaReservoirBlockEntity extends TileThaumcraft
         return 24;
     }
 
+    @Getter
     public static class ClientTickContext {
         // 目标颜色 (Target Color)
         private float targetR = 1, targetG = 1, targetB = 1;
@@ -297,47 +299,6 @@ public class EssentiaReservoirBlockEntity extends TileThaumcraft
         private float currentR = 0, currentG = 0, currentB = 0;
 
         private @NotNull Aspect displayAspect = Aspects.EMPTY;
-
-
-        public @NotNull Aspect getDisplayAspect() {
-            return displayAspect;
-        }
-
-        public float getCurrentB() {
-            return currentB;
-        }
-
-        public float getCurrentG() {
-            return currentG;
-        }
-
-        public float getCurrentR() {
-            return currentR;
-        }
-
-        public float getStepB() {
-            return stepB;
-        }
-
-        public float getStepG() {
-            return stepG;
-        }
-
-        public float getStepR() {
-            return stepR;
-        }
-
-        public float getTargetB() {
-            return targetB;
-        }
-
-        public float getTargetG() {
-            return targetG;
-        }
-
-        public float getTargetR() {
-            return targetR;
-        }
 
         // Getter 建议同步更新... (例如 getTargetR, getCurrentR 等)
 

@@ -4,9 +4,14 @@ import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompou
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import net.minecraft.nbt.CompoundTag;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 
-public class ModifiableAspectListAccessor extends AspectListLikeAccessor<LinkedHashAspectList<Aspect>, Object2IntLinkedOpenHashMap<Aspect>> {
+public class ModifiableAspectListAccessor extends AspectListLikeAccessor<
+        LinkedHashAspectList<Aspect>,
+        Object2IntLinkedOpenHashMap<Aspect>,
+        AspectList<Aspect>
+        > {
     public ModifiableAspectListAccessor(String tagKey) {
         super(tagKey);
     }
@@ -23,7 +28,11 @@ public class ModifiableAspectListAccessor extends AspectListLikeAccessor<LinkedH
 
 
     public static class WrappedAndCopyForReturn
-            extends CacheableCompoundTagAccessor.WrappedAndCopyForReturn<LinkedHashAspectList<Aspect>, ModifiableAspectListAccessor> {
+            extends CacheableCompoundTagAccessor.WrappedAndCopyForReturn<
+            LinkedHashAspectList<Aspect>,
+            AspectList<Aspect>,
+            ModifiableAspectListAccessor
+            > {
         public WrappedAndCopyForReturn(String key) {
             super(new ModifiableAspectListAccessor(key));
         }
@@ -36,7 +45,7 @@ public class ModifiableAspectListAccessor extends AspectListLikeAccessor<LinkedH
         }
 
 
-        public void readFromCompoundTagInto(CompoundTag tag, LinkedHashAspectList<Aspect> into) {
+        public void readFromCompoundTagInto(CompoundTag tag, AspectList<Aspect> into) {
             accessorWrapped.readFromCompoundTagInto(tag, into);
         }
     }

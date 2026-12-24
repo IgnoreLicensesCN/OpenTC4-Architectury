@@ -3,6 +3,7 @@ package thaumcraft.api.aspects.aspectlists.unmodifiable;
 import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
+import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -12,6 +13,7 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.baseimpl.LinkedHashAspectList;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -115,4 +117,8 @@ public class UnmodifiableAspectView<A extends Aspect> implements AspectListUnmod
         return this.viewingList.copy();
     }
 
+    @Override
+    public @NotNull Iterator<ObjectIntPair<A>> iterator() {
+        return viewingList.iterator();
+    }
 }

@@ -1,7 +1,7 @@
 package com.linearity.opentc4.mixin;
 
 import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
-import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.*;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.nbt.CompoundTag;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,21 +25,21 @@ public class CompoundTagMixin implements IAccessorCacheableTag {
     }
 
     @Override
-    public <T> T opentc4$getTagCache(CompoundTagAccessor<T> accessor) {
+    public <T,AccessorClass extends CompoundTagReader<T>> T opentc4$getTagCache(AccessorClass accessor) {
         opentc4$checkAccessorWhenDebug(accessor);
-        return (T) opentc4$accessorCachedObjects.get(accessor.tagKey);
+        return (T) opentc4$accessorCachedObjects.get(accessor.getKey());
     }
 
     @Override
-    public <T> void opentc4$setTagCache(CompoundTagAccessor<T> accessor, T value) {
+    public <T extends WriteType,WriteType,AccessorClass extends CompoundTagWriter<WriteType>> void opentc4$setTagCache(AccessorClass accessor, T value) {
         opentc4$checkAccessorWhenDebug(accessor);
-        opentc4$accessorCachedObjects.put(accessor.tagKey, value);
+        opentc4$accessorCachedObjects.put(accessor.getKey(), value);
     }
 
     @Override
-    public <T> void opentc4$removeTagCache(CompoundTagAccessor<T> accessor) {
+    public <T,AccessorClass extends CompoundTagRemover<T>> void opentc4$removeTagCache(AccessorClass accessor) {
         opentc4$checkAccessorWhenDebug(accessor);
-        opentc4$accessorCachedObjects.remove(accessor.tagKey);
+        opentc4$accessorCachedObjects.remove(accessor.getKey());
     }
 
     @ModifyReturnValue(
@@ -54,11 +54,11 @@ public class CompoundTagMixin implements IAccessorCacheableTag {
     }
 
     @Unique
-    private final Map<String,CompoundTagAccessor<?>> opentc4$tagKeyOccupiedByAccessors = new HashMap<>();
+    private final Map<String,Object> opentc4$tagKeyOccupiedByAccessors = new HashMap<>();
     @Unique
-    public void opentc4$checkAccessorWhenDebug(CompoundTagAccessor<?> accessor) {
+    public void opentc4$checkAccessorWhenDebug(CompoundTagStringKeyOwner accessor) {
         if (DEBUG_FLAG && CHECK_TAG_ACCESSOR_WHEN_DEBUG){
-            var accessorBefore = opentc4$tagKeyOccupiedByAccessors.put(accessor.tagKey, accessor);
+            var accessorBefore = opentc4$tagKeyOccupiedByAccessors.put(accessor.getKey(), accessor);
             if (accessorBefore != accessor && accessorBefore != null) {
                 throw new IllegalArgumentException("Accessor tag key collision for cache");
             }

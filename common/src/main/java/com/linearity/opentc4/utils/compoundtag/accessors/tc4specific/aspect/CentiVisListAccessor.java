@@ -4,9 +4,14 @@ import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompou
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import net.minecraft.nbt.CompoundTag;
 import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
-public class CentiVisListAccessor extends AspectListLikeAccessor<LinkedHashCentiVisList<Aspect>, Object2IntLinkedOpenHashMap<Aspect>> {
+public class CentiVisListAccessor extends AspectListLikeAccessor<
+        LinkedHashCentiVisList<Aspect>,
+        Object2IntLinkedOpenHashMap<Aspect>,
+        CentiVisList<Aspect>
+        > {
 
     public CentiVisListAccessor(String tagKey) {
         super(tagKey);
@@ -22,7 +27,11 @@ public class CentiVisListAccessor extends AspectListLikeAccessor<LinkedHashCenti
         return new Object2IntLinkedOpenHashMap<>(size);
     }
 
-    public static class WrappedAndCopyForReturn extends CacheableCompoundTagAccessor.WrappedAndCopyForReturn<LinkedHashCentiVisList<Aspect>, CentiVisListAccessor> {
+    public static class WrappedAndCopyForReturn extends
+            CacheableCompoundTagAccessor.WrappedAndCopyForReturn<
+                    LinkedHashCentiVisList<Aspect>,CentiVisList<Aspect>,
+                    CentiVisListAccessor
+                    > {
         public WrappedAndCopyForReturn(String key) {
             super(new CentiVisListAccessor(key));
         }
@@ -35,7 +44,7 @@ public class CentiVisListAccessor extends AspectListLikeAccessor<LinkedHashCenti
         }
 
 
-        public void readFromCompoundTagInto(CompoundTag tag, LinkedHashCentiVisList<Aspect> into) {
+        public void readFromCompoundTagInto(CompoundTag tag, CentiVisList<Aspect> into) {
             accessorWrapped.readFromCompoundTagInto(tag, into);
         }
     }

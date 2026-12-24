@@ -173,11 +173,15 @@ public class AspectOrbEntity extends Entity {
                         if (!(p instanceof Player player)){
                             return false;
                         }
-
-                        return owningAspect.forEachWithBreak((aspect,amount) -> {
+                        for (var pair:owningAspect){
+                            var aspect = pair.left();
+                            var amount = pair.rightInt();
                             var findingStack = InventoryUtils.isOwningCentiVisContainerWithRoom(aspect,amount,player);
-                            return findingStack != null && !findingStack.isEmpty();
-                        });
+                            if (findingStack != null && !findingStack.isEmpty()){
+                                return true;
+                            }
+                        }
+                        return false;
                     }
             );
         }

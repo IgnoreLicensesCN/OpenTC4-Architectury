@@ -1,11 +1,11 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.mc;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.SimpleCacheableCompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 //TODO:[maybe wont finished]ItemStackUnmodifiableView and CompoundTagUnmodifiableView
-public class ItemStackTagAccessor extends CacheableCompoundTagAccessor<ItemStack> {
+public class ItemStackTagAccessor extends SimpleCacheableCompoundTagAccessor<ItemStack> {
 
     public ItemStackTagAccessor(String tagKey) {
         super(tagKey);
@@ -50,8 +50,7 @@ public class ItemStackTagAccessor extends CacheableCompoundTagAccessor<ItemStack
     }
 
     @Override
-    public void removeFromCompoundTag(CompoundTag tag) {
-        super.removeFromCompoundTag(tag);
+    public void removeRealValueFromCompoundTag(CompoundTag tag) {
         tag.remove(tagKey);
     }
 }

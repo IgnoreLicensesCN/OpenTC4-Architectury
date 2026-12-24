@@ -2,10 +2,11 @@ package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific;
 
 import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.FocusUpgradeTypeResourceLocationTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.SimpleCacheableCompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 import thaumcraft.api.wands.focus.upgrade.FocusUpgradeType;
 
-public class FocusUpgradeTypeTagAccessor extends CacheableCompoundTagAccessor<FocusUpgradeType> {
+public class FocusUpgradeTypeTagAccessor extends SimpleCacheableCompoundTagAccessor<FocusUpgradeType> {
     private final FocusUpgradeTypeResourceLocationTagAccessor internalAccessor;
     public FocusUpgradeTypeTagAccessor(String tagKey) {
         super(tagKey);
@@ -30,5 +31,10 @@ public class FocusUpgradeTypeTagAccessor extends CacheableCompoundTagAccessor<Fo
     @Override
     public boolean compoundTagHasKey(CompoundTag tag) {
         return internalAccessor.compoundTagHasKey(tag);
+    }
+
+    @Override
+    public void removeRealValueFromCompoundTag(CompoundTag tag) {
+        internalAccessor.removeFromCompoundTag(tag);
     }
 }

@@ -2,6 +2,7 @@ package thaumcraft.api.aspects.aspectlists.unmodifiable;
 
 import com.linearity.opentc4.utils.functionalinterface.ObjInt2BooleanFunction;
 import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
+import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,6 +14,7 @@ import thaumcraft.api.aspects.aspectlists.AspectList;
 import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 
 import java.lang.ref.WeakReference;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -24,31 +26,35 @@ import java.util.Set;
 //List -(weak)-> BE
 //now we can GC
 public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
-        implements AspectListUnmodifiableDefault<Asp>
-{
+        implements AspectListUnmodifiableDefault<Asp> {
     public interface SingleAspectAndAmountSupplier<Asp extends Aspect> {
         Asp getAspectAsSupplier();
+
         int getAmountAsSupplier();
     }
+
     private final WeakReference<SingleAspectAndAmountSupplier<Asp>> supplierRef;
+
     public UnmodifiableSingleAspectListFromSupplier(SingleAspectAndAmountSupplier<Asp> supplier) {
         this.supplierRef = new WeakReference<>(supplier);
     }
 
-    private @Nullable Asp getOnlyAspect(){
+    private @Nullable Asp getOnlyAspect() {
         var aspectSupplier = supplierRef.get();
-        if (aspectSupplier == null){
+        if (aspectSupplier == null) {
             return null;
         }
         return aspectSupplier.getAspectAsSupplier();
 
     }
-    private int getOnlyAspectAmount(){
+
+    private int getOnlyAspectAmount() {
         return getOnlyAspectAmount(0);
     }
-    private int getOnlyAspectAmount(int defaultValue){
+
+    private int getOnlyAspectAmount(int defaultValue) {
         var amountSupplier = supplierRef.get();
-        if (amountSupplier == null){
+        if (amountSupplier == null) {
             return defaultValue;
         }
         return amountSupplier.getAmountAsSupplier();
@@ -56,7 +62,7 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
 
     @Override
     public int getOrDefault(Aspect aspect, int defaultValue) {
-        if (getOnlyAspect() != aspect){
+        if (getOnlyAspect() != aspect) {
             return defaultValue;
         }
         return getOnlyAspectAmount(defaultValue);
@@ -65,17 +71,17 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
     @Override
     public AspectList<Asp> copy() {
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return UnmodifiableAspectList.of();
         }
         var amount = getOnlyAspectAmount();
-        return UnmodifiableAspectList.of(aspect,amount);
+        return UnmodifiableAspectList.of(aspect, amount);
     }
 
     @Override
     public @UnmodifiableView Set<Asp> keySet() {
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return Set.of();
         }
         return Set.of(aspect);
@@ -83,12 +89,12 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
 
     @Override
     public int get(Aspect aspect) {
-        return getOrDefault(aspect,0);
+        return getOrDefault(aspect, 0);
     }
 
     @Override
     public int size() {
-        return getOnlyAspect() == null?0:1;
+        return getOnlyAspect() == null ? 0 : 1;
     }
 
     @Override
@@ -101,14 +107,14 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
 
         var aspect = getOnlyAspect();
         return aspect instanceof PrimalAspect primalAspect
-                ?UnmodifiableAspectList.of(primalAspect,getOnlyAspectAmount())
-                :UnmodifiableAspectList.EMPTY_PRIMAL;
+                ? UnmodifiableAspectList.of(primalAspect, getOnlyAspectAmount())
+                : UnmodifiableAspectList.EMPTY_PRIMAL;
     }
 
     @Override
     public List<Asp> getAspectsSorted() {
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return List.of();
         }
         return List.of(aspect);
@@ -118,33 +124,34 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
     public List<Asp> getAspectsSortedAmount() {
         return getAspectsSorted();//it's singleton
     }
+
     @Override
     public void forEach(ObjectIntBiConsumer<Asp> action) {
 
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return;
         }
-        action.accept(aspect,getOnlyAspectAmount());
+        action.accept(aspect, getOnlyAspectAmount());
     }
 
     @Override
     public boolean forEachWithBreak(ObjInt2BooleanFunction<Asp> action) {
 
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return false;
         }
-        return action.accept(aspect,getOnlyAspectAmount());
+        return action.accept(aspect, getOnlyAspectAmount());
     }
 
     @Override
     public void acceptForIndex(int index, ObjectIntBiConsumer<Asp> action) {
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return;
         }
-        action.accept(aspect,getOnlyAspectAmount());
+        action.accept(aspect, getOnlyAspectAmount());
     }
 
     @Override
@@ -165,7 +172,7 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
     @Override
     public @NotNull("empty -> empty(aspect)") Asp getFirstAspect() {
         var aspect = getOnlyAspect();
-        if (aspect == null){
+        if (aspect == null) {
             return (Asp) Aspects.EMPTY;
         }
         return aspect;
@@ -176,4 +183,12 @@ public class UnmodifiableSingleAspectListFromSupplier<Asp extends Aspect>
         return aspect == getOnlyAspect();
     }
 
+    @Override
+    public @NotNull Iterator<ObjectIntPair<Asp>> iterator() {
+        SingleAspectAndAmountSupplier<Asp> supplier = supplierRef.get();
+        return (supplier == null ? List.<ObjectIntPair<Asp>>of() : List.<ObjectIntPair<Asp>>of(new com.linearity.opentc4.utils.collectionlike.ObjectIntPair<>(
+                supplier.getAspectAsSupplier(),
+                supplier.getAmountAsSupplier()
+        ))).iterator();
+    }
 }

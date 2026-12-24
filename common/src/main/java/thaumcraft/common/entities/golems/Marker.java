@@ -25,6 +25,10 @@ public class Marker {
    protected @NotNull Direction side;
    protected byte color;
 
+   public MutableMarker mutable(){
+      return new MutableMarker(pos,dim,side,color);
+   }
+
    public static class MutableMarker extends Marker {
       public MutableMarker(@NotNull BlockPos pos, @NotNull ResourceLocation dim, @NotNull Direction side, byte color) {
          super(pos, dim, side, color);

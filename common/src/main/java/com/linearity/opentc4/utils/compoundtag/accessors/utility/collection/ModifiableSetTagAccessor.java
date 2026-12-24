@@ -1,6 +1,6 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.utility.collection;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.*;
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.Collection;
@@ -10,7 +10,11 @@ import java.util.Set;
 public class ModifiableSetTagAccessor<T> extends CompoundTagAccessor<Set<T>> {
     protected final ModifiableListAccessor<T> accessorInternal;
 
-    public ModifiableSetTagAccessor(String tagKey, CompoundTagAccessor<T> accessor) {
+    public <C extends CompoundTagExistenceChecker<T> &
+            CompoundTagReader<T> &
+            CompoundTagWriter<T> &
+            CompoundTagRemover<T>
+            > ModifiableSetTagAccessor(String tagKey, C accessor) {
         super(tagKey);
         this.accessorInternal = new ModifiableListAccessor<>(tagKey+"_set",accessor);
     }

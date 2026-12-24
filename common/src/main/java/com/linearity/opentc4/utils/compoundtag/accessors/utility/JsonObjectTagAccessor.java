@@ -18,14 +18,14 @@ public class JsonObjectTagAccessor extends CompoundTagAccessor<JsonObject> {
 
     @Override
     public JsonObject readFromCompoundTag(CompoundTag tag) {
-        if (!tag.contains(tagKey)) return new JsonObject(); // 没有该tag返回空对象
+        if (!tag.contains(tagKey)) return new JsonObject();
         String jsonString = tag.getString(tagKey);
         try {
             return JsonParser.parseString(jsonString)
                     .getAsJsonObject();
         } catch (JsonSyntaxException | IllegalStateException e) {
             OpenTC4.LOGGER.error("Error parsing JSON object", e);
-            return new JsonObject(); // 解析失败返回空对象
+            return new JsonObject();
         }
     }
 

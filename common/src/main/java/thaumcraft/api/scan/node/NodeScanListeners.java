@@ -1,5 +1,6 @@
 package thaumcraft.api.scan.node;
 
+import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
 import lombok.AllArgsConstructor;
 import net.minecraft.network.chat.Component;
 import thaumcraft.api.aspects.Aspect;
@@ -34,7 +35,7 @@ public enum NodeScanListeners {
             var amount = pair.rightInt();
             result.mergeWithHighest(aspect, Math.max(4, amount / 10));
         }
-        info.nodeType.getScanAdditionalAspects().forEach(result::mergeWithHighest);
+        info.nodeType.getScanAdditionalAspects().forEach((ObjectIntBiConsumer<Aspect>) result::mergeWithHighest);
         return result;
     }
     public static void onScanAuraNode(NodeScanContext ctx){

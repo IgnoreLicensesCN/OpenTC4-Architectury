@@ -197,6 +197,7 @@ public abstract class AbstractRunicShieldType<AdditionalInfoClass>
         return this.id.compareTo(o.id);
     }
 
+    @Override
     public abstract @Nullable CompoundTagAccessor<AdditionalInfoClass> getOwningTagAccessor();
 
     protected Component shieldName;

@@ -147,10 +147,12 @@ public class ResearchNoteItem extends Item implements IResearchNoteDataOwnerItem
         if (!(paperIndex != -1 && dyeIndex != -1)){
             return;
         }
-        if (aspectsToCopy.forEachWithBreak(
-                (aspect,count) -> info.getResearchAspect(aspect) < count
-        )){
-            return;
+        for (var pair:aspectsToCopy){
+            var aspect = pair.left();
+            var amount = pair.rightInt();
+            if (info.getResearchAspect(aspect) < amount){
+                return;
+            }
         }
         //checked
         //consume

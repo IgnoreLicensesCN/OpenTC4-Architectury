@@ -1,13 +1,13 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.mc;
 
-import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
-import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.SimpleCacheableCompoundTagAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
-public class BlockPosAccessor extends CacheableCompoundTagAccessor<BlockPos> {
-    public static final BlockPos NULL_POS_TO_WRITE = new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+public class BlockPosAccessor extends SimpleCacheableCompoundTagAccessor<BlockPos> {
+    public static final BlockPos NULL_POS_TO_WRITE =
+            new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
     protected final IntTagAccessor xAccessor;
     protected final IntTagAccessor yAccessor;
     protected final IntTagAccessor zAccessor;
@@ -39,11 +39,10 @@ public class BlockPosAccessor extends CacheableCompoundTagAccessor<BlockPos> {
     }
 
     @Override
-    public void removeFromCompoundTag(CompoundTag tag) {
+    public void removeRealValueFromCompoundTag(CompoundTag tag) {
         xAccessor.removeFromCompoundTag(tag);
         yAccessor.removeFromCompoundTag(tag);
         zAccessor.removeFromCompoundTag(tag);
-        removeCache((IAccessorCacheableTag)tag);
     }
 
     @Override

@@ -1,10 +1,11 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.utility.collection;
 
 import com.linearity.opentc4.mixinattachments.IAccessorCacheableTag;
+import com.linearity.opentc4.utils.compoundtag.accessors.*;
 import com.linearity.opentc4.utils.compoundtag.accessors.utility.CacheableCompoundTagAccessor;
-import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.IntTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.ListCompoundTagAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.SimpleCacheableCompoundTagAccessor;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
@@ -13,16 +14,26 @@ import net.minecraft.nbt.ListTag;
 
 import java.util.function.Consumer;
 
-public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAccessor<Object2IntMap<K>> {
+public class UnmodifiableObject2IntMapAccessor<K> extends SimpleCacheableCompoundTagAccessor<Object2IntMap<K>> {
     protected final ListCompoundTagAccessor listTagAccessorInternal;
-    protected final CompoundTagAccessor<K> keyAccessor;
+    protected final CompoundTagWriter<K> keyWriter;
+    protected final CompoundTagReader<K> keyReader;
+    protected final CompoundTagRemover<K> keyRemover;
+    protected final CompoundTagExistenceChecker<K> keyExistenceChecker;
     protected final IntTagAccessor valueAccessor;
 
-    public UnmodifiableObject2IntMapAccessor(String tagKey, CompoundTagAccessor<K> keyAccessor) {
+    public <C extends CompoundTagExistenceChecker<K> &
+            CompoundTagReader<K> &
+            CompoundTagWriter<K> &
+            CompoundTagRemover<K>
+            > UnmodifiableObject2IntMapAccessor(String tagKey, C keyAccessor) {
         super(tagKey);
-        this.keyAccessor = keyAccessor;
         this.valueAccessor = new IntTagAccessor(tagKey + "_value");
         this.listTagAccessorInternal = new ListCompoundTagAccessor(tagKey);
+        this.keyWriter = keyAccessor;
+        this.keyReader = keyAccessor;
+        this.keyRemover = keyAccessor;
+        this.keyExistenceChecker = keyAccessor;
     }
 
     @Override
@@ -31,7 +42,7 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
         Object2IntMap<K> result = new Object2IntOpenHashMap<>(listTag.size());
         for (int i = 0; i < listTag.size(); i++) {
             var compoundTag = listTag.getCompound(i);
-            var hexCoord = keyAccessor.readFromCompoundTag(compoundTag);
+            var hexCoord = keyReader.readFromCompoundTag(compoundTag);
             var hexType = valueAccessor.readIntFromCompoundTag(compoundTag);
             result.put(hexCoord, hexType);
         }
@@ -46,7 +57,7 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
             var coord = entry.getKey();
             var hexEntry = entry.getIntValue();
             var compound = new CompoundTag();
-            keyAccessor.writeToCompoundTag(compound, coord);
+            keyWriter.writeToCompoundTag(compound, coord);
             valueAccessor.writeIntToCompoundTag(compound, hexEntry);
             listTag.add(compound);
         }
@@ -71,8 +82,7 @@ public class UnmodifiableObject2IntMapAccessor<K> extends CacheableCompoundTagAc
     }
 
     @Override
-    public void removeFromCompoundTag(CompoundTag tag) {
+    public void removeRealValueFromCompoundTag(CompoundTag tag) {
         listTagAccessorInternal.removeFromCompoundTag(tag);
-        removeCache((IAccessorCacheableTag)tag);
     }
 }
