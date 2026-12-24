@@ -32,35 +32,52 @@ public class AspectOrbEntity extends Entity {
     public int orbCooldown;
     protected int orbHealth = 5;
     protected Player closestPlayer;
-    protected static final EntityDataAccessor<Integer> DATA_ID_COLOR = SynchedEntityData.defineId(AspectOrbEntity.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> DATA_ID_COLOR =
+            SynchedEntityData.defineId(AspectOrbEntity.class, EntityDataSerializers.INT);
     @Getter
     protected final AspectList<Aspect> owningAspect = new HashAspectList<>();
 
     public AspectOrbEntity(Level worldIn) {
-        this(ThaumcraftEntities.ThaumcraftEntityTypeInstances.ASPECT_ORB(),worldIn);
+        this(ThaumcraftEntities.ThaumcraftEntityTypeInstances.ASPECT_ORB(), worldIn);
     }
-    public AspectOrbEntity(Level par1World, double par2, double par4, double par6, Aspect aspect, int par8) {
+
+    public AspectOrbEntity(
+            Level par1World,
+            double par2,
+            double par4,
+            double par6,
+            Aspect aspect,
+            int par8
+    ) {
         this(par1World);
         this.setPos(par2, par4, par6);
         this.setYRot(random.nextFloat() * 360.0F);
         this.setDeltaMovement(
-                random.nextFloat()*0.4F-0.2F,
-                random.nextFloat()*0.4F,
-                random.nextFloat()*0.4F-0.2F
+                random.nextFloat() * 0.4F - 0.2F,
+                random.nextFloat() * 0.4F,
+                random.nextFloat() * 0.4F - 0.2F
         );
         this.addOwningAspect(aspect, par8);
     }
-    public AspectOrbEntity(Level worldIn, double par2, double par4, double par6, AspectList<Aspect> aspects) {
+
+    public AspectOrbEntity(
+            Level worldIn,
+            double par2,
+            double par4,
+            double par6,
+            AspectList<Aspect> aspects
+    ) {
         this(worldIn);
         this.setPos(par2, par4, par6);
         this.setYRot(random.nextFloat() * 360.0F);
         this.setDeltaMovement(
-                random.nextFloat()*0.4F-0.2F,
-                random.nextFloat()*0.4F,
-                random.nextFloat()*0.4F-0.2F
+                random.nextFloat() * 0.4F - 0.2F,
+                random.nextFloat() * 0.4F,
+                random.nextFloat() * 0.4F - 0.2F
         );
         this.setOwningAspect(aspects);
     }
+
     public AspectOrbEntity(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
@@ -85,8 +102,8 @@ public class AspectOrbEntity extends Entity {
         AGE.writeIntToCompoundTag(compoundTag, this.orbAge);
     }
 
-    public void addOwningAspect(Aspect aspectToAdd,int amountToAdd) {
-        if (amountToAdd == 0){
+    public void addOwningAspect(Aspect aspectToAdd, int amountToAdd) {
+        if (amountToAdd == 0) {
             return;
         }
         int amountPrev = this.owningAspect.visSize();
@@ -94,17 +111,18 @@ public class AspectOrbEntity extends Entity {
 
         var colorForNewAspect = new Color(aspectToAdd.color);
         var colorOld = new Color(aspectToAdd.color);
-        var colorAverage = amountPrev==0?new Color(
-                colorForNewAspect.r(),colorForNewAspect.g(),colorForNewAspect.b()
-                ):new Color(
-                        (colorForNewAspect.r() * amountToAdd + colorOld.r())/(amountPrev+amountToAdd),
-                (colorForNewAspect.g() * amountToAdd + colorOld.g())/(amountPrev+amountToAdd),
-                (colorForNewAspect.b() * amountToAdd + colorOld.b())/(amountPrev+amountToAdd)
+        var colorAverage = amountPrev == 0 ? new Color(
+                colorForNewAspect.r(), colorForNewAspect.g(), colorForNewAspect.b()
+        ) : new Color(
+                (colorForNewAspect.r() * amountToAdd + colorOld.r()) / (amountPrev + amountToAdd),
+                (colorForNewAspect.g() * amountToAdd + colorOld.g()) / (amountPrev + amountToAdd),
+                (colorForNewAspect.b() * amountToAdd + colorOld.b()) / (amountPrev + amountToAdd)
         );
         this.entityData.set(DATA_ID_COLOR, colorAverage.getRGB());
     }
-    public void takeOwningAspect(Aspect aspectToTake,int amountToTake) {
-        if (amountToTake == 0){
+
+    public void takeOwningAspect(Aspect aspectToTake, int amountToTake) {
+        if (amountToTake == 0) {
             return;
         }
         this.owningAspect.reduceAndRemoveIfNotPositive(aspectToTake, amountToTake);
@@ -115,23 +133,32 @@ public class AspectOrbEntity extends Entity {
         long r = 0;
         long g = 0;
         long b = 0;
-        if (owningAspect.isEmpty()){return;}
-        for (var pair:this.owningAspect){
+        if (owningAspect.isEmpty()) {
+            return;
+        }
+        for (var pair : this.owningAspect) {
             var aspect = pair.left();
             long amount = pair.rightInt();
 
-            r += Color.getRedFromRGB(aspect.color) *amount;
-            g += Color.getGreenFromRGB(aspect.color) *amount;
-            b += Color.getBlueFromRGB(aspect.color) *amount;
+            r += Color.getRedFromRGB(aspect.color) * amount;
+            g += Color.getGreenFromRGB(aspect.color) * amount;
+            b += Color.getBlueFromRGB(aspect.color) * amount;
         }
         r /= owningAspect.visSize();
         g /= owningAspect.visSize();
         b /= owningAspect.visSize();
 
-        this.entityData.set(DATA_ID_COLOR,new Color((Math.clamp(r,0,255)),(Math.clamp(g,0,255)),(Math.clamp(b,0,255))).getRGB());
+        this.entityData.set(
+                DATA_ID_COLOR,
+                new Color(
+                        (Math.clamp(r, 0, 255)),
+                        (Math.clamp(g, 0, 255)),
+                        (Math.clamp(b, 0, 255))
+                ).getRGB()
+        );
     }
 
-    public void setOwningAspect(AspectList<Aspect> aspect){
+    public void setOwningAspect(AspectList<Aspect> aspect) {
         owningAspect.addAll(aspect);
         refreshColor();
     }
@@ -146,38 +173,55 @@ public class AspectOrbEntity extends Entity {
     }
 
     private static final Vec3 FALL_VEC = new Vec3(0.0F, -0.03F, 0.0F);
+
     @Override
     public void tick() {
-        if (this.owningAspect.isEmpty()){
+        if (this.owningAspect.isEmpty()) {
             discard();
         }
         super.tick();
-        if (this.orbCooldown > 0){
+        if (this.orbCooldown > 0) {
             this.orbCooldown--;
         }
         this.addDeltaMovement(FALL_VEC);
         var level = this.level();
-        if (level.getBlockState(blockPosition()).getFluidState().is(FluidTags.LAVA)){
-            this.setDeltaMovement(random.nextFloat()*0.4F-0.2F,0.2F,random.nextFloat()*0.4F-0.2F);
-            this.playSound(SoundEvents.LAVA_EXTINGUISH, 0.4F, 2.0F + this.random.nextFloat() * 0.4F);
+        if (level.getBlockState(blockPosition()).getFluidState().is(FluidTags.LAVA)) {
+            this.setDeltaMovement(
+                    random.nextFloat() * 0.4F - 0.2F,
+                    0.2F,
+                    random.nextFloat() * 0.4F - 0.2F
+            );
+            this.playSound(
+                    SoundEvents.LAVA_EXTINGUISH,
+                    0.4F,
+                    2.0F + this.random.nextFloat() * 0.4F
+            );
         }
-        this.moveTowardsClosestSpace(this.getX(), (this.getBoundingBox().minY + this.getBoundingBox().maxY) / 2.0, this.getZ());
+        this.moveTowardsClosestSpace(
+                this.getX(),
+                (this.getBoundingBox().minY + this.getBoundingBox().maxY) / 2.0,
+                this.getZ()
+        );
         double d0 = 8.0F;
         var pos = position();
         if (this.tickCount % 5 == 0 && this.closestPlayer == null) {
             this.closestPlayer = this.level().getNearestPlayer(
-                    pos.x,pos.y,pos.z,d0,p -> {
-                        if (!EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(p)){
+                    pos.x, pos.y, pos.z, d0, p -> {
+                        if (!EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(p)) {
                             return false;
                         }
-                        if (!(p instanceof Player player)){
+                        if (!(p instanceof Player player)) {
                             return false;
                         }
-                        for (var pair:owningAspect){
+                        for (var pair : owningAspect) {
                             var aspect = pair.left();
                             var amount = pair.rightInt();
-                            var findingStack = InventoryUtils.isOwningCentiVisContainerWithRoom(aspect,amount,player);
-                            if (findingStack != null && !findingStack.isEmpty()){
+                            var findingStack = InventoryUtils.isOwningCentiVisContainerWithRoom(
+                                    aspect,
+                                    amount,
+                                    player
+                            );
+                            if (findingStack != null && !findingStack.isEmpty()) {
                                 return true;
                             }
                         }
@@ -187,16 +231,16 @@ public class AspectOrbEntity extends Entity {
         }
 
         if (this.closestPlayer != null) {
-            var vecToPlayer  = this.closestPlayer.position().subtract(pos);
+            var vecToPlayer = this.closestPlayer.position().subtract(pos);
             double d4 = vecToPlayer.length();
-            double d5 = (double)1.0F - d4;
-            if (d5 > (double)0.0F) {
+            double d5 = (double) 1.0F - d4;
+            if (d5 > (double) 0.0F) {
                 d5 *= d5;
-                this.addDeltaMovement(vecToPlayer.scale(d5*0.1/d4));
+                this.addDeltaMovement(vecToPlayer.scale(d5 * 0.1 / d4));
             }
         }
 
-        this.move(MoverType.SELF,getDeltaMovement());
+        this.move(MoverType.SELF, getDeltaMovement());
 //        float f = 0.98F;
 //        if (this.onGround()) {
 //            f = 0.58800006F;
@@ -210,7 +254,8 @@ public class AspectOrbEntity extends Entity {
             this.move(MoverType.SELF, this.getDeltaMovement());
             float g = 0.98F;
             if (this.onGround()) {
-                g = this.level().getBlockState(this.getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction() * 0.98F;
+                g =
+                        this.level().getBlockState(this.getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction() * 0.98F;
             }
 
             this.setDeltaMovement(this.getDeltaMovement().multiply(g, 0.98, g));
@@ -234,7 +279,7 @@ public class AspectOrbEntity extends Entity {
             return false;
         } else {
             this.markHurt();
-            this.orbHealth = (int)((float)this.orbHealth - f);
+            this.orbHealth = (int) ((float) this.orbHealth - f);
             if (this.orbHealth <= 0) {
                 this.discard();
             }

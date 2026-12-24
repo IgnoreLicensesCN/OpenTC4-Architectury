@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
+import thaumcraft.client.renderers.item.IExtendableFakeField;
 
 import static net.minecraft.world.item.ItemStack.EMPTY;
 
@@ -106,6 +107,30 @@ public abstract class ItemStackMixin implements IObjectCacheableFakeFieldOwner, 
     @Override
     public void opentc4$forceSetTag(CompoundTag compoundTag) {
         this.tag = compoundTag;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    @Override
+    public void opentc4$extendFakeFieldTo(Object toObj){
+        if (this == toObj){
+            return;
+        }
+        if (!(toObj instanceof ItemStack another)){
+            return;
+        }
+        ItemStack thiz = (ItemStack)(Object)this;
+        for (var entry:opentc4$objectCacheMap.entrySet()){
+            if (entry.getValue() instanceof IExtendableFakeField<?> extendableFakeFieldNotCasted){
+                IExtendableFakeField<ItemStack> extendableFakeField = (IExtendableFakeField<ItemStack>) extendableFakeFieldNotCasted;
+                if (extendableFakeField.canExtendTo(thiz,another)){
+                    IObjectCacheableFakeFieldOwner.opentc4$putCachedObjectTo(
+                            another,
+                            (Class)entry.getKey(),
+                            (IExtendableFakeField)entry.getValue()
+                    );
+                }
+            }
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 package thaumcraft.common.tiles.abstracts;
 
 import com.linearity.annotations.UtilityLikeAbstraction;
+import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.mixinattachments.CoordLookupOwnerLevel;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
@@ -75,9 +76,9 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     public ResourceLocation id;
     public @Nullable NodeLockResourceLocation nodeLockId;
     boolean catchUp;
-    public int drainColor;
-    public Color targetColor;
-    public Color color;
+    public @RGBColor int drainColor;
+    public @RGBColor int targetColor;
+    public @RGBColor int color;
     //for renderers
     public Entity drainEntity;
     public HitResult drainCollision;
@@ -100,8 +101,8 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         this.drainEntity = null;
         this.drainCollision = null;
         this.drainColor = 0XFFFFFF;
-        this.targetColor = new Color(0XFFFFFF);
-        this.color = new Color(0XFFFFFF);
+        this.targetColor = 0XFFFFFF;
+        this.color = 0XFFFFFF;
     }
 
     @Override
@@ -203,12 +204,11 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
             player.stopUsingItem();
             return;
         }
-        if (!(usingWand.getItem() instanceof ICentiVisContainerItem<?> visContainerNotCasted)
+        if (!(usingWand.getItem() instanceof ICentiVisContainerItem<?> visContainer)
                 || !(usingWand.getItem() instanceof IWandComponentsOwnerItem componentsOwner)
         ) {
             return;
         }
-        var visContainer = (ICentiVisContainerItem<Aspect>) visContainerNotCasted;
         HitResult hitResult = EntityUtils.getHitResultFromPlayer(this.level, player, true);
         if (hitResult.getType() != Type.BLOCK) {
             player.stopUsingItem();
@@ -279,7 +279,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
             if (success) {
                 this.drainEntity = player;
                 this.drainCollision = hitResult;
-                this.targetColor = new Color(this.drainColor);
+                this.targetColor = this.drainColor;
             } else {
                 this.drainEntity = null;
                 this.drainCollision = null;
@@ -291,13 +291,13 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         }
 
         if ((this.level.isClientSide)) {
-            int r = this.targetColor.getRed();
-            int g = this.targetColor.getGreen();
-            int b = this.targetColor.getBlue();
-            int r2 = this.color.getRed() * 4;
-            int g2 = this.color.getGreen() * 4;
-            int b2 = this.color.getBlue() * 4;
-            this.color = new Color((r + r2) / 5, (g + g2) / 5, (b + b2) / 5);
+            int r = Color.getRedFromRGB(this.targetColor);
+            int g = Color.getGreenFromRGB(this.targetColor);
+            int b = Color.getBlueFromRGB(this.targetColor);
+            int r2 = Color.getRedFromRGB(this.color) * 4;
+            int g2 = Color.getGreenFromRGB(this.color) * 4;
+            int b2 = Color.getBlueFromRGB(this.color) * 4;
+            this.color = Color.intoRGB((r + r2) / 5, (g + g2) / 5, (b + b2) / 5);
         }
     }
 
@@ -342,7 +342,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         return asp != null && this.aspects.tryReduce(asp, 1) ? asp : null;
     }
 
-    public Aspect chooseRandomFilteredFromSource(AspectList<Aspect> filter, boolean preserve) {
+    public Aspect chooseRandomFilteredFromSource(AspectList<?> filter, boolean preserve) {
         int min = preserve ? 1 : 0;
         ArrayList<Aspect> validaspects = new ArrayList<>();
 
@@ -556,7 +556,7 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     }
 
     private boolean handleRecharge() {
-        if (level == null) return false;
+        if (this.level == null) return false;
         var modifier = this.getNodeModifier();
         var nodeLock = this.getCurrentNodeLock();
         if (this.regenerationTickPeriod < 0) {
@@ -583,22 +583,21 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
         }
 
         if (this.tickCount % 1200 == 0) {
-            this.getAspects().forEachWithBreak(
-                    ((aspect, amount) -> {
-                        if (amount <= 0) {
-                            //so if we're unlucky to meet this period,aspect size will -1!
-                            this.setNodeVisBase(aspect, (short) (this.getNodeVisBase(aspect) - 1));
-                            if (this.level.random.nextInt(20) == 0 || this.getNodeVisBase(aspect) <= 0) {
-                                this.getAspects().remove(aspect);
-                                this.getNodeModifier().onPeriodicReduceSize(this);
-                                this.nodeChange();
-                                return true;
-                            }
-                            this.nodeChange();
-                        }
-                        return false;
-                    })
-            );
+            for (var pair:this.getAspects()){
+                var aspect = pair.left();
+                var amount = pair.rightInt();
+                if (amount <= 0) {
+                    //so if we're unlucky to meet this period,aspect size will -1!
+                    this.setNodeVisBase(aspect, (short) (this.getNodeVisBase(aspect) - 1));
+                    if (this.level.random.nextInt(20) == 0 || this.getNodeVisBase(aspect) <= 0) {
+                        this.getAspects().remove(aspect);
+                        this.getNodeModifier().onPeriodicReduceSize(this);
+                        this.nodeChange();
+                        break;
+                    }
+                    this.nodeChange();
+                }
+            }
 
             if (this.getAspects()
                     .size() <= 0) {

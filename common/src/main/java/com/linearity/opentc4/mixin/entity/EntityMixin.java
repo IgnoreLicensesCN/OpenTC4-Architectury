@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.api.blockapi.IEntityInLavaBlock;
+import thaumcraft.client.renderers.item.IExtendableFakeField;
 import thaumcraft.common.entities.ThaumcraftEntityEvents;
 
 @Mixin(Entity.class)
@@ -72,5 +74,28 @@ public class EntityMixin implements IObjectCacheableFakeFieldOwner {
         ThaumcraftEntityEvents.onEntityUnsetRemoved((Entity) (Object) this);
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    @Override
+    public void opentc4$extendFakeFieldTo(Object toObj){
+        if (this == toObj){
+            return;
+        }
+        if (!(toObj instanceof Entity another)){
+            return;
+        }
+        Entity thiz = (Entity)(Object)this;
+        for (var entry:opentc4$objectCacheMap.entrySet()){
+            if (entry.getValue() instanceof IExtendableFakeField<?> extendableFakeFieldNotCasted){
+                IExtendableFakeField<Entity> extendableFakeField = (IExtendableFakeField<Entity>) extendableFakeFieldNotCasted;
+                if (extendableFakeField.canExtendTo(thiz,another)){
+                    IObjectCacheableFakeFieldOwner.opentc4$putCachedObjectTo(
+                            another,
+                            (Class)entry.getKey(),
+                            (IExtendableFakeField)entry.getValue()
+                    );
+                }
+            }
+        }
+    }
 }
 

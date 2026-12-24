@@ -12,6 +12,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.renderers.waveanimation.IRenderableWandWaveAnimation;
@@ -24,7 +26,10 @@ import thaumcraft.common.items.wands.render.waveanimations.IDefaultWandWaveAnima
 import thaumcraft.common.items.wands.render.waveanimations.ThaumcraftWandWaveAnimations;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getCachedObjectFrom;
 import static com.linearity.opentc4.mixinattachments.IObjectCacheableFakeFieldOwner.opentc4$getOrCreateCachedObjectFrom;
@@ -81,11 +86,27 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
         return TYPE_WAND_FOCUS;
     }
 
-    private static class WandComponentsFakeFields implements IObjectCacheableFakeFieldOwner.FakeFieldAttachable<ItemStack> {
+    private static class WandComponentsFakeFields implements IExtendableFakeField<ItemStack> {
         public boolean initedRodAndCap = false;
         private int refreshTimes = 0;
         public List<RenderableComponentInfo> ensuredRenderable = new ArrayList<>(4);
         protected long lastReloadTimestamp = Integer.MIN_VALUE;
+
+        @Override
+        public boolean canExtendTo(ItemStack from, ItemStack to) {
+            Item fromItem = from.getItem();
+            Item toItem = to.getItem();
+            if (fromItem != toItem) {
+                return false;
+            }
+            if (!(fromItem instanceof IWandComponentsOwnerItem componentsOwnerItem)) return false;
+            return Objects.equals(
+                    componentsOwnerItem.getWandComponents(from).stream().map(ItemStack::getItem).collect(
+                            Collectors.toSet()),
+                    componentsOwnerItem.getWandComponents(to).stream().map(ItemStack::getItem).collect(
+                            Collectors.toSet())
+            );
+        }
 
         public void refresh(ItemStack stack, AbstractWandCastingItemRenderer renderer) {
             var gotLastReloadTimestampFromOuter = LAST_RELOAD_MODEL_TIMESTAMP.get();
@@ -212,10 +233,12 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
     protected void preRenderComponents(Context context) {
         var poseStack = context.poseStack;
         poseStack.pushPose();
-        LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
-        AbstractWandWaveAnimation animation = tryGetWandWaveAnimationFrom(context,livingUsingWand);
-        if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
-            renderableAnimation.opentc4$preRenderWaveAnimation(context,livingUsingWand);
+        if (context.itemDisplayContext != ItemDisplayContext.GUI){
+            LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
+            AbstractWandWaveAnimation animation = tryGetWandWaveAnimationFrom(context,livingUsingWand);
+            if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
+                renderableAnimation.opentc4$preRenderWaveAnimation(context,livingUsingWand);
+            }
         }
 
         var type = context.itemDisplayContext;
@@ -269,10 +292,13 @@ public abstract class AbstractWandCastingItemRenderer extends ItemRenderListener
 
     protected void afterRenderComponents(Context context) {
         context.poseStack.popPose();
-        LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
-        AbstractWandWaveAnimation animation = tryGetWandWaveAnimationFrom(context,livingUsingWand);
-        if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
-            renderableAnimation.opentc4$postRenderWaveAnimation(context,livingUsingWand);
+        if (context.itemDisplayContext != ItemDisplayContext.GUI){
+            LivingEntity livingUsingWand = tryGetLivingUsingWand(context);
+            AbstractWandWaveAnimation animation =
+                    tryGetWandWaveAnimationFrom(context, livingUsingWand);
+            if (animation instanceof IRenderableWandWaveAnimation renderableAnimation && livingUsingWand != null) {
+                renderableAnimation.opentc4$postRenderWaveAnimation(context, livingUsingWand);
+            }
         }
     }
 

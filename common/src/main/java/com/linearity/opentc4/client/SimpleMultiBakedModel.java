@@ -13,9 +13,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+
 //not used...well?
 public class SimpleMultiBakedModel extends SimpleBakedModel {
     public final List<SimpleBakedModel> bakedModels;
+
     public SimpleMultiBakedModel(List<SimpleBakedModel> bakedModels) {
         super(
                 bakedModels.getFirst().unculledFaces,
@@ -31,7 +33,11 @@ public class SimpleMultiBakedModel extends SimpleBakedModel {
     }
 
     @Override
-    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState blockState, @Nullable Direction direction, RandomSource randomSource) {
+    public @NotNull List<BakedQuad> getQuads(
+            @Nullable BlockState blockState,
+            @Nullable Direction direction,
+            RandomSource randomSource
+    ) {
         var index = randomSource.nextInt(bakedModels.size());
         return bakedModels.get(index).getQuads(blockState, direction, randomSource);
     }

@@ -8,6 +8,8 @@
   },
   "client": [
     "client.ClientPacketListenerMixin",
+    "client.AbstractContainerMenuMixin",
+    "client.InventoryMixin",
     "client.OpenTC4CommonProxyMixin",
     "client.accessors.BlockColorsAccessor",
     "client.accessors.ClientChunkCacheStorageAccessor",

@@ -112,6 +112,7 @@ public interface IObjectCacheableFakeFieldOwner {
         }
         return cached;
     }
+    void opentc4$extendFakeFieldTo(Object another);
     static <T extends FakeFieldAttachable<ItemStack>> T opentc4$getOrCreateCachedObjectFrom(ItemStack stack, Class<T> clazz, Supplier<T> supplier) {
         return ((IObjectCacheableFakeFieldOwner)(Object)stack).opentc4$getOrCreateCachedObjectFrom(clazz, supplier);
     }
@@ -124,6 +125,12 @@ public interface IObjectCacheableFakeFieldOwner {
     }
     static void opentc4$removeCachedObjectFrom(ItemStack stack, Class<?> clazz) {
         ((IObjectCacheableFakeFieldOwner)(Object)stack).opentc4$removeCachedObjectFrom(clazz);
+    }
+    static void opentc4$extendCachedObject(ItemStack from,ItemStack to) {
+        if (from == to){
+            return;
+        }
+        ((IObjectCacheableFakeFieldOwner)(Object)from).opentc4$extendFakeFieldTo(to);
     }
 
     static <T extends FakeFieldAttachable<E>,E extends Entity> T opentc4$getOrCreateCachedObjectFrom(E entity, Class<T> clazz, Supplier<T> supplier) {
@@ -138,6 +145,12 @@ public interface IObjectCacheableFakeFieldOwner {
     static<T extends FakeFieldAttachable<E>,E extends Entity> void opentc4$putCachedObjectTo(E entity,Class<T> clazz,T instance) {
         ((IObjectCacheableFakeFieldOwner)entity).opentc4$putCachedObjectInto(clazz,instance);
     }
+    static <E extends Entity> void opentc4$extendCachedObject(E from,E to) {
+        if (from == to){
+            return;
+        }
+        ((IObjectCacheableFakeFieldOwner)from).opentc4$extendFakeFieldTo(to);
+    }
 
     static <T extends FakeFieldAttachable<BE>,BE extends BlockEntity> T opentc4$getOrCreateCachedObjectFrom(BE be, Class<T> clazz, Supplier<T> supplier) {
         return ((IObjectCacheableFakeFieldOwner)be).opentc4$getOrCreateCachedObjectFrom(clazz, supplier);
@@ -150,6 +163,12 @@ public interface IObjectCacheableFakeFieldOwner {
     }
     static<T extends FakeFieldAttachable<BE>,BE extends BlockEntity> void opentc4$putCachedObjectTo(BE be,Class<T> clazz,T instance) {
         ((IObjectCacheableFakeFieldOwner)be).opentc4$putCachedObjectInto(clazz,instance);
+    }
+    static <BE extends BlockEntity> void opentc4$extendCachedObject(BE from,BE to) {
+        if (from == to){
+            return;
+        }
+        ((IObjectCacheableFakeFieldOwner)from).opentc4$extendFakeFieldTo(to);
     }
 
     interface FakeFieldAttachable<C>{}
