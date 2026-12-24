@@ -7,7 +7,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.state.BlockState;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.config.Config;
-import thaumcraft.common.entities.monster.tainted.EntityTaintSpore;
 import thaumcraft.common.entities.monster.tainted.TaintSporeEntity;
 
 //blocktaintfibres:3
