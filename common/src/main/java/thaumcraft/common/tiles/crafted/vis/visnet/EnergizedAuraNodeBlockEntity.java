@@ -82,11 +82,11 @@ public class EnergizedAuraNodeBlockEntity extends VisNetNodeBlockEntity {
     public void readCustomNBT(CompoundTag compoundTag) {
         super.readCustomNBT(compoundTag);
         var nodeInfo = NODE_INFO.readFromCompoundTag(compoundTag);
-        this.id = nodeInfo.nodeId;
-        this.nodeType = nodeInfo.nodeType;
-        this.nodeModifier = nodeInfo.nodeModifier;
+        this.id = nodeInfo.getNodeId();
+        this.nodeType = nodeInfo.getNodeType();
+        this.nodeModifier = nodeInfo.getNodeModifier();
         this.centiVisBase = NODE_CENTIVIS_BASE_ACCESSOR.readFromCompoundTag(compoundTag);
-        this.auraBase = nodeInfo.nodeAspectsBase;
+        this.auraBase = nodeInfo.getNodeAspectsBase();
     }
 
     @Override
@@ -96,6 +96,7 @@ public class EnergizedAuraNodeBlockEntity extends VisNetNodeBlockEntity {
         NODE_CENTIVIS_BASE_ACCESSOR.writeToCompoundTag(compoundTag,centiVisBase);
     }
 
+    @Override
     public void tick(){
 //        super.tick();//do not set parent
         if (this.level == null) {

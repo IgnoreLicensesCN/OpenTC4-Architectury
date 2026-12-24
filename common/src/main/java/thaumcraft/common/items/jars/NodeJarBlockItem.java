@@ -56,8 +56,8 @@ public class NodeJarBlockItem extends BlockItem implements IAspectDisplayItem<As
     public @NotNull @UnmodifiableView AspectList<Aspect> getAspectsToDisplay(ItemStack stack) {
         var toDisplay = stackToNodeInfoForDisplay.get(stack);
         if (toDisplay == null){
-            return getNodeInfo(stack).nodeAspects;
+            return getNodeInfo(stack).getNodeAspects();
         }
-        return toDisplay.nodeAspects;
+        return toDisplay.getNodeAspects();
     }
 }

@@ -1,13 +1,13 @@
 package com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.node;
 
-import com.linearity.opentc4.utils.compoundtag.accessors.CompoundTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.basic.CompoundTagAccessorImpl;
 import com.linearity.opentc4.utils.compoundtag.accessors.resourcelocation.ResourceLocationTagAccessor;
 import com.linearity.opentc4.utils.compoundtag.accessors.tc4specific.aspect.ModifiableAspectListAccessor;
+import com.linearity.opentc4.utils.compoundtag.accessors.utility.SimpleCacheableCompoundTagAccessor;
 import net.minecraft.nbt.CompoundTag;
 import thaumcraft.api.nodes.NodeInfo;
 
-public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
+public class NodeInfoAccessor extends SimpleCacheableCompoundTagAccessor<NodeInfo> {
     private final ResourceLocationTagAccessor nodeIdAccessor;
     private final NodeTypeAccessor nodeTypeAccessor;
     private final NodeModifierAccessor nodeModifierAccessor;
@@ -26,7 +26,7 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
     }
 
     @Override
-    public NodeInfo readFromCompoundTag(CompoundTag tag) {
+    public NodeInfo readFromCompoundTagWithoutCache(CompoundTag tag) {
         tag = wrappedAccessor.readFromCompoundTag(tag);
         return new NodeInfo(
                 nodeIdAccessor.readFromCompoundTag(tag),
@@ -38,14 +38,14 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
     }
 
     @Override
-    public void writeToCompoundTag(CompoundTag tag, NodeInfo value) {
+    public void writeToCompoundTagWithoutCache(CompoundTag tag, NodeInfo value) {
         var innerTag = new CompoundTag();
-        nodeIdAccessor.writeToCompoundTag(innerTag, value.nodeId);
-        nodeTypeAccessor.writeToCompoundTag(innerTag, value.nodeType);
-        nodeModifierAccessor.writeToCompoundTag(innerTag, value.nodeModifier);
-        nodeAspectsAccessor.writeToCompoundTag(innerTag, value.nodeAspects);
-        nodeAspectsBaseAccessor.writeToCompoundTag(innerTag, value.nodeAspectsBase);
-        wrappedAccessor.writeToCompoundTag(tag,innerTag);
+        nodeIdAccessor.writeToCompoundTag(innerTag, value.getNodeId());
+        nodeTypeAccessor.writeToCompoundTag(innerTag, value.getNodeType());
+        nodeModifierAccessor.writeToCompoundTag(innerTag, value.getNodeModifier());
+        nodeAspectsAccessor.writeToCompoundTag(innerTag, value.getNodeAspects());
+        nodeAspectsBaseAccessor.writeToCompoundTag(innerTag, value.getNodeAspectsBase());
+        wrappedAccessor.writeToCompoundTag(tag, innerTag);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class NodeInfoAccessor extends CompoundTagAccessor<NodeInfo> {
     }
 
     @Override
-    public void removeFromCompoundTag(CompoundTag tag) {
+    public void removeRealValueFromCompoundTag(CompoundTag tag) {
         wrappedAccessor.removeFromCompoundTag(tag);
     }
 }

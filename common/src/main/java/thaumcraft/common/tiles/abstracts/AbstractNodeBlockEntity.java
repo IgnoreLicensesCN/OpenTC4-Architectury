@@ -402,11 +402,11 @@ public abstract class AbstractNodeBlockEntity extends TileThaumcraft
     }
 
     public void readNodeInfo(NodeInfo nodeInfo) {
-        this.id = nodeInfo.nodeId;
-        this.nodeType = nodeInfo.nodeType;
-        this.nodeModifier = nodeInfo.nodeModifier;
-        this.aspects = nodeInfo.nodeAspects;
-        this.aspectsBase = nodeInfo.nodeAspectsBase;
+        this.id = nodeInfo.getNodeId();
+        this.nodeType = nodeInfo.getNodeType();
+        this.nodeModifier = nodeInfo.getNodeModifier();
+        this.aspects = nodeInfo.getNodeAspects();
+        this.aspectsBase = nodeInfo.getNodeAspectsBase();
     }
     @Override
     public NodeInfo getNodeInfo() {

@@ -45,11 +45,11 @@ public class NodeJarBlockEntity extends TileThaumcraft
 
     @Override
     public @UnmodifiableView @NotNull AspectList<Aspect> getAspectsToDisplay() {
-        return nodeInfo.nodeAspects;
+        return nodeInfo.getNodeAspects();
     }
 
     @Override
     public @NotNull AspectList<Aspect> opentc4$getOwningBonusAspects(ItemStack stack) {
-        return nodeInfo.nodeAspects;
+        return nodeInfo.getNodeAspects();
     }
 }
