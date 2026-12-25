@@ -8,7 +8,7 @@ public interface IClickableCategory extends ISwitchPageCategory{
         return forEachCategoryWithCenterCoords(
                 null, (category, guiGraphics, centerX, centerY, isOnLeft) -> {
                     if (button == 0) {
-                        if (inRangeByCenterAndOffset(mouseX,centerX,CURRENT_CATEGORY.getSideCategoryIconWidth() / 2F)) {
+                        if (1(mouseX,centerX,CURRENT_CATEGORY.getSideCategoryIconWidth() / 2F)) {
                             if (inRangeByCenterAndOffset(mouseY,centerY,CURRENT_CATEGORY.getSideCategoryIconHeight() / 2F)) {
                                 CURRENT_CATEGORY = category;
                                 category.playClickedSound();

@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.icontype.usuallyforeground;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.usuallyforeground;
 
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
@@ -8,17 +8,17 @@ import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.icontype.RenderableResearchIcon;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 
 @Getter
 @AllArgsConstructor
-public class ItemStackIcon implements RenderableResearchIcon {
+public class ItemStackDisplayIcon implements IRenderableResearchDisplayIcon {
     public final ItemStack itemStack;
-    public static final Codec<ItemStackIcon> CODEC = RecordCodecBuilder.create(
+    public static final Codec<ItemStackDisplayIcon> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                            ItemStack.CODEC.fieldOf("itemstack").forGetter(ItemStackIcon::getItemStack)
+                            ItemStack.CODEC.fieldOf("itemstack").forGetter(ItemStackDisplayIcon::getItemStack)
                     )
-                    .apply(instance, ItemStackIcon::new)
+                    .apply(instance, ItemStackDisplayIcon::new)
     );
 
     @Override

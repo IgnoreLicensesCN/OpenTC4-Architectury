@@ -31,7 +31,12 @@ public class ThaumonomiconScreen extends Screen {
         poseStack.pushPose();
         {
             poseStack.translate(guiGraphics.guiWidth()/2F, guiGraphics.guiHeight()/2F, 0.0D);
-            CURRENT_CATEGORY.renderCurrentCategory(guiGraphics, i, j, f);
+            if (CURRENT_CATEGORY == null && !CATEGORIES_TO_DISPLAY.isEmpty()) {
+                CURRENT_CATEGORY = CATEGORIES_TO_DISPLAY.getFirst();
+            }
+            if (CURRENT_CATEGORY != null){
+                CURRENT_CATEGORY.renderCurrentCategory(guiGraphics, i, j, f);
+            }
         }
 
         poseStack.popPose();
