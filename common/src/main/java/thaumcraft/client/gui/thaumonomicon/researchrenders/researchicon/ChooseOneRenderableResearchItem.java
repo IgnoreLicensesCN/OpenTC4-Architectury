@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearchDisplayPredication;
 
 import java.util.List;
+import java.util.Optional;
 
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
@@ -21,10 +22,13 @@ public record ChooseOneRenderableResearchItem(
     private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
             LIST_ITEM_CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    IResearchDisplayPredication.DISPATCH_CODEC.fieldOf("condition").forGetter(
-                            SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::a
+                    IResearchDisplayPredication.DISPATCH_CODEC.optionalFieldOf("condition")
+                            .orElse(Optional.empty())
+                            .forGetter(SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::aOptional
                     ),
-                    IRenderableResearchItem.DISPATCH_CODEC.fieldOf("renderable").orElse(null).forGetter(SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::b)
+                    IRenderableResearchItem.DISPATCH_CODEC.optionalFieldOf("renderable")
+                            .orElse(Optional.empty())
+                            .forGetter(SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::bOptional)
             ).apply(i, SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::new)
     );
     public static final Codec<ChooseOneRenderableResearchItem> CODEC =
@@ -56,7 +60,7 @@ public record ChooseOneRenderableResearchItem(
     }
 
     @Override
-    public void renderOnHover(GuiGraphics graphics, int x, int y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY) {
+    public void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY) {
         int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
         suggestedRenderAt(suggestedRenderPoint);
 

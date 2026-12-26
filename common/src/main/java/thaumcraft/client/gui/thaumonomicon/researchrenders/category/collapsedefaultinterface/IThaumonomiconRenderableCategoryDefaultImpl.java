@@ -54,7 +54,7 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
                 var guiHeight = guiGraphics.guiHeight();
                 double mouseX = mouseHandler.xpos() * guiWidth / mc.getWindow().getScreenWidth();
                 double mouseY = mouseHandler.ypos() * guiHeight / window.getScreenHeight();
-                renderResearchItemsOnHover(guiGraphics, partialTicks, mouseX, mouseY);
+                renderResearchItemsOnHover(guiGraphics, partialTicks, mouseX - guiWidth / 2F, mouseY - guiHeight / 2F);
             }
 
             disableResearchRenderScissor(guiGraphics);
@@ -108,8 +108,8 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
         }
         double clickedXInResearchPos, clickedYInResearchPos;
 
-        clickedXInResearchPos = CURRENT_CATEGORY_ITEM_RENDER_AT_X + mouseX * CATEGORY_SCALE;
-        clickedYInResearchPos = CURRENT_CATEGORY_ITEM_RENDER_AT_Y + mouseY * CATEGORY_SCALE;
+        clickedXInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_X + mouseX) * CATEGORY_SCALE;
+        clickedYInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_Y + mouseY) * CATEGORY_SCALE;
         for (var research : getResearchesToRender()) {
             research.onClick(
                     mouseX, mouseY, button, clickedXInResearchPos, clickedYInResearchPos
@@ -131,8 +131,8 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
             CATEGORY_SCALE = Math.clamp(CATEGORY_SCALE, CATEGORY_SCALE_MIN, CATEGORY_SCALE_MAX);
             deltaX /= CATEGORY_SCALE;
             deltaY /= CATEGORY_SCALE;
-            CURRENT_CATEGORY_ITEM_RENDER_AT_X += deltaX;
-            CURRENT_CATEGORY_ITEM_RENDER_AT_Y += deltaY;
+            CURRENT_CATEGORY_ITEM_RENDER_AT_X += deltaX*(-1)*CATEGORY_SCALE;
+            CURRENT_CATEGORY_ITEM_RENDER_AT_Y += deltaY*(-1)*CATEGORY_SCALE;
             recalculateAndLimitResearchItemRenderCenter();
         }
         return false;
@@ -144,7 +144,7 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
         int maxX = 0;
         int minY = 0;
         int maxY = 0;
-        int[] suggestedRenderAtCache = new int[researches.size()];
+        int[] suggestedRenderAtCache = {0,0};
         for (var research : researches) {
             research.suggestedRenderAt(suggestedRenderAtCache);
             minX = Math.min(suggestedRenderAtCache[0], minX);

@@ -47,9 +47,9 @@ public class ThaumonomiconScreen extends Screen {
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollDelta) {
         if (hasControlDown()){
             if (CATEGORY_SCALE < 1){
-                CATEGORY_SCALE = 1/((1/CATEGORY_SCALE) + CATEGORY_SCALE_STEP*scrollDelta * (-1));
-            }else {
-                CATEGORY_SCALE = (CATEGORY_SCALE_STEP*scrollDelta);
+                CATEGORY_SCALE = 1/((1/CATEGORY_SCALE) + CATEGORY_SCALE_STEP*scrollDelta*(-1));
+            } else {
+                CATEGORY_SCALE = (CATEGORY_SCALE + CATEGORY_SCALE_STEP*scrollDelta);
             }
             CATEGORY_SCALE = Math.clamp(CATEGORY_SCALE,CATEGORY_SCALE_MIN,CATEGORY_SCALE_MAX);
             return true;

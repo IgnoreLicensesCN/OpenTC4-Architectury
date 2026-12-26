@@ -55,6 +55,11 @@ public class ThaumonomiconScreenManager {
             }
             CATEGORIES_TO_DISPLAY.add(category);
         }
+        if (TEST_FLAG){
+            OpenTC4.LOGGER.warn("current categories:{},{}",CATEGORIES,CATEGORIES_TO_DISPLAY);
+        }
+        System.out.println(CATEGORIES);
+        System.out.println(CATEGORIES_TO_DISPLAY);
     }
 
 //    static {
@@ -73,8 +78,8 @@ public class ThaumonomiconScreenManager {
     public static int CURRENT_CATEGORIES_ROLL_INDEX = 0;
     public static double CATEGORY_SCALE = 1F;
     public static final double CATEGORY_SCALE_STEP = 0.1F;
-    public static double CATEGORY_SCALE_MIN = 0.001F;
-    public static double CATEGORY_SCALE_MAX = 20F;
+    public static double CATEGORY_SCALE_MIN = 0.1F;
+    public static double CATEGORY_SCALE_MAX = 5;
     public static double CURRENT_CATEGORY_ITEM_RENDER_AT_X = 0;
     public static double CURRENT_CATEGORY_ITEM_RENDER_AT_Y = 0;
     public static int CURRENT_CATEGORY_X_MIN_DISTANCE_TO_EDGE = 10;
@@ -85,10 +90,17 @@ public class ThaumonomiconScreenManager {
     public static int CURRENT_RESEARCHES_Y_MAX = 100;
 
     public static void init() {
+        IThaumonomiconRenderableCategory.init();
         IRenderableResearchItem.init();
     }
 
+    public static boolean TEST_FLAG = true;
     public static void onCategoriesReloaded(Map<ResourceLocation, IThaumonomiconRenderableCategory> newCategories) {
+        if (TEST_FLAG) {
+            OpenTC4.LOGGER.warn(
+                    "loaded categories:{}",newCategories
+            );
+        }
         CATEGORIES.clear();
         CATEGORIES.putAll(newCategories);
     }

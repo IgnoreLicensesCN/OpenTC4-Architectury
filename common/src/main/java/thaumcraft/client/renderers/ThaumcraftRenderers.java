@@ -2,7 +2,6 @@ package thaumcraft.client.renderers;
 
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 import thaumcraft.client.renderers.block.EldritchVoidRenderer;
 import thaumcraft.client.renderers.block.HungryChestRenderer;
 import thaumcraft.client.renderers.block.InfusionMatrixRenderer;

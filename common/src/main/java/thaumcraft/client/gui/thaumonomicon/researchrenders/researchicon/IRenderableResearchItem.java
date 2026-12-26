@@ -10,7 +10,6 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearch
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -19,20 +18,14 @@ public interface IRenderableResearchItem {
     ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
     void render(GuiGraphics graphics, int x, int y, float partialTicks,double renderAtResearchItemX, double renderAtResearchItemY);
-    void renderOnHover(GuiGraphics graphics, int x, int y, float partialTicks,double mouseAtResearchItemX, double mouseAtResearchItemY);
+    void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY);
     boolean onClick(double x, double y, float partialTicks, double clickedResearchItemX, double clickedResearchItemY);
     ResourceLocation type();
-    Map<ResourceLocation, Codec<? extends IRenderableResearchItem>> REGISTERED_RESEARCH_ITEM_TYPES =
-            new HashMap<>();
+    Map<ResourceLocation, Codec<? extends IRenderableResearchItem>> REGISTERED_RESEARCH_ITEM_TYPES = new ConcurrentHashMap<>();
     Codec<IRenderableResearchItem> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
             IRenderableResearchItem::type,
             REGISTERED_RESEARCH_ITEM_TYPES::get
     );
-    Map<ResourceLocation,IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new ConcurrentHashMap<>();
-    static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
-        LOADED_RESEARCH_ITEMS.clear();
-        LOADED_RESEARCH_ITEMS.putAll(newData);
-    }
     static void init(){
         IResearchDisplayPredication.init();
         IRenderableResearchDisplayIcon.init();
@@ -54,4 +47,9 @@ public interface IRenderableResearchItem {
                 )
         );
     }
+    static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
+        LOADED_RESEARCH_ITEMS.clear();
+        LOADED_RESEARCH_ITEMS.putAll(newData);
+    }
+    Map<ResourceLocation,IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new ConcurrentHashMap<>();
 }
