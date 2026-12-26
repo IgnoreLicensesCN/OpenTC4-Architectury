@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface;
 
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 

@@ -13,7 +13,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearch
 
 import java.util.List;
 
-import static thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
 public record ChooseOneRenderableResearchItem(
         List<SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>> renderSituations
@@ -59,28 +59,28 @@ public record ChooseOneRenderableResearchItem(
     public void renderOnHover(GuiGraphics graphics, int x, int y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY) {
         int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
         suggestedRenderAt(suggestedRenderPoint);
-        if (!(inRangeByCenterAndOffset(mouseAtResearchItemX,suggestedRenderPoint[0],1)
-                && inRangeByCenterAndOffset(mouseAtResearchItemY,suggestedRenderPoint[1],1))){
-            return;
-        }
+
         var renderable = getInnerRenderable();
         if (renderable != null) {
+            if (renderable instanceof IHoverRangeProvidedResearchItem hoverRanged){
+                if (!(inRangeByCenterAndOffset(mouseAtResearchItemX,suggestedRenderPoint[0],hoverRanged.getHoverRange())
+                        && inRangeByCenterAndOffset(mouseAtResearchItemY,suggestedRenderPoint[1],hoverRanged.getHoverRange()))){
+                    return;
+                }
+            }
             renderable.renderOnHover(graphics, x, y, partialTicks,mouseAtResearchItemX,mouseAtResearchItemY);
         }
     }
 
     @Override
-    public void onClick(GuiGraphics graphics, int x, int y, float partialTicks,double clickedAtResearchItemX, double clickedAtResearchItemY) {
+    public boolean onClick(double x, double y, float partialTicks, double clickedAtResearchItemX, double clickedAtResearchItemY) {
         int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
         suggestedRenderAt(suggestedRenderPoint);
-        if (!(inRangeByCenterAndOffset(clickedAtResearchItemX,suggestedRenderPoint[0],1)
-                && inRangeByCenterAndOffset(clickedAtResearchItemY,suggestedRenderPoint[1],1))){
-            return;
-        }
         var renderable = getInnerRenderable();
         if (renderable != null) {
-            renderable.onClick(graphics, x, y, partialTicks,clickedAtResearchItemX,clickedAtResearchItemY);
+            return renderable.onClick(x, y, partialTicks,clickedAtResearchItemX,clickedAtResearchItemY);
         }
+        return false;
     }
 
     public @Nullable IRenderableResearchItem getInnerRenderable() {

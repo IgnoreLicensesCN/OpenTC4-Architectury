@@ -1,22 +1,26 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
 import com.mojang.serialization.Codec;
+import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPages;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearchDisplayPredication;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 //dont always relate it to a ResearchItem instance.there could be just a render but no exact research related.
 public interface IRenderableResearchItem {
-    public static final ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
+    ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
+    void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
     void render(GuiGraphics graphics, int x, int y, float partialTicks,double renderAtResearchItemX, double renderAtResearchItemY);
     void renderOnHover(GuiGraphics graphics, int x, int y, float partialTicks,double mouseAtResearchItemX, double mouseAtResearchItemY);
-    void onClick(GuiGraphics graphics, int x, int y, float partialTicks,double clickedResearchItemX, double clickedResearchItemY);
-    void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
+    boolean onClick(double x, double y, float partialTicks, double clickedResearchItemX, double clickedResearchItemY);
     ResourceLocation type();
     Map<ResourceLocation, Codec<? extends IRenderableResearchItem>> REGISTERED_RESEARCH_ITEM_TYPES =
             new HashMap<>();
@@ -24,13 +28,30 @@ public interface IRenderableResearchItem {
             IRenderableResearchItem::type,
             REGISTERED_RESEARCH_ITEM_TYPES::get
     );
+    Map<ResourceLocation,IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new ConcurrentHashMap<>();
+    static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
+        LOADED_RESEARCH_ITEMS.clear();
+        LOADED_RESEARCH_ITEMS.putAll(newData);
+    }
     static void init(){
         IResearchDisplayPredication.init();
         IRenderableResearchDisplayIcon.init();
         IRenderableResearchPages.init();
-        REGISTERED_RESEARCH_ITEM_TYPES.put(ThaumcraftRenderableResearchItem.TYPE,ThaumcraftRenderableResearchItem.CODEC);
+        REGISTERED_RESEARCH_ITEM_TYPES.put(
+                ThaumcraftRenderableResearchItem.TYPE,
+                ThaumcraftRenderableResearchItem.CODEC
+        );
         REGISTERED_RESEARCH_ITEM_TYPES.put(
                 ChooseOneRenderableResearchItem.TYPE,
-                ChooseOneRenderableResearchItem.CODEC);
+                ChooseOneRenderableResearchItem.CODEC
+        );
+        ReloadListenerRegistry.register(
+                PackType.CLIENT_RESOURCES,
+                new DispatchCodecBasedReloadListener<>(
+                        "thaumcraft_researches/research_item",
+                        DISPATCH_CODEC,
+                        IRenderableResearchItem::onReloaded
+                )
+        );
     }
 }

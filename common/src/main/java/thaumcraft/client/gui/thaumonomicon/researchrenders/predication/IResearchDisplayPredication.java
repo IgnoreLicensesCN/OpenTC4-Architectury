@@ -86,5 +86,10 @@ public interface IResearchDisplayPredication {
                     RespawnAnchorWorksPredication.CODEC
             );
         }
+        REGISTERED_TYPES.put(
+                ReferredPredication.TYPE,
+                ReferredPredication.CODEC
+        );
+        ReferredPredication.init();
     }
 }

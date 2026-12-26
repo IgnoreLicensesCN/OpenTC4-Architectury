@@ -71,6 +71,7 @@ public final class OpenTC4 {
     public static final String MOD_NAME = "OpenTC4";
     public static PlatformUniqueUtils platformUtils;
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
+    public static final Logger RESOURCE_MANAGER_LOGGER = LogManager.getLogger(MOD_NAME+"ResourceManager");
 
     public static void init(PlatformUniqueUtils utils) {
         OpenTC4.platformUtils = utils;

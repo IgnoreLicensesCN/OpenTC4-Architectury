@@ -18,19 +18,16 @@ public class ThaumonomiconScreen extends Screen {
     public ThaumonomiconScreen() {
         super(title);
         refreshCategoriesToDisplay();
+        if (CURRENT_CATEGORY != null){
+            CURRENT_CATEGORY.refresh();
+        }
     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int i, int j, float f) {
         super.render(guiGraphics, i, j, f);
 
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.depthMask(false);
-        var poseStack = guiGraphics.pose();
-        poseStack.pushPose();
         {
-            poseStack.translate(guiGraphics.guiWidth()/2F, guiGraphics.guiHeight()/2F, 0.0D);
             if (CURRENT_CATEGORY == null && !CATEGORIES_TO_DISPLAY.isEmpty()) {
                 CURRENT_CATEGORY = CATEGORIES_TO_DISPLAY.getFirst();
             }
@@ -39,10 +36,6 @@ public class ThaumonomiconScreen extends Screen {
             }
         }
 
-        poseStack.popPose();
-        RenderSystem.depthMask(true);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.disableBlend();
     }
 
     @Override
@@ -53,7 +46,12 @@ public class ThaumonomiconScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollDelta) {
         if (hasControlDown()){
-            CATEGORY_SCALE = Math.clamp(CATEGORY_SCALE+CATEGORY_SCALE_STEP*scrollDelta,CATEGORY_SCALE_MIN,CATEGORY_SCALE_MAX);
+            if (CATEGORY_SCALE < 1){
+                CATEGORY_SCALE = 1/((1/CATEGORY_SCALE) + CATEGORY_SCALE_STEP*scrollDelta * (-1));
+            }else {
+                CATEGORY_SCALE = (CATEGORY_SCALE_STEP*scrollDelta);
+            }
+            CATEGORY_SCALE = Math.clamp(CATEGORY_SCALE,CATEGORY_SCALE_MIN,CATEGORY_SCALE_MAX);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollDelta);
@@ -65,6 +63,27 @@ public class ThaumonomiconScreen extends Screen {
         var guiHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
         var mouseXWithOffset = mouseX - guiWidth/2F;
         var mouseYWithOffset = mouseY - guiHeight/2F;
-        return CURRENT_CATEGORY.mouseClicked(mouseXWithOffset, mouseYWithOffset, button) || super.mouseClicked(mouseX, mouseY, button);
+        if (CURRENT_CATEGORY != null){
+            var inResult = CURRENT_CATEGORY.mouseClicked(mouseXWithOffset, mouseYWithOffset, button);
+            if (inResult){
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+        var guiWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        var guiHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+        var mouseXWithOffset = mouseX - guiWidth/2F;
+        var mouseYWithOffset = mouseY - guiHeight/2F;
+        if (CURRENT_CATEGORY != null){
+            var inResult = CURRENT_CATEGORY.mouseDragged(mouseXWithOffset, mouseYWithOffset, button, deltaX, deltaY);
+            if (inResult){
+                return true;
+            }
+        }
+        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
     }
 }

@@ -1,13 +1,13 @@
-package thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconRenderableCategory.blitWithCenteredCoords;
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IThaumonomiconRenderableCategoryDefaultImpl.blitWithCenteredCoords;
 
-public interface ISideBarCategory extends IFramedCategory, ICategoryIterable {
+public interface ISideBarCategory extends IFramedCategory, ICategoryIterable, ICategoryGeometryDataOwner, ICategoryResourcesOwner {
 
 
     @Override
@@ -30,8 +30,8 @@ public interface ISideBarCategory extends IFramedCategory, ICategoryIterable {
         int currentRoll = CURRENT_CATEGORIES_ROLL_INDEX;
         var categoriesSize = CATEGORIES_TO_DISPLAY.size();
         var shouldStartFromIndex = (sideCanHoldCategories * 2 * currentRoll);
-        int sideWidth = getSideCategoryIconWidth();
-        int sideHeight = getSideCategoryIconHeight();
+        int sideWidth = sideCategoryIconWidth();
+        int sideHeight = sideCategoryIconHeight();
         for (int j = shouldStartFromIndex; j < Math.min(
                 categoriesSize,
                 (sideCanHoldCategories * 2 * (currentRoll + 1))
@@ -45,9 +45,9 @@ public interface ISideBarCategory extends IFramedCategory, ICategoryIterable {
             }
             int onLeftSign = onLeft ? -1 : 1;
             int categoryAtX =
-                    (onLeft ? 0 : -1) + onLeftSign * (sideWidth + getCategoryFrameWidth()) / 2;
+                    (onLeft ? 0 : -1) + onLeftSign * (sideWidth + categoryFrameWidth()) / 2;
             int categoryAtY =
-                    (remainingPixels * 2 + (sideHeight * heightIndex * 2) - getCategoryFrameHeight()) / 2;
+                    (remainingPixels * 2 + (sideHeight * heightIndex * 2) - categoryFrameHeight()) / 2;
             if (action.accept(
                     toRenderIconCategory,
                     guiGraphics,
@@ -61,59 +61,25 @@ public interface ISideBarCategory extends IFramedCategory, ICategoryIterable {
         return false;
     }
 
-    default int getSideCanHoldCategories() {
-        return getCategoryFrameHeight() / getSideCategoryIconHeight();
-    }
-
-    default int getSideHoldCategoriesRemainingPixels() {
-        return getCategoryFrameHeight() % getSideCategoryIconHeight();
-    }
-
-    default ResourceLocation getCategoryContainerIcon() {
-        return THAUMONOMICON_CATEGORY_CONTAINER_ICON;
-    }
-
-    default ResourceLocation getCategoryContainerChosenMaskIcon() {
-        return THAUMONOMICON_CATEGORY_CONTAINER_MASK_ICON;
-    }
-
-    default int getSideCategoryIconWidth() {
-        return 24;
-    }
-
-    default int getSideCategoryIconHeight() {
-        return 24;
-    }
-
-    default ResourceLocation getCategoryIcon() {
-        return THAUMONOMICON_CATEGORY_BASICS_ICON;
-    }
-
     default void renderSideCategories(GuiGraphics guiGraphics, float partialTicks) {
         forEachCategoryWithCenterCoords(
                 guiGraphics,
                 (category, guiGraphics1, centerX, centerY, isOnLeft) -> {
                     int onLeftSign = isOnLeft ? -1 : 1;
-                    int sideWidth = CURRENT_CATEGORY.getSideCategoryIconWidth();
-                    int sideHeight = CURRENT_CATEGORY.getSideCategoryIconHeight();
+                    int sideWidth = sideCategoryIconWidth();
+                    int sideHeight = sideCategoryIconHeight();
                     blitWithCenteredCoords(
                             guiGraphics1,
-                            getCategoryContainerIcon(),
+                            categoryContainerIcon(),
                             centerX,
                             centerY,
                             onLeftSign * (-1) * sideWidth, onLeftSign * (-1) * sideHeight
                     );
-                    blitWithCenteredCoords(
-                            guiGraphics1,
-                            category.getCategoryIcon(),
-                            centerX,
-                            centerY,
-                            sideWidth, sideHeight
-                    );
+                    category.renderCategoryIcon(guiGraphics1,centerX,centerY, Minecraft.getInstance().getFrameTime(), sideWidth,sideHeight);
                     if (CURRENT_CATEGORY == category) {
                         blitWithCenteredCoords(
                                 guiGraphics1,
-                                getCategoryContainerChosenMaskIcon(),
+                                categoryContainerChosenMaskIcon(),
                                 centerX,
                                 centerY,
                                 onLeftSign * (-1) * sideWidth, onLeftSign * (-1) * sideHeight

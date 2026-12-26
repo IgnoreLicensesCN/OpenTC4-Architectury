@@ -1,14 +1,14 @@
-package thaumcraft.client.gui.thaumonomicon.collapsedefaultinterface;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface;
 
 import net.minecraft.client.gui.GuiGraphics;
 import org.jetbrains.annotations.Nullable;
-import thaumcraft.client.gui.thaumonomicon.ThaumonomiconRenderableCategory;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
 
 public interface ICategoryIterable {
 
     interface ForEachCategoryPositionAction {
         boolean accept(
-                ThaumonomiconRenderableCategory category,
+                IThaumonomiconRenderableCategory category,
                 GuiGraphics guiGraphics,
                 int centerX,
                 int centerY,
@@ -18,7 +18,7 @@ public interface ICategoryIterable {
 
     boolean forEachCategoryWithCenterCoords(
             @Nullable("then your consumer will receive null") GuiGraphics guiGraphics,
-            ThaumonomiconRenderableCategory.ForEachCategoryPositionAction action
+            ForEachCategoryPositionAction action
     );
 
 }
