@@ -1,0 +1,28 @@
+{
+  "type": "thaumcraft:thaumcraft_renderable_research_item",
+  "hover_texts": [
+    {
+      "translate": "tc.research_name.ASPECTS",
+      "color": "#9090ff"
+    },
+    {
+      "translate": "tc.research_text.ASPECTS",
+      "color": "#808080"
+    }
+  ],
+  "icons": [
+    {
+      "type": "thaumcraft:image_icon",
+      "image": "thaumcraft:textures/gui/thaumonomicon/research_background_icon/round.png",
+      "render_width": 20,
+      "render_height": 20
+    },
+    {
+      "type": "thaumcraft:image_icon",
+      "image": "thaumcraft:textures/gui/thaumonomicon/category/basics/r_aspects.png",
+      "render_width": 16,
+      "render_height": 16
+    }
+  ],
+  "to_pages": "thaumcraft:basics/aspects"
+}
