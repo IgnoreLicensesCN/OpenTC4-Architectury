@@ -7,8 +7,8 @@
     "minVersion": "0.5.5"
   },
   "client": [
-    "client.ClientPacketListenerMixin",
     "client.AbstractContainerMenuMixin",
+    "client.ClientPacketListenerMixin",
     "client.InventoryMixin",
     "client.OpenTC4CommonProxyMixin",
     "client.accessors.BlockColorsAccessor",
@@ -93,6 +93,7 @@
     "client.effectinjection.item.ThaumcraftWandCapItemMixin",
     "client.effectinjection.item.ThaumcraftWandRodItemMixin",
     "client.effectinjection.item.ThaumometerItemMixin",
+    "client.effectinjection.item.ThaumonomiconItemMixin",
     "client.effectinjection.item.WandCastingItemMixin",
     "client.effectinjection.packet.PacketFXBeamPulseGolemBossS2CMixin",
     "client.effectinjection.packet.PacketFXBeamPulseS2CMixin",

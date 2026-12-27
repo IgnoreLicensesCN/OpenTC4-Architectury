@@ -1,15 +1,10 @@
 package thaumcraft.client.gui.thaumonomicon;
 
-import com.linearity.opentc4.OpenTC4;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-
-import java.util.List;
+import org.jetbrains.annotations.NotNull;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 
@@ -17,17 +12,24 @@ public class ThaumonomiconScreen extends Screen {
     private static final Component title = Component.empty();
     public ThaumonomiconScreen() {
         super(title);
+
         refreshCategoriesToDisplay();
         if (CURRENT_CATEGORY != null){
             CURRENT_CATEGORY.refresh();
         }
+        if (CURRENT_VIEWING_RESEARCH != null){
+            CURRENT_VIEWING_RESEARCH.refresh();
+        }
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int i, int j, float f) {
+    public void render(@NotNull GuiGraphics guiGraphics, int i, int j, float f) {
         super.render(guiGraphics, i, j, f);
 
-        {
+        if (CURRENT_VIEWING_RESEARCH != null){
+            CURRENT_VIEWING_RESEARCH.renderCurrentPages(guiGraphics, i, j, f);
+        }
+        else {
             if (CURRENT_CATEGORY == null && !CATEGORIES_TO_DISPLAY.isEmpty()) {
                 CURRENT_CATEGORY = CATEGORIES_TO_DISPLAY.getFirst();
             }
@@ -63,7 +65,13 @@ public class ThaumonomiconScreen extends Screen {
         var guiHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
         var mouseXWithOffset = mouseX - guiWidth/2F;
         var mouseYWithOffset = mouseY - guiHeight/2F;
-        if (CURRENT_CATEGORY != null){
+        if (CURRENT_VIEWING_RESEARCH != null){
+            var inResult = CURRENT_VIEWING_RESEARCH.mouseClicked(mouseXWithOffset, mouseYWithOffset, button);
+            if (inResult){
+                return true;
+            }
+        }
+        else if (CURRENT_CATEGORY != null){
             var inResult = CURRENT_CATEGORY.mouseClicked(mouseXWithOffset, mouseYWithOffset, button);
             if (inResult){
                 return true;
@@ -78,7 +86,13 @@ public class ThaumonomiconScreen extends Screen {
         var guiHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
         var mouseXWithOffset = mouseX - guiWidth/2F;
         var mouseYWithOffset = mouseY - guiHeight/2F;
-        if (CURRENT_CATEGORY != null){
+        if (CURRENT_VIEWING_RESEARCH != null){
+            var inResult = CURRENT_VIEWING_RESEARCH.mouseDragged(mouseXWithOffset, mouseYWithOffset, button, deltaX, deltaY);
+            if (inResult){
+                return true;
+            }
+        }
+        else if (CURRENT_CATEGORY != null){
             var inResult = CURRENT_CATEGORY.mouseDragged(mouseXWithOffset, mouseYWithOffset, button, deltaX, deltaY);
             if (inResult){
                 return true;

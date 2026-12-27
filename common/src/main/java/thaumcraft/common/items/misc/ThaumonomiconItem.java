@@ -23,12 +23,13 @@ public class ThaumonomiconItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
         if (level.isClientSide) {
-            //TODO:Thaumonomicon GUI(maybe you can open it in some other ways?)
-            Minecraft.getInstance().setScreen(
-                    new ThaumonomiconScreen()
-            );
+            openThaumonomiconScreen();
         }
         level.playSound(null,player.blockPosition(), ThaumcraftSounds.PAGE,player.getSoundSource(),1.0F,1.0F);
         return new InteractionResultHolder<>(InteractionResult.SUCCESS, new ItemStack(this));
+    }
+
+    public static void openThaumonomiconScreen() {
+
     }
 }

@@ -12,19 +12,32 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.Disp
 import java.util.HashMap;
 import java.util.Map;
 
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.CATEGORIES;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
+
 public interface IThaumonomiconRenderableCategory extends ICategoryIconRenderable {
 
-    void refresh();
+    static void initPageDebug() {
+        DEBUG_RESOURCE_PACK_LISTENERS.add(
+                new DispatchCodecBasedReloadListener<>(
+                        "thaumcraft_researches/category",
+                        IThaumonomiconRenderableCategory.DISPATCH_CODEC,
+                        IThaumonomiconRenderableCategory::onCategoriesForceAdd
+                )
+        );
+    }
 
+    static void onCategoriesForceAdd(Map<ResourceLocation, IThaumonomiconRenderableCategory> newlyAdd) {
+        CATEGORIES.putAll(newlyAdd);
+    }
+    void refresh();
     void renderCurrentCategory(
             GuiGraphics guiGraphics,
             int mouseXInt,
             int mouseYInt,
             float partialTicks
     );
-
     boolean mouseClicked(double mouseX, double mouseY, int button);
-
     boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY);
     default boolean categoryCanDisplay() {
         return true;//eldritch category might need this

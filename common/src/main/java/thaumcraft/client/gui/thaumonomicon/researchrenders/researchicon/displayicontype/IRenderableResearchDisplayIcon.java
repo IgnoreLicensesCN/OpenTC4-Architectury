@@ -10,6 +10,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public interface IRenderableResearchDisplayIcon {
+    static void initPageDebug() {
+
+    }
+
     void render(GuiGraphics graphics, double x, double y, float partialTicks);
 
     ResourceLocation type();

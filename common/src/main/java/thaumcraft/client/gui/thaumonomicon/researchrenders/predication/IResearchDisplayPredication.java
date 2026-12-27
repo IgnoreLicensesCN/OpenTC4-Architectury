@@ -23,6 +23,10 @@ public interface IResearchDisplayPredication {
             REGISTERED_TYPES::get
     );
 
+    static void initPageDebug() {
+        ReferredPredication.initPageDebug();
+    }
+
     ResourceLocation type();
 
     boolean entityPassesPredication(LivingEntity livingEntity);

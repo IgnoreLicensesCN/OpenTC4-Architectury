@@ -5,6 +5,7 @@ import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPages;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearchDisplayPredication;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
@@ -13,9 +14,30 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.Disp
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.CATEGORIES;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
+
 //dont always relate it to a ResearchItem instance.there could be just a render but no exact research related.
 public interface IRenderableResearchItem {
     ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
+
+    static void initPageDebug() {
+        IResearchDisplayPredication.initPageDebug();
+        IRenderableResearchDisplayIcon.initPageDebug();
+        IRenderableResearchPages.initPageDebug();
+        DEBUG_RESOURCE_PACK_LISTENERS.add(
+                new DispatchCodecBasedReloadListener<>(
+                        "thaumcraft_researches/research_item",
+                        IRenderableResearchItem.DISPATCH_CODEC,
+                        IRenderableResearchItem::onCategoriesForceAdd
+                )
+        );
+
+    }
+    static void onCategoriesForceAdd(Map<ResourceLocation, IRenderableResearchItem> newlyAdd) {
+        LOADED_RESEARCH_ITEMS.putAll(newlyAdd);
+    }
+
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
     default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY){};
     void render(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY);
