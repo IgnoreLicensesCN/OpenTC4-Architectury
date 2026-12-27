@@ -22,6 +22,16 @@ public interface IResearchItemRenderableCategory extends IResearchItemOwnerCateg
             poseStack.pushPose();
             poseStack.translate(offsetX,offsetY,1);
             poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
+            research.renderPre(guiGraphics,0,0,partialTicks,suggestedRenderAt[0],suggestedRenderAt[1]);
+            poseStack.popPose();
+        }
+        for (var research:getResearchesToRender()){
+            research.suggestedRenderAt(suggestedRenderAt);
+            var offsetX = (suggestedRenderAt[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X);
+            var offsetY = (suggestedRenderAt[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y);
+            poseStack.pushPose();
+            poseStack.translate(offsetX,offsetY,1);
+            poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
             research.render(guiGraphics,0,0,partialTicks,suggestedRenderAt[0],suggestedRenderAt[1]);
             poseStack.popPose();
         }

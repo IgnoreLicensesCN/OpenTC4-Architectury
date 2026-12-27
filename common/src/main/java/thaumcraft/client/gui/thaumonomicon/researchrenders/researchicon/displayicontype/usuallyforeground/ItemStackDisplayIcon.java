@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 
@@ -14,16 +15,29 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayi
 @AllArgsConstructor
 public class ItemStackDisplayIcon implements IRenderableResearchDisplayIcon {
     public final ItemStack itemStack;
+    public final float scaleX;
+    public final float scaleY;
     public static final Codec<ItemStackDisplayIcon> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                            ItemStack.CODEC.fieldOf("itemstack").forGetter(ItemStackDisplayIcon::getItemStack)
+                            ItemStack.CODEC.fieldOf("itemstack")
+                                    .forGetter(ItemStackDisplayIcon::getItemStack),
+                            ExtraCodecs.POSITIVE_FLOAT.fieldOf("render_scale_x")
+                                    .orElse(1F)
+                                    .forGetter(ItemStackDisplayIcon::getScaleX),
+                            ExtraCodecs.POSITIVE_FLOAT.fieldOf("render_scale_y")
+                                    .orElse(1F)
+                                    .forGetter(ItemStackDisplayIcon::getScaleY)
                     )
                     .apply(instance, ItemStackDisplayIcon::new)
     );
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y,float partialTicks) {
-        graphics.renderItem(itemStack, x-8, y-8);
+    public void render(GuiGraphics graphics, double x, double y, float partialTicks) {
+        graphics.pose().pushPose();
+        graphics.pose().translate((float) x-8, (float) y-8, 0);
+        graphics.pose().scale(scaleX,scaleY,1);
+        graphics.renderItem(itemStack, 0, 0);
+        graphics.pose().popPose();
     }
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"itemstack");

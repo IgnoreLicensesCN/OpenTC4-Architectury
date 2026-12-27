@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public interface IRenderableResearchDisplayIcon {
-    void render(GuiGraphics graphics, int x, int y,float partialTicks);
+    void render(GuiGraphics graphics, double x, double y, float partialTicks);
 
     ResourceLocation type();
 

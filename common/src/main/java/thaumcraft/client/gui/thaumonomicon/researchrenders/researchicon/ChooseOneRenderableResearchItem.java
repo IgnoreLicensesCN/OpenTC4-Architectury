@@ -52,7 +52,22 @@ public record ChooseOneRenderableResearchItem(
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, float partialTicks,double renderAtResearchItemX, double renderAtResearchItemY) {
+    public void renderPre(
+            GuiGraphics graphics,
+            double x,
+            double y,
+            float partialTicks,
+            double renderAtResearchItemX,
+            double renderAtResearchItemY
+    ) {
+        var renderable = getInnerRenderable();
+        if (renderable != null) {
+            renderable.renderPre(graphics, x, y, partialTicks,renderAtResearchItemX,renderAtResearchItemY);
+        }
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY) {
         var renderable = getInnerRenderable();
         if (renderable != null) {
             renderable.render(graphics, x, y, partialTicks,renderAtResearchItemX,renderAtResearchItemY);

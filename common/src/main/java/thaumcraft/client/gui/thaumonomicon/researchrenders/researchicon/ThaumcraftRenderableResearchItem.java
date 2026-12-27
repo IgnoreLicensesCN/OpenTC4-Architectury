@@ -15,7 +15,6 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableRese
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 import thaumcraft.common.ThaumcraftSounds;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,6 +26,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
  * @param icons list order -> render order
  */
 public record ThaumcraftRenderableResearchItem(
+        List<IRenderableResearchDisplayIcon> iconsRenderPre,//usually lines connect to other researches
         List<IRenderableResearchDisplayIcon> icons,
         List<Component>
         renderableHoverTexts,
@@ -37,6 +37,7 @@ public record ThaumcraftRenderableResearchItem(
         @Nullable ResourceLocation pagesToShow) implements IRenderableResearchItem, IHoverRangeProvidedResearchItem {
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     public ThaumcraftRenderableResearchItem(
+            List<IRenderableResearchDisplayIcon> iconsPre,
             List<IRenderableResearchDisplayIcon> icons,
             List<Component> renderableHoverTexts,
             int coordXInResearch, int coordYInResearch,
@@ -44,6 +45,7 @@ public record ThaumcraftRenderableResearchItem(
             Optional<ResourceLocation> pagesToShow
     ) {
         this(
+                iconsPre,
                 icons,
                 renderableHoverTexts,
                 coordXInResearch,
@@ -67,10 +69,24 @@ public record ThaumcraftRenderableResearchItem(
     }
 
     @Override
+    public void renderPre(
+            GuiGraphics graphics,
+            double x,
+            double y,
+            float partialTicks,
+            double renderAtResearchItemX,
+            double renderAtResearchItemY
+    ) {
+        for (var icon : iconsRenderPre) {
+            icon.render(graphics, x, y, partialTicks);
+        }
+    }
+
+    @Override
     public void render(
             GuiGraphics graphics,
-            int x,
-            int y,
+            double x,
+            double y,
             float partialTicks,
             double renderAtResearchItemX,
             double renderAtResearchItemY
@@ -192,6 +208,9 @@ public record ThaumcraftRenderableResearchItem(
             new ResourceLocation(OpenTC4.MOD_ID, "thaumcraft_renderable_research_item");
     public static final Codec<ThaumcraftRenderableResearchItem> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
+                            IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf().fieldOf("icons_render_pre")
+                                    .orElse(List.of())
+                                    .forGetter(ThaumcraftRenderableResearchItem::iconsRenderPre),
                             IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf().fieldOf("icons")
                                     .orElse(List.of())
                                     .forGetter(ThaumcraftRenderableResearchItem::icons),

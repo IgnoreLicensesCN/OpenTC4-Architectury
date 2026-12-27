@@ -3,19 +3,17 @@
   "hover_texts": [
     {
       "translate": "tc.research_name.ASPECTS",
-      "color": "#9090ff"
+      "color": "#808080"
     },
     {
       "translate": "tc.research_text.ASPECTS",
-      "color": "#808080"
+      "color": "#9090ff"
     }
   ],
   "icons": [
     {
       "type": "thaumcraft:image_icon",
-      "image": "thaumcraft:textures/gui/thaumonomicon/research_background_icon/round.png",
-      "render_width": 20,
-      "render_height": 20
+      "image": "thaumcraft:textures/gui/thaumonomicon/research_background_icon/round.png"
     },
     {
       "type": "thaumcraft:image_icon",

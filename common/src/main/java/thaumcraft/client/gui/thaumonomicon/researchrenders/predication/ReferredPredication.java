@@ -36,7 +36,7 @@ public record ReferredPredication(ResourceLocation referred) implements IResearc
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,
                 new DispatchCodecBasedReloadListener<>(
-                        "thaumcraft_researches/research_item_predications",
+                        "thaumcraft_researches/predications",
                         IResearchDisplayPredication.DISPATCH_CODEC,
                         ReferredPredication::onReloaded
                 )

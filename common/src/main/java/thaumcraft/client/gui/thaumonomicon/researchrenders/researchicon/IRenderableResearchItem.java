@@ -17,7 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public interface IRenderableResearchItem {
     ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
-    void render(GuiGraphics graphics, int x, int y, float partialTicks,double renderAtResearchItemX, double renderAtResearchItemY);
+    default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY){};
+    void render(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY);
     void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY);
     boolean onClick(double x, double y, float partialTicks, double clickedResearchItemX, double clickedResearchItemY);
     ResourceLocation type();
@@ -37,6 +38,10 @@ public interface IRenderableResearchItem {
         REGISTERED_RESEARCH_ITEM_TYPES.put(
                 ChooseOneRenderableResearchItem.TYPE,
                 ChooseOneRenderableResearchItem.CODEC
+        );
+        REGISTERED_RESEARCH_ITEM_TYPES.put(
+                MultiRenderableResearchItem.TYPE,
+                MultiRenderableResearchItem.CODEC
         );
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,
