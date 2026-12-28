@@ -24,6 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
+import thaumcraft.common.ThaumcraftSounds;
 
 import java.io.File;
 import java.nio.file.Path;
@@ -104,13 +105,46 @@ public class ThaumonomiconScreenManager {
         if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()){
             PRE_VIEWING_PAGES_AND_INDEX.push(new ObjectIntPair<>(CURRENT_VIEWING_RESEARCH_PAGES,CURRENT_VIEWING_RESEARCH_PAGE_INDEX));
         }
+        var player = Minecraft.getInstance().player;
+        if (player != null) {
+            player.level().playLocalSound(
+                    player.blockPosition(),
+                    ThaumcraftSounds.PAGE,
+                    player.getSoundSource(),
+                    0.66F,
+                    1.0F,
+                    false
+            );
+        }
         CURRENT_VIEWING_RESEARCH_PAGES = jumpTo;
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pageIndex;
     }
     public static void prevPage(){
+        var player = Minecraft.getInstance().player;
+        if (player != null) {
+            player.level().playLocalSound(
+                    player.blockPosition(),
+                    ThaumcraftSounds.PAGE,
+                    player.getSoundSource(),
+                    0.66F,
+                    1.0F,
+                    false
+            );
+        }
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX-1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
     }
     public static void nextPage(){
+        var player = Minecraft.getInstance().player;
+        if (player != null) {
+            player.level().playLocalSound(
+                    player.blockPosition(),
+                    ThaumcraftSounds.PAGE,
+                    player.getSoundSource(),
+                    0.66F,
+                    1.0F,
+                    false
+            );
+        }
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX+1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
     }
 
