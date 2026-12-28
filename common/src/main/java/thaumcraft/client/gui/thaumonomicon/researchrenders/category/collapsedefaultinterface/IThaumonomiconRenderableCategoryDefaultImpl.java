@@ -106,13 +106,9 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
         if (checkIfCategoryClicked(mouseX, mouseY, button)) {
             return true;
         }
-        double clickedXInResearchPos, clickedYInResearchPos;
-
-        clickedXInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_X + mouseX) * CATEGORY_SCALE;
-        clickedYInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_Y + mouseY) * CATEGORY_SCALE;
         for (var research : getResearchesToRender()) {
             research.onClick(
-                    mouseX, mouseY, button, clickedXInResearchPos, clickedYInResearchPos
+                    mouseX, mouseY, button
             );
         }
 

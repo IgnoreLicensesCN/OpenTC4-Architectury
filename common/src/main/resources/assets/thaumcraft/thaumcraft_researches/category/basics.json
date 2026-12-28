@@ -2,6 +2,7 @@
   "type": "thaumcraft:common_category",
   "side_icon": "thaumcraft:textures/gui/thaumonomicon/category/basics/category_icon.png",
   "renderable_research_items": [
-    "thaumcraft:basics/aspects"
+    "thaumcraft:basics/aspects",
+    "thaumcraft:basics/ported_to_newer_version"
   ]
 }

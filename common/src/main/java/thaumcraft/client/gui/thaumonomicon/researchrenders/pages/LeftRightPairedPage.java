@@ -42,8 +42,8 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     public static final int DEFAULT_TOTAL_HEIGHT = 181;
     public static final int DEFAULT_TOTAL_CENTER_X = 0;
     public static final int DEFAULT_TOTAL_CENTER_Y = 0;
-    public static final int DEFAULT_SWITCH_PAGE_WIDTH = 9;
-    public static final int DEFAULT_SWITCH_PAGE_HEIGHT = 12;
+    public static final int DEFAULT_SWITCH_PAGE_WIDTH = 12;
+    public static final int DEFAULT_SWITCH_PAGE_HEIGHT = 9;
     public static final int DEFAULT_BACK_TO_CATEGORIES_WIDTH = 20;
     public static final int DEFAULT_BACK_TO_CATEGORIES_HEIGHT = 12;
     public static final int DEFAULT_GIVEN_INNER_WIDTH = 108;
@@ -242,7 +242,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     }
 
     protected boolean checkAndPerformPrevClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) {
+        if (button != 0 || !hasPrevPage()) {
             return false;
         }
         if (!(inRangeByCenterAndOffset(
@@ -262,7 +262,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     }
 
     protected boolean checkAndPerformNextClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) {
+        if (button != 0 || !hasNextPage()) {
             return false;
         }
         if (!(inRangeByCenterAndOffset(
@@ -384,7 +384,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             );
             poseStack.popPose();
         }
-        if (CURRENT_VIEWING_RESEARCH_PAGE_INDEX() > 0) {
+        if (hasPrevPage()) {
             poseStack.pushPose();
             poseStack.translate(getPrevPageCenterX(), getPrevPageCenterY(), 1);
             blitWithCenteredCoords(
@@ -395,7 +395,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             );
             poseStack.popPose();
         }
-        if (CURRENT_VIEWING_RESEARCH_PAGE_INDEX() < CURRENT_VIEWING_RESEARCH_PAGES().size() - 1) {
+        if (hasNextPage()) {
             poseStack.pushPose();
             poseStack.translate(getNextPageCenterX(), getNextPageCenterY(), 1);
             blitWithCenteredCoords(
@@ -427,6 +427,14 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
         RenderSystem.depthMask(true);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableBlend();
+    }
+
+    private static boolean hasNextPage() {
+        return CURRENT_VIEWING_RESEARCH_PAGE_INDEX() < CURRENT_VIEWING_RESEARCH_PAGES().size() - 1;
+    }
+
+    private static boolean hasPrevPage() {
+        return CURRENT_VIEWING_RESEARCH_PAGE_INDEX() > 0;
     }
 
 }

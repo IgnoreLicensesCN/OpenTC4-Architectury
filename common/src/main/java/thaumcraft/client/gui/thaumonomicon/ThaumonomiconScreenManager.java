@@ -2,23 +2,9 @@ package thaumcraft.client.gui.thaumonomicon;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
-import com.mojang.blaze3d.platform.NativeImage;
-import lombok.Getter;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.PathPackResources;
-import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
-import net.minecraft.server.packs.resources.SimpleReloadInstance;
-import net.minecraft.util.Unit;
-import org.apache.commons.io.filefilter.FileFilterUtils;
-import org.apache.commons.io.filefilter.IOFileFilter;
-import org.apache.commons.io.monitor.FileAlterationListenerAdaptor;
-import org.apache.commons.io.monitor.FileAlterationMonitor;
-import org.apache.commons.io.monitor.FileAlterationObserver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
@@ -26,16 +12,13 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableRese
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 import thaumcraft.common.ThaumcraftSounds;
 
-import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Stack;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicReference;
 
 public class ThaumonomiconScreenManager {
     public static final ResourceLocation THAUMONOMICON_DEFAULT_FRAME = new ResourceLocation(
@@ -70,40 +53,52 @@ public class ThaumonomiconScreenManager {
             new ConcurrentHashMap<>();
     public static final List<IThaumonomiconRenderableCategory> CATEGORIES_TO_DISPLAY =
             new ArrayList<>();
-    public static @Nullable IRenderableResearchPage getCurrentPage()
-    {
-        if (CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()){
+
+    public static @Nullable IRenderableResearchPage getCurrentPage() {
+        if (CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()) {
             return null;
         }
         try {
-            return CURRENT_VIEWING_RESEARCH_PAGES.get((CURRENT_VIEWING_RESEARCH_PAGE_INDEX %= CURRENT_VIEWING_RESEARCH_PAGES.size()));
-        }catch (Exception e){
-            OpenTC4.LOGGER.error("",e);
+            return CURRENT_VIEWING_RESEARCH_PAGES.get((CURRENT_VIEWING_RESEARCH_PAGE_INDEX %=
+                    CURRENT_VIEWING_RESEARCH_PAGES.size()));
+        } catch (Exception e) {
+            OpenTC4.LOGGER.error("", e);
             return null;
         }
     }
-    public static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES(){
+
+    public static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES() {
         return CURRENT_VIEWING_RESEARCH_PAGES;
     }
-    private static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES = List.of();
-    public static int CURRENT_VIEWING_RESEARCH_PAGE_INDEX(){
+
+    private static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES =
+            List.of();
+
+    public static int CURRENT_VIEWING_RESEARCH_PAGE_INDEX() {
         return CURRENT_VIEWING_RESEARCH_PAGE_INDEX;
     }
+
     private static int CURRENT_VIEWING_RESEARCH_PAGE_INDEX = 0;
-    private static final Stack<ObjectIntPair<List<IRenderableResearchPage>>> PRE_VIEWING_PAGES_AND_INDEX = new Stack<>();
-    public static void tryBackToCategories(){
-        if (PRE_VIEWING_PAGES_AND_INDEX.isEmpty()){
+    private static final Stack<ObjectIntPair<List<IRenderableResearchPage>>>
+            PRE_VIEWING_PAGES_AND_INDEX = new Stack<>();
+
+    public static void tryBackToCategories() {
+        if (PRE_VIEWING_PAGES_AND_INDEX.isEmpty()) {
             CURRENT_VIEWING_RESEARCH_PAGES = List.of();
             CURRENT_VIEWING_RESEARCH_PAGE_INDEX = 0;
-        }else {
+        } else {
             var pair = PRE_VIEWING_PAGES_AND_INDEX.pop();
             CURRENT_VIEWING_RESEARCH_PAGES = pair.left();
             CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pair.rightInt();
         }
     }
-    public static void jumpToPages(List<IRenderableResearchPage> jumpTo,int pageIndex){
-        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()){
-            PRE_VIEWING_PAGES_AND_INDEX.push(new ObjectIntPair<>(CURRENT_VIEWING_RESEARCH_PAGES,CURRENT_VIEWING_RESEARCH_PAGE_INDEX));
+
+    public static void jumpToPages(List<IRenderableResearchPage> jumpTo, int pageIndex) {
+        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()) {
+            PRE_VIEWING_PAGES_AND_INDEX.push(new ObjectIntPair<>(
+                    CURRENT_VIEWING_RESEARCH_PAGES,
+                    CURRENT_VIEWING_RESEARCH_PAGE_INDEX
+            ));
         }
         var player = Minecraft.getInstance().player;
         if (player != null) {
@@ -119,7 +114,8 @@ public class ThaumonomiconScreenManager {
         CURRENT_VIEWING_RESEARCH_PAGES = jumpTo;
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pageIndex;
     }
-    public static void prevPage(){
+
+    public static void prevPage() {
         var player = Minecraft.getInstance().player;
         if (player != null) {
             player.level().playLocalSound(
@@ -131,9 +127,14 @@ public class ThaumonomiconScreenManager {
                     false
             );
         }
-        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX-1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
+        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(
+                CURRENT_VIEWING_RESEARCH_PAGE_INDEX - 1,
+                0,
+                CURRENT_VIEWING_RESEARCH_PAGES.size() - 1
+        );
     }
-    public static void nextPage(){
+
+    public static void nextPage() {
         var player = Minecraft.getInstance().player;
         if (player != null) {
             player.level().playLocalSound(
@@ -145,7 +146,11 @@ public class ThaumonomiconScreenManager {
                     false
             );
         }
-        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX+1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
+        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(
+                CURRENT_VIEWING_RESEARCH_PAGE_INDEX + 1,
+                0,
+                CURRENT_VIEWING_RESEARCH_PAGES.size() - 1
+        );
     }
 
 
@@ -200,12 +205,10 @@ public class ThaumonomiconScreenManager {
     public static void onCategoriesReloaded(Map<ResourceLocation, IThaumonomiconRenderableCategory> newCategories) {
         if (TEST_LOG_FLAG) {
             OpenTC4.LOGGER.warn(
-                    "loaded categories:{}", newCategories,new Exception()
+                    "loaded categories:{}", newCategories, new Exception()
             );
         }
-        if (!ENABLE_DEBUG_RESOURCE_PACK){
-            CATEGORIES.clear();
-        }
+        CATEGORIES.clear();
         CATEGORIES.putAll(newCategories);
     }
 
@@ -213,109 +216,111 @@ public class ThaumonomiconScreenManager {
     public static void initPageDebug() {
         IThaumonomiconRenderableCategory.initPageDebug();
         IRenderableResearchItem.initPageDebug();
-        startWatchingDebugPackFolder(DEBUG_RESOURCE_PACK_PATH.toFile(),
-                ThaumonomiconScreenManager::onDebugResourcePackShouldReload
-        );
+//        startWatchingDebugPackFolder(DEBUG_RESOURCE_PACK_PATH.toFile(),
+//                ThaumonomiconScreenManager::onDebugResourcePackShouldReload
+//        );
     }
-    public static final AtomicReference<FileAlterationMonitor> DEBUG_PACK_MONITOR = new AtomicReference<>(null);
+//    public static final AtomicReference<FileAlterationMonitor> DEBUG_PACK_MONITOR = new AtomicReference<>(null);
 
-    public static void startWatchingDebugPackFolder(File debugPackDir, Runnable onReload) {
-        DEBUG_PACK_MONITOR.updateAndGet(existing -> {
-            if (existing != null) {
-                return existing;
-            }
+//    public static void startWatchingDebugPackFolder(File debugPackDir, Runnable onReload) {
+//        DEBUG_PACK_MONITOR.updateAndGet(existing -> {
+//            if (existing != null) {
+//                return existing;
+//            }
+//
+//            IOFileFilter dirFilter = FileFilterUtils.directoryFileFilter();
+//            IOFileFilter jsonFilter = FileFilterUtils.suffixFileFilter(".json");
+//            IOFileFilter pngFilter = FileFilterUtils.suffixFileFilter(".png");
+//            IOFileFilter filter = FileFilterUtils.or(dirFilter, jsonFilter, pngFilter);
+//
+//            var observer = new FileAlterationObserver(debugPackDir, filter);
+//            observer.addListener(new FileAlterationListenerAdaptor() {
+//                private boolean dirty = false;
+//
+//                @Override public void onStart(FileAlterationObserver obs) { dirty = false; }
+//                @Override public void onFileCreate(File file) { dirty = true; }
+//                @Override public void onFileChange(File file) { dirty = true; }
+//                @Override public void onFileDelete(File file) { dirty = true; }
+//
+//                @Override
+//                public void onStop(FileAlterationObserver obs) {
+//                    if (dirty) {
+//                        dirty = false;
+//                        Minecraft.getInstance().execute(onReload);
+//                    }
+//                }
+//            });
+//
+//            FileAlterationMonitor monitor = new FileAlterationMonitor(300, observer);
+//            monitor.setThreadFactory(r -> {
+//                Thread t = new Thread(r, "opentc4_debug_pack_monitor");
+//                t.setDaemon(true);
+//                return t;
+//            });
+//
+//            try {
+//                monitor.start();
+//                return monitor;
+//            } catch (Exception e) {
+//                OpenTC4.RESOURCE_MANAGER_LOGGER.error("failed to launch file monitor:", e);
+//                return null;
+//            }
+//        });
+//    }
 
-            IOFileFilter dirFilter = FileFilterUtils.directoryFileFilter();
-            IOFileFilter jsonFilter = FileFilterUtils.suffixFileFilter(".json");
-            IOFileFilter pngFilter = FileFilterUtils.suffixFileFilter(".png");
-            IOFileFilter filter = FileFilterUtils.or(dirFilter, jsonFilter, pngFilter);
-
-            var observer = new FileAlterationObserver(debugPackDir, filter);
-            observer.addListener(new FileAlterationListenerAdaptor() {
-                private boolean dirty = false;
-
-                @Override public void onStart(FileAlterationObserver obs) { dirty = false; }
-                @Override public void onFileCreate(File file) { dirty = true; }
-                @Override public void onFileChange(File file) { dirty = true; }
-                @Override public void onFileDelete(File file) { dirty = true; }
-
-                @Override
-                public void onStop(FileAlterationObserver obs) {
-                    if (dirty) {
-                        dirty = false;
-                        Minecraft.getInstance().execute(onReload);
-                    }
-                }
-            });
-
-            FileAlterationMonitor monitor = new FileAlterationMonitor(300, observer);
-            monitor.setThreadFactory(r -> {
-                Thread t = new Thread(r, "opentc4_debug_pack_monitor");
-                t.setDaemon(true);
-                return t;
-            });
-
-            try {
-                monitor.start();
-                return monitor;
-            } catch (Exception e) {
-                OpenTC4.RESOURCE_MANAGER_LOGGER.error("failed to launch file monitor:", e);
-                return null;
-            }
-        });
-    }
-
-    public static boolean ENABLE_DEBUG_RESOURCE_PACK = true;
+//    public static boolean ENABLE_DEBUG_RESOURCE_PACK = true;
 
     //guys you can test your research pages with this now.
     //just change file and save for reload(or shift-use book)
-    public static final Path DEBUG_RESOURCE_PACK_PATH = Paths.get("resourcepacks/thaumcraft_debug_pack/");
-    public static final List<PreparableReloadListener> DEBUG_RESOURCE_PACK_LISTENERS = new ArrayList<>();
-    public static void onDebugResourcePackShouldReload() {
-        if (!ENABLE_DEBUG_RESOURCE_PACK){
-            return;
-        }
-        var resManager = new MultiPackResourceManager(
-                PackType.CLIENT_RESOURCES,
-                List.of(new PathPackResources(
-                                "thaumcraft_debug_resource_pack",
-                        DEBUG_RESOURCE_PACK_PATH, true
-                        )
-                )
-        );
-        var reloadInstance = SimpleReloadInstance.create(
-                resManager,
-                DEBUG_RESOURCE_PACK_LISTENERS,
-                Util.backgroundExecutor(),
-                Minecraft.getInstance(),
-                CompletableFuture.completedFuture(Unit.INSTANCE),
-                true
-        );
-        reloadInstance.done().whenComplete((unused, err) -> {
-            if (err != null/*nil*/) {
-                OpenTC4.RESOURCE_MANAGER_LOGGER.error("", err);
-            }
-            Minecraft.getInstance().execute(() -> {
-                try {
-                    var textureManager = Minecraft.getInstance().getTextureManager();
-                    var pngs = resManager.listResources(
-                            "textures",
-                            location -> location.getPath().endsWith(".png")
-                    );
-                    pngs.forEach((location, resource) -> {
-                        try (var stream = resource.open()) {
-                            var image = NativeImage.read(stream);
-                            DynamicTexture dynamicTexture = new DynamicTexture(image);
-                            textureManager.register(location, dynamicTexture);
-                        } catch (Exception e) {
-                            OpenTC4.RESOURCE_MANAGER_LOGGER.error("Failed to load texture at {}", location, e);
-                        }
-                    });
-                } finally {
-                    resManager.close();
-                }
-            });
-        });
-    }
+    public static final Path DEBUG_RESOURCE_PACK_PATH =
+            Paths.get("resourcepacks/thaumcraft_debug_pack/");
+    public static final List<PreparableReloadListener> DEBUG_RESOURCE_PACK_LISTENERS =
+            new ArrayList<>();
+//    public static void onDebugResourcePackShouldReload() {
+//        if (!ENABLE_DEBUG_RESOURCE_PACK){
+//            return;
+//        }
+//        var resManager = new MultiPackResourceManager(
+//                PackType.CLIENT_RESOURCES,
+//                List.of(new PathPackResources(
+//                                "thaumcraft_debug_resource_pack",
+//                        DEBUG_RESOURCE_PACK_PATH, true
+//                        )
+//                )
+//        );
+//        var reloadInstance = SimpleDebugReloadInstance.create(
+//                resManager,
+//                DEBUG_RESOURCE_PACK_LISTENERS,
+//                Util.backgroundExecutor(),
+//                Minecraft.getInstance(),
+//                CompletableFuture.completedFuture(Unit.INSTANCE),
+//                false
+//        );
+//        reloadInstance.done().whenComplete((unused, err) -> {
+//            if (err != null/*nil*/) {
+//                OpenTC4.RESOURCE_MANAGER_LOGGER.error("", err);
+//            }
+//            Minecraft.getInstance().execute(() -> {
+//                try {
+//                    var textureManager = Minecraft.getInstance().getTextureManager();
+//                    var pngs = resManager.listResources(
+//                            "textures",
+//                            location -> location.getPath().endsWith(".png")
+//                    );
+//                    pngs.forEach((location, resource) -> {
+//                        try (var stream = resource.open()) {
+//                            var image = NativeImage.read(stream);
+//                            DynamicTexture dynamicTexture = new DynamicTexture(image);
+//                            textureManager.register(location, dynamicTexture);
+//                        } catch (Exception e) {
+//                            OpenTC4.RESOURCE_MANAGER_LOGGER.error("Failed to load texture at {}", location, e);
+//                        }
+//                    });
+//                } finally {
+//                    resManager.close();
+//                }
+//            });
+//        });
+//    }
 
 }

@@ -56,9 +56,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
             GuiGraphics graphics,
             double x,
             double y,
-            float partialTicks,
-            double renderAtResearchItemX,
-            double renderAtResearchItemY
+            float partialTicks
     ) {
         var renderable = getInnerRenderable();
         if (renderable != null) {
@@ -66,9 +64,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
                     graphics,
                     x,
                     y,
-                    partialTicks,
-                    renderAtResearchItemX,
-                    renderAtResearchItemY
+                    partialTicks
             );
         }
     }
@@ -78,9 +74,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
             GuiGraphics graphics,
             double x,
             double y,
-            float partialTicks,
-            double renderAtResearchItemX,
-            double renderAtResearchItemY
+            float partialTicks
     ) {
         var renderable = getInnerRenderable();
         if (renderable != null) {
@@ -88,9 +82,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
                     graphics,
                     x,
                     y,
-                    partialTicks,
-                    renderAtResearchItemX,
-                    renderAtResearchItemY
+                    partialTicks
             );
         }
     }
@@ -100,36 +92,32 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
             GuiGraphics graphics,
             double x,
             double y,
-            float partialTicks,
-            double mouseAtResearchItemX,
-            double mouseAtResearchItemY
+            float partialTicks
     ) {
-        int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
-        suggestedRenderAt(suggestedRenderPoint);
+//        int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
+//        suggestedRenderAt(suggestedRenderPoint);
 
         var renderable = getInnerRenderable();
         if (renderable != null) {
-            if (renderable instanceof IHoverRangeProvidedResearchItem hoverRanged) {
-                if (!(inRangeByCenterAndOffset(
-                        mouseAtResearchItemX,
-                        suggestedRenderPoint[0],
-                        hoverRanged.getHoverRange()
-                )
-                        && inRangeByCenterAndOffset(
-                        mouseAtResearchItemY,
-                        suggestedRenderPoint[1],
-                        hoverRanged.getHoverRange()
-                ))) {
-                    return;
-                }
-            }
+//            if (renderable instanceof IHoverRangeProvidedResearchItem hoverRanged) {
+//                if (!(inRangeByCenterAndOffset(
+//                        mouseAtResearchItemX,
+//                        suggestedRenderPoint[0],
+//                        hoverRanged.getHoverRange()
+//                )
+//                        && inRangeByCenterAndOffset(
+//                        mouseAtResearchItemY,
+//                        suggestedRenderPoint[1],
+//                        hoverRanged.getHoverRange()
+//                ))) {
+//                    return;
+//                }
+//            }
             renderable.renderOnHover(
                     graphics,
                     x,
                     y,
-                    partialTicks,
-                    mouseAtResearchItemX,
-                    mouseAtResearchItemY
+                    partialTicks
             );
         }
     }
@@ -138,9 +126,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
     public boolean onClick(
             double x,
             double y,
-            float partialTicks,
-            double clickedAtResearchItemX,
-            double clickedAtResearchItemY
+            float partialTicks
     ) {
         int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
         suggestedRenderAt(suggestedRenderPoint);
@@ -149,9 +135,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
             return renderable.onClick(
                     x,
                     y,
-                    partialTicks,
-                    clickedAtResearchItemX,
-                    clickedAtResearchItemY
+                    partialTicks
             );
         }
         return false;

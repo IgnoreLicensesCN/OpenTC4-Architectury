@@ -13,39 +13,16 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.I
 
 public interface IResearchItemRenderableCategory extends IResearchItemOwnerCategory {
     default void renderResearchItems(GuiGraphics guiGraphics,float partialTicks){
-        int[] suggestedRenderAt = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
-        var poseStack = guiGraphics.pose();
         for (var research:getResearchesToRender()){
-            research.suggestedRenderAt(suggestedRenderAt);
-            var offsetX = (suggestedRenderAt[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X);
-            var offsetY = (suggestedRenderAt[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y);
-            poseStack.pushPose();
-            poseStack.translate(offsetX,offsetY,1);
-            poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
-            research.renderPre(guiGraphics,0,0,partialTicks,suggestedRenderAt[0],suggestedRenderAt[1]);
-            poseStack.popPose();
+            research.renderPre(guiGraphics,0,0,partialTicks);
         }
         for (var research:getResearchesToRender()){
-            research.suggestedRenderAt(suggestedRenderAt);
-            var offsetX = (suggestedRenderAt[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X);
-            var offsetY = (suggestedRenderAt[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y);
-            poseStack.pushPose();
-            poseStack.translate(offsetX,offsetY,1);
-            poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
-            research.render(guiGraphics,0,0,partialTicks,suggestedRenderAt[0],suggestedRenderAt[1]);
-            poseStack.popPose();
+            research.render(guiGraphics,0,0,partialTicks);
         }
     }
     default void renderResearchItemsOnHover(GuiGraphics guiGraphics,float partialTicks,double mouseXCentered, double mouseYCentered){
-        double mouseXInResearchPos, mouseYInResearchPos;
-        mouseXInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_X + mouseXCentered) * CATEGORY_SCALE;
-        mouseYInResearchPos = (CURRENT_CATEGORY_ITEM_RENDER_AT_Y + mouseYCentered) * CATEGORY_SCALE;
-
-        int[] suggestedRenderAt = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
         for (var research:getResearchesToRender()){
-            var offsetX = (suggestedRenderAt[0] + CURRENT_CATEGORY_ITEM_RENDER_AT_X);
-            var offsetY = (suggestedRenderAt[1] + CURRENT_CATEGORY_ITEM_RENDER_AT_Y);
-            research.renderOnHover(guiGraphics,offsetX,offsetY,partialTicks,mouseXInResearchPos,mouseYInResearchPos);
+            research.renderOnHover(guiGraphics,mouseXCentered,mouseYCentered,partialTicks);
         }
     }
 }

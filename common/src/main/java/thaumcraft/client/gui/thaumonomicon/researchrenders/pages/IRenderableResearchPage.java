@@ -11,8 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.ENABLE_DEBUG_RESOURCE_PACK;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 
 public interface IRenderableResearchPage {
 
@@ -26,9 +25,7 @@ public interface IRenderableResearchPage {
 
     Map<ResourceLocation, IRenderableResearchPage> LOADED_RESEARCH_PAGES = new ConcurrentHashMap<>();
     static void onReloaded(Map<ResourceLocation, IRenderableResearchPage> newData) {
-        if (!ENABLE_DEBUG_RESOURCE_PACK){
-            LOADED_RESEARCH_PAGES.clear();
-        }
+        LOADED_RESEARCH_PAGES.clear();
         LOADED_RESEARCH_PAGES.putAll(newData);
     }
 

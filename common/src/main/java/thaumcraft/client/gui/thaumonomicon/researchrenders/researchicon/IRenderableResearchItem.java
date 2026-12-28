@@ -13,8 +13,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.Disp
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.ENABLE_DEBUG_RESOURCE_PACK;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 
 //dont always relate it to a ResearchItem instance.there could be just a render but no exact research related.
 public interface IRenderableResearchItem {
@@ -38,10 +37,10 @@ public interface IRenderableResearchItem {
     }
 
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
-    default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY){};
-    void render(GuiGraphics graphics, double x, double y, float partialTicks, double renderAtResearchItemX, double renderAtResearchItemY);
-    void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks, double mouseAtResearchItemX, double mouseAtResearchItemY);
-    boolean onClick(double x, double y, float partialTicks, double clickedResearchItemX, double clickedResearchItemY);
+    default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks){};
+    void render(GuiGraphics graphics, double x, double y, float partialTicks);
+    void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks);
+    boolean onClick(double x, double y, float partialTicks);
     ResourceLocation type();
     Map<ResourceLocation, Codec<? extends IRenderableResearchItem>> REGISTERED_RESEARCH_ITEM_TYPES = new ConcurrentHashMap<>();
     Codec<IRenderableResearchItem> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
@@ -78,9 +77,7 @@ public interface IRenderableResearchItem {
         );
     }
     static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
-        if (!ENABLE_DEBUG_RESOURCE_PACK) {
-            LOADED_RESEARCH_ITEMS.clear();
-        }
+        LOADED_RESEARCH_ITEMS.clear();
         LOADED_RESEARCH_ITEMS.putAll(newData);
     }
     Map<ResourceLocation,IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new ConcurrentHashMap<>();

@@ -38,9 +38,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
             GuiGraphics graphics,
             double x,
             double y,
-            float partialTicks,
-            double renderAtResearchItemX,
-            double renderAtResearchItemY
+            float partialTicks
     ) {
         for (var icon : iconsRenderPre) {
             icon.render(graphics, x, y, partialTicks);
@@ -52,53 +50,41 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
             GuiGraphics graphics,
             double x,
             double y,
-            float partialTicks,
-            double renderAtResearchItemX,
-            double renderAtResearchItemY
+            float partialTicks
     ) {
+        int[] suggest = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
+        suggestedRenderAt(suggest);
+        var poseStack = graphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(
+                (suggest[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X)*CATEGORY_SCALE,
+                (suggest[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y)*CATEGORY_SCALE,
+                0
+        );
+        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
         for (var icon : icons) {
             icon.render(graphics, x, y, partialTicks);
         }
+        poseStack.popPose();
     }
 
     @Override
     public void renderOnHover(
             GuiGraphics graphics,
-            double offsetX,
-            double offsetY,
-            float partialTicks,
-            double mouseAtResearchItemX,
-            double mouseAtResearchItemY
+            double mouseX,
+            double mouseY,
+            float partialTicks
     ) {
-        int[] suggestedRenderAt = {0, 0};
-        suggestedRenderAt(suggestedRenderAt);
-        if (!(inRangeByCenterAndOffset(
-                mouseAtResearchItemX,
-                suggestedRenderAt[0]
-                , getHoverRange() * CATEGORY_SCALE
-        )
-                && inRangeByCenterAndOffset(
-                mouseAtResearchItemY,
-                suggestedRenderAt[1],
-                getHoverRange() * CATEGORY_SCALE
-        ))) {
-//            OpenTC4.LOGGER.warn(
-//                    "{},{},\n{},{},\n{},{}",
-//                    mouseAtResearchItemX, mouseAtResearchItemY,
-//                    offsetX,offsetY,
-//                    CURRENT_CATEGORY_ITEM_RENDER_AT_X, CURRENT_CATEGORY_ITEM_RENDER_AT_Y
-//            );
-            return;
-        }
+        if (!inSelfRange(mouseX, mouseY)) return;
 
         var poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(
-                mouseAtResearchItemX - CURRENT_CATEGORY_ITEM_RENDER_AT_X,
-                mouseAtResearchItemY - CURRENT_CATEGORY_ITEM_RENDER_AT_Y,
+                mouseX,
+                mouseY,
                 1
         );
-//        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
+        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
         renderComponentTooltip(
                 graphics,
                 poseStack,
@@ -110,29 +96,30 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         );
         poseStack.popPose();
     }
+    //
+
+    private boolean inSelfRange(double x, double y) {
+        int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
+        suggestedRenderAt(suggestedRenderPoint);
+        return inRangeByCenterAndOffset(
+                x,
+                (suggestedRenderPoint[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X)* CATEGORY_SCALE ,
+                getHoverRange()* CATEGORY_SCALE
+        )
+                && inRangeByCenterAndOffset(
+                y,
+                (suggestedRenderPoint[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y)* CATEGORY_SCALE,
+                getHoverRange()* CATEGORY_SCALE
+        );
+    }
 
     @Override
     public boolean onClick(
             double x,
             double y,
-            float partialTicks,
-            double clickedAtResearchItemX,
-            double clickedAtResearchItemY
+            float partialTicks
     ) {
-        int[] suggestedRenderPoint = COORD_PICKING_THREAD_LOCAL_ARRAY.get();
-        suggestedRenderAt(suggestedRenderPoint);
-        if (!(inRangeByCenterAndOffset(
-                clickedAtResearchItemX,
-                suggestedRenderPoint[0]
-                , getHoverRange() * CATEGORY_SCALE
-        )
-                && inRangeByCenterAndOffset(
-                clickedAtResearchItemY,
-                suggestedRenderPoint[1],
-                getHoverRange() * CATEGORY_SCALE
-        ))) {
-            return false;
-        }
+        if (!inSelfRange(x, y)) return false;
         if (!pagesToShow.isEmpty()) {
             var got = getPagesRemapped();
             if (got.isEmpty()) {
@@ -159,6 +146,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         return true;
     }
 
+
     public static void playClickFailedSound() {
         var player = Minecraft.getInstance().player;
         if (player != null) {
@@ -175,14 +163,15 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
 
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "thaumcraft_renderable_research_item");
+
     public static <T extends ThaumcraftRenderableResearchItem> Codec<T> createCode(
             ThaumcraftRenderableResearchItemConstructor<T> constructor
-    ){
+    ) {
         return RecordCodecBuilder.create(
                 instance -> instance.group(
                                 IRenderableResearchDisplayIcon.DISPATCH_CODEC
                                         .listOf()
-                                        .optionalFieldOf("icons_render_pre",List.of())
+                                        .optionalFieldOf("icons_render_pre", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::iconsRenderPre),
                                 IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf().fieldOf("icons")
                                         .orElse(List.of())
@@ -204,13 +193,15 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                                         .orElse(DEFAULT_TIP_BACKGROUND_COLOR)
                                         .forGetter(ThaumcraftRenderableResearchItem::boxBackgroundColor),
                                 ResourceLocation.CODEC.listOf()
-                                        .optionalFieldOf("to_pages",List.of())
+                                        .optionalFieldOf("to_pages", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::pagesToShow)
                         )
                         .apply(instance, constructor::construct)
         );
     }
-    public static final Codec<ThaumcraftRenderableResearchItem> CODEC = createCode(ThaumcraftRenderableResearchItem::new);
+
+    public static final Codec<ThaumcraftRenderableResearchItem> CODEC =
+            createCode(ThaumcraftRenderableResearchItem::new);
     private final List<IRenderableResearchDisplayIcon> iconsRenderPre;
     private final List<IRenderableResearchDisplayIcon> icons;
     private final List<Component> renderableHoverTexts;
@@ -235,6 +226,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 List<ResourceLocation> pagesToShow
         );
     }
+
     /**
      * @param icons list order -> render order
      */
@@ -299,10 +291,15 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
 
     public @NotNull List<IRenderableResearchPage> getPagesRemapped() {
         if (pagesRemapped == null) {
-            if (TEST_LOG_FLAG){
-                OpenTC4.RESOURCE_MANAGER_LOGGER.warn("remapping {} with {}",pagesToShow,IRenderableResearchPage.LOADED_RESEARCH_PAGES);
+            if (TEST_LOG_FLAG) {
+                OpenTC4.RESOURCE_MANAGER_LOGGER.warn(
+                        "remapping {} with {}",
+                        pagesToShow,
+                        IRenderableResearchPage.LOADED_RESEARCH_PAGES
+                );
             }
-            pagesRemapped = pagesToShow.stream().map(IRenderableResearchPage.LOADED_RESEARCH_PAGES::get).toList();
+            pagesRemapped =
+                    pagesToShow.stream().map(IRenderableResearchPage.LOADED_RESEARCH_PAGES::get).toList();
         }
         return pagesRemapped;
     }
