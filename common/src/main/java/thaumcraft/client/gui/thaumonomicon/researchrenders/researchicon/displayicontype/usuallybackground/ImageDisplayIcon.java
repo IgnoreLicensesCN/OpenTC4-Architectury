@@ -23,12 +23,15 @@ public record ImageDisplayIcon(
 ) implements IRenderableResearchDisplayIcon {
     public static final Codec<ImageDisplayIcon> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                            ResourceLocation.CODEC.fieldOf("image")
+                            ResourceLocation.CODEC
+                                    .fieldOf("image")
                                     .forGetter(ImageDisplayIcon::imageResourceLocation),
-                            ExtraCodecs.POSITIVE_INT.fieldOf("render_width")
+                            ExtraCodecs.POSITIVE_INT
+                                    .fieldOf("render_width")
                                     .orElse(20)
                                     .forGetter(ImageDisplayIcon::renderWidth),
-                            ExtraCodecs.POSITIVE_INT.fieldOf("render_height")
+                            ExtraCodecs.POSITIVE_INT
+                                    .fieldOf("render_height")
                                     .orElse(20)
                                     .forGetter(ImageDisplayIcon::renderHeight)
                     )

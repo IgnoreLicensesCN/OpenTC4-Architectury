@@ -1,0 +1,26 @@
+{
+  "type": "thaumcraft:left_right_paired_page",
+  "left_page": {
+    "type": "thaumcraft:element_rendering",
+    "elements": [
+      {
+        "type": "thaumcraft:text_up_to_down",
+        "text": {
+          "text": "若想要查看一个物品所具备的要素,需要在选中物品时按下潜行键(默认shift),这样你就能看见其蕴含要素的种类和数量.但是你需要先对该物品进行初步的研究,否则其蕴含的要素会显示未知."
+        }
+      },
+      {
+        "type": "thaumcraft:image_up_to_down",
+        "image": "thaumcraft:textures/gui/thaumonomicon/research_page_elements/research_page_division.png",
+        "width": 96,
+        "height": 4
+      },
+      {
+        "type": "thaumcraft:text_up_to_down",
+        "text": {
+          "text": "要素在一定程度上分离于其对象,并且作为纯粹的本质物,要素非常具有价值：无论是用作合成的工具还是用于魔法研究.\n魔力通常存储于法杖中,但它也可能以液相存储,此时我们通常称其为§5要素源质§0,为方便起见,本手册中有时也统一简称其为要素."
+        }
+      }
+    ]
+  }
+}

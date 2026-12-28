@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.ENABLE_DEBUG_RESOURCE_PACK;
 
 public record ReferredPredication(ResourceLocation referred) implements IResearchDisplayPredication {
     public static final Codec<ReferredPredication> CODEC =  RecordCodecBuilder.create(instance -> instance.group(
@@ -57,7 +58,9 @@ public record ReferredPredication(ResourceLocation referred) implements IResearc
     }
 
     public static void onReloaded(Map<ResourceLocation, IResearchDisplayPredication> newData) {
-        COMPRESSED_PREDICTIONS.clear();
+        if (!ENABLE_DEBUG_RESOURCE_PACK){
+            COMPRESSED_PREDICTIONS.clear();
+        }
         COMPRESSED_PREDICTIONS.putAll(newData);
     }
 }

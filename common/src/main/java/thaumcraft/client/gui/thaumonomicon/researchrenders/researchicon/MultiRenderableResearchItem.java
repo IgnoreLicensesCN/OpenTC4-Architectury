@@ -28,11 +28,9 @@ public class MultiRenderableResearchItem implements IRenderableResearchItem {
             LIST_ITEM_CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     IResearchDisplayPredication.DISPATCH_CODEC.optionalFieldOf("condition")
-                            .orElse(Optional.empty())
                             .forGetter(SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::aOptional
                     ),
                     IRenderableResearchItem.DISPATCH_CODEC.optionalFieldOf("renderable")
-                            .orElse(Optional.empty())
                             .forGetter(SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::bOptional)
             ).apply(i, SimplePair<IResearchDisplayPredication,@Nullable IRenderableResearchItem>::new)
     );

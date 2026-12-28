@@ -4,6 +4,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 public record SimplePair<A,B>(A a, B b) {
+    public static final SimplePair<?,?>[] EMPTY_ARRAY = new SimplePair[0];
+    @SuppressWarnings("unchecked")
+    public static <A,B> SimplePair<A,B>[] getEmptyArray() {
+        return (SimplePair<A, B>[]) EMPTY_ARRAY;
+    }
+    @SuppressWarnings("unchecked")
+    public static <A,B> SimplePair<A,B>[] arrayOf(A a, B b) {
+        return (SimplePair<A, B>[])new SimplePair[]{new SimplePair<>(a, b)};
+    }
+    @SuppressWarnings("unchecked")
+    public static <A,B> SimplePair<A,B>[] arrayOf(A a1, B b1, A a2, B b2) {
+        return (SimplePair<A, B>[])new SimplePair[]{new SimplePair<>(a1, b1), new SimplePair<>(a2, b2)};
+    }
+    @SuppressWarnings("unchecked")
+    public static <A,B> SimplePair<A,B>[] getArrayOfLength(int length) {
+        return new SimplePair[length];
+    }
+
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     public SimplePair(Optional<A> aO, Optional<B> bO) {
         this(aO.orElse(null), bO.orElse(null));

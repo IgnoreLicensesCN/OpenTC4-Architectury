@@ -12,9 +12,10 @@ import thaumcraft.common.items.misc.ThaumonomiconItem;
 @Mixin(ThaumonomiconItem.class)
 public class ThaumonomiconItemMixin {
     @WrapMethod(
-            method = "openThaumonomiconScreen"
+            method = "openThaumonomiconScreen",
+            remap = false
     )
-    private void opentc4$openScreen(Operation<Void> original){
+    private static void opentc4$openScreen(Operation<Void> original){
         ThaumonomiconItemInjection.openThaumonomiconScreen();
     }
 }

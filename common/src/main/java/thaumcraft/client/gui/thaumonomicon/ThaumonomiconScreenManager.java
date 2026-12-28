@@ -1,42 +1,39 @@
 package thaumcraft.client.gui.thaumonomicon;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.utils.collectionlike.ObjectIntPair;
 import com.mojang.blaze3d.platform.NativeImage;
+import lombok.Getter;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
-import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.SimpleReloadInstance;
 import net.minecraft.util.Unit;
-import net.minecraft.util.profiling.InactiveProfiler;
 import org.apache.commons.io.filefilter.FileFilterUtils;
 import org.apache.commons.io.filefilter.IOFileFilter;
 import org.apache.commons.io.monitor.FileAlterationListenerAdaptor;
 import org.apache.commons.io.monitor.FileAlterationMonitor;
 import org.apache.commons.io.monitor.FileAlterationObserver;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPages;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Stack;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class ThaumonomiconScreenManager {
@@ -72,8 +69,51 @@ public class ThaumonomiconScreenManager {
             new ConcurrentHashMap<>();
     public static final List<IThaumonomiconRenderableCategory> CATEGORIES_TO_DISPLAY =
             new ArrayList<>();
-    public static @Nullable IRenderableResearchPages CURRENT_VIEWING_RESEARCH = null;
-    public static final int CURRENT_VIEWING_RESEARCH_PAGE_INDEX = 0;
+    public static @Nullable IRenderableResearchPage getCurrentPage()
+    {
+        if (CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()){
+            return null;
+        }
+        try {
+            return CURRENT_VIEWING_RESEARCH_PAGES.get((CURRENT_VIEWING_RESEARCH_PAGE_INDEX %= CURRENT_VIEWING_RESEARCH_PAGES.size()));
+        }catch (Exception e){
+            OpenTC4.LOGGER.error("",e);
+            return null;
+        }
+    }
+    public static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES(){
+        return CURRENT_VIEWING_RESEARCH_PAGES;
+    }
+    private static @NotNull List<IRenderableResearchPage> CURRENT_VIEWING_RESEARCH_PAGES = List.of();
+    public static int CURRENT_VIEWING_RESEARCH_PAGE_INDEX(){
+        return CURRENT_VIEWING_RESEARCH_PAGE_INDEX;
+    }
+    private static int CURRENT_VIEWING_RESEARCH_PAGE_INDEX = 0;
+    private static final Stack<ObjectIntPair<List<IRenderableResearchPage>>> PRE_VIEWING_PAGES_AND_INDEX = new Stack<>();
+    public static void tryBackToCategories(){
+        if (PRE_VIEWING_PAGES_AND_INDEX.isEmpty()){
+            CURRENT_VIEWING_RESEARCH_PAGES = List.of();
+            CURRENT_VIEWING_RESEARCH_PAGE_INDEX = 0;
+        }else {
+            var pair = PRE_VIEWING_PAGES_AND_INDEX.pop();
+            CURRENT_VIEWING_RESEARCH_PAGES = pair.left();
+            CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pair.rightInt();
+        }
+    }
+    public static void jumpToPages(List<IRenderableResearchPage> jumpTo,int pageIndex){
+        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()){
+            PRE_VIEWING_PAGES_AND_INDEX.push(new ObjectIntPair<>(CURRENT_VIEWING_RESEARCH_PAGES,CURRENT_VIEWING_RESEARCH_PAGE_INDEX));
+        }
+        CURRENT_VIEWING_RESEARCH_PAGES = jumpTo;
+        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pageIndex;
+    }
+    public static void prevPage(){
+        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX-1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
+    }
+    public static void nextPage(){
+        CURRENT_VIEWING_RESEARCH_PAGE_INDEX = Math.clamp(CURRENT_VIEWING_RESEARCH_PAGE_INDEX+1,0,CURRENT_VIEWING_RESEARCH_PAGES.size()-1);
+    }
+
 
     public static synchronized void refreshCategoriesToDisplay() {
         CATEGORIES_TO_DISPLAY.clear();
@@ -83,11 +123,9 @@ public class ThaumonomiconScreenManager {
             }
             CATEGORIES_TO_DISPLAY.add(category);
         }
-        if (TEST_FLAG) {
+        if (TEST_LOG_FLAG) {
             OpenTC4.LOGGER.warn("current categories:{},{}", CATEGORIES, CATEGORIES_TO_DISPLAY);
         }
-        System.out.println(CATEGORIES);
-        System.out.println(CATEGORIES_TO_DISPLAY);
     }
 
 //    static {
@@ -101,8 +139,7 @@ public class ThaumonomiconScreenManager {
 //        }
 //    }
 
-    public static @Nullable IThaumonomiconRenderableCategory CURRENT_CATEGORY =
-            CATEGORIES.isEmpty() ? null : CATEGORIES.values().iterator().next();
+    public static @Nullable IThaumonomiconRenderableCategory CURRENT_CATEGORY = null;
     public static int CURRENT_CATEGORIES_ROLL_INDEX = 0;
     public static double CATEGORY_SCALE = 1F;
     public static final double CATEGORY_SCALE_STEP = 0.1F;
@@ -124,15 +161,17 @@ public class ThaumonomiconScreenManager {
         initPageDebug();
     }
 
-    public static boolean TEST_FLAG = true;
+    public static boolean TEST_LOG_FLAG = true;
 
     public static void onCategoriesReloaded(Map<ResourceLocation, IThaumonomiconRenderableCategory> newCategories) {
-        if (TEST_FLAG) {
+        if (TEST_LOG_FLAG) {
             OpenTC4.LOGGER.warn(
-                    "loaded categories:{}", newCategories
+                    "loaded categories:{}", newCategories,new Exception()
             );
         }
-        CATEGORIES.clear();
+        if (!ENABLE_DEBUG_RESOURCE_PACK){
+            CATEGORIES.clear();
+        }
         CATEGORIES.putAll(newCategories);
     }
 
@@ -234,7 +273,6 @@ public class ThaumonomiconScreenManager {
                             var image = NativeImage.read(stream);
                             DynamicTexture dynamicTexture = new DynamicTexture(image);
                             textureManager.register(location, dynamicTexture);
-
                         } catch (Exception e) {
                             OpenTC4.RESOURCE_MANAGER_LOGGER.error("Failed to load texture at {}", location, e);
                         }
