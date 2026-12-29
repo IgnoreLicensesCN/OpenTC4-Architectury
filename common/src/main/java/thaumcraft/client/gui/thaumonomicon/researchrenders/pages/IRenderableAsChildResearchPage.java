@@ -341,7 +341,7 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
                 checkRange
         )) {
             poseStack.pushPose();
-            poseStack.translate(mouseX, mouseY, 0);
+            poseStack.translate(mouseX, mouseY, 100);
             guiGraphics.renderTooltip(Minecraft.getInstance().font, itemStack, 0, 0);
             poseStack.popPose();
         }

@@ -2,10 +2,13 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import thaumcraft.api.aspects.aspectlists.CentiVisList;
 
 import java.util.List;
 
@@ -15,6 +18,10 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
     protected abstract List<SimplePair<Ingredient[/*9*/], ItemStack>> getRecipesToShow();
     protected abstract ResourceLocation getBackgroundImage();
     protected abstract ResourceLocation getOutputBackgroundImage();
+    protected int getRecipeDescriptionLineHeight(){
+        return Minecraft.getInstance().font.lineHeight;
+    }
+    protected abstract Component getDescriptionComponent();
     protected abstract int getCenterIngredientX();
     protected abstract int getCenterIngredientY();
     protected abstract int getResultX();
@@ -45,11 +52,26 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
             float partialTicks,
             IParentProvidedContext ctx
     ) {
+        var poseStack = guiGraphics.pose();
+        {
+            poseStack.pushPose();
+            var desc = getDescriptionComponent();
+            poseStack.translate(ctx.getCurrentCenterX()-Minecraft.getInstance().font.width(desc)/2F,ctx.getCurrentStartY(),1);
+            guiGraphics.drawString(
+                    Minecraft.getInstance().font,
+                    desc,
+                    0/*startX*/,
+                    /*y*/ 0,
+                    0xFF000000,
+                    false
+            );
+            poseStack.popPose();
+        }
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);
+
         {
-            var poseStack = guiGraphics.pose();
             poseStack.pushPose();
             poseStack.translate(
                     getBackgroundImageAbsoluteX(ctx),
@@ -68,7 +90,6 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
         var resultAbsY = getResultAbsoluteCenterY(ctx);
 
         {
-            var poseStack = guiGraphics.pose();
             poseStack.pushPose();
             poseStack.translate(
                     resultAbsX,
@@ -152,7 +173,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
         return ctx.getCurrentCenterX() + getBackgroundImageX();
     }
     protected double getBackgroundImageAbsoluteY(IParentProvidedContext ctx){
-        return ctx.getCurrentStartY() + getBackgroundImageY();
+        return ctx.getCurrentStartY() + getRecipeDescriptionLineHeight() + getBackgroundImageY();
     }
     protected double getIngredientAbsoluteCenterX(IParentProvidedContext ctx) {
         return ctx.getCurrentCenterX() + getCenterIngredientX();
@@ -164,6 +185,6 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
         return ctx.getCurrentCenterX() + getResultX();
     }
     protected double getResultAbsoluteCenterY(IParentProvidedContext ctx) {
-        return ctx.getCurrentStartY() + getResultY();
+        return ctx.getCurrentStartY() + getResultY() + getRecipeDescriptionLineHeight();
     }
 }

@@ -205,7 +205,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             ctxMutableLeft.setProvidedCenterYForChild(DEFAULT_TOTAL_CENTER_Y);
             ctxMutableLeft.setProvidedWidthForChild(givenInnerWidth);
             ctxMutableLeft.setProvidedHeightForChild(givenInnerHeight);
-            innerPages[0] = new SimplePair<>(leftPage, ctxMutableLeft);
+            innerPages[1] = new SimplePair<>(leftPage, ctxMutableLeft);
         }
         if (rightPage != null) {
             var ctxMutableRight =
@@ -214,7 +214,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             ctxMutableRight.setProvidedCenterYForChild(DEFAULT_TOTAL_CENTER_Y);
             ctxMutableRight.setProvidedWidthForChild(givenInnerWidth);
             ctxMutableRight.setProvidedHeightForChild(givenInnerHeight);
-            innerPages[1] = new SimplePair<>(rightPage, ctxMutableRight);
+            innerPages[0] = new SimplePair<>(rightPage, ctxMutableRight);
         }
     }
 

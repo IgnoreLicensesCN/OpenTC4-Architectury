@@ -15,21 +15,18 @@
           "text": "一些知识似乎被永久遗忘了,比如村庄里从事神秘职业的的村民,比如守护核心和更替核心"
         }
       },
-      
       {
         "type": "thaumcraft:text_up_to_down",
-        "text": 
-          [
-            {
-              "text": "某些物体和魔导透镜的样子变得不同寻常,炽心镐变得更加...高效.或许这个世界是不稳定的?"
-            },
-            {
-              "text": "也许我们不该拜托这名邪术使来帮忙",
-		      "italic": true,
-		      "underlined": true
-		    }
-		  ]
-        
+        "text": [
+          {
+            "text": "某些物体和魔导透镜的样子变得不同寻常,炽心镐变得更加...高效.或许这个世界是不稳定的?"
+          },
+          {
+            "text": "也许我们不该拜托这名邪术使来帮忙",
+            "italic": true,
+            "underlined": true
+          }
+        ]
       },
       {
         "type": "thaumcraft:text_up_to_down",
@@ -39,8 +36,8 @@
       }
     ]
   },
-  "right_page":{
-  "type": "thaumcraft:element_rendering",
+  "right_page": {
+    "type": "thaumcraft:element_rendering",
     "elements": [
       {
         "type": "thaumcraft:text_up_to_down",
@@ -50,9 +47,9 @@
       },
       {
         "type": "thaumcraft:text_up_to_down",
-        "text":{
-            "text": "这一页用于测试图片渲染",
-            "italic": true
+        "text": {
+          "text": "这些页用于测试渲染",
+          "italic": true
         }
       },
       {

@@ -41,11 +41,13 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
             renderSideCategories(guiGraphics, partialTicks);
             renderPrevNextPage(guiGraphics, partialTicks);
 
-
             renderBackground(guiGraphics, partialTicks);
+
             enableResearchRenderScissor(guiGraphics);
             renderResearchItems(guiGraphics, partialTicks);
+            disableResearchRenderScissor(guiGraphics);
 
+            renderCategoryFrame(guiGraphics, partialTicks);
             {
                 var mc = Minecraft.getInstance();
                 var window = mc.getWindow();
@@ -56,9 +58,6 @@ public interface IThaumonomiconRenderableCategoryDefaultImpl extends IClickableC
                 double mouseY = mouseHandler.ypos() * guiHeight / window.getScreenHeight();
                 renderResearchItemsOnHover(guiGraphics, partialTicks, mouseX - guiWidth / 2F, mouseY - guiHeight / 2F);
             }
-
-            disableResearchRenderScissor(guiGraphics);
-            renderCategoryFrame(guiGraphics, partialTicks);
         }
 
         poseStack.popPose();

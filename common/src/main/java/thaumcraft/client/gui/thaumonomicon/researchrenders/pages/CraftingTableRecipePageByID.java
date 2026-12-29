@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
@@ -43,13 +44,13 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
     public static final ResourceLocation DEFAULT_OUTPUT_BACKGROUND_IMAGE = new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/thaumonomicon/crafting_result_background.png");
 
     public static final int DEFAULT_RESULT_X = 0;
-    public static final int DEFAULT_RESULT_Y = 36;
-    public static final int DEFAULT_OUTPUT_BACKGROUND_WIDTH = 16;
-    public static final int DEFAULT_OUTPUT_BACKGROUND_HEIGHT = 16;
+    public static final int DEFAULT_RESULT_Y = 24;
+    public static final int DEFAULT_OUTPUT_BACKGROUND_WIDTH = 32;
+    public static final int DEFAULT_OUTPUT_BACKGROUND_HEIGHT = 32;
     public static final int DEFAULT_BACKGROUND_IMAGE_WIDTH = 104;
     public static final int DEFAULT_BACKGROUND_IMAGE_HEIGHT = 104;
     public static final int DEFAULT_BACKGROUND_IMAGE_X = DEFAULT_RESULT_X;
-    public static final int DEFAULT_BACKGROUND_IMAGE_Y = (DEFAULT_BACKGROUND_IMAGE_HEIGHT/2) +DEFAULT_RESULT_Y + DEFAULT_OUTPUT_BACKGROUND_HEIGHT;
+    public static final int DEFAULT_BACKGROUND_IMAGE_Y = (DEFAULT_BACKGROUND_IMAGE_HEIGHT/2) + DEFAULT_RESULT_Y + 16;
     public static final int DEFAULT_CENTER_INGREDIENT_X = DEFAULT_BACKGROUND_IMAGE_X;
     public static final int DEFAULT_CENTER_INGREDIENT_Y = DEFAULT_BACKGROUND_IMAGE_Y;
 
@@ -104,6 +105,13 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
                             .forGetter(CraftingTableRecipePageByID::getRecipeResourceLocations)
                     ).apply(i,CraftingTableRecipePageByID::new)
     );
+
+    private static final Component DESC = Component.translatable("recipe.type.workbench");
+    @Override
+    protected Component getDescriptionComponent() {
+        return DESC;
+    }
+
     @Override
     protected List<SimplePair<Ingredient[], ItemStack>> getRecipesToShow() {
         return recipesToShow;
