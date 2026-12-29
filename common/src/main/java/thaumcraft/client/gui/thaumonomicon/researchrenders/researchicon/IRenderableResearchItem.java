@@ -1,5 +1,7 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
+import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
+import com.linearity.opentc4.utils.collectionlike.fakefilesys.SimpleSingleTypedFakeFileSystem;
 import com.mojang.serialization.Codec;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
@@ -27,13 +29,10 @@ public interface IRenderableResearchItem {
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/research_item",
                         IRenderableResearchItem.DISPATCH_CODEC,
-                        IRenderableResearchItem::onCategoriesForceAdd
+                        IRenderableResearchItem::putAllItems
                 )
         );
 
-    }
-    static void onCategoriesForceAdd(Map<ResourceLocation, IRenderableResearchItem> newlyAdd) {
-        LOADED_RESEARCH_ITEMS.putAll(newlyAdd);
     }
 
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
@@ -77,8 +76,28 @@ public interface IRenderableResearchItem {
         );
     }
     static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
-        LOADED_RESEARCH_ITEMS.clear();
-        LOADED_RESEARCH_ITEMS.putAll(newData);
+        Companion.LOADED_RESEARCH_ITEMS.clear();
+        putAllItems(newData);
     }
-    Map<ResourceLocation,IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new ConcurrentHashMap<>();
+    static void putAllItems(Map<ResourceLocation, IRenderableResearchItem> newData) {
+        for (var entry : newData.entrySet()) {
+            var key = entry.getKey();
+            var value = entry.getValue();
+            var namespace = key.getNamespace();
+            var paths = key.getPath().split("/");
+
+            if (paths.length == 0) {
+                continue;
+            }
+            Companion.LOADED_RESEARCH_ITEMS.getOrCreateFolderReadable(namespace).putFile(
+                    paths, value
+            );
+        }
+    }
+    class Companion {
+        private static final
+        SimpleSingleTypedFakeFileSystem<IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new SimpleSingleTypedFakeFileSystem<>();
+        public static final IReadableSingleTypedFakeFileSystem<IRenderableResearchItem,? extends IReadableSingleTypedFakeFileSystem<IRenderableResearchItem,?>>
+                LOADED_RESEARCH_ITEMS_READABLE = LOADED_RESEARCH_ITEMS;
+    }
 }

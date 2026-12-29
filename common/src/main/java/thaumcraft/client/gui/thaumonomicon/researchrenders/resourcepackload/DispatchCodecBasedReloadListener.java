@@ -53,8 +53,9 @@ public class DispatchCodecBasedReloadListener<T> extends SimpleJsonResourceReloa
                 var err = dataResult.error().orElse(null);
                 if (err != null) {
                     OpenTC4.RESOURCE_MANAGER_LOGGER.error(
-                            "failed to load {}:{},{}",
-                            rl,dir,
+                            "failed to load {} : {},{}",
+                            rl,
+                            dir,
                             err.message()
                     );
                 }

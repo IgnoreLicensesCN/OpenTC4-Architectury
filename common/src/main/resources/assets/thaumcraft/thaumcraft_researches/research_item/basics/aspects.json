@@ -23,7 +23,6 @@
     }
   ],
   "to_pages": [
-    "thaumcraft:basics/aspects_1",
-    "thaumcraft:basics/aspects_2"
+    "thaumcraft:basics/aspects/*"
   ]
 }

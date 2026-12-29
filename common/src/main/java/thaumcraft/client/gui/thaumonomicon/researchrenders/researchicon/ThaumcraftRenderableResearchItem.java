@@ -2,6 +2,7 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
 import com.linearity.colorannotation.annotation.ARGBColor;
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.Minecraft;
@@ -15,12 +16,16 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableRese
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 import thaumcraft.common.ThaumcraftSounds;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 import static thaumcraft.client.gui.thaumonomicon.ResearchTipRenderUtil.renderComponentTooltip;
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage.Companion.LOADED_RESEARCH_PAGES_READABLE;
 
 public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem, IHoverRangeProvidedResearchItem {
 
@@ -173,27 +178,22 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                                         .listOf()
                                         .optionalFieldOf("icons_render_pre", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::iconsRenderPre),
-                                IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf().fieldOf("icons")
-                                        .orElse(List.of())
+                                IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf()
+                                        .optionalFieldOf("icons", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::icons),
                                 ExtraCodecs.COMPONENT.listOf()
-                                        .fieldOf("hover_texts")
+                                        .optionalFieldOf("hover_texts",List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::renderableHoverTexts),
-                                Codec.INT.fieldOf("xcoord")
-                                        .orElse(0)
-                                        .forGetter(
-                                                ThaumcraftRenderableResearchItem::coordXInResearch),
-                                Codec.INT.fieldOf("ycoord")
-                                        .orElse(0)
+                                Codec.INT.optionalFieldOf("xcoord",0)
+                                        .forGetter(ThaumcraftRenderableResearchItem::coordXInResearch),
+                                Codec.INT.optionalFieldOf("ycoord",0)
                                         .forGetter(ThaumcraftRenderableResearchItem::coordYInResearch),
-                                Codec.INT.fieldOf("click_range")
-                                        .orElse(10)
+                                Codec.INT.optionalFieldOf("click_range",10)
                                         .forGetter(ThaumcraftRenderableResearchItem::clickRange),
-                                Codec.INT.fieldOf("tip_background")
-                                        .orElse(DEFAULT_TIP_BACKGROUND_COLOR)
+                                Codec.INT.optionalFieldOf("tip_background",DEFAULT_TIP_BACKGROUND_COLOR)
                                         .forGetter(ThaumcraftRenderableResearchItem::boxBackgroundColor),
-                                ResourceLocation.CODEC.listOf()
-                                        .optionalFieldOf("to_pages", List.of())
+                                Codec.STRING.listOf()
+                                        .optionalFieldOf("to_pages",List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::pagesToShow)
                         )
                         .apply(instance, constructor::construct)
@@ -209,7 +209,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
     private final int coordYInResearch;
     private final int clickRange;
     private final @ARGBColor int boxBackgroundColor;
-    private final List<ResourceLocation> pagesToShow;
+    private final List<String> pagesToShow;
     private @Nullable List<IRenderableResearchPage> pagesRemapped = null;
 
     public interface ThaumcraftRenderableResearchItemConstructor<T extends ThaumcraftRenderableResearchItem> {
@@ -223,7 +223,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 int coordYInResearch,
                 int clickRange,
                 @ARGBColor int boxBackgroundColor,
-                List<ResourceLocation> pagesToShow
+                List<String> pagesToShow
         );
     }
 
@@ -240,7 +240,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
             int coordYInResearch,
             int clickRange,
             @ARGBColor int boxBackgroundColor,
-            List<ResourceLocation> pagesToShow
+            List<String> pagesToShow
     ) {
         this.iconsRenderPre = iconsRenderPre;
         this.icons = icons;
@@ -285,21 +285,34 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         return boxBackgroundColor;
     }
 
-    public List<ResourceLocation> pagesToShow() {
+    public List<String> pagesToShow() {
         return pagesToShow;
     }
+    private static final Pattern PATH_SPLITTER = Pattern.compile("[:/]");
 
+    //consider as lazy-load
     public @NotNull List<IRenderableResearchPage> getPagesRemapped() {
         if (pagesRemapped == null) {
             if (TEST_LOG_FLAG) {
                 OpenTC4.RESOURCE_MANAGER_LOGGER.warn(
                         "remapping {} with {}",
                         pagesToShow,
-                        IRenderableResearchPage.LOADED_RESEARCH_PAGES
+                        LOADED_RESEARCH_PAGES_READABLE
                 );
             }
-            pagesRemapped =
-                    pagesToShow.stream().map(IRenderableResearchPage.LOADED_RESEARCH_PAGES::get).toList();
+            final List<IRenderableResearchPage> pagesRemapped = new ArrayList<>();
+            for (var str:pagesToShow) {
+                try {
+                    IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
+                            LOADED_RESEARCH_PAGES_READABLE,
+                            PATH_SPLITTER.split(str),
+                            pagesRemapped::add
+                            );
+                }catch (PatternSyntaxException e) {
+                    OpenTC4.RESOURCE_MANAGER_LOGGER.error("error while handling string pattern {}",str,e);
+                }
+            }
+            this.pagesRemapped = pagesRemapped;
         }
         return pagesRemapped;
     }

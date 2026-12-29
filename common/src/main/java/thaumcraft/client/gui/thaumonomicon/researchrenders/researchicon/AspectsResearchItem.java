@@ -21,7 +21,7 @@ public class AspectsResearchItem extends ThaumcraftRenderableResearchItem{
             int coordYInResearch,
             int clickRange,
             @ARGBColor int boxBackgroundColor,
-            List<ResourceLocation> pagesToShow
+            List<String> pagesToShow
     ) {
         super(
                 iconsRenderPre,

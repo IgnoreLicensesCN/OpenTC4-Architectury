@@ -1,6 +1,7 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.category;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
@@ -12,17 +13,19 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearch
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.completeness.AlwaysSamePredication;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.THAUMONOMICON_CATEGORY_BASICS_ICON;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IThaumonomiconRenderableCategoryDefaultImpl.blitWithCenteredCoords;
-import static thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem.LOADED_RESEARCH_ITEMS;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem.Companion.LOADED_RESEARCH_ITEMS_READABLE;
 
 @Getter
 public class CommonResearchCategory extends CommonResearchCategoryDataOwner implements IThaumonomiconRenderableCategoryDefaultImpl {
     public final ResourceLocation sideIcon;
-    public final List<ResourceLocation> renderableResearchItemResourceLocations;
+    public final List<String> renderableResearchItemStrings;
     public final IResearchDisplayPredication canDisplayCategory;
 
     public static final Codec<CommonResearchCategory> CODEC = RecordCodecBuilder.create(
@@ -31,10 +34,9 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
                             .fieldOf("side_icon")
                             .orElse(THAUMONOMICON_CATEGORY_BASICS_ICON)
                             .forGetter(CommonResearchCategory::getSideIcon),
-                    ResourceLocation.CODEC.listOf()
+                    Codec.STRING.listOf()
                             .fieldOf("renderable_research_items")
-                            .orElse(List.of())
-                            .forGetter(CommonResearchCategory::getRenderableResearchItemResourceLocations),
+                            .forGetter(CommonResearchCategory::getRenderableResearchItemStrings),
                     IResearchDisplayPredication.DISPATCH_CODEC
                             .fieldOf("can_display")
                             .orElse(AlwaysSamePredication.TRUE)
@@ -59,14 +61,14 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
 
     public CommonResearchCategory(
             ResourceLocation sideIcon,
-            List<ResourceLocation> renderableResearchItemResourceLocations,
+            List<String> renderableResearchItemStrings,
             IResearchDisplayPredication canDisplayCategory,
             CategoryGeometryData geometryData,
             CategoryResources categoryResources
     ) {
         super(geometryData, categoryResources);
         this.sideIcon = sideIcon;
-        this.renderableResearchItemResourceLocations = renderableResearchItemResourceLocations;
+        this.renderableResearchItemStrings = renderableResearchItemStrings;
         this.canDisplayCategory = canDisplayCategory;
     }
 
@@ -91,17 +93,23 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
 
     private @Nullable List<IRenderableResearchItem> renderableResearchItemsParsed = null;
 
+    private static final Pattern PATH_SPLITTER = Pattern.compile("[:/]");
     @Override
     public List<IRenderableResearchItem> getResearchesToRender() {
         if (renderableResearchItemsParsed == null) {
-            renderableResearchItemsParsed =
-                    renderableResearchItemResourceLocations.stream().map(r -> {
-                        var got = LOADED_RESEARCH_ITEMS.get(r);
-                        if (got == null) {
-                            OpenTC4.LOGGER.warn("didn't find loaded research item for {}", r);
-                        }
-                        return got;
-                    }).filter(Objects::nonNull).toList();
+            final List<IRenderableResearchItem> remapped = new ArrayList<>();
+            for (var str:renderableResearchItemStrings) {
+                try {
+                    IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
+                            LOADED_RESEARCH_ITEMS_READABLE,
+                            PATH_SPLITTER.split(str),
+                            remapped::add
+                    );
+                }catch (PatternSyntaxException e) {
+                    OpenTC4.RESOURCE_MANAGER_LOGGER.error("error while handling string pattern {}",str,e);
+                }
+            }
+            renderableResearchItemsParsed = remapped;
         }
         return renderableResearchItemsParsed;
     }
