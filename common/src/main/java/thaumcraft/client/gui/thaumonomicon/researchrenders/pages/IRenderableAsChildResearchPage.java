@@ -4,7 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.ItemStack;
+
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
 public interface IRenderableAsChildResearchPage extends IRenderableResearchPage {
 
@@ -42,7 +46,8 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
             public void setProvidedHeightForChild(double providedHeightForChild) {
                 this.providedHeightForChild = providedHeightForChild;
             }
-            public void resetChildOccupiedInfo(){
+
+            public void resetChildOccupiedInfo() {
                 setChildOccupiedWidth(0);
                 setChildOccupiedHeight(0);
             }
@@ -109,22 +114,33 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
         void setChildOccupiedHeight(double childOccupiedHeight);
 
         //left-up corner
-        default double getTotalStartX(){
+        default double getTotalStartX() {
             var totalWidth = this.getProvidedWidthForChild();
             var centerWidth = this.getProvidedCenterXForChild();
-            return (centerWidth - (totalWidth/2F));
+            return (centerWidth - (totalWidth / 2F));
         }
+
         //left-up corner
-        default double getTotalStartY(){
+        default double getTotalStartY() {
             var totalHeight = this.getProvidedHeightForChild();
             var centerHeight = this.getProvidedCenterYForChild();
-            return (centerHeight - (totalHeight/2F));
+            return (centerHeight - (totalHeight / 2F));
         }
-        default double getCurrentStartX(){
+
+        default double getCurrentStartX() {
             return getTotalStartX() + getChildOccupiedWidth();
         }
-        default double getCurrentStartY(){
+
+        default double getCurrentStartY() {
             return getTotalStartY() + getChildOccupiedHeight();
+        }
+
+        default double getCurrentCenterX() {
+            return getProvidedCenterXForChild() + (getChildOccupiedWidth() / 2);
+        }
+
+        default double getCurrentCenterY() {
+            return getProvidedCenterYForChild() + (getChildOccupiedHeight() / 2);
         }
 
         default void addChildOccupiedWidth(double addWith) {
@@ -246,8 +262,8 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
 
     void renderCurrentPagesAsChild(
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IParentProvidedContext ctx
     );
@@ -255,21 +271,79 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
     static void renderCurrentPagesProbablyChild(
             IRenderableResearchPage page,
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IParentProvidedContext ctx
     ) {
         if (page instanceof IRenderableAsChildResearchPage childResearchPage) {
             childResearchPage.renderCurrentPagesAsChild(
                     guiGraphics,
-                    mouseXInt,
-                    mouseYInt,
+                    mouseX,
+                    mouseY,
                     partialTicks,
                     ctx
             );
         } else {
-            page.renderCurrentPage(guiGraphics, mouseXInt, mouseYInt, partialTicks);
+            page.renderCurrentPage(guiGraphics, (int) mouseX, (int) mouseY, partialTicks);
+        }
+    }
+
+    static void renderItemStack(
+            GuiGraphics guiGraphics,
+            ItemStack itemStack,
+            double renderAtX, double renderAtY,
+            float scale
+    ) {
+        renderAtX -= 8;
+        renderAtY -= 8;
+        var poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(renderAtX, renderAtY, 0);
+        poseStack.scale(scale, scale, 1);
+        guiGraphics.renderItem(itemStack, 0, 0);
+        poseStack.popPose();
+    }
+
+    static void renderItemStackWithTooltip(
+            GuiGraphics guiGraphics,
+            ItemStack itemStack,
+            double mouseX, double mouseY,
+            double checkRange,
+            double renderAtX, double renderAtY,
+            float scale
+    ) {
+        renderItemStack(guiGraphics, itemStack, renderAtX, renderAtY, scale);
+        renderItemStackTooltip(
+                guiGraphics,
+                itemStack,
+                mouseX,
+                mouseY,
+                checkRange,
+                renderAtX,
+                renderAtY
+        );
+    }
+
+    static void renderItemStackTooltip(
+            GuiGraphics guiGraphics,
+            ItemStack itemStack,
+            double mouseX,
+            double mouseY,
+            double checkRange,
+            double renderAtX,
+            double renderAtY
+    ) {
+        var poseStack = guiGraphics.pose();
+        if (inRangeByCenterAndOffset(mouseX, renderAtX, checkRange) && inRangeByCenterAndOffset(
+                mouseY,
+                renderAtY,
+                checkRange
+        )) {
+            poseStack.pushPose();
+            poseStack.translate(mouseX, mouseY, 0);
+            guiGraphics.renderTooltip(Minecraft.getInstance().font, itemStack, 0, 0);
+            poseStack.popPose();
         }
     }
 }

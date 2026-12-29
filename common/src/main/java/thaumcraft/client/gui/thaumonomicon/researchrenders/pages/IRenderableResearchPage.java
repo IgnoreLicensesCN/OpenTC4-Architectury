@@ -84,6 +84,7 @@ public interface IRenderableResearchPage {
         ElementRenderingPage.init();
         REGISTERED_RESEARCH_ITEM_TYPES.put(LeftRightPairedPage.TYPE, LeftRightPairedPage.CODEC);
         REGISTERED_RESEARCH_ITEM_TYPES.put(ElementRenderingPage.TYPE, ElementRenderingPage.CODEC);
+        REGISTERED_RESEARCH_ITEM_TYPES.put(CraftingTableRecipePageByID.TYPE, CraftingTableRecipePageByID.CODEC);
 
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,

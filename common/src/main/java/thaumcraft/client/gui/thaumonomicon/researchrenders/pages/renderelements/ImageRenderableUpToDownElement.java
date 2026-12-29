@@ -67,8 +67,8 @@ public class ImageRenderableUpToDownElement implements InnerRenderableElement {
     @Override
     public void renderCurrentElement(
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IRenderableAsChildResearchPage.IParentProvidedContext ctx
     ) {

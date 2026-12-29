@@ -31,8 +31,8 @@ public interface InnerRenderableElement {
 
     void renderCurrentElement(
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IRenderableAsChildResearchPage.IParentProvidedContext ctx
     );

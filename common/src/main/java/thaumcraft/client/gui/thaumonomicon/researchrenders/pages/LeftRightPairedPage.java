@@ -6,6 +6,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
@@ -360,6 +361,14 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             float partialTicks
     ) {
 
+        var mc = Minecraft.getInstance();
+        var window = mc.getWindow();
+        var mouseHandler = mc.mouseHandler;
+        var guiWidth = guiGraphics.guiWidth();
+        var guiHeight = guiGraphics.guiHeight();
+        double mouseX = mouseHandler.xpos() * guiWidth / mc.getWindow().getScreenWidth();
+        double mouseY = mouseHandler.ypos() * guiHeight / window.getScreenHeight();
+
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);
@@ -415,8 +424,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             renderCurrentPagesProbablyChild(
                     inner.a(),
                     guiGraphics,
-                    mouseXInt,
-                    mouseYInt,
+                    mouseX - guiWidth / 2F, mouseY - guiHeight / 2F,
                     partialTicks,
                     inner.b()
             );
@@ -427,6 +435,20 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
         RenderSystem.depthMask(true);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableBlend();
+    }
+
+    @Override
+    public void refresh() {
+        for (var inner : innerPages) {
+            if (inner == null) {
+                continue;
+            }
+            inner.b().resetChildOccupiedInfo();
+            refreshProbablyChild(
+                    inner.a(),
+                    inner.b()
+            );
+        }
     }
 
     private static boolean hasNextPage() {

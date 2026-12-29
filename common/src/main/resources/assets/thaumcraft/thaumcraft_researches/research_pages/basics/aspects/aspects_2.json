@@ -22,5 +22,11 @@
         }
       }
     ]
+  },
+  "right_page": {
+    "type": "thaumcraft:crafting_recipe_by_id",
+    "recipes": [
+      "thaumcraft:thaumometer"
+    ]
   }
 }

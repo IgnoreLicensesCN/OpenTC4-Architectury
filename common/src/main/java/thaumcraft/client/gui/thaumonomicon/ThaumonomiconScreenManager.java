@@ -113,6 +113,10 @@ public class ThaumonomiconScreenManager {
         }
         CURRENT_VIEWING_RESEARCH_PAGES = jumpTo;
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pageIndex;
+
+        if (!CURRENT_VIEWING_RESEARCH_PAGES().isEmpty()) {
+            CURRENT_VIEWING_RESEARCH_PAGES().forEach(IRenderableResearchPage::refresh);
+        }
     }
 
     public static void prevPage() {

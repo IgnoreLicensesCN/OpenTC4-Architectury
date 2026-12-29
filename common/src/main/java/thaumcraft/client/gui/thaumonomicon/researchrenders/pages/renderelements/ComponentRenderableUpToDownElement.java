@@ -29,8 +29,8 @@ public class ComponentRenderableUpToDownElement implements InnerRenderableElemen
     @Override
     public void renderCurrentElement(
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IRenderableAsChildResearchPage.IParentProvidedContext ctx
     ) {

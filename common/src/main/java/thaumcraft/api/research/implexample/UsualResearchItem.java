@@ -33,7 +33,7 @@ public class UsualResearchItem extends ResearchNoteUnlockedAndCopyableResearchAn
             instance -> instance.group(
                             ResearchItemResourceLocation.CODEC.fieldOf("id").forGetter(a -> a.id),
                             Codec.INT.fieldOf("complexity").orElse(1).forGetter(UsualResearchItem::getComplexity),
-                            ResearchItemResourceLocation.CODEC.listOf().fieldOf("parents").orElse(List.of()).forGetter(UsualResearchItem::getParents),
+                            ResearchItemResourceLocation.CODEC.listOf().fieldOf("parents").forGetter(UsualResearchItem::getParents),
                             Codec.INT.fieldOf("warp").orElse(0).forGetter(IWarpOwnerResearch::getWarp),
                             RESOURCE_SET_CODEC.fieldOf("scanned_entities").orElse(Set.of()).forGetter(a -> a.getScannedEntities().get()),
                             ASPECT_SET_CODEC.fieldOf("scanned_aspects").orElse(Set.of()).forGetter(a -> a.getScannedAspects().get()),

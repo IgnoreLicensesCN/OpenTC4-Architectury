@@ -77,13 +77,13 @@ public class ElementRenderingPage implements IRenderableAsChildResearchPage {
     @Override
     public void renderCurrentPagesAsChild(
             GuiGraphics guiGraphics,
-            int mouseXInt,
-            int mouseYInt,
+            double mouseX,
+            double mouseY,
             float partialTicks,
             IParentProvidedContext ctx
     ) {
         for (var element : elements) {
-            element.renderCurrentElement(guiGraphics, mouseXInt, mouseYInt, partialTicks, ctx);
+            element.renderCurrentElement(guiGraphics, mouseX, mouseY, partialTicks, ctx);
         }
     }
 
