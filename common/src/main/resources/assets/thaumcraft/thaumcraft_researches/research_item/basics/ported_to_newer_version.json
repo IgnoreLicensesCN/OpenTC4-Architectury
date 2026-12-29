@@ -1,0 +1,28 @@
+{
+  "type": "thaumcraft:thaumcraft_renderable_research_item",
+  "hover_texts": [
+    {
+      "text": "跃迁","color": "gold"
+    },
+    [
+      {"text": "[OpenTC4]","color": "gold"},
+      {"text":"道理我都懂,但为什么少了点东西","color": "gray","italic": true}
+    ]
+  ],
+  "icons": [
+    {
+      "type": "thaumcraft:image_icon",
+      "image": "thaumcraft:textures/gui/thaumonomicon/research_background_icon/round.png"
+    },
+    {
+      "type": "thaumcraft:image_icon",
+      "image": "thaumcraft:thaumcraft_researches/research_item/basics/snowmiku14.png",
+      "render_width": 16,
+      "render_height": 16
+    }
+  ],
+  "to_pages": [
+    "thaumcraft:basics/ported_to_newer_version/*"
+  ],
+  "ycoord":-80
+}
