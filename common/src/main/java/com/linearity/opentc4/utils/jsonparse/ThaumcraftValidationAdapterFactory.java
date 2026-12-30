@@ -10,12 +10,16 @@ import com.linearity.opentc4.utils.jsonparse.annotations.AnnotationChecker;
 import com.linearity.opentc4.utils.jsonparse.annotations.ValidatedBy;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 
 import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ThaumcraftValidationAdapterFactory implements TypeAdapterFactory {
 
@@ -108,48 +112,70 @@ public class ThaumcraftValidationAdapterFactory implements TypeAdapterFactory {
 
     private static final String[] AUTO_USE_CODEC_FIELD_NAME = {"CODEC"};
 
+    private static final Map<Class<?>,Codec<?>> FOUND_CODEC_CACHE = new ConcurrentHashMap<>();
+    private static final Codec<?> FAKE_CODEC = ResourceLocation.CODEC;
     @SuppressWarnings("unchecked")
-    private <T> Codec<T> findCodec(Class<? super T> clazz) {
-        for (var fieldName : AUTO_USE_CODEC_FIELD_NAME) {
-            try {
-                var result = findFieldWithExpectedType(clazz, fieldName,Codec.class);
-                if (result != null) {
-                    return result;
-                }
-            } catch (NoSuchFieldException ignored) {
+    private <T> Codec<T> findCodec(Class<? super T> claz) {
 
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(
-                        "found field " + fieldName + " but cannot access it in class:" + clazz.getName(),
-                        e
-                );
+        var r = FOUND_CODEC_CACHE.computeIfAbsent(claz,clazz -> {
+            for (var fieldName : AUTO_USE_CODEC_FIELD_NAME) {
+                try {
+                    var result = findFieldWithExpectedType(clazz, fieldName,Codec.class);
+                    if (result != null) {
+                        return result;
+                    }
+                } catch (NoSuchFieldException ignored) {
+
+                } catch (IllegalAccessException e) {
+                    OpenTC4.RESOURCE_MANAGER_LOGGER.warn("",new RuntimeException(
+                            "found field " + fieldName + " but cannot access it in class:" + clazz.getName(),
+                            e
+                    ));
+                }
             }
-        }
-        return null;
+            return FAKE_CODEC;
+        });
+        if (r == FAKE_CODEC) return null;
+        return (Codec<T>) r;
     }
 
     private static final String[] AUTO_FIND_ADAPTER_BY_NAME = {"DISPATCHER"};
 
+    private static final Map<Class<?>,GsonDispatcher<?>> FOUND_DISPATCHER_CACHE = new ConcurrentHashMap<>();
+    private static final GsonDispatcher<?> FAKE_DISPATCHER = new GsonDispatcher<>(IRenderableResearchItem.class);
     @SuppressWarnings("unchecked")
     private <T extends GsonDispatcher.ResourceLocationTypeOwner> GsonDispatcher<T> findDispatcher(
-            Class<? super T> clazz
+            Class<? super T> claz
     ) {
-        for (var fieldName : AUTO_FIND_ADAPTER_BY_NAME) {
-            try {
-                var result = findFieldWithExpectedType(clazz, fieldName, GsonDispatcher.class);
-                if (result != null) {
-                    return result;
-                }
-            } catch (NoSuchFieldException ignored) {
+        var r = (GsonDispatcher<T>) FOUND_DISPATCHER_CACHE.computeIfAbsent(
+                claz,clazz -> {
+                    for (var fieldName : AUTO_FIND_ADAPTER_BY_NAME) {
+                        try {
+                            var result = findFieldWithExpectedType(
+                                    clazz,
+                                    fieldName,
+                                    GsonDispatcher.class
+                            );
+                            if (result != null) {
+                                return result;
+                            }
+                        } catch (NoSuchFieldException ignored) {
 
-            } catch (IllegalAccessException e) {
-                throw new RuntimeException(
-                        "found field " + fieldName + " but cannot access it in class:" + clazz.getName(),
-                        e
-                );
-            }
+                        } catch (IllegalAccessException e) {
+                            OpenTC4.RESOURCE_MANAGER_LOGGER.warn("",new RuntimeException(
+                                    "found field " + fieldName + " but cannot access it in class:" + clazz.getName(),
+                                    e
+                            ));
+                        }
+                    }
+                    return FAKE_DISPATCHER;
+                }
+        );
+        if (r == FAKE_DISPATCHER) {
+            return null;
         }
-        return null;
+
+        return r;
     }
 
     @SuppressWarnings("unchecked")

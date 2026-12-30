@@ -1,30 +1,50 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.linearity.opentc4.OpenTC4;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.InnerRenderableElement;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.LeftRightPairedPage.DEFAULT_GIVEN_INNER_HEIGHT;
 
 @Getter
 @AllArgsConstructor
-public class ElementRenderingPage implements IRenderableAsChildResearchPage {
-    public final List<InnerRenderableElement> elements;
-    public static final ResourceLocation TYPE =
-            new ResourceLocation(OpenTC4.MOD_ID, "element_rendering");
-    public static final Codec<ElementRenderingPage> CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    InnerRenderableElement.DISPATCHER.asDispatchCodec
-                            .listOf()
-                            .fieldOf("elements")
-                            .forGetter(ElementRenderingPage::getElements)
-            ).apply(i,ElementRenderingPage::new)
-    );
+@NoArgsConstructor
+public class UpToDownElementRenderingPage implements IElementContainingPage {
+    public List<InnerRenderableElement> elements = new ArrayList<>();
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "up_to_down_element_rendering");
+    private int canHoldHeight = DEFAULT_GIVEN_INNER_HEIGHT;
+
+    @Override
+    public boolean isEmpty() {
+        return elements.isEmpty();
+    }
+
+    @Override
+    public void addElement(InnerRenderableElement element) {
+        elements.add(element);
+    }
+
+    @Override
+    public void removeElement(InnerRenderableElement element) {
+        elements.remove(element);
+    }
+
+    @Override
+    public boolean isElementFullForView() {
+        return getCurrentOccupiedHeight() >= getCanHoldHeight();
+    }
+
+    @Override
+    public boolean willFullIfElementAdded(InnerRenderableElement element) {
+        return getCurrentOccupiedHeight() + element.willOccupyHeight() > getCanHoldHeight() ;
+    }
 
     @Override
     public ResourceLocation opentc4$type() {
@@ -89,8 +109,16 @@ public class ElementRenderingPage implements IRenderableAsChildResearchPage {
 
     @Override
     public String toString() {
-        return "ElementRenderingPage{" +
+        return "UpToDownElementRenderingPage{" +
                 "elements=" + elements +
                 '}';
+    }
+
+    protected double getCurrentOccupiedHeight() {
+        double result = 0;
+        for (var element : elements) {
+            result += element.willOccupyHeight();
+        }
+        return result;
     }
 }

@@ -2,6 +2,7 @@ package thaumcraft.api.aspects;
 
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
@@ -15,6 +16,10 @@ import java.util.Objects;
 import static thaumcraft.api.aspects.Aspects.PRIMAL_ASPECTS;
 
 public class PrimalAspect extends Aspect implements IAspectReducibleToPrimal {
+    public static final Codec<PrimalAspect> CODEC = AspectResourceLocation.CODEC.xmap(
+            PRIMAL_ASPECTS::get,
+            PrimalAspect::getAspectKey
+    );
     public static final PrimalAspect EMPTY = new PrimalAspect(
             AspectResourceLocation.of(OpenTC4.MOD_ID,"empty_primal"),
             0x000000,

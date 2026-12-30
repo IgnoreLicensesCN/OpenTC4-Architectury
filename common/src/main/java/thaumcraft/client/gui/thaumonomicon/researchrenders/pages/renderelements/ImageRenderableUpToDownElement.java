@@ -96,6 +96,16 @@ public class ImageRenderableUpToDownElement implements InnerRenderableElement {
     }
 
     @Override
+    public double willOccupyWidth() {
+        return width;
+    }
+
+    @Override
+    public double willOccupyHeight() {
+        return height;
+    }
+
+    @Override
     public String toString() {
         return "ImageRenderableUpToDownElement{" +
                 "image=" + image +

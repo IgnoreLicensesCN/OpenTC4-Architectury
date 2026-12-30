@@ -2,6 +2,7 @@ package thaumcraft.api.aspects;
 
 import com.linearity.colorannotation.annotation.RGBColor;
 import com.linearity.opentc4.OpenTC4;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,12 +22,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 import static thaumcraft.api.aspects.Aspects.COMPOUND_ASPECTS;
+import static thaumcraft.api.aspects.Aspects.PRIMAL_ASPECTS;
 
 public class CompoundAspect extends Aspect implements
         IAspectReducibleToPrimal,
         IResearchConnectableToOtherAspect,
         IScanDiscoverableAspect
 {
+    public static final Codec<CompoundAspect> CODEC = AspectResourceLocation.CODEC.xmap(
+            COMPOUND_ASPECTS::get,
+            CompoundAspect::getAspectKey
+    );
     public static final Map<CompoundAspectComponent,CompoundAspect> COMPOUND_ASPECT_RECIPES = new ConcurrentHashMap<>();
     public static final CompoundAspect EMPTY = new CompoundAspect(
             AspectResourceLocation.of(OpenTC4.MOD_ID,"empty_compound"),

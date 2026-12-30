@@ -15,26 +15,26 @@ import java.util.List;
 import java.util.Objects;
 
 public class ChooseOneRenderableResearchItem implements IRenderableResearchItem {
-    private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
-            LIST_ITEM_CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
-                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
-                            ),
-                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
-                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
-            ).apply(
-                    i,
-                    SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::new
-            )
-    );
-    public static final Codec<ChooseOneRenderableResearchItem> CODEC =
-            RecordCodecBuilder.create(
-                    i -> i.group(
-                            LIST_ITEM_CODEC.listOf().fieldOf("renderables").forGetter(
-                                    ChooseOneRenderableResearchItem::renderSituations)
-                    ).apply(i, ChooseOneRenderableResearchItem::new)
-            );
+//    private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
+//            LIST_ITEM_CODEC = RecordCodecBuilder.create(
+//            i -> i.group(
+//                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
+//                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
+//                            ),
+//                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
+//                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
+//            ).apply(
+//                    i,
+//                    SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::new
+//            )
+//    );
+//    public static final Codec<ChooseOneRenderableResearchItem> CODEC =
+//            RecordCodecBuilder.create(
+//                    i -> i.group(
+//                            LIST_ITEM_CODEC.listOf().fieldOf("renderables").forGetter(
+//                                    ChooseOneRenderableResearchItem::renderSituations)
+//                    ).apply(i, ChooseOneRenderableResearchItem::new)
+//            );
 
     @Override
     public void suggestedRenderAt(int[] fillResultIn) {

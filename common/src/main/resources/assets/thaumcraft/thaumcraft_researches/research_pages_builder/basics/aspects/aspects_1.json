@@ -1,0 +1,29 @@
+{
+  "type": "thaumcraft:left_right_builder",
+  "page_elements": [
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "一切造物(道具,对象及生物)均系于被名为§5“要素”§0的魔力元素.要素描绘了物品的构成及其对魔力元素的偏向.普通的岩石可能蕴含Terra(即拉丁文的大地)要素,而更复杂的事物,比如树木,甚或生物则可能蕴含多种数量不等的要素.目前已经有50余种要素被发现."
+      }
+    },
+    {
+      "type": "thaumcraft:image_up_to_down",
+      "image": "thaumcraft:textures/gui/thaumonomicon/research_page_elements/research_page_division.png",
+      "width": 96,
+      "height": 4
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "有两类截然不同的要素: §5元始要素§0以及§5复合要素§0."
+      }
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "§l元始要素§r是六种最基本的要素类型:[AspRL]{tc:aer}§6Aer§0(风之要素),[AspRL]{tc:terra}§2Terra§0(地之要素),[AspRL]{tc:ignis}§cIgnis§0(火之要素),[AspRL]{tc:aqua}§3Aqua§0(水之要素),[AspRL]{tc:ordo}§fOrdo§0(秩序要素),[AspRL]{tc:perditio}§8Perditio§0(混沌要素).\n它们是构成其它要素的基础.\n§l复合要素§r由两种其它要素复合而成.相对简单的复合要素由两种元始要素复合而成,但也存在一些经过多次复合,非常复杂的复合要素.\n举简单的例子来说,比如[AspRL]{tc:terra}§2Terra§0(地之要素)与[AspRL]{tc:aqua}§3Aqua§0(水之要素)复合可以得到[AspRL]{tc:victus}Victus(生命要素)."
+      }
+    }
+  ]
+}

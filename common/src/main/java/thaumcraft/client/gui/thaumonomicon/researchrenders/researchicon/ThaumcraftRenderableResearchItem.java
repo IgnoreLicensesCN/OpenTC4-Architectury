@@ -6,18 +6,17 @@ import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
 import com.linearity.opentc4.utils.jsonparse.annotations.impl.ImmutableListValue;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.ExtraCodecs;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.builder.IResearchPagesBuilder;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayicontype.IRenderableResearchDisplayIcon;
 import thaumcraft.common.ThaumcraftSounds;
 
@@ -30,13 +29,12 @@ import java.util.regex.PatternSyntaxException;
 import static thaumcraft.client.gui.thaumonomicon.ResearchTipRenderUtil.renderComponentTooltip;
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
-import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage.Companion.LOADED_RESEARCH_PAGES_READABLE;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.builder.IResearchPagesBuilder.Companion.LOADED_RESEARCH_PAGES_BUILDER_READABLE;
 
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
 public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem, IHoverRangeProvidedResearchItem {
-
-
     private static final @ARGBColor int DEFAULT_TIP_BACKGROUND_COLOR = 0xc0000000;
 
     @Override
@@ -69,11 +67,11 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         var poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(
-                (suggest[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X)*CATEGORY_SCALE,
-                (suggest[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y)*CATEGORY_SCALE,
+                (suggest[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X) * CATEGORY_SCALE,
+                (suggest[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y) * CATEGORY_SCALE,
                 0
         );
-        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
+        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE, 1);
         for (var icon : icons) {
             icon.render(graphics, x, y, partialTicks);
         }
@@ -96,7 +94,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 mouseY,
                 1
         );
-        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE,1);
+        poseStack.scale((float) CATEGORY_SCALE, (float) CATEGORY_SCALE, 1);
         renderComponentTooltip(
                 graphics,
                 poseStack,
@@ -115,13 +113,13 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         suggestedRenderAt(suggestedRenderPoint);
         return inRangeByCenterAndOffset(
                 x,
-                (suggestedRenderPoint[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X)* CATEGORY_SCALE ,
-                getHoverRange()* CATEGORY_SCALE
+                (suggestedRenderPoint[0] - CURRENT_CATEGORY_ITEM_RENDER_AT_X) * CATEGORY_SCALE,
+                getHoverRange() * CATEGORY_SCALE
         )
                 && inRangeByCenterAndOffset(
                 y,
-                (suggestedRenderPoint[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y)* CATEGORY_SCALE,
-                getHoverRange()* CATEGORY_SCALE
+                (suggestedRenderPoint[1] - CURRENT_CATEGORY_ITEM_RENDER_AT_Y) * CATEGORY_SCALE,
+                getHoverRange() * CATEGORY_SCALE
         );
     }
 
@@ -132,10 +130,14 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
             float partialTicks
     ) {
         if (!inSelfRange(x, y)) return false;
-        if (!pagesToShow.isEmpty()) {
+        if (!pageBuildersToShow.isEmpty()) {
             var got = getPagesRemapped();
             if (got.isEmpty()) {
-                OpenTC4.LOGGER.error("counld not find page for {}", pagesToShow, new Exception());
+                OpenTC4.LOGGER.error(
+                        "counld not find page for {}",
+                        pageBuildersToShow,
+                        new Exception()
+                );
                 playClickFailedSound();
                 return true;
             }
@@ -190,74 +192,67 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
     private int clickRange = 10;
     @SerializedName("tip_background")
     private @ARGBColor int boxBackgroundColor = DEFAULT_TIP_BACKGROUND_COLOR;
-    @SerializedName("to_pages")
-    private List<String> pagesToShow = List.of();
+    @SerializedName("to_pages_builders")
+    private List<String> pageBuildersToShow = List.of();
     @NoJsonSerialization
-    private @Nullable List<IRenderableResearchPage> pagesRemapped = null;
+    private @Nullable List<IResearchPagesBuilder> pageBuildersRemapped = null;
 
     @Override
     public ResourceLocation opentc4$type() {
         return TYPE;
     }
 
-    public List<IRenderableResearchDisplayIcon> iconsRenderPre() {
-        return iconsRenderPre;
-    }
-
-    public List<IRenderableResearchDisplayIcon> icons() {
-        return icons;
-    }
-
-    public List<Component> renderableHoverTexts() {
-        return renderableHoverTexts;
-    }
-
-    public int coordXInResearch() {
-        return coordXInResearch;
-    }
-
-    public int coordYInResearch() {
-        return coordYInResearch;
-    }
-
-    public int clickRange() {
-        return clickRange;
-    }
-
-    public @ARGBColor int boxBackgroundColor() {
-        return boxBackgroundColor;
-    }
-
-    public List<String> pagesToShow() {
-        return pagesToShow;
-    }
     private static final Pattern PATH_SPLITTER = Pattern.compile("[:/]");
 
     //consider as lazy-load
     public @NotNull List<IRenderableResearchPage> getPagesRemapped() {
-        if (pagesRemapped == null) {
-            if (TEST_LOG_FLAG) {
-                OpenTC4.RESOURCE_MANAGER_LOGGER.warn(
-                        "remapping {} with {}",
-                        pagesToShow,
-                        LOADED_RESEARCH_PAGES_READABLE
+        if (pageBuildersRemapped == null) {
+            pageBuildersRemapped = rebuildPageBuilders(pageBuildersToShow);
+        }
+        return rebuildPages(pageBuildersRemapped);
+    }
+
+    public static @NotNull List<IResearchPagesBuilder> rebuildPageBuilders(List<String> pageBuildersToShow) {
+        if (TEST_LOG_FLAG) {
+            OpenTC4.RESOURCE_MANAGER_LOGGER.warn(
+                    "remapping {} with {}",
+                    pageBuildersToShow,
+                    LOADED_RESEARCH_PAGES_BUILDER_READABLE
+            );
+        }
+        final List<IResearchPagesBuilder> pageBuildersConstructed = new ArrayList<>();
+        for (var str : pageBuildersToShow) {
+            try {
+                IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
+                        LOADED_RESEARCH_PAGES_BUILDER_READABLE,
+                        PATH_SPLITTER.split(str),
+                        pageBuildersConstructed::add
+                );
+            } catch (PatternSyntaxException e) {
+                OpenTC4.RESOURCE_MANAGER_LOGGER.error(
+                        "error while handling string pattern {}",
+                        str,
+                        e
                 );
             }
-            final List<IRenderableResearchPage> pagesRemapped = new ArrayList<>();
-            for (var str:pagesToShow) {
-                try {
-                    IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
-                            LOADED_RESEARCH_PAGES_READABLE,
-                            PATH_SPLITTER.split(str),
-                            pagesRemapped::add
-                            );
-                }catch (PatternSyntaxException e) {
-                    OpenTC4.RESOURCE_MANAGER_LOGGER.error("error while handling string pattern {}",str,e);
-                }
-            }
-            this.pagesRemapped = pagesRemapped;
         }
-        return pagesRemapped;
+        return pageBuildersConstructed;
+    }
+    //todo:[maybe wont finished] faster add(combine list insteadof addAll,we need only readable)
+    public static List<IRenderableResearchPage> rebuildPages(List<IResearchPagesBuilder> pageBuilders) {
+        final List<IRenderableResearchPage> pagesConstructed = new ArrayList<>();
+        for (var b : pageBuilders) {
+            try {
+                pagesConstructed.addAll(b.buildResearchPages());
+            } catch (PatternSyntaxException e) {
+                OpenTC4.RESOURCE_MANAGER_LOGGER.error(
+                        "error while handling builder {}",
+                        b,
+                        e
+                );
+            }
+        }
+        return pagesConstructed;
     }
 
     @Override
@@ -272,7 +267,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 this.coordYInResearch == that.coordYInResearch &&
                 this.clickRange == that.clickRange &&
                 this.boxBackgroundColor == that.boxBackgroundColor &&
-                Objects.equals(this.pagesToShow, that.pagesToShow);
+                Objects.equals(this.pageBuildersToShow, that.pageBuildersToShow);
     }
 
     @Override
@@ -285,7 +280,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 coordYInResearch,
                 clickRange,
                 boxBackgroundColor,
-                pagesToShow
+                pageBuildersToShow
         );
     }
 
@@ -299,7 +294,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
                 "coordYInResearch=" + coordYInResearch + ", " +
                 "clickRange=" + clickRange + ", " +
                 "boxBackgroundColor=" + boxBackgroundColor + ", " +
-                "pagesToShow=" + pagesToShow + ']';
+                "pagesToShow=" + pageBuildersToShow + ']';
     }
 
 }

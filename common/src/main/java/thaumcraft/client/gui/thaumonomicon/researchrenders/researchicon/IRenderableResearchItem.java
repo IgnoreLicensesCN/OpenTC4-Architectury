@@ -58,10 +58,6 @@ public interface IRenderableResearchItem extends GsonDispatcher.ResourceLocation
                 ThaumcraftRenderableResearchItem.class
         );
         DISPATCHER.register(
-                AspectsResearchItem.TYPE,
-                AspectsResearchItem.class
-        );
-        DISPATCHER.register(
                 ChooseOneRenderableResearchItem.TYPE,
                 ChooseOneRenderableResearchItem.class
         );

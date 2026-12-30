@@ -1,0 +1,67 @@
+{
+  "type": "thaumcraft:left_right_builder",
+  "page_elements": [
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "一名邪术使尝试将大家带到一个平行世界的某个未来\n--但凡事都有可能出差错"
+      }
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "一些知识似乎被永久遗忘了,比如村庄里从事神秘职业的的村民,比如守护核心和更替核心"
+      }
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": [
+        {
+          "text": "某些物体和魔导透镜的样子变得不同寻常,炽心镐变得更加...高效.或许这个世界是不稳定的?"
+        },
+        {
+          "text": "也许我们不该拜托这名邪术使来帮忙",
+          "italic": true,
+          "underlined": true
+        }
+      ]
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "但好处是:这里似乎有着更多可能性:我们将能够更广泛地改写世界的规则"
+      }
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "那名邪术使只留下了这样的信息,便离开了:"
+      }
+    },
+    {
+      "type": "thaumcraft:text_up_to_down",
+      "component": {
+        "text": "这些页用于测试渲染",
+        "italic": true
+      }
+    },
+    {
+      "type": "thaumcraft:image_up_to_down",
+      "image": "thaumcraft:thaumcraft_researches/research_item/basics/snowmiku14.png",
+      "width": 100,
+      "height": 100
+    },
+    {
+      "type": "thaumcraft:crafting_recipe_by_id",
+      "recipes": [
+        "thaumcraft:thaumometer"
+      ]
+    },
+    {
+      "type": "thaumcraft:crafting_recipe_by_id",
+      "recipes": [
+        "minecraft:diamond_sword"
+      ]
+    }
+  ]
+}

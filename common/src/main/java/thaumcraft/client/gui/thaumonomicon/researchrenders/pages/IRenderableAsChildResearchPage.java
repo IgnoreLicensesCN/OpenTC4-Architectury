@@ -28,9 +28,41 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
         @Setter
         public double childOccupiedHeight;
 
+        @Override
+        public IParentProvidedContext copy() {
+            return new MutableParentProvidedContext(
+                    providedCenterXForChild,
+                    providedCenterYForChild,
+                    providedWidthForChild,
+                    providedHeightForChild,
+                    childOccupiedWidth,
+                    childOccupiedHeight
+            );
+        }
 
         //well...if possible,dont cast into it or instanceof and force-modify
         public static class MutableParentProvidedContext extends ParentProvidedContext {
+            public MutableParentProvidedContext(
+                    double providedCenterXForChild,
+                    double providedCenterYForChild,
+                    double providedWidthForChild,
+                    double providedHeightForChild,
+                    double childOccupiedWidth,
+                    double childOccupiedHeight
+            ) {
+                super(
+                        providedCenterXForChild,
+                        providedCenterYForChild,
+                        providedWidthForChild,
+                        providedHeightForChild,
+                        childOccupiedWidth,
+                        childOccupiedHeight
+                );
+            }
+
+            public MutableParentProvidedContext() {
+            }
+
             public void setProvidedCenterXForChild(double providedCenterXForChild) {
                 this.providedCenterXForChild = providedCenterXForChild;
             }
@@ -95,6 +127,11 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
             public void setChildOccupiedHeight(double childOccupiedHeight) {
 
             }
+
+            @Override
+            public IParentProvidedContext copy() {
+                return new ParentProvidedContext.MutableParentProvidedContext();
+            }
         };
 
         double getProvidedCenterXForChild();
@@ -150,6 +187,8 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
         default void addChildOccupiedHeight(double addWith) {
             setChildOccupiedHeight(getChildOccupiedHeight() + addWith);
         }
+
+        IParentProvidedContext copy();
     }
 
     @Override

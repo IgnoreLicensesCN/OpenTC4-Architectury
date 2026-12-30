@@ -21,7 +21,7 @@
       "render_height": 16
     }
   ],
-  "to_pages": [
+  "to_pages_builders": [
     "thaumcraft:basics/ported_to_newer_version/*"
   ],
   "ycoord":-80

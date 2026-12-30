@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
@@ -14,6 +14,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.IParentProvidedContext;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.InnerRenderableElement;
 
 import java.util.List;
 
@@ -22,7 +25,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public abstract class AbstractCraftingTableRecipePage implements IRenderableAsChildResearchPage{
+public abstract class AbstractCraftingTableRecipePageElement implements InnerRenderableElement {
     public record DisplayRecipe(Ingredient[] in,ItemStack out){}
     @SerializedName("geometry_info")
     private AbstractCraftingTableRecipePageInfo info = AbstractCraftingTableRecipePageInfo.DEFAULT;
@@ -169,7 +172,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
         return 8;
     }
     @Override
-    public void renderCurrentPagesAsChild(
+    public void renderCurrentElement(
             GuiGraphics guiGraphics,
             double mouseX,
             double mouseY,
@@ -311,5 +314,14 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
     }
     protected double getResultAbsoluteCenterY(IParentProvidedContext ctx) {
         return ctx.getCurrentStartY() + (getResultY() + getRecipeDescriptionLineHeight())*getScale();
+    }
+
+    @Override
+    public double willOccupyHeight() {
+        return getOccupiedHeight()*getScale();
+    }
+    @Override
+    public double willOccupyWidth() {
+        return getOccupiedWidth()*getScale();
     }
 }

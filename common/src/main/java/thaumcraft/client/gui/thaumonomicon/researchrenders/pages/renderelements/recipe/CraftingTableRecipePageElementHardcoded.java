@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.jsonparse.annotations.impl.ImmutableListValue;
@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
-public class CraftingTableRecipePageHardcoded extends AbstractCraftingTableRecipePage{
+public class CraftingTableRecipePageElementHardcoded extends AbstractCraftingTableRecipePageElement {
     @ImmutableListValue
     private List<DisplayRecipe> recipes;
 
@@ -27,32 +27,5 @@ public class CraftingTableRecipePageHardcoded extends AbstractCraftingTableRecip
     @Override
     public ResourceLocation opentc4$type() {
         return TYPE;
-    }
-
-    @Override
-    public boolean mouseClickedAsChild(
-            double mouseX,
-            double mouseY,
-            int button,
-            IParentProvidedContext ctx
-    ) {
-        return false;
-    }
-
-    @Override
-    public boolean mouseDraggedAsChild(
-            double mouseX,
-            double mouseY,
-            int button,
-            double deltaX,
-            double deltaY,
-            IParentProvidedContext ctx
-    ) {
-        return false;
-    }
-
-    @Override
-    public void refreshAsChild(IParentProvidedContext ctx) {
-
     }
 }

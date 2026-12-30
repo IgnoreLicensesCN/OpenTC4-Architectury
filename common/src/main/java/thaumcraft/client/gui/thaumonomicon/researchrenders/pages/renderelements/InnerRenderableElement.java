@@ -2,8 +2,9 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 
 import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementHardcoded;
 
 public interface InnerRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
     GsonDispatcher<InnerRenderableElement> DISPATCHER =
@@ -17,6 +18,26 @@ public interface InnerRenderableElement extends GsonDispatcher.ResourceLocationT
         DISPATCHER.register(
                 ImageRenderableUpToDownElement.TYPE,
                 ImageRenderableUpToDownElement.class
+        );
+        DISPATCHER.register(
+                RenderableCompoundAspectDescription.TYPE,
+                RenderableCompoundAspectDescription.class
+        );
+        DISPATCHER.register(
+                RenderablePrimalAspectDescription.TYPE,
+                RenderablePrimalAspectDescription.class
+        );
+        DISPATCHER.register(
+                AspectRenderableElement.TYPE,
+                AspectRenderableElement.class
+        );
+        DISPATCHER.register(
+                CraftingTableRecipePageElementByID.TYPE,
+                CraftingTableRecipePageElementByID.class
+        );
+        DISPATCHER.register(
+                CraftingTableRecipePageElementHardcoded.TYPE,
+                CraftingTableRecipePageElementHardcoded.class
         );
     }
 
@@ -50,4 +71,8 @@ public interface InnerRenderableElement extends GsonDispatcher.ResourceLocationT
     ) {
         return false;
     }
+
+    double willOccupyWidth();
+
+    double willOccupyHeight();
 }

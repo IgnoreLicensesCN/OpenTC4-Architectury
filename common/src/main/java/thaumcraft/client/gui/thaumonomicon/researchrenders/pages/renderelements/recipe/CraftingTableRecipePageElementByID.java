@@ -1,9 +1,8 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
-import com.mojang.serialization.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
@@ -15,13 +14,14 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.*;
 
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.IParentProvidedContext;
 @Getter
 @NoArgsConstructor
-public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage {
+public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRecipePageElement {
     @SerializedName("recipes")
     private Set<ResourceLocation> recipeResourceLocations = Set.of();
 
-    public CraftingTableRecipePageByID(
+    public CraftingTableRecipePageElementByID(
             AbstractCraftingTableRecipePageInfo info,
             Set<ResourceLocation> recipeResourceLocations
     ) {
@@ -50,9 +50,8 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
         return recipesToShow;
     }
 
-
     @Override
-    public void refreshAsChild(IParentProvidedContext ctx) {
+    public void refreshAsElement(IParentProvidedContext ctx) {
         refreshFromEmpty();
     }
 
@@ -98,30 +97,8 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
                 recipesToShow.addAll(result);
             }
         }catch (Exception e){
-            OpenTC4.RESOURCE_MANAGER_LOGGER.warn("Failed to refresh CraftingTableRecipePageByID",e);
+            OpenTC4.RESOURCE_MANAGER_LOGGER.warn("Failed to refresh CraftingTableRecipePageElementByID",e);
         }
-    }
-
-    @Override
-    public boolean mouseClickedAsChild(
-            double mouseX,
-            double mouseY,
-            int button,
-            IParentProvidedContext ctx
-    ) {
-        return false;
-    }
-
-    @Override
-    public boolean mouseDraggedAsChild(
-            double mouseX,
-            double mouseY,
-            int button,
-            double deltaX,
-            double deltaY,
-            IParentProvidedContext ctx
-    ) {
-        return false;
     }
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "crafting_recipe_by_id");

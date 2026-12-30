@@ -2,8 +2,6 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -24,26 +22,26 @@ public class MultiRenderableResearchItem implements IRenderableResearchItem {
     public final List<SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>>
             renderSituations;
 
-    private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
-            LIST_ITEM_CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
-                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
-                            ),
-                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
-                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
-            ).apply(
-                    i,
-                    SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::new
-            )
-    );
-    public static final Codec<MultiRenderableResearchItem> CODEC =
-            RecordCodecBuilder.create(
-                    i -> i.group(
-                            LIST_ITEM_CODEC.listOf().fieldOf("renderables").forGetter(
-                                    MultiRenderableResearchItem::getRenderSituations)
-                    ).apply(i, MultiRenderableResearchItem::new)
-            );
+//    private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
+//            LIST_ITEM_CODEC = RecordCodecBuilder.create(
+//            i -> i.group(
+//                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
+//                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
+//                            ),
+//                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
+//                            .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
+//            ).apply(
+//                    i,
+//                    SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::new
+//            )
+//    );
+//    public static final Codec<MultiRenderableResearchItem> CODEC =
+//            RecordCodecBuilder.create(
+//                    i -> i.group(
+//                            LIST_ITEM_CODEC.listOf().fieldOf("renderables").forGetter(
+//                                    MultiRenderableResearchItem::getRenderSituations)
+//                    ).apply(i, MultiRenderableResearchItem::new)
+//            );
 
 
     public @Nullable IRenderableResearchItem getInnerRenderable() {
