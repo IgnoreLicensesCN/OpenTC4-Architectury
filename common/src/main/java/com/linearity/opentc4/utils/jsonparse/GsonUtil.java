@@ -13,8 +13,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.Aspects;
 
 import java.io.IOException;
 import java.lang.reflect.Modifier;
@@ -37,12 +40,40 @@ public class GsonUtil {
         }
     }
 
+    public static class IngredientTypeAdapter extends TypeAdapter<Ingredient> {
+        public static final IngredientTypeAdapter INSTANCE = new IngredientTypeAdapter();
+
+        protected IngredientTypeAdapter() {
+        }
+
+        @Override
+        public void write(JsonWriter out, Ingredient value) throws IOException {
+            if (value == null) {
+                out.nullValue();
+                return;
+            }
+            Streams.write(value.toJson(), out);
+        }
+
+        @Override
+        public Ingredient read(JsonReader in) throws IOException {
+            if (in.peek() == JsonToken.NULL) {
+                in.nextNull();
+                return null;
+            }
+            JsonElement element = JsonParser.parseReader(in);
+            return Ingredient.fromJson(element);
+        }
+    }
+
     public static @NotNull Gson THAUMCRAFT_GSON = new GsonBuilder()
             .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
             .registerTypeAdapterFactory(ThaumcraftValidationAdapterFactory.INSTANCE)
+            .registerTypeAdapter(Aspect.class, codecAdapter(Aspects.CODEC))
             .registerTypeAdapter(ResourceLocation.class, codecAdapter(ResourceLocation.CODEC))
             .registerTypeAdapter(ItemStack.class, codecAdapter(ItemStack.CODEC))
             .registerTypeAdapter(Component.class, codecAdapter(ExtraCodecs.COMPONENT))
+            .registerTypeAdapter(Ingredient.class, IngredientTypeAdapter.INSTANCE)
             .registerTypeAdapter(
                     Enchantment.class,
                     codecAdapter(BuiltInRegistries.ENCHANTMENT.byNameCodec())

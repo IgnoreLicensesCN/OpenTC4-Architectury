@@ -9,6 +9,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -94,7 +95,9 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     @NotNull [/*2*/] innerPages = SimplePair.getArrayOfLength(2);
     @NoJsonSerialization
     private boolean innerPagesInited = false;
+    @Setter
     private IRenderableResearchPage leftPage = null;
+    @Setter
     private IRenderableResearchPage rightPage = null;
 
     public Optional<IRenderableResearchPage> getLeftPageOptional() {
@@ -142,6 +145,7 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             @Nullable IRenderableResearchPage leftPage,
             @Nullable IRenderableResearchPage rightPage
     ) {
+        innerPagesInited = true;
         if (leftPage != null) {
             var ctxMutableLeft =
                     new ParentProvidedContext.MutableParentProvidedContext();
@@ -385,6 +389,9 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
 
     @Override
     public void refresh() {
+        if (!innerPagesInited){
+            initInnerPage(givenInnerWidth, givenInnerHeight, pageXOffset, leftPage, rightPage);
+        }
         for (var inner : innerPages) {
             if (inner == null) {
                 continue;

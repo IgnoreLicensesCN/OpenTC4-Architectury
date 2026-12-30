@@ -2,11 +2,9 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
-import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import com.linearity.opentc4.utils.jsonparse.annotations.impl.NonNullParsedValue;
 import com.linearity.opentc4.utils.jsonparse.annotations.impl.PositiveValue;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.serialization.Codec;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +23,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @AllArgsConstructor
 @NoArgsConstructor
 public abstract class AbstractCraftingTableRecipePage implements IRenderableAsChildResearchPage{
+    public record DisplayRecipe(Ingredient[] in,ItemStack out){}
     @SerializedName("geometry_info")
     private AbstractCraftingTableRecipePageInfo info = AbstractCraftingTableRecipePageInfo.DEFAULT;
 
@@ -140,7 +139,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
     public float getScale() {
         return info.scale;
     }
-    protected abstract List<SimplePair<Ingredient[/*9*/], ItemStack>> getRecipesToShow();
+    protected abstract List<DisplayRecipe> getRecipesToShow();
     protected abstract Component getDescriptionComponent();
 //    protected abstract ResourceLocation getBackgroundImage();
 //    protected abstract ResourceLocation getOutputBackgroundImage();
@@ -245,7 +244,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
                 var ingredientAtX = ingredientCenterX + ingredientOffsetX*xOffset;
                 var ingredientAtY = ingredientCenterY + ingredientOffsetY*yOffset;
                 var inRecipeIndex = (xOffset+1) + 3*(yOffset+1);
-                ItemStack[] itemsArr = recipe.a()[inRecipeIndex].getItems();
+                ItemStack[] itemsArr = recipe.in()[inRecipeIndex].getItems();
                 if (itemsArr.length == 0){
                     continue;
                 }
@@ -260,7 +259,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
         }
         IRenderableAsChildResearchPage.renderItemStackWithTooltip(
                 guiGraphics,
-                recipe.b(),
+                recipe.out(),
                 mouseX,
                 mouseY,
                 tooltipDetectionRange(),
@@ -273,7 +272,7 @@ public abstract class AbstractCraftingTableRecipePage implements IRenderableAsCh
                 var ingredientAtX = ingredientCenterX + ingredientOffsetX*xOffset;
                 var ingredientAtY = ingredientCenterY + ingredientOffsetY*yOffset;
                 var inRecipeIndex = (xOffset+1) + 3*(yOffset+1);
-                ItemStack[] itemsArr = recipe.a()[inRecipeIndex].getItems();
+                ItemStack[] itemsArr = recipe.in()[inRecipeIndex].getItems();
                 if (itemsArr.length == 0){
                     continue;
                 }

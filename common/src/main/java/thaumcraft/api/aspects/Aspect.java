@@ -187,9 +187,16 @@ public abstract class Aspect {
 	}
 
 	private Component latinName = null;
+	private String latinNameString = null;
+	public String getLatinNameString(){
+		if (latinNameString == null) {
+			latinNameString = StringUtils.capitalize(getAspectKey().getPath());
+		}
+		return latinNameString;
+	}
 	public Component getLatinName(){
 		if (latinName == null){
-			latinName = Component.literal(StringUtils.capitalize(getAspectKey().getPath()));
+			latinName = Component.literal(getLatinNameString());
 		}
 		return latinName;
 	}

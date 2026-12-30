@@ -2,7 +2,6 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
-import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
 import com.mojang.serialization.*;
 import lombok.Getter;
@@ -10,7 +9,6 @@ import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
@@ -30,7 +28,7 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
         super(info);
         this.recipeResourceLocations = recipeResourceLocations;
     }
-    private final List<SimplePair<Ingredient[/*9*/],ItemStack>> recipesToShow = new ArrayList<>();
+    private final List<DisplayRecipe> recipesToShow = new ArrayList<>();
 
 
     private static final Component DESC = Component.translatable("recipe.type.workbench");
@@ -43,7 +41,7 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
     private boolean triedRefreshFromEmpty = false;
 
     @Override
-    protected List<SimplePair<Ingredient[], ItemStack>> getRecipesToShow() {
+    protected List<DisplayRecipe> getRecipesToShow() {
         if (!triedRefreshFromEmpty) {
             triedRefreshFromEmpty = true;
             refreshFromEmpty();
@@ -93,7 +91,7 @@ public class CraftingTableRecipePageByID extends AbstractCraftingTableRecipePage
                                     grid[i] = ingredients.get(i);
                                 }
                             }
-                            return new SimplePair<>(grid,r.getResultItem(Minecraft.getInstance().level.registryAccess()));
+                            return new DisplayRecipe(grid,r.getResultItem(Minecraft.getInstance().level.registryAccess()));
                         }
                         ).toList();
                 recipesToShow.clear();

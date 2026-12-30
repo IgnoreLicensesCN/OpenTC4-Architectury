@@ -1,10 +1,15 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
+import com.google.gson.annotations.SerializedName;
 import com.linearity.colorannotation.annotation.ARGBColor;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
+import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.ImmutableListValue;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -27,6 +32,8 @@ import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage.Companion.LOADED_RESEARCH_PAGES_READABLE;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem, IHoverRangeProvidedResearchItem {
 
 
@@ -169,88 +176,24 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "thaumcraft_renderable_research_item");
 
-    public static <T extends ThaumcraftRenderableResearchItem> Codec<T> createCode(
-            ThaumcraftRenderableResearchItemConstructor<T> constructor
-    ) {
-        return RecordCodecBuilder.create(
-                instance -> instance.group(
-                                IRenderableResearchDisplayIcon.DISPATCHER.asDispatchCodec
-                                        .listOf()
-                                        .optionalFieldOf("icons_render_pre", List.of())
-                                        .forGetter(ThaumcraftRenderableResearchItem::iconsRenderPre),
-                                IRenderableResearchDisplayIcon.DISPATCHER.asDispatchCodec.listOf()
-                                        .optionalFieldOf("icons", List.of())
-                                        .forGetter(ThaumcraftRenderableResearchItem::icons),
-                                ExtraCodecs.COMPONENT.listOf()
-                                        .optionalFieldOf("hover_texts",List.of())
-                                        .forGetter(ThaumcraftRenderableResearchItem::renderableHoverTexts),
-                                Codec.INT.optionalFieldOf("xcoord",0)
-                                        .forGetter(ThaumcraftRenderableResearchItem::coordXInResearch),
-                                Codec.INT.optionalFieldOf("ycoord",0)
-                                        .forGetter(ThaumcraftRenderableResearchItem::coordYInResearch),
-                                Codec.INT.optionalFieldOf("click_range",10)
-                                        .forGetter(ThaumcraftRenderableResearchItem::clickRange),
-                                Codec.INT.optionalFieldOf("tip_background",DEFAULT_TIP_BACKGROUND_COLOR)
-                                        .forGetter(ThaumcraftRenderableResearchItem::boxBackgroundColor),
-                                Codec.STRING.listOf()
-                                        .optionalFieldOf("to_pages",List.of())
-                                        .forGetter(ThaumcraftRenderableResearchItem::pagesToShow)
-                        )
-                        .apply(instance, constructor::construct)
-        );
-    }
-
-    public static final Codec<ThaumcraftRenderableResearchItem> CODEC =
-            createCode(ThaumcraftRenderableResearchItem::new);
-    private final List<IRenderableResearchDisplayIcon> iconsRenderPre;
-    private final List<IRenderableResearchDisplayIcon> icons;
-    private final List<Component> renderableHoverTexts;
-    private final int coordXInResearch;
-    private final int coordYInResearch;
-    private final int clickRange;
-    private final @ARGBColor int boxBackgroundColor;
-    private final List<String> pagesToShow;
+    @ImmutableListValue
+    private List<IRenderableResearchDisplayIcon> iconsRenderPre = List.of();
+    @ImmutableListValue
+    private List<IRenderableResearchDisplayIcon> icons = List.of();
+    @ImmutableListValue
+    @SerializedName("hover_texts")
+    private List<Component> renderableHoverTexts = List.of();
+    @SerializedName("xcoord")
+    private int coordXInResearch = 0;
+    @SerializedName("ycoord")
+    private int coordYInResearch = 0;
+    private int clickRange = 10;
+    @SerializedName("tip_background")
+    private @ARGBColor int boxBackgroundColor = DEFAULT_TIP_BACKGROUND_COLOR;
+    @SerializedName("to_pages")
+    private List<String> pagesToShow = List.of();
+    @NoJsonSerialization
     private @Nullable List<IRenderableResearchPage> pagesRemapped = null;
-
-    public interface ThaumcraftRenderableResearchItemConstructor<T extends ThaumcraftRenderableResearchItem> {
-        T construct(
-                List<IRenderableResearchDisplayIcon> iconsRenderPre,
-//usually lines connect to other researches
-                List<IRenderableResearchDisplayIcon> icons,
-                List<Component>
-                        renderableHoverTexts,
-                int coordXInResearch,
-                int coordYInResearch,
-                int clickRange,
-                @ARGBColor int boxBackgroundColor,
-                List<String> pagesToShow
-        );
-    }
-
-    /**
-     * @param icons list order -> render order
-     */
-    public ThaumcraftRenderableResearchItem(
-            List<IRenderableResearchDisplayIcon> iconsRenderPre,
-//usually lines connect to other researches
-            List<IRenderableResearchDisplayIcon> icons,
-            List<Component>
-                    renderableHoverTexts,
-            int coordXInResearch,
-            int coordYInResearch,
-            int clickRange,
-            @ARGBColor int boxBackgroundColor,
-            List<String> pagesToShow
-    ) {
-        this.iconsRenderPre = iconsRenderPre;
-        this.icons = icons;
-        this.renderableHoverTexts = renderableHoverTexts;
-        this.coordXInResearch = coordXInResearch;
-        this.coordYInResearch = coordYInResearch;
-        this.clickRange = clickRange;
-        this.boxBackgroundColor = boxBackgroundColor;
-        this.pagesToShow = pagesToShow;
-    }
 
     @Override
     public ResourceLocation opentc4$type() {

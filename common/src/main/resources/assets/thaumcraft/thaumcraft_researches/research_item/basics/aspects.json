@@ -1,5 +1,5 @@
 {
-  "type": "thaumcraft:thaumcraft_renderable_research_item",
+  "type": "thaumcraft:aspect_research_item",
   "hover_texts": [
     {
       "translate": "tc.research_name.ASPECTS",

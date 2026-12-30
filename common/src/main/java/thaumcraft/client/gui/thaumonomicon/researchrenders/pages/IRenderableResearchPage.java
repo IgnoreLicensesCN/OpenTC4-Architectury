@@ -75,6 +75,8 @@ public interface IRenderableResearchPage extends GsonDispatcher.ResourceLocation
         DISPATCHER.register(LeftRightPairedPage.TYPE, LeftRightPairedPage.class);
         DISPATCHER.register(ElementRenderingPage.TYPE, ElementRenderingPage.class);
         DISPATCHER.register(CraftingTableRecipePageByID.TYPE, CraftingTableRecipePageByID.class);
+        DISPATCHER.register(CraftingTableRecipePageHardcoded.TYPE, CraftingTableRecipePageHardcoded.class);
+        DISPATCHER.register(AspectRenderableResearchPage.TYPE, AspectRenderableResearchPage.class);
 
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,

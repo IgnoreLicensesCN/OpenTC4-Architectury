@@ -114,8 +114,8 @@ public class ThaumonomiconScreenManager {
         CURRENT_VIEWING_RESEARCH_PAGES = jumpTo;
         CURRENT_VIEWING_RESEARCH_PAGE_INDEX = pageIndex;
 
-        if (!CURRENT_VIEWING_RESEARCH_PAGES().isEmpty()) {
-            CURRENT_VIEWING_RESEARCH_PAGES().forEach(IRenderableResearchPage::refresh);
+        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()) {
+            CURRENT_VIEWING_RESEARCH_PAGES.forEach(IRenderableResearchPage::refresh);
         }
     }
 
@@ -136,6 +136,9 @@ public class ThaumonomiconScreenManager {
                 0,
                 CURRENT_VIEWING_RESEARCH_PAGES.size() - 1
         );
+        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()) {
+            CURRENT_VIEWING_RESEARCH_PAGES.get(CURRENT_VIEWING_RESEARCH_PAGE_INDEX).refresh();
+        }
     }
 
     public static void nextPage() {
@@ -155,6 +158,9 @@ public class ThaumonomiconScreenManager {
                 0,
                 CURRENT_VIEWING_RESEARCH_PAGES.size() - 1
         );
+        if (!CURRENT_VIEWING_RESEARCH_PAGES.isEmpty()) {
+            CURRENT_VIEWING_RESEARCH_PAGES.get(CURRENT_VIEWING_RESEARCH_PAGE_INDEX).refresh();
+        }
     }
 
 
@@ -166,8 +172,11 @@ public class ThaumonomiconScreenManager {
             }
             CATEGORIES_TO_DISPLAY.add(category);
         }
+        if (!CATEGORIES_TO_DISPLAY.isEmpty()) {
+            CURRENT_CATEGORY = CATEGORIES_TO_DISPLAY.getFirst();
+        }
         if (TEST_LOG_FLAG) {
-            OpenTC4.LOGGER.warn("current categories:{},{}", CATEGORIES, CATEGORIES_TO_DISPLAY);
+            OpenTC4.LOGGER.warn("current categories:{},displaying:{}", CATEGORIES, CATEGORIES_TO_DISPLAY);
         }
     }
 

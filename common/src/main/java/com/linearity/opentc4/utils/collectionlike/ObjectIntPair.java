@@ -10,5 +10,4 @@ public record ObjectIntPair<Obj>(Obj left, int rightInt)
     public int compareTo(@NotNull ObjectIntPair<Obj> o) {
         return Integer.compare(rightInt, o.rightInt);
     }
-
 }
