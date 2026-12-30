@@ -2,29 +2,19 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.SimpleSingleTypedFakeFileSystem;
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
 
-public interface IRenderableResearchPage {
-
-    ResourceLocation type();
-
-    Map<ResourceLocation, Codec<? extends IRenderableResearchPage>> REGISTERED_RESEARCH_ITEM_TYPES =
-            new HashMap<>();
-    Codec<IRenderableResearchPage> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            IRenderableResearchPage::type,
-            REGISTERED_RESEARCH_ITEM_TYPES::get
-    );
-
+public interface IRenderableResearchPage extends GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<IRenderableResearchPage> DISPATCHER = new GsonDispatcher<>(IRenderableResearchPage.class);
 
     class Companion {
         private static final SimpleSingleTypedFakeFileSystem<IRenderableResearchPage>
@@ -60,7 +50,7 @@ public interface IRenderableResearchPage {
         DEBUG_RESOURCE_PACK_LISTENERS.add(
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/research_pages",
-                        DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         IRenderableResearchPage::putAllPages
                 )
         );
@@ -82,15 +72,15 @@ public interface IRenderableResearchPage {
 
     static void init() {
         ElementRenderingPage.init();
-        REGISTERED_RESEARCH_ITEM_TYPES.put(LeftRightPairedPage.TYPE, LeftRightPairedPage.CODEC);
-        REGISTERED_RESEARCH_ITEM_TYPES.put(ElementRenderingPage.TYPE, ElementRenderingPage.CODEC);
-        REGISTERED_RESEARCH_ITEM_TYPES.put(CraftingTableRecipePageByID.TYPE, CraftingTableRecipePageByID.CODEC);
+        DISPATCHER.register(LeftRightPairedPage.TYPE, LeftRightPairedPage.class);
+        DISPATCHER.register(ElementRenderingPage.TYPE, ElementRenderingPage.class);
+        DISPATCHER.register(CraftingTableRecipePageByID.TYPE, CraftingTableRecipePageByID.class);
 
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/research_pages",
-                        DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         IRenderableResearchPage::onReloaded
                 )
         );

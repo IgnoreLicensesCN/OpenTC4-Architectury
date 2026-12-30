@@ -3,7 +3,9 @@ package com.linearity.opentc4.recipeclean.itemmatch;
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -12,11 +14,10 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-
 public class IgnoresDamageAndCountItemStackMatcher implements RecipeItemMatcher {
     public static final Codec<IgnoresDamageAndCountItemStackMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    ItemStack.CODEC.fieldOf("item_stack").forGetter(IgnoresDamageAndCountItemStackMatcher::getStack)
+                    ItemStack.CODEC.fieldOf("itemstack").forGetter(IgnoresDamageAndCountItemStackMatcher::getStack)
             ).apply(i, IgnoresDamageAndCountItemStackMatcher::of)
     );
     private static final Map<ItemStack, IgnoresDamageAndCountItemStackMatcher> cache = new ConcurrentHashMap<>();

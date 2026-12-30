@@ -31,7 +31,7 @@ public record UnlockedAspectPredication(
             new ResourceLocation(OpenTC4.MOD_ID, "unlocked_aspect");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

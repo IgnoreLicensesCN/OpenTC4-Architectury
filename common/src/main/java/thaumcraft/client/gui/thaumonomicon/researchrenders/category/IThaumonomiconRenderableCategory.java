@@ -1,6 +1,6 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.category;
 
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -9,19 +9,18 @@ import thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.ICategoryIconRenderable;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.CATEGORIES;
 import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
 
-public interface IThaumonomiconRenderableCategory extends ICategoryIconRenderable {
+public interface IThaumonomiconRenderableCategory extends ICategoryIconRenderable,GsonDispatcher.ResourceLocationTypeOwner {
 
     static void initPageDebug() {
         DEBUG_RESOURCE_PACK_LISTENERS.add(
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/category",
-                        IThaumonomiconRenderableCategory.DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         IThaumonomiconRenderableCategory::onCategoriesForceAdd
                 )
         );
@@ -44,27 +43,17 @@ public interface IThaumonomiconRenderableCategory extends ICategoryIconRenderabl
     }
 
 
-    Map<ResourceLocation, Codec<? extends IThaumonomiconRenderableCategory>>
-            REGISTERED_CATEGORIES_TYPE =
-            new HashMap<>();
-    Codec<IThaumonomiconRenderableCategory> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            IThaumonomiconRenderableCategory::type,
-            REGISTERED_CATEGORIES_TYPE::get
-    );
-
-    ResourceLocation type();
+    GsonDispatcher<IThaumonomiconRenderableCategory> DISPATCHER = new GsonDispatcher<>(IThaumonomiconRenderableCategory.class);
 
     static void init() {
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/category",
-                        IThaumonomiconRenderableCategory.DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         ThaumonomiconScreenManager::onCategoriesReloaded
                 )
         );
-        REGISTERED_CATEGORIES_TYPE.put(
-                CommonResearchCategory.TYPE,CommonResearchCategory.CODEC
-        );
+        DISPATCHER.register(CommonResearchCategory.TYPE,CommonResearchCategory.class);
     }
 }

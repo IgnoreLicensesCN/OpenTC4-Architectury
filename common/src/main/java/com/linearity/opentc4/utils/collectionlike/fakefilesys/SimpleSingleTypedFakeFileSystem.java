@@ -85,11 +85,15 @@ public class SimpleSingleTypedFakeFileSystem<StoredItem>
         folders.clear();
     }
 
+    public static boolean LOG_FULLY = false;
     @Override
     public String toString() {
-        return "SimpleSingleTypedFakeFileSystem{" +
-                "files=" + files +
-                ", folders=" + folders +
-                '}';
+        if (LOG_FULLY) {
+            return "SimpleSingleTypedFakeFileSystem{" +
+                    "files=" + files +
+                    ", folders=" + folders +
+                    '}';
+        }
+        return super.toString();
     }
 }

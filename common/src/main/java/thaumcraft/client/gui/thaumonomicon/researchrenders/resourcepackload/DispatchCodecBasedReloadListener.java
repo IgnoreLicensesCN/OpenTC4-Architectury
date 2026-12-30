@@ -13,7 +13,6 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -63,15 +62,16 @@ public class DispatchCodecBasedReloadListener<T> extends SimpleJsonResourceReloa
                 if (got != null) {
                     result.put(rl, got);
                 }
-            }catch (Exception e) {
+            } catch (Exception e) {
                 OpenTC4.RESOURCE_MANAGER_LOGGER.error(
                         "failed to load {} {}:\n{}\n[created at:]{}",
-                        rl,dir, formatStackTrace(e), formatStackTrace(createdAt)
+                        rl, dir, formatStackTrace(e), formatStackTrace(createdAt)
                 );
             }
         }
         callback.accept(result);
     }
+
     private static String formatStackTrace(Throwable t) {
         var sw = new StringWriter();
         t.printStackTrace(new PrintWriter(sw));

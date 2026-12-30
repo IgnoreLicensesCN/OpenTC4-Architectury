@@ -174,11 +174,11 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
     ) {
         return RecordCodecBuilder.create(
                 instance -> instance.group(
-                                IRenderableResearchDisplayIcon.DISPATCH_CODEC
+                                IRenderableResearchDisplayIcon.DISPATCHER.asDispatchCodec
                                         .listOf()
                                         .optionalFieldOf("icons_render_pre", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::iconsRenderPre),
-                                IRenderableResearchDisplayIcon.DISPATCH_CODEC.listOf()
+                                IRenderableResearchDisplayIcon.DISPATCHER.asDispatchCodec.listOf()
                                         .optionalFieldOf("icons", List.of())
                                         .forGetter(ThaumcraftRenderableResearchItem::icons),
                                 ExtraCodecs.COMPONENT.listOf()
@@ -253,7 +253,7 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
     }
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

@@ -4,8 +4,6 @@ import com.google.gson.JsonElement;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.profiling.ProfilerFiller;
 import org.slf4j.Logger;
 import thaumcraft.api.crafting.infusion.InfusionRecipe;
 
@@ -31,7 +29,7 @@ public class InfusionRecipeReloadListener extends ThaumcraftRecipeReloadListener
             var jsonID = entry.getKey();
             var json = canonicalizeJson(entry.getValue());
 //            LOGGER.error("loaded infusion recipe failed for json {}: {}", jsonID, error)
-            var rOe = InfusionRecipe.DISPATCH_CODEC.parse(JsonOps.INSTANCE, json);
+            var rOe = InfusionRecipe.DISPATCHER.asDispatchCodec.parse(JsonOps.INSTANCE, json);
             var e = rOe.error().orElse(null);
             if (e != null) {
                 LOGGER.error("loaded recipe failed for json {}: {}", jsonID, e);

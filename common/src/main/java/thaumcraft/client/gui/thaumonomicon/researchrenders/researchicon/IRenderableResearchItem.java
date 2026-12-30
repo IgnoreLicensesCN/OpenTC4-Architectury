@@ -2,7 +2,7 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon;
 
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.SimpleSingleTypedFakeFileSystem;
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -13,12 +13,14 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.displayi
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.*;
+import static thaumcraft.client.gui.thaumonomicon.ThaumonomiconScreenManager.DEBUG_RESOURCE_PACK_LISTENERS;
 
 //dont always relate it to a ResearchItem instance.there could be just a render but no exact research related.
-public interface IRenderableResearchItem {
+
+public interface IRenderableResearchItem extends GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<IRenderableResearchItem> DISPATCHER =
+            new GsonDispatcher<>(IRenderableResearchItem.class);
     ThreadLocal<int[]> COORD_PICKING_THREAD_LOCAL_ARRAY = ThreadLocal.withInitial(() -> new int[2]);
 
     static void initPageDebug() {
@@ -28,7 +30,7 @@ public interface IRenderableResearchItem {
         DEBUG_RESOURCE_PACK_LISTENERS.add(
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/research_item",
-                        IRenderableResearchItem.DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         IRenderableResearchItem::putAllItems
                 )
         );
@@ -36,49 +38,52 @@ public interface IRenderableResearchItem {
     }
 
     void suggestedRenderAt(int[]/*{x,y}*/ fillResultIn);
-    default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks){};
+
+    default void renderPre(GuiGraphics graphics, double x, double y, float partialTicks) {
+    }
+
     void render(GuiGraphics graphics, double x, double y, float partialTicks);
+
     void renderOnHover(GuiGraphics graphics, double x, double y, float partialTicks);
+
     boolean onClick(double x, double y, float partialTicks);
-    ResourceLocation type();
-    Map<ResourceLocation, Codec<? extends IRenderableResearchItem>> REGISTERED_RESEARCH_ITEM_TYPES = new ConcurrentHashMap<>();
-    Codec<IRenderableResearchItem> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            IRenderableResearchItem::type,
-            REGISTERED_RESEARCH_ITEM_TYPES::get
-    );
-    static void init(){
+
+
+    static void init() {
         IResearchDisplayPredication.init();
         IRenderableResearchDisplayIcon.init();
         IRenderableResearchPage.init();
-        REGISTERED_RESEARCH_ITEM_TYPES.put(
+        DISPATCHER.register(
                 ThaumcraftRenderableResearchItem.TYPE,
-                ThaumcraftRenderableResearchItem.CODEC
+                ThaumcraftRenderableResearchItem.class
         );
-        REGISTERED_RESEARCH_ITEM_TYPES.put(
+        DISPATCHER.register(
                 AspectsResearchItem.TYPE,
-                AspectsResearchItem.CODEC
+                AspectsResearchItem.class
         );
-        REGISTERED_RESEARCH_ITEM_TYPES.put(
+        DISPATCHER.register(
                 ChooseOneRenderableResearchItem.TYPE,
-                ChooseOneRenderableResearchItem.CODEC
+                ChooseOneRenderableResearchItem.class
         );
-        REGISTERED_RESEARCH_ITEM_TYPES.put(
+        DISPATCHER.register(
                 MultiRenderableResearchItem.TYPE,
-                MultiRenderableResearchItem.CODEC
+                MultiRenderableResearchItem.class
         );
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/research_item",
-                        DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         IRenderableResearchItem::onReloaded
                 )
         );
     }
+
     static void onReloaded(Map<ResourceLocation, IRenderableResearchItem> newData) {
         Companion.LOADED_RESEARCH_ITEMS.clear();
         putAllItems(newData);
     }
+
     static void putAllItems(Map<ResourceLocation, IRenderableResearchItem> newData) {
         for (var entry : newData.entrySet()) {
             var key = entry.getKey();
@@ -94,10 +99,12 @@ public interface IRenderableResearchItem {
             );
         }
     }
+
     class Companion {
         private static final
-        SimpleSingleTypedFakeFileSystem<IRenderableResearchItem> LOADED_RESEARCH_ITEMS = new SimpleSingleTypedFakeFileSystem<>();
-        public static final IReadableSingleTypedFakeFileSystem<IRenderableResearchItem,? extends IReadableSingleTypedFakeFileSystem<IRenderableResearchItem,?>>
+        SimpleSingleTypedFakeFileSystem<IRenderableResearchItem> LOADED_RESEARCH_ITEMS =
+                new SimpleSingleTypedFakeFileSystem<>();
+        public static final IReadableSingleTypedFakeFileSystem<IRenderableResearchItem, ? extends IReadableSingleTypedFakeFileSystem<IRenderableResearchItem, ?>>
                 LOADED_RESEARCH_ITEMS_READABLE = LOADED_RESEARCH_ITEMS;
     }
 }

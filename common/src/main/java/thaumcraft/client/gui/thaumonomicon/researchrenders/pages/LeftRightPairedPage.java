@@ -2,14 +2,16 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
+import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.NonNullParsedValue;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.PositiveValue;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.ExtraCodecs;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,6 +23,8 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.*;
 
 @Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class LeftRightPairedPage implements IRenderableResearchPage {
     public static final ResourceLocation RESEARCH_PAGE_DEFAULT_BACKGROUND = new ResourceLocation(
             OpenTC4.MOD_ID,
@@ -51,92 +55,47 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     public static final int DEFAULT_GIVEN_INNER_HEIGHT = 166;
     public static final int DEFAULT_PAGE_X_OFFSET = 4;
 
-    public static final Codec<LeftRightPairedPage> CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    ResourceLocation.CODEC
-                            .fieldOf("background")
-                            .orElse(RESEARCH_PAGE_DEFAULT_BACKGROUND)
-                            .forGetter(LeftRightPairedPage::getBackground),
-                    ResourceLocation.CODEC
-                            .fieldOf("prev_page_icon")
-                            .orElse(RESEARCH_PAGE_DEFAULT_PREV_PAGE)
-                            .forGetter(LeftRightPairedPage::getPrevPageIcon),
-                    ResourceLocation.CODEC
-                            .fieldOf("next_page_icon")
-                            .orElse(RESEARCH_PAGE_DEFAULT_NEXT_PAGE)
-                            .forGetter(LeftRightPairedPage::getNextPageIcon),
-                    ResourceLocation.CODEC
-                            .fieldOf("back_to_categories_icon")
-                            .orElse(RESEARCH_PAGE_DEFAULT_BACK_TO_CATEGORIES)
-                            .forGetter(LeftRightPairedPage::getBackToCategoriesIcon),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("width")
-                            .orElse(DEFAULT_TOTAL_WIDTH)
-                            .forGetter(LeftRightPairedPage::getTotalWidth),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("height")
-                            .orElse(DEFAULT_TOTAL_HEIGHT)
-                            .forGetter(LeftRightPairedPage::getTotalHeight),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("each_page_inner_width")
-                            .orElse(DEFAULT_GIVEN_INNER_WIDTH)
-                            .forGetter(LeftRightPairedPage::getGivenInnerWidth),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("each_page_inner_height")
-                            .orElse(DEFAULT_GIVEN_INNER_HEIGHT)
-                            .forGetter(LeftRightPairedPage::getGivenInnerHeight),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("page_x_offset")
-                            .orElse(DEFAULT_PAGE_X_OFFSET)
-                            .forGetter(LeftRightPairedPage::getPageXOffset),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("switch_page_button_width")
-                            .orElse(DEFAULT_SWITCH_PAGE_WIDTH)
-                            .forGetter(LeftRightPairedPage::getSwitchPageButtonWidth),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("switch_page_button_height")
-                            .orElse(DEFAULT_SWITCH_PAGE_HEIGHT)
-                            .forGetter(LeftRightPairedPage::getSwitchPageButtonHeight),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("back_to_categories_width")
-                            .orElse(DEFAULT_BACK_TO_CATEGORIES_WIDTH)
-                            .forGetter(LeftRightPairedPage::getSwitchPageButtonHeight),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("back_to_categories_height")
-                            .orElse(DEFAULT_BACK_TO_CATEGORIES_HEIGHT)
-                            .forGetter(LeftRightPairedPage::getSwitchPageButtonHeight),
-                    IRenderableResearchPage.DISPATCH_CODEC
-                            .optionalFieldOf("left_page")
-                            .forGetter(LeftRightPairedPage::getLeftPageOptional),
-                    IRenderableResearchPage.DISPATCH_CODEC
-                            .optionalFieldOf("right_page")
-                            .forGetter(LeftRightPairedPage::getRightPageOptional)
-            ).apply(i, LeftRightPairedPage::new)
-    );
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "left_right_paired_page");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 
-    public final ResourceLocation background;
-    public final ResourceLocation prevPageIcon;
-    public final ResourceLocation nextPageIcon;
-    public final ResourceLocation backToCategoriesIcon;
-    public final int totalWidth;
-    public final int totalHeight;
-    public final int givenInnerWidth;
-    public final int givenInnerHeight;
-    public final int pageXOffset;
-    public final int switchPageButtonWidth;
-    public final int switchPageButtonHeight;
-    public final int backToCategoriesButtonWidth;
-    public final int backToCategoriesButtonHeight;
-    public final
-    @Nullable SimplePair<IRenderableResearchPage, IRenderableAsChildResearchPage.ParentProvidedContext.MutableParentProvidedContext>
-    @NotNull [/*2*/] innerPages;
+    @NonNullParsedValue
+    private ResourceLocation background = RESEARCH_PAGE_DEFAULT_BACKGROUND;
+    @NonNullParsedValue
+    private ResourceLocation prevPageIcon = RESEARCH_PAGE_DEFAULT_PREV_PAGE;
+    @NonNullParsedValue
+    private ResourceLocation nextPageIcon = RESEARCH_PAGE_DEFAULT_NEXT_PAGE;
+    @NonNullParsedValue
+    private ResourceLocation backToCategoriesIcon = RESEARCH_PAGE_DEFAULT_BACK_TO_CATEGORIES;
+    @PositiveValue
+    private int totalWidth = DEFAULT_TOTAL_WIDTH;
+    @PositiveValue
+    private int totalHeight = DEFAULT_TOTAL_HEIGHT;
+    @PositiveValue
+    private int givenInnerWidth = DEFAULT_GIVEN_INNER_WIDTH;
+    @PositiveValue
+    private int givenInnerHeight = DEFAULT_GIVEN_INNER_HEIGHT;
+    @PositiveValue
+    private int pageXOffset = DEFAULT_PAGE_X_OFFSET;
+    @PositiveValue
+    private int switchPageButtonWidth = DEFAULT_SWITCH_PAGE_WIDTH;
+    @PositiveValue
+    private int switchPageButtonHeight = DEFAULT_SWITCH_PAGE_HEIGHT;
+    @PositiveValue
+    private int backToCategoriesButtonWidth = DEFAULT_BACK_TO_CATEGORIES_WIDTH;
+    @PositiveValue
+    private int backToCategoriesButtonHeight = DEFAULT_BACK_TO_CATEGORIES_HEIGHT;
+    @NoJsonSerialization
+    public final @Nullable SimplePair<IRenderableResearchPage, IRenderableAsChildResearchPage.ParentProvidedContext.MutableParentProvidedContext>
+    @NotNull [/*2*/] innerPages = SimplePair.getArrayOfLength(2);
+    @NoJsonSerialization
+    private boolean innerPagesInited = false;
+    private IRenderableResearchPage leftPage = null;
+    private IRenderableResearchPage rightPage = null;
 
     public Optional<IRenderableResearchPage> getLeftPageOptional() {
         var leftPair = innerPages[0];
@@ -146,30 +105,6 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
     public Optional<IRenderableResearchPage> getRightPageOptional() {
         var rightPair = innerPages[1];
         return rightPair == null ? Optional.empty() : rightPair.aOptional();
-    }
-
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public LeftRightPairedPage(
-            ResourceLocation background,
-            ResourceLocation prevPageIcon,
-            ResourceLocation nextPageIcon,
-            ResourceLocation backToCategoriesIcon,
-            int totalWidth, int totalHeight,
-            int givenInnerWidth, int givenInnerHeight,
-            int pageXOffset,
-            int switchPageButtonWidth, int switchPageButtonHeight,
-            int backToCategoriesButtonWidth, int backToCategoriesButtonHeight,
-            Optional<IRenderableResearchPage> leftPage, Optional<IRenderableResearchPage> rightPage
-    ) {
-        this(
-                background, prevPageIcon, nextPageIcon, backToCategoriesIcon,
-                totalWidth, totalHeight,
-                givenInnerWidth, givenInnerHeight,
-                pageXOffset,
-                switchPageButtonWidth, switchPageButtonHeight,
-                backToCategoriesButtonWidth, backToCategoriesButtonHeight,
-                leftPage.orElse(null), rightPage.orElse(null)
-        );
     }
 
     public LeftRightPairedPage(
@@ -197,11 +132,20 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
         this.backToCategoriesButtonHeight = backToCategoriesButtonHeight;
         this.givenInnerWidth = givenInnerWidth;
         this.givenInnerHeight = givenInnerHeight;
-        innerPages = SimplePair.getArrayOfLength(2);
+        initInnerPage(givenInnerWidth, givenInnerHeight, pageXOffset, leftPage, rightPage);
+    }
+
+    private void initInnerPage(
+            int givenInnerWidth,
+            int givenInnerHeight,
+            int pageXOffset,
+            @Nullable IRenderableResearchPage leftPage,
+            @Nullable IRenderableResearchPage rightPage
+    ) {
         if (leftPage != null) {
             var ctxMutableLeft =
-                    new IRenderableAsChildResearchPage.ParentProvidedContext.MutableParentProvidedContext();
-            ctxMutableLeft.setProvidedCenterXForChild(-pageXOffset + (DEFAULT_TOTAL_CENTER_X - (givenInnerWidth)) / 2F);
+                    new ParentProvidedContext.MutableParentProvidedContext();
+            ctxMutableLeft.setProvidedCenterXForChild(-pageXOffset + (DEFAULT_TOTAL_CENTER_X - givenInnerWidth) / 2F);
             ctxMutableLeft.setProvidedCenterYForChild(DEFAULT_TOTAL_CENTER_Y);
             ctxMutableLeft.setProvidedWidthForChild(givenInnerWidth);
             ctxMutableLeft.setProvidedHeightForChild(givenInnerHeight);
@@ -209,8 +153,8 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
         }
         if (rightPage != null) {
             var ctxMutableRight =
-                    new IRenderableAsChildResearchPage.ParentProvidedContext.MutableParentProvidedContext();
-            ctxMutableRight.setProvidedCenterXForChild(pageXOffset + (DEFAULT_TOTAL_CENTER_X + (givenInnerWidth)) / 2F);
+                    new ParentProvidedContext.MutableParentProvidedContext();
+            ctxMutableRight.setProvidedCenterXForChild(pageXOffset + (DEFAULT_TOTAL_CENTER_X + givenInnerWidth) / 2F);
             ctxMutableRight.setProvidedCenterYForChild(DEFAULT_TOTAL_CENTER_Y);
             ctxMutableRight.setProvidedWidthForChild(givenInnerWidth);
             ctxMutableRight.setProvidedHeightForChild(givenInnerHeight);
@@ -360,7 +304,9 @@ public class LeftRightPairedPage implements IRenderableResearchPage {
             int mouseYInt,
             float partialTicks
     ) {
-
+        if (!innerPagesInited){
+            initInnerPage(givenInnerWidth, givenInnerHeight, pageXOffset, leftPage, rightPage);
+        }
         var mc = Minecraft.getInstance();
         var window = mc.getWindow();
         var mouseHandler = mc.mouseHandler;

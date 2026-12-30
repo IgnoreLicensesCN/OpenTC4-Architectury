@@ -38,7 +38,7 @@ public class AspectsResearchItem extends ThaumcraftRenderableResearchItem{
     public static final Codec<AspectsResearchItem> CODEC = createCode(AspectsResearchItem::new);
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "aspect_research_item");
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

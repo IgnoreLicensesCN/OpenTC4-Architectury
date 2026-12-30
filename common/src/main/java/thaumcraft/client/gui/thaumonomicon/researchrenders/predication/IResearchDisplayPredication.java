@@ -1,6 +1,6 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.predication;
 
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.completeness.AlwaysSamePredication;
@@ -12,87 +12,81 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.researcha
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.researchandscanned.UnlockedAspectPredication;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.world.*;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
-public interface IResearchDisplayPredication {
-    Map<ResourceLocation, Codec<? extends IResearchDisplayPredication>>
-            REGISTERED_TYPES = new ConcurrentHashMap<>();
-    Codec<IResearchDisplayPredication> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            IResearchDisplayPredication::type,
-            REGISTERED_TYPES::get
-    );
+public interface IResearchDisplayPredication extends GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<IResearchDisplayPredication> DISPATCHER =
+            new GsonDispatcher<>(IResearchDisplayPredication.class);
 
     static void initPageDebug() {
         ReferredPredication.initPageDebug();
     }
 
-    ResourceLocation type();
+    @Override
+    ResourceLocation opentc4$type();
 
     boolean entityPassesPredication(LivingEntity livingEntity);
 
     static void init() {
         {
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     AlwaysSamePredication.TYPE,
-                    AlwaysSamePredication.CODEC
+                    AlwaysSamePredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     ResearchDisplayPredicationOr.TYPE,
-                    ResearchDisplayPredicationOr.CODEC
+                    ResearchDisplayPredicationOr.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     ResearchDisplayPredicationAnd.TYPE,
-                    ResearchDisplayPredicationAnd.CODEC
+                    ResearchDisplayPredicationAnd.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     ResearchDisplayPredicationNot.TYPE,
-                    ResearchDisplayPredicationNot.CODEC
+                    ResearchDisplayPredicationNot.class
             );
         }
         {
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     ResearchUnlockedPredication.TYPE,
-                    ResearchUnlockedPredication.CODEC
+                    ResearchUnlockedPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     ScannedPredication.TYPE,
-                    ScannedPredication.CODEC
+                    ScannedPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     UnlockedAspectPredication.TYPE,
-                    UnlockedAspectPredication.CODEC
+                    UnlockedAspectPredication.class
             );
         }
         {
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     AtWorldPredication.TYPE,
-                    AtWorldPredication.CODEC
+                    AtWorldPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     BedWorksPredication.TYPE,
-                    BedWorksPredication.CODEC
+                    BedWorksPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     DayPredication.TYPE,
-                    DayPredication.CODEC
+                    DayPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     HaveFixedTimePredication.TYPE,
-                    HaveFixedTimePredication.CODEC
+                    HaveFixedTimePredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     MoonIndexPredication.TYPE,
-                    MoonIndexPredication.CODEC
+                    MoonIndexPredication.class
             );
-            REGISTERED_TYPES.put(
+            DISPATCHER.register(
                     RespawnAnchorWorksPredication.TYPE,
-                    RespawnAnchorWorksPredication.CODEC
+                    RespawnAnchorWorksPredication.class
             );
         }
-        REGISTERED_TYPES.put(
+        DISPATCHER.register(
                 ReferredPredication.TYPE,
-                ReferredPredication.CODEC
+                ReferredPredication.class
         );
         ReferredPredication.init();
     }

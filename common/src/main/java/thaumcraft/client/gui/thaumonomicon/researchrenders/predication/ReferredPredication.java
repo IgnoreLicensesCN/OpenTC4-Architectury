@@ -7,8 +7,6 @@ import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.LivingEntity;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.category.IThaumonomiconRenderableCategory;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.IRenderableResearchItem;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
 import java.util.Map;
@@ -23,7 +21,7 @@ public record ReferredPredication(ResourceLocation referred) implements IResearc
     public static final Map<ResourceLocation, IResearchDisplayPredication> COMPRESSED_PREDICTIONS = new ConcurrentHashMap<>();
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"referred");
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 
@@ -41,7 +39,7 @@ public record ReferredPredication(ResourceLocation referred) implements IResearc
                 PackType.CLIENT_RESOURCES,
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/predications",
-                        IResearchDisplayPredication.DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         ReferredPredication::onReloaded
                 )
         );
@@ -50,7 +48,7 @@ public record ReferredPredication(ResourceLocation referred) implements IResearc
         DEBUG_RESOURCE_PACK_LISTENERS.add(
                 new DispatchCodecBasedReloadListener<>(
                         "thaumcraft_researches/predications",
-                        IResearchDisplayPredication.DISPATCH_CODEC,
+                        DISPATCHER.asDispatchCodec,
                         COMPRESSED_PREDICTIONS::putAll
                 )
         );

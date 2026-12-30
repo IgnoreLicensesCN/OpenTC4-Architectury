@@ -12,7 +12,7 @@ import java.util.List;
 public record ResearchDisplayPredicationAnd(List<IResearchDisplayPredication> predications) implements IResearchDisplayPredication {
     public static final Codec<ResearchDisplayPredicationAnd> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    IResearchDisplayPredication.DISPATCH_CODEC.listOf().fieldOf("conditions_and").forGetter(
+                    DISPATCHER.asDispatchCodec.listOf().fieldOf("conditions_and").forGetter(
                             ResearchDisplayPredicationAnd::predications)
             ).apply(i, ResearchDisplayPredicationAnd::new)
     );
@@ -32,7 +32,7 @@ public record ResearchDisplayPredicationAnd(List<IResearchDisplayPredication> pr
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"and");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

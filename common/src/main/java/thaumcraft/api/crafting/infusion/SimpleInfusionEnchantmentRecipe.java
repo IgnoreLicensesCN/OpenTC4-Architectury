@@ -43,16 +43,24 @@ import static thaumcraft.api.research.ThaumcraftResearches.INFUSION_ENCHANTMENT;
 
 public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
 
-    public static final Codec<SimpleInfusionEnchantmentRecipe> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    InfusionRecipeResourceLocation.CODEC.fieldOf("id").forGetter(SimpleInfusionEnchantmentRecipe::getRecipeID),
-                    RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("basic_components").forGetter(SimpleInfusionEnchantmentRecipe::getComponents),
-                    BuiltInRegistries.ENCHANTMENT.byNameCodec().fieldOf("enchantment").forGetter(SimpleInfusionEnchantmentRecipe::getEnchantment),
-                    UnmodifiableAspectList.CODEC.fieldOf("essentia_required_basic").forGetter(SimpleInfusionEnchantmentRecipe::getBasicCostAspects),
-                    ResearchItem.CODEC.fieldOf("required_research").orElse(null).forGetter(SimpleInfusionEnchantmentRecipe::getResearch),
-                    Codec.INT.fieldOf("instability").orElse(1).forGetter(SimpleInfusionEnchantmentRecipe::getInstability),
-                    Codec.INT.fieldOf("instability").orElse(1).forGetter(SimpleInfusionEnchantmentRecipe::getRecipeXP)
-            ).apply(instance, SimpleInfusionEnchantmentRecipe::new)
-    );
+    public static final Codec<SimpleInfusionEnchantmentRecipe> CODEC =
+            RecordCodecBuilder.create(instance -> instance.group(
+                            InfusionRecipeResourceLocation.CODEC.fieldOf("id").forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getRecipeID),
+                            RecipeItemMatcher.DISPATCHER.asDispatchCodec.listOf().fieldOf("basic_components").forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getComponents),
+                            BuiltInRegistries.ENCHANTMENT.byNameCodec().fieldOf("enchantment").forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getEnchantment),
+                            UnmodifiableAspectList.CODEC.fieldOf("essentia_required_basic").forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getBasicCostAspects),
+                            ResearchItem.CODEC.fieldOf("required_research").orElse(null).forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getResearch),
+                            Codec.INT.fieldOf("instability").orElse(1).forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getInstability),
+                            Codec.INT.fieldOf("instability").orElse(1).forGetter(
+                                    SimpleInfusionEnchantmentRecipe::getRecipeXP)
+                    ).apply(instance, SimpleInfusionEnchantmentRecipe::new)
+            );
     @Getter
     public final AspectList<Aspect> basicCostAspects;
     @Getter
@@ -75,9 +83,18 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
             AspectList<Aspect> basicCostAspects,
             @Nullable ResearchItem research,
             int instability
-    ){
-        this(id,components,toEnchant,basicCostAspects,research,instability,Math.max(1, toEnchant.getMinCost(1)/3));
+    ) {
+        this(
+                id,
+                components,
+                toEnchant,
+                basicCostAspects,
+                research,
+                instability,
+                Math.max(1, toEnchant.getMinCost(1) / 3)
+        );
     }
+
     public SimpleInfusionEnchantmentRecipe(
             InfusionRecipeResourceLocation id,
             List<RecipeItemMatcher> components,
@@ -107,7 +124,10 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     public ItemStack getRecipeOutput(ItemStack input) {
         var result = input.copy();
         var enchantmentMap = new HashMap<>(EnchantmentHelper.getEnchantments(input));
-        enchantmentMap.put(enchantment, EnchantmentHelper.getEnchantments(input).getOrDefault(enchantment, 0) + 1);
+        enchantmentMap.put(
+                enchantment,
+                EnchantmentHelper.getEnchantments(input).getOrDefault(enchantment, 0) + 1
+        );
         EnchantmentHelper.setEnchantments(enchantmentMap, result);
         return result;
     }
@@ -164,7 +184,13 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
      *
      */
     @Override
-    public boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos) {
+    public boolean matches(
+            List<ItemStack> input,
+            ItemStack central,
+            Level world,
+            LivingEntity entityExecutingRecipe,
+            BlockPos probablyInfusionMatrixPos
+    ) {
         if (!simpleMatch(input, central, entityExecutingRecipe, research, components, matcher)) {
             return false;
         }
@@ -191,10 +217,18 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
                 return false;
             }
         }
-        return checkPlayersNearbyExperience(entityExecutingRecipe, probablyInfusionMatrixPos, calcXP(central));
+        return checkPlayersNearbyExperience(
+                entityExecutingRecipe,
+                probablyInfusionMatrixPos,
+                calcXP(central)
+        );
     }
 
-    public boolean checkPlayersNearbyExperience(LivingEntity entityExecutedRecipe, BlockPos probablyInfusionMatrixPos, int toCost) {
+    public boolean checkPlayersNearbyExperience(
+            LivingEntity entityExecutedRecipe,
+            BlockPos probablyInfusionMatrixPos,
+            int toCost
+    ) {
         var level = entityExecutedRecipe.level();
 
         List<Player> targets =
@@ -219,7 +253,11 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         return false;
     }
 
-    public void costPlayersNearbyExperience(Player player, BlockPos probablyInfusionMatrixPos, int toCost) {
+    public void costPlayersNearbyExperience(
+            Player player,
+            BlockPos probablyInfusionMatrixPos,
+            int toCost
+    ) {
         var level = player.level();
         if (!(level instanceof ServerLevel serverLevel)) {
             throw new IllegalCallerException("should be called in serverLevel");
@@ -249,15 +287,21 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
                                         + (level.random.nextInt(64) + 32);
                     }
                     new PacketFXInfusionSourceS2C(
-                            probablyInfusionMatrixPos.getX(), probablyInfusionMatrixPos.getY(), probablyInfusionMatrixPos.getZ(),
-                            (byte) 0, (byte) 0, (byte) 0,
-                            pickColor).sendToAllAround(serverLevel, player.blockPosition(), 32 * 32);
+                            probablyInfusionMatrixPos.getX(),
+                            probablyInfusionMatrixPos.getY(),
+                            probablyInfusionMatrixPos.getZ(),
+                            (byte) 0,
+                            (byte) 0,
+                            (byte) 0,
+                            pickColor
+                    ).sendToAllAround(serverLevel, player.blockPosition(), 32 * 32);
                     level.playSound(/*playerBeingTokenXP*/null,
                             playerBeingTokenXP.blockPosition(),
                             SoundEvents.LAVA_EXTINGUISH,
                             SoundSource.PLAYERS,
                             1.0F,
-                            2.0F + level.random.nextFloat() * 0.4F);
+                            2.0F + level.random.nextFloat() * 0.4F
+                    );
                     if (levelRemaining == 0) {
                         return;
                     }
@@ -289,8 +333,13 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         return recipeXP * (1 + EnchantmentHelper.getEnchantments(recipeInput).get(enchantment));
     }
 
-    protected final Int2ObjectMap<AspectList<Aspect>> cachedResultMap = new Int2ObjectOpenHashMap<>();
-    protected AspectList<Aspect> getAspectsModified(ItemStack recipeInput, AspectList<Aspect> basicCostAspects) {
+    protected final Int2ObjectMap<AspectList<Aspect>> cachedResultMap =
+            new Int2ObjectOpenHashMap<>();
+
+    protected AspectList<Aspect> getAspectsModified(
+            ItemStack recipeInput,
+            AspectList<Aspect> basicCostAspects
+    ) {
         float mod = EnchantmentHelper.getEnchantments(recipeInput).get(enchantment);
         Map<Enchantment, Integer> map1 = EnchantmentHelper.getEnchantments(recipeInput);
         for (Map.Entry<Enchantment, Integer> entry : map1.entrySet()) {
@@ -304,7 +353,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         var cached = this.cachedResultMap.get(index);
         if (cached == null) {
             AspectList<Aspect> aspsResult = new LinkedHashAspectList<>(basicCostAspects.size());
-            for (var pair:basicCostAspects){
+            for (var pair : basicCostAspects) {
                 var asp = pair.left();
                 var amount = pair.rightInt();
                 aspsResult.put(asp, (int) (amount * mod));
@@ -316,17 +365,24 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     }
 
     @Override
-    public void onInfusionStart(Level atLevel, BlockPos matrixPos, @Nullable String playerNameActivatedInfusion, ItemStack centralStack) {
+    public void onInfusionStart(
+            Level atLevel,
+            BlockPos matrixPos,
+            @Nullable String playerNameActivatedInfusion,
+            ItemStack centralStack
+    ) {
         super.onInfusionStart(atLevel, matrixPos, playerNameActivatedInfusion, centralStack);
         Player player = playerNameActivatedInfusion == null
                 ? null
-                : platformUtils.getServer().getPlayerList().getPlayerByName(playerNameActivatedInfusion);
+                : platformUtils.getServer().getPlayerList().getPlayerByName(
+                playerNameActivatedInfusion);
         if (player == null) {
             player = atLevel.getNearestPlayer(
                     matrixPos.getX() + 0.5,
                     matrixPos.getY() + 0.5,
                     matrixPos.getZ() + 0.5,
-                    10, false);
+                    10, false
+            );
         }
         if (player != null) {
             costPlayersNearbyExperience(player, matrixPos, calcXP(centralStack));
@@ -338,7 +394,7 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         List<ItemStack> outStacks = new ArrayList<>(inputsNotCenter.size());
         for (var stack : inputsNotCenter) {
             var i = stack.getItem().getCraftingRemainingItem();
-            outStacks.add(i == null?ItemStack.EMPTY:i.getDefaultInstance());
+            outStacks.add(i == null ? ItemStack.EMPTY : i.getDefaultInstance());
         }
         return outStacks;
     }
@@ -348,10 +404,11 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
         return resultMatcher.opentc4$matches(res);
     }
 
-    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "simple_infusion_enchantment_recipe");
+    public static final ResourceLocation TYPE =
+            new ResourceLocation(OpenTC4.MOD_ID, "simple_infusion_enchantment_recipe");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

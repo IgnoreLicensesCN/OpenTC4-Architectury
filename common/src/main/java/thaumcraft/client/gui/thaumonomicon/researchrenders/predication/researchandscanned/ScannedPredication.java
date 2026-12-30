@@ -29,7 +29,7 @@ public record ScannedPredication(ScannedTypeResourceLocation scannedType,Resourc
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"scanned");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

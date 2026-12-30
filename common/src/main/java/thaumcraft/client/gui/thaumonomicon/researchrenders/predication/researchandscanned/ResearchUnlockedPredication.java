@@ -27,7 +27,7 @@ public record ResearchUnlockedPredication(ResearchItemResourceLocation researchI
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"require_research");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

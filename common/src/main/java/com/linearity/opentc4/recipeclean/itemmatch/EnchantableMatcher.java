@@ -4,7 +4,9 @@ import com.linearity.annotations.JEILikeOnly;
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class EnchantableMatcher implements RecipeItemMatcher {
     public static final Codec<EnchantableMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
@@ -25,10 +29,8 @@ public class EnchantableMatcher implements RecipeItemMatcher {
     );
 
     @Getter
-    private final Enchantment enchantment;
-    private EnchantableMatcher(Enchantment enchantment) {
-        this.enchantment = enchantment;
-    }
+    private Enchantment enchantment;
+
     @Override
     public boolean opentc4$matches(@NotNull ItemStack stack) {
         return enchantment.canEnchant(stack)

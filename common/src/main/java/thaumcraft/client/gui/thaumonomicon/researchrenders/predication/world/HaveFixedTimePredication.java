@@ -24,7 +24,7 @@ public record HaveFixedTimePredication(boolean haveFixedTime) implements IResear
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"have_fixed_night_prediction");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

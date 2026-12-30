@@ -19,7 +19,7 @@ import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
 public class MatcherAnd implements RecipeItemMatcher{
     public static final Codec<MatcherAnd> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("matchers").forGetter(a -> Arrays.asList(a.getMatchers()))
+                    DISPATCHER.asDispatchCodec.listOf().fieldOf("matchers").forGetter(a -> Arrays.asList(a.getMatchers()))
             ).apply(i, MatcherAnd::new)
     );
     @Getter

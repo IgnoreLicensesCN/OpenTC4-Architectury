@@ -70,7 +70,7 @@ public record ImageDisplayIcon(
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "image_icon");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

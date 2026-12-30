@@ -26,7 +26,7 @@ public record MoonIndexPredication(int index) implements IResearchDisplayPredica
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"moon_index_prediction");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

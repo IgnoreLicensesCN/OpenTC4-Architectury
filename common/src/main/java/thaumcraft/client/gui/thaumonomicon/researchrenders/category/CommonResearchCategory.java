@@ -37,7 +37,7 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
                     Codec.STRING.listOf()
                             .fieldOf("renderable_research_items")
                             .forGetter(CommonResearchCategory::getRenderableResearchItemStrings),
-                    IResearchDisplayPredication.DISPATCH_CODEC
+                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec
                             .fieldOf("can_display")
                             .orElse(AlwaysSamePredication.TRUE)
                             .forGetter(CommonResearchCategory::getCanDisplayCategory),
@@ -55,7 +55,7 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
             new ResourceLocation(OpenTC4.MOD_ID, "common_category");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

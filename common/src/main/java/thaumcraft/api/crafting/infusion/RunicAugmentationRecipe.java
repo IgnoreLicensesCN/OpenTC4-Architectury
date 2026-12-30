@@ -104,7 +104,7 @@ public class RunicAugmentationRecipe extends InfusionRecipe {
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"runic_augmentation");
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

@@ -60,7 +60,7 @@ public class ImageRenderableUpToDownElement implements InnerRenderableElement {
     );
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

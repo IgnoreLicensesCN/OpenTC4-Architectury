@@ -26,10 +26,12 @@ public interface ItemMatcher extends RecipeItemMatcher {
         return (ItemMatcher) item;
     }
     ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"item");
+    @Override
     default @NotNull ResourceLocation opentc4$type() {
         return TYPE;
     }
 
+    @Override
     @SuppressWarnings("EqualsBetweenInconvertibleTypes")/*mixin apply this interface to Item.class makes an item must be ItemMatcher*/
     default boolean opentc4$matches(@NotNull ItemStack stack) {
         return stack.getItem() == this;

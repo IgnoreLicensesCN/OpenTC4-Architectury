@@ -26,7 +26,7 @@ public record BedWorksPredication(boolean bedWorks) implements IResearchDisplayP
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"bed_works_prediction");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

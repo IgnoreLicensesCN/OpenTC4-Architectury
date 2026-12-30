@@ -27,10 +27,10 @@ public class MultiRenderableResearchItem implements IRenderableResearchItem {
     private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
             LIST_ITEM_CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    IResearchDisplayPredication.DISPATCH_CODEC.optionalFieldOf("condition")
+                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
                             .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
                             ),
-                    IRenderableResearchItem.DISPATCH_CODEC.optionalFieldOf("renderable")
+                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
                             .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
             ).apply(
                     i,
@@ -224,7 +224,7 @@ public class MultiRenderableResearchItem implements IRenderableResearchItem {
             new ResourceLocation(OpenTC4.MOD_ID, "all_met_condition");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

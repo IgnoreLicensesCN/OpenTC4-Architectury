@@ -25,7 +25,7 @@ public class AlwaysSamePredication implements IResearchDisplayPredication {
     }
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

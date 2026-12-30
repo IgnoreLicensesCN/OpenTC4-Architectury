@@ -63,7 +63,7 @@ public class ComponentRenderableUpToDownElement implements InnerRenderableElemen
     }
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

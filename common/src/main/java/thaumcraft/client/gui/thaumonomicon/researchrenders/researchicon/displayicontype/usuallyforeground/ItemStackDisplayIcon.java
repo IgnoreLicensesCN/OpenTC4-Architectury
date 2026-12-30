@@ -42,7 +42,7 @@ public class ItemStackDisplayIcon implements IRenderableResearchDisplayIcon {
 
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"itemstack");
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

@@ -14,7 +14,7 @@ public class ItemCountMatcher implements RecipeItemMatcher {
     public static final Codec<ItemCountMatcher> CODEC = RecordCodecBuilder.create(
             i -> i.group(
                     Codec.INT.fieldOf("count").forGetter(ItemCountMatcher::getCount),
-                    RecipeItemMatcher.DISPATCH_CODEC.fieldOf("another_matcher").forGetter(ItemCountMatcher::getInnerMatcher)
+                    DISPATCHER.asDispatchCodec.fieldOf("another_matcher").forGetter(ItemCountMatcher::getInnerMatcher)
             ).apply(i, ItemCountMatcher::of)
     );
     @Getter
@@ -22,6 +22,7 @@ public class ItemCountMatcher implements RecipeItemMatcher {
     @Getter
     public final RecipeItemMatcher innerMatcher;
     private final List<ItemStack> sample;
+
     private ItemCountMatcher(final int count, final RecipeItemMatcher innerMatcher) {
         this.count = count;
         this.sample = innerMatcher.opentc4$getAvailableItemStackSample().stream().map(i -> {
@@ -59,9 +60,11 @@ public class ItemCountMatcher implements RecipeItemMatcher {
 
     @Override
     public String toString() {
-        return "ItemCountMatcher{" + "count=" + count +'}';
+        return "ItemCountMatcher{" + "count=" + count + '}';
     }
-    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"count");
+
+    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "count");
+
     @Override
     public @NotNull ResourceLocation opentc4$type() {
         return TYPE;

@@ -10,7 +10,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearch
 public record ResearchDisplayPredicationNot(IResearchDisplayPredication innerPredication) implements IResearchDisplayPredication {
     public static final Codec<ResearchDisplayPredicationNot> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    IResearchDisplayPredication.DISPATCH_CODEC.fieldOf("condition_not").forGetter(
+                    DISPATCHER.asDispatchCodec.fieldOf("condition_not").forGetter(
                             ResearchDisplayPredicationNot::innerPredication)
             ).apply(i, ResearchDisplayPredicationNot::new)
     );
@@ -22,7 +22,7 @@ public record ResearchDisplayPredicationNot(IResearchDisplayPredication innerPre
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID,"not");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

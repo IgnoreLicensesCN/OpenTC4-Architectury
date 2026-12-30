@@ -24,7 +24,7 @@ public record AtWorldPredication(ResourceLocation dimensionID) implements IResea
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"at_level");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

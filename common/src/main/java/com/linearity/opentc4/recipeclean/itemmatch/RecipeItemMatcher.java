@@ -1,6 +1,7 @@
 package com.linearity.opentc4.recipeclean.itemmatch;
 
 import com.linearity.annotations.JEILikeOnly;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -11,26 +12,22 @@ import java.util.List;
 import java.util.Map;
 
 //oh i mean using List<Object> to make this is terrible.
-public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
-    Map<ResourceLocation,Codec<? extends RecipeItemMatcher>> ID_TO_CODEC = new HashMap<>();
-    Codec<RecipeItemMatcher> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            RecipeItemMatcher::opentc4$type,
-            ID_TO_CODEC::get
-    );
+public interface RecipeItemMatcher extends ReturnItemStackAfterConsume , GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<RecipeItemMatcher> DISPATCHER = new GsonDispatcher<>(RecipeItemMatcher.class);
     static void init(){
-        ID_TO_CODEC.put(EmptyMatcher.TYPE,EmptyMatcher.CODEC);
-        ID_TO_CODEC.put(EnchantableMatcher.TYPE,EnchantableMatcher.CODEC);
-        ID_TO_CODEC.put(EnchantableResultMatcher.TYPE,EnchantableResultMatcher.CODEC);
-        ID_TO_CODEC.put(IgnoresDamageAndCountItemStackMatcher.TYPE,IgnoresDamageAndCountItemStackMatcher.CODEC);
-        ID_TO_CODEC.put(ItemAndDamageMatcher.TYPE,ItemAndDamageMatcher.CODEC);
-        ID_TO_CODEC.put(ItemCountMatcher.TYPE,ItemCountMatcher.CODEC);
-        ID_TO_CODEC.put(ItemMatcher.TYPE,ItemMatcher.CODEC);
-        ID_TO_CODEC.put(ItemSetMatcher.TYPE,ItemSetMatcher.CODEC);
-        ID_TO_CODEC.put(MatcherAnd.TYPE, MatcherAnd.CODEC);
-        ID_TO_CODEC.put(MatcherOr.TYPE, MatcherOr.CODEC);
-        ID_TO_CODEC.put(StrictItemStackMatcher.TYPE,StrictItemStackMatcher.CODEC);
-        ID_TO_CODEC.put(StrictItemStackNoCountMatcher.TYPE,StrictItemStackNoCountMatcher.CODEC);
-        ID_TO_CODEC.put(TagItemMatcher.TYPE,TagItemMatcher.CODEC);
+        DISPATCHER.register(EmptyMatcher.TYPE,EmptyMatcher.class);
+        DISPATCHER.register(EnchantableMatcher.TYPE,EnchantableMatcher.class);
+        DISPATCHER.register(EnchantableResultMatcher.TYPE,EnchantableResultMatcher.class);
+        DISPATCHER.register(IgnoresDamageAndCountItemStackMatcher.TYPE,IgnoresDamageAndCountItemStackMatcher.class);
+        DISPATCHER.register(ItemAndDamageMatcher.TYPE,ItemAndDamageMatcher.class);
+        DISPATCHER.register(ItemCountMatcher.TYPE,ItemCountMatcher.class);
+        DISPATCHER.register(ItemMatcher.TYPE,ItemMatcher.class);
+        DISPATCHER.register(ItemSetMatcher.TYPE,ItemSetMatcher.class);
+        DISPATCHER.register(MatcherAnd.TYPE, MatcherAnd.class);
+        DISPATCHER.register(MatcherOr.TYPE, MatcherOr.class);
+        DISPATCHER.register(StrictItemStackMatcher.TYPE,StrictItemStackMatcher.class);
+        DISPATCHER.register(StrictItemStackNoCountMatcher.TYPE,StrictItemStackNoCountMatcher.class);
+        DISPATCHER.register(TagItemMatcher.TYPE,TagItemMatcher.class);
     }
     //should not modify stack
     boolean opentc4$matches(@NotNull ItemStack stack);
@@ -45,5 +42,4 @@ public interface RecipeItemMatcher extends ReturnItemStackAfterConsume {
         }
         return new ItemStack(remaining,stack.getCount());
     }
-    @NotNull ResourceLocation opentc4$type();
 }

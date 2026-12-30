@@ -1,33 +1,24 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements;
 
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
-public interface InnerRenderableElement {
-    Map<ResourceLocation, Codec<? extends InnerRenderableElement>> INNER_RENDERABLE_ELEMENT_TYPES =
-            new ConcurrentHashMap<>();
-    Codec<InnerRenderableElement> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-            InnerRenderableElement::type,
-            INNER_RENDERABLE_ELEMENT_TYPES::get
-    );
+public interface InnerRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<InnerRenderableElement> DISPATCHER =
+            new GsonDispatcher<>(InnerRenderableElement.class);
 
     static void init() {
-        INNER_RENDERABLE_ELEMENT_TYPES.put(
+        DISPATCHER.register(
                 ComponentRenderableUpToDownElement.TYPE,
-                ComponentRenderableUpToDownElement.CODEC
+                ComponentRenderableUpToDownElement.class
         );
-        INNER_RENDERABLE_ELEMENT_TYPES.put(
+        DISPATCHER.register(
                 ImageRenderableUpToDownElement.TYPE,
-                ImageRenderableUpToDownElement.CODEC
+                ImageRenderableUpToDownElement.class
         );
     }
-
-    ResourceLocation type();
 
     void renderCurrentElement(
             GuiGraphics guiGraphics,

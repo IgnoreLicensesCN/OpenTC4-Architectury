@@ -13,18 +13,15 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.predication.IResearch
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-
-import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
 public class ChooseOneRenderableResearchItem implements IRenderableResearchItem {
     private static final Codec<SimplePair<IResearchDisplayPredication, IRenderableResearchItem>>
             LIST_ITEM_CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    IResearchDisplayPredication.DISPATCH_CODEC.optionalFieldOf("condition")
+                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec.optionalFieldOf("condition")
                             .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::aOptional
                             ),
-                    IRenderableResearchItem.DISPATCH_CODEC.optionalFieldOf("renderable")
+                    DISPATCHER.asDispatchCodec.optionalFieldOf("renderable")
                             .forGetter(SimplePair<IResearchDisplayPredication, @Nullable IRenderableResearchItem>::bOptional)
             ).apply(
                     i,
@@ -176,7 +173,7 @@ public class ChooseOneRenderableResearchItem implements IRenderableResearchItem 
     }
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

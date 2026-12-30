@@ -27,7 +27,7 @@ public record DayPredication(boolean checkDay) implements IResearchDisplayPredic
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"day_night_prediction");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

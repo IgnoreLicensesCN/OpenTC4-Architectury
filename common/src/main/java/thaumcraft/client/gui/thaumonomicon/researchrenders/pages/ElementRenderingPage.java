@@ -19,7 +19,7 @@ public class ElementRenderingPage implements IRenderableAsChildResearchPage {
             new ResourceLocation(OpenTC4.MOD_ID, "element_rendering");
     public static final Codec<ElementRenderingPage> CODEC = RecordCodecBuilder.create(
             i -> i.group(
-                    InnerRenderableElement.DISPATCH_CODEC
+                    InnerRenderableElement.DISPATCHER.asDispatchCodec
                             .listOf()
                             .fieldOf("elements")
                             .forGetter(ElementRenderingPage::getElements)
@@ -27,7 +27,7 @@ public class ElementRenderingPage implements IRenderableAsChildResearchPage {
     );
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
     public static void init() {

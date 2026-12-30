@@ -25,7 +25,7 @@ public record RespawnAnchorWorksPredication(boolean respawnAnchorWorks) implemen
             TYPE = new ResourceLocation(OpenTC4.MOD_ID,"respawn_anchor_works_prediction");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 }

@@ -26,7 +26,6 @@ import thaumcraft.common.lib.resourcelocations.InfusionRecipeResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Function;
 
@@ -34,16 +33,22 @@ import java.util.function.Function;
 //items in and the only possible itemStack out
 @Getter
 public class SimpleInfusionRecipe extends InfusionRecipe {
-    public static final Codec<SimpleInfusionRecipe> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    InfusionRecipeResourceLocation.CODEC.fieldOf("id").forGetter(AbstractResourceLocationIdentifiedRecipe::getRecipeID),
-            RecipeItemMatcher.DISPATCH_CODEC.fieldOf("central_input_matcher").forGetter(SimpleInfusionRecipe::getCentralInput),
-                    RecipeItemMatcher.DISPATCH_CODEC.listOf().fieldOf("components_matchers").forGetter(SimpleInfusionRecipe::getComponents),
-                    ItemStack.CODEC.fieldOf("output").forGetter(SimpleInfusionRecipe::getOutput),
-                    UnmodifiableAspectList.CODEC.fieldOf("essentia_required").forGetter(SimpleInfusionRecipe::getAspectsRequiring),
-                    ResearchItem.CODEC.fieldOf("required_research").orElse(null).forGetter(SimpleInfusionRecipe::getResearch),
-                    Codec.INT.fieldOf("instability").orElse(1).forGetter(SimpleInfusionRecipe::getInstability)
-            ).apply(instance,SimpleInfusionRecipe::new)
-    );
+    public static final Codec<SimpleInfusionRecipe> CODEC =
+            RecordCodecBuilder.create(instance -> instance.group(
+                            InfusionRecipeResourceLocation.CODEC.fieldOf("id").forGetter(
+                                    AbstractResourceLocationIdentifiedRecipe::getRecipeID),
+                            RecipeItemMatcher.DISPATCHER.asDispatchCodec.fieldOf("central_input_matcher").forGetter(
+                                    SimpleInfusionRecipe::getCentralInput),
+                            RecipeItemMatcher.DISPATCHER.asDispatchCodec.listOf().fieldOf(
+                                    "components_matchers").forGetter(SimpleInfusionRecipe::getComponents),
+                            ItemStack.CODEC.fieldOf("output").forGetter(SimpleInfusionRecipe::getOutput),
+                            UnmodifiableAspectList.CODEC.fieldOf("essentia_required").forGetter(
+                                    SimpleInfusionRecipe::getAspectsRequiring),
+                            ResearchItem.CODEC.fieldOf("required_research").orElse(null).forGetter(
+                                    SimpleInfusionRecipe::getResearch),
+                            Codec.INT.fieldOf("instability").orElse(1).forGetter(SimpleInfusionRecipe::getInstability)
+                    ).apply(instance, SimpleInfusionRecipe::new)
+            );
     protected final @Unmodifiable List<RecipeItemMatcher> components;
     protected final RecipeItemMatcher centralInput;
     protected final ItemStack output;
@@ -71,15 +76,22 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         this.research = research;
         this.instability = instability;
         List<List<ItemStack>> inputsForAspectCalc = new ArrayList<>(components.size() + 1);
-        List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation = new ArrayList<>(components.size() + 1);
+        List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation =
+                new ArrayList<>(components.size() + 1);
         for (var component : components) {
             var inSample = component.opentc4$getAvailableItemStackSample();
             inputsForAspectCalc.add(inSample);
-            remainingForAspectCalculation.add(new SameValueList<>(inSample.size(), component::opentc4$getRemainingStack));
+            remainingForAspectCalculation.add(new SameValueList<>(
+                    inSample.size(),
+                    component::opentc4$getRemainingStack
+            ));
         }
         var centralSample = centralInput.opentc4$getAvailableItemStackSample();
         inputsForAspectCalc.add(centralSample);
-        remainingForAspectCalculation.add(new SameValueList<>(centralSample.size(), centralInput::opentc4$getRemainingStack));
+        remainingForAspectCalculation.add(new SameValueList<>(
+                centralSample.size(),
+                centralInput::opentc4$getRemainingStack
+        ));
         this.inputForAspectCalculation = inputsForAspectCalc;
         this.remainingForAspectCalculation = remainingForAspectCalculation;
     }
@@ -90,14 +102,28 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         return centralInput.opentc4$getAvailableItemStackSample();
     }
 
+    @Override
     public ItemStack getRecipeOutput(ItemStack input) {
         return output.copy();
     }
 
     @Override
-    public boolean matches(List<ItemStack> input, ItemStack central, Level world, LivingEntity entityExecutingRecipe, BlockPos probablyInfusionMatrixPos) {
+    public boolean matches(
+            List<ItemStack> input,
+            ItemStack central,
+            Level world,
+            LivingEntity entityExecutingRecipe,
+            BlockPos probablyInfusionMatrixPos
+    ) {
         //infusionEnchantment check XP here
-        return simpleMatch(input, central, entityExecutingRecipe, research, components, centralInput);
+        return simpleMatch(
+                input,
+                central,
+                entityExecutingRecipe,
+                research,
+                components,
+                centralInput
+        );
     }
 
     @Override
@@ -117,7 +143,8 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
 
 
     protected final @NotNull List<List<ItemStack>> inputForAspectCalculation;
-    protected final @NotNull List<List<Function<ItemStack, ItemStack>>> remainingForAspectCalculation;
+    protected final @NotNull List<List<Function<ItemStack, ItemStack>>>
+            remainingForAspectCalculation;
 
     @Override
     public boolean supportsAspectCalculation() {
@@ -133,6 +160,7 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
     public @NotNull ItemStack getAspectCalculationOutput() {
         return output;
     }
+
     @Override
     public @NotNull ItemStack getAspectCalculationRemaining(ItemStack from) {
         var i = from.getItem().getCraftingRemainingItem();
@@ -154,15 +182,16 @@ public class SimpleInfusionRecipe extends InfusionRecipe {
         List<ItemStack> outStacks = new ArrayList<>(inputsNotCenter.size());
         for (var stack : inputsNotCenter) {
             var i = stack.getItem().getCraftingRemainingItem();
-            outStacks.add(i == null?ItemStack.EMPTY:i.getDefaultInstance());
+            outStacks.add(i == null ? ItemStack.EMPTY : i.getDefaultInstance());
         }
         return outStacks;
     }
 
-    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "simple_infusion_recipe");
+    public static final ResourceLocation TYPE =
+            new ResourceLocation(OpenTC4.MOD_ID, "simple_infusion_recipe");
 
     @Override
-    public ResourceLocation type() {
+    public ResourceLocation opentc4$type() {
         return TYPE;
     }
 

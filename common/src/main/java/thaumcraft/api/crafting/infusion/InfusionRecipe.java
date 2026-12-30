@@ -6,6 +6,7 @@ import com.linearity.annotations.UtilityLikeAbstraction;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.recipeclean.recipewrapper.CanMatchViaOutputSample;
 import com.linearity.opentc4.recipeclean.recipewrapper.IAspectCalculableRecipe;
+import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -29,9 +30,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import static com.linearity.opentc4.OpenTC4.logDuplicate;
 import static com.linearity.opentc4.OpenTC4.throwDuplicate;
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
-import static thaumcraft.api.research.ThaumcraftResearches.ELEMENTAL_SWORD;
-import static thaumcraft.common.items.ThaumcraftItemInstances.ELEMENTAL_SWORD;
-import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMIUM_SWORD;
 
 /**
  * <p>i have to say sometimes it's a fool idea to write like this.(inspired by nodalDynamics)</p>
@@ -49,7 +47,8 @@ import static thaumcraft.common.items.ThaumcraftItemInstances.THAUMIUM_SWORD;
 public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedRecipe<InfusionRecipe, InfusionRecipeResourceLocation>
 		implements
 		CanMatchViaOutputSample,
-		IAspectCalculableRecipe
+		IAspectCalculableRecipe,
+		GsonDispatcher.ResourceLocationTypeOwner
 {
 	public InfusionRecipe(@NotNull InfusionRecipeResourceLocation recipeID) {
 		super(recipeID);
@@ -157,21 +156,18 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
 
 	public abstract List<ItemStack> getRemainingStacks(List<ItemStack> inputsNotCenter);
 
-	public abstract ResourceLocation type();
+	@Override
+    public abstract ResourceLocation opentc4$type();
 
 
 
-	public static final Map<ResourceLocation, Codec<? extends InfusionRecipe>> INFUSION_RECIPES_CODECS = new HashMap<>();
 	public static final ResourceLocation SIMPLE_INFUSION_RECIPE = new ResourceLocation(OpenTC4.MOD_ID,"simple_infusion_recipe");
 	public static final ResourceLocation SIMPLE_ENCHANTMENT_INFUSION_RECIPE = new ResourceLocation(OpenTC4.MOD_ID,"simple_enchantment_infusion_recipe");
-	public static final Codec<InfusionRecipe> DISPATCH_CODEC = ResourceLocation.CODEC.dispatch(
-			InfusionRecipe::type,
-			INFUSION_RECIPES_CODECS::get
-	);
+	public static final GsonDispatcher<InfusionRecipe> DISPATCHER = new GsonDispatcher<>(InfusionRecipe.class);
 
 	public static void init(){
-        INFUSION_RECIPES_CODECS.put(SIMPLE_INFUSION_RECIPE, SimpleInfusionRecipe.CODEC);
-        INFUSION_RECIPES_CODECS.put(SIMPLE_ENCHANTMENT_INFUSION_RECIPE, SimpleInfusionEnchantmentRecipe.CODEC);
+		DISPATCHER.register(SIMPLE_INFUSION_RECIPE, SimpleInfusionRecipe.class);
+		DISPATCHER.register(SIMPLE_ENCHANTMENT_INFUSION_RECIPE, SimpleInfusionEnchantmentRecipe.class);
     }
 	public static void onDatapackReload(){
 		InfusionRecipes.onDatapackReload();
