@@ -5,6 +5,7 @@ import com.linearity.opentc4.chatcomponent.componentcontent.AspectChatComponent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.network.chat.Style;
 import org.joml.Matrix4f;
 import thaumcraft.api.aspects.Aspect;
 
@@ -13,7 +14,9 @@ import thaumcraft.api.aspects.Aspect;
 public interface RenderableAspectChatComponent extends RenderableStyleAttachedChatComponent {
     int RENDER_SIZE = 9;
     @Override
-    default float render(MultiBufferSource bufferSource, Matrix4f pose, int packedLightCoords, float x0, float y0) {
+    default float render(MultiBufferSource bufferSource, Matrix4f pose, int packedLightCoords, float x0, float y0,
+                         Style style
+    ) {
         var thiz = (AspectChatComponent) this;
         var asp = Aspect.getAspect(thiz.aspectResourceLocation);
         float size = RENDER_SIZE;

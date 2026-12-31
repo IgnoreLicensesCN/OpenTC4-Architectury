@@ -3,16 +3,17 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.client.gui.GuiGraphics;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.ArcaneCraftingTableRecipePageElementByID;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.ArcaneCraftingTableRecipePageElementHardcoded;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementByID;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementHardcoded;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.*;
 
 public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
     GsonDispatcher<ResearchPageRenderableElement> DISPATCHER =
             new GsonDispatcher<>(ResearchPageRenderableElement.class);
 
     static void init() {
+        DISPATCHER.register(
+                OneLineComponentPageElement.TYPE,
+                OneLineComponentPageElement.class
+        );
         DISPATCHER.register(
                 ComponentRenderableUpToDownElement.TYPE,
                 ComponentRenderableUpToDownElement.class
@@ -33,22 +34,32 @@ public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLo
                 AspectRenderableElement.TYPE,
                 AspectRenderableElement.class
         );
-        DISPATCHER.register(
-                CraftingTableRecipePageElementByID.TYPE,
-                CraftingTableRecipePageElementByID.class
-        );
-        DISPATCHER.register(
-                CraftingTableRecipePageElementHardcoded.TYPE,
-                CraftingTableRecipePageElementHardcoded.class
-        );
-        DISPATCHER.register(
-                ArcaneCraftingTableRecipePageElementByID.TYPE,
-                ArcaneCraftingTableRecipePageElementByID.class
-        );
-        DISPATCHER.register(
-                ArcaneCraftingTableRecipePageElementHardcoded.TYPE,
-                ArcaneCraftingTableRecipePageElementHardcoded.class
-        );
+        {
+            DISPATCHER.register(
+                    CraftingTableRecipePageElementByID.TYPE,
+                    CraftingTableRecipePageElementByID.class
+            );
+            DISPATCHER.register(
+                    CraftingTableRecipePageElementHardcoded.TYPE,
+                    CraftingTableRecipePageElementHardcoded.class
+            );
+            DISPATCHER.register(
+                    ArcaneCraftingTableRecipePageElementByID.TYPE,
+                    ArcaneCraftingTableRecipePageElementByID.class
+            );
+            DISPATCHER.register(
+                    ArcaneCraftingTableRecipePageElementHardcoded.TYPE,
+                    ArcaneCraftingTableRecipePageElementHardcoded.class
+            );
+            DISPATCHER.register(
+                    CrucibleRecipePageHardcoded.TYPE,
+                    CrucibleRecipePageHardcoded.class
+            );
+            DISPATCHER.register(
+                    CrucibleRecipePageElementByID.TYPE,
+                    CrucibleRecipePageElementByID.class
+            );
+        }
     }
 
     void renderCurrentElement(

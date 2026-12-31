@@ -15,8 +15,8 @@ import java.util.List;
 public class ArcaneCraftingTableRecipePageElementHardcoded extends AbstractArcaneCraftingTableRecipePageElement {
     @ImmutableListValue
     private List<DisplayRecipe> recipes = List.of();
-
-    private List<CentiVisList<?>> centiVisRequired = List.of();
+    @ImmutableListValue
+    private List<CentiVisList<?>> centivisRequired = List.of();
 
     @Override
     protected List<DisplayRecipe> getRecipesToShow() {
@@ -32,6 +32,6 @@ public class ArcaneCraftingTableRecipePageElementHardcoded extends AbstractArcan
 
     @Override
     public List<CentiVisList<?>> getCentiVisRequired() {
-        return centiVisRequired;
+        return centivisRequired;
     }
 }

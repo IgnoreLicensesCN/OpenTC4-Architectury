@@ -90,7 +90,6 @@ public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRec
                             return new DisplayRecipe(grid,r.getResultItem(Minecraft.getInstance().level.registryAccess()));
                         }
                         ).toList();
-                recipesToShow.clear();
                 recipesToShow.addAll(result);
             }
         }catch (Exception e){

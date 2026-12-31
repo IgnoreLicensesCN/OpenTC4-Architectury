@@ -7,7 +7,6 @@ import com.linearity.opentc4.utils.jsonparse.annotations.impl.ImmutableSetValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
@@ -28,10 +27,11 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderel
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraftingTableRecipePageElement{
+public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraftingTableRecipePageElement {
     @SerializedName("recipes")
     @ImmutableSetValue
     private Set<AbstractArcaneRecipeResourceLocation> recipeResourceLocations = Set.of();
+
     public ArcaneCraftingTableRecipePageElementByID(
             AbstractCraftingTableRecipePageElement.AbstractCraftingTableRecipePageInfo info,
             Set<AbstractArcaneRecipeResourceLocation> recipeResourceLocations
@@ -39,11 +39,13 @@ public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraf
         super(info);
         this.recipeResourceLocations = recipeResourceLocations;
     }
+
     private final List<AbstractCraftingTableRecipePageElement.DisplayRecipe>
             recipesToShow = new ArrayList<>();
 
     @NoJsonSerialization
     private final List<CentiVisList<?>> cachedCentiVisList = new ArrayList<>();
+
     @Override
     public List<CentiVisList<?>> getCentiVisRequired() {
         return cachedCentiVisList;
@@ -70,15 +72,15 @@ public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraf
     protected void refreshFromEmpty() {
         try {
             if (recipesToShow.isEmpty()) {
-                for (var resLoc:recipeResourceLocations){
+                for (var resLoc : recipeResourceLocations) {
                     var recipe = AbstractArcaneRecipe.ARCANE_RECIPES_VIEW.get(resLoc);
-                    if (recipe == null){
-                        OpenTC4.LOGGER.warn("could not find arcane recipe by id:{}",resLoc);
+                    if (recipe == null) {
+                        OpenTC4.LOGGER.warn("could not find arcane recipe by id:{}", resLoc);
                         continue;
                     }
                     @SuppressWarnings("unchecked")
-                    Supplier<ItemStack>[] grid = (Supplier<ItemStack>[])new Supplier[9];
-                    if (recipe instanceof ShapedArcaneRecipe shaped){
+                    Supplier<ItemStack>[] grid = (Supplier<ItemStack>[]) new Supplier[9];
+                    if (recipe instanceof ShapedArcaneRecipe shaped) {
 
                         int width = shaped.getWidth();
                         int height = shaped.getHeight();
@@ -90,7 +92,8 @@ public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraf
                                 int gridIndex = y * 3 + x;
 
                                 if (compactIndex < ingredients.size()) {
-                                    grid[gridIndex] = () -> pickByTime(ingredients.get(compactIndex).opentc4$getAvailableItemStackSample());
+                                    grid[gridIndex] =
+                                            () -> pickByTime(ingredients.get(compactIndex).opentc4$getAvailableItemStackSample());
                                 }
                             }
                         }
@@ -101,13 +104,13 @@ public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraf
                         cachedCentiVisList.add(
                                 shaped.getCentiVisCostExample()
                         );
-                    } else if (recipe instanceof ShapelessArcaneRecipe shapeless){
+                    } else if (recipe instanceof ShapelessArcaneRecipe shapeless) {
                         var sample = shapeless.getInputSample();
                         for (int i = 0; i < 9; i++) {
                             if (i < sample.length) {
                                 var t = i;
                                 grid[i] = () -> sample[t];
-                            }else {
+                            } else {
                                 grid[i] = EMPTY_SUPPLIER;
                             }
                         }
@@ -119,16 +122,25 @@ public class ArcaneCraftingTableRecipePageElementByID extends AbstractArcaneCraf
                                 shapeless.getCentiVisCostExample()
                         );
                     } else {
-                        OpenTC4.LOGGER.warn("skipped not supported recipe type:{}",recipe.getClass(),new Exception());
+                        OpenTC4.LOGGER.warn(
+                                "skipped not supported recipe type:{}",
+                                recipe.getClass(),
+                                new Exception()
+                        );
                     }
                 }
             }
-        }catch (Exception e){
-            OpenTC4.RESOURCE_MANAGER_LOGGER.warn("Failed to refresh CraftingTableRecipePageElementByID",e);
+        } catch (Exception e) {
+            OpenTC4.RESOURCE_MANAGER_LOGGER.warn(
+                    "Failed to refresh CraftingTableRecipePageElementByID",
+                    e
+            );
         }
     }
 
-    public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "arcane_crafting_recipe_by_id");
+    public static final ResourceLocation TYPE =
+            new ResourceLocation(OpenTC4.MOD_ID, "arcane_crafting_recipe_by_id");
+
     @Override
     public ResourceLocation opentc4$type() {
         return TYPE;

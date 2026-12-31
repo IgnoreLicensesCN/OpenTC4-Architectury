@@ -2,14 +2,13 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.jsonparse.annotations.impl.NonNullParsedValue;
-import com.mojang.serialization.Codec;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.PositiveValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.StringRepresentable;
-import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
 
@@ -20,31 +19,29 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @NoArgsConstructor
 public class ImageRenderableUpToDownElement implements ResearchPageRenderableElement {
     @NonNullParsedValue
-    public ResourceLocation image = Aspect.UNKNOWN.getTextureLoc();
-    public int width = 20;
-    public int height = 20;
-    public Alignment align = Alignment.CENTER;
-
-    public enum Alignment implements StringRepresentable {
-        START("start"),
-        CENTER("center"),
-        END("end");
-        public static final Codec<Alignment> CODEC =
-                StringRepresentable.fromEnum(Alignment::values);
-        public final String represent;
-
-        Alignment(String represent) {
-            this.represent = represent;
-        }
-
-        @Override
-        public @NotNull String getSerializedName() {
-            return represent;
-        }
-    }
+    private Alignment alignmentX = Alignment.CENTER;
+    @NonNullParsedValue
+    private Alignment alignmentY = Alignment.NONE;
+    @PositiveValue
+    private int width = 20;
+    @PositiveValue
+    private int height = 20;
+    @Setter
+    @NonNullParsedValue
+    private ResourceLocation image = Aspect.UNKNOWN.getTextureLoc();
 
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "image_up_to_down");
+
+    public ImageRenderableUpToDownElement(ResourceLocation image) {
+        this.image = image;
+    }
+
+    public ImageRenderableUpToDownElement(int width, int height, ResourceLocation image) {
+        this.width = width;
+        this.height = height;
+        this.image = image;
+    }
 
     @Override
     public ResourceLocation opentc4$type() {
@@ -59,46 +56,42 @@ public class ImageRenderableUpToDownElement implements ResearchPageRenderableEle
             float partialTicks,
             IRenderableAsChildResearchPage.IParentProvidedContext ctx
     ) {
-        float halfWidth = width / 2F;
-        float halfHeight = height / 2F;
-        var startX = ctx.getCurrentStartX();
-        var startY = ctx.getCurrentStartY();
-        var centerX = switch (align) {
-            case START -> startX + halfWidth;
-            case CENTER -> ctx.getProvidedCenterXForChild();
-            case END -> startX + ctx.getProvidedWidthForChild() - halfWidth;
-        };
-        var centerY = startY + halfHeight;
+        float halfWidth = getWidth() / 2F;
+        float halfHeight = getHeight() / 2F;
+        var centerX = ctx.getXForAlignment(getWidth(), getAlignmentX()) + halfWidth;
+        var centerY = ctx.getYForAlignment(getHeight(), getAlignmentY()) + halfHeight;
         var poseStack = guiGraphics.pose();
         poseStack.pushPose();
         poseStack.translate(centerX, centerY, 1);
         blitWithCenteredCoords(
                 guiGraphics,
-                image,
+                getImage(),
                 0, 0,
-                width, height
+                getWidth(), getHeight()
         );
         poseStack.popPose();
-        ctx.addChildOccupiedHeight(height);
+//        ctx.addChildOccupiedWidth(getWidth());
+        ctx.addChildOccupiedHeight(getHeight());
     }
 
     @Override
     public double willOccupyWidth() {
-        return width;
+        return getWidth();
     }
 
     @Override
     public double willOccupyHeight() {
-        return height;
+        return getHeight();
     }
 
     @Override
     public String toString() {
         return "ImageRenderableUpToDownElement{" +
-                "image=" + image +
+                ", alignmentX=" + alignmentX +
+                ", alignmentY=" + alignmentY +
                 ", width=" + width +
                 ", height=" + height +
-                ", align=" + align +
-                '}';
+                ", image=" + image +
+                "}";
     }
 }

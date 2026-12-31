@@ -1,5 +1,6 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,6 +8,7 @@ import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.Alignment;
 
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
@@ -87,6 +89,21 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
     }
 
     interface IParentProvidedContext {
+        default double getXForAlignment(double elementWidth, Alignment alignmentX){
+            return switch (alignmentX){
+                case NONE,START -> this.getCurrentStartX();
+                case CENTER -> this.getCurrentCenterX() - elementWidth/2F;
+                case END -> this.getTotalStartX() + this.getProvidedWidthForChild() -elementWidth;
+            };
+        }
+        default double getYForAlignment(double elementHeight, Alignment alignmentY){
+            return switch (alignmentY){
+                case NONE,START -> getCurrentStartY();
+                case CENTER -> getCurrentCenterY() - elementHeight/2F;
+                case END -> getTotalStartY() + getProvidedHeightForChild() - elementHeight;
+            };
+        }
+
         IParentProvidedContext EMPTY = new IParentProvidedContext() {
             @Override
             public double getProvidedCenterXForChild() {
@@ -379,10 +396,13 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
                 renderAtY,
                 checkRange
         )) {
+
+            RenderSystem.depthMask(true);
             poseStack.pushPose();
-            poseStack.translate(mouseX, mouseY, 100);
+            poseStack.translate(mouseX, mouseY, 300);
             guiGraphics.renderTooltip(Minecraft.getInstance().font, itemStack, 0, 0);
             poseStack.popPose();
+            RenderSystem.depthMask(false);
         }
     }
 }

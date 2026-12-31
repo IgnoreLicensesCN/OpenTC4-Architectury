@@ -2,7 +2,7 @@
   "type": "thaumcraft:thaumcraft_renderable_research_item",
   "hover_texts": [
     {
-      "text": "跃迁","color": "gold"
+      "text": "盗版书","color": "gray"
     },
     [
       {"text": "[OpenTC4]","color": "gold"},

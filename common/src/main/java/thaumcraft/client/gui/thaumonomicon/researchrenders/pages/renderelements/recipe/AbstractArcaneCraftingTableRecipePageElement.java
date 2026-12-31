@@ -7,6 +7,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.OneLineComponentPageElement;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
 import java.util.List;
 
@@ -73,9 +75,9 @@ public abstract class AbstractArcaneCraftingTableRecipePageElement extends Abstr
         ctx.addChildOccupiedHeight(Minecraft.getInstance().font.lineHeight*getScale());
         RenderSystem.depthMask(false);
     }
-    private static final Component DESC = Component.translatable("recipe.type.arcane");
+    private static final ResearchPageRenderableElement DESC = new OneLineComponentPageElement(Component.translatable("recipe.type.arcane"));
     @Override
-    protected Component getDescriptionComponent() {
+    protected ResearchPageRenderableElement getDescriptionComponent() {
         return DESC;
     }
 }

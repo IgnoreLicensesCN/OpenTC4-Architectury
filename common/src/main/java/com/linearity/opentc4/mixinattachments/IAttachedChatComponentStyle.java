@@ -17,6 +17,7 @@ public interface IAttachedChatComponentStyle {
         r.opentc4$setParserData(data);
         return result;
     }
+    Style opentc4$withoutChatComponent();
 
     @Nullable ResourceLocation opentc4$getAttachedChatComponentID();
     @Nullable String opentc4$getParserData();

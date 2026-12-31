@@ -71,6 +71,12 @@
           "recipes": [
             "thaumcraft:goggles"
           ]
+        },
+        {
+          "type": "thaumcraft:crucible_recipe_by_id",
+          "recipes": [
+            "thaumcraft:nitor"
+          ]
         }
       ]
     }

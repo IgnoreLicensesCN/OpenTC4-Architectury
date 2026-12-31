@@ -38,7 +38,7 @@ public abstract class FontRendererMixin {
             var info = castedStyle.opentc4$getParserData();
             var parsed = ComponentParsing.parseChatComponent(id,info);
             if (parsed instanceof RenderableStyleAttachedChatComponent renderable){
-                this.x += renderable.render(bufferSource,pose,packedLightCoords,x,y);
+                this.x += renderable.render(bufferSource,pose,packedLightCoords,x,y, style);
                 cir.setReturnValue(true);
             }
         }

@@ -24,7 +24,15 @@ import java.util.Optional;
 import static com.linearity.opentc4.chatcomponent.componentcontent.StyleAttachedChatComponent.*;
 
 @Mixin(Style.class)
-public class StyleMixin implements IAttachedChatComponentStyle {
+public abstract class StyleMixin implements IAttachedChatComponentStyle {
+    @Override
+    public Style opentc4$withoutChatComponent() {
+        var result = ((IAttachedChatComponentStyle)(this.withUnderlined(this.underlined != Boolean.TRUE ? Boolean.FALSE : Boolean.TRUE)));
+        result.opentc4$setChatComponentID(null);
+        result.opentc4$setParserData(null);
+        return (Style) result;
+    }
+
     @Unique
     private @Nullable ResourceLocation opentc4$attachedWithChatComponent = null;
 
@@ -56,6 +64,20 @@ public class StyleMixin implements IAttachedChatComponentStyle {
     @Final
     @Mutable
     public static Codec<Style> FORMATTING_CODEC;
+
+    @Shadow
+    public abstract Style withColor(int i);
+
+    @Shadow
+    @Nullable
+    public abstract TextColor getColor();
+
+    @Shadow
+    @Final
+    @Nullable Boolean underlined;
+
+    @Shadow
+    public abstract Style withUnderlined(Boolean boolean_);
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void wrapFormattingCodec(CallbackInfo ci) {
