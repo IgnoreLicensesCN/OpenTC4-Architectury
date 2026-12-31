@@ -42,7 +42,9 @@ public class ShapedArcaneRecipe extends AbstractArcaneRecipe {
     public final Function<List<ItemStack>, CentiVisList<Aspect>> aspectsGenerator;
     @Getter
     public final @Nullable ResearchItem research;
+    @Getter
     public final int width;
+    @Getter
     public final int height;
     public final RecipeItemMatcher outMatcher;
     private boolean mirrored = true;

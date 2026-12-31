@@ -7,10 +7,7 @@ import it.unimi.dsi.fastutil.objects.ObjectIntBiConsumer;
 import it.unimi.dsi.fastutil.objects.ObjectIntPair;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnmodifiableView;
+import org.jetbrains.annotations.*;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
@@ -25,6 +22,7 @@ import java.util.List;
 import java.util.Set;
 
 //usually it's not considered as a view so it shouldn't been changed
+@Unmodifiable
 public class UnmodifiableAspectList<A extends Aspect> implements AspectListUnmodifiableDefault<A>, Copyable<AspectList<A>> {
     public static final boolean SAFETY_CHECK = true;
     public static final UnmodifiableAspectList<Aspect> EMPTY =

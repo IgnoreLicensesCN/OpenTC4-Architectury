@@ -24,7 +24,10 @@ public interface RenderableAspectWithMarkChatComponent extends RenderableStyleAt
         float x1 = x0 + size;
         float y1 = y0 + size;
 
+//        pose.translate(0,0,150);
         renderAmountText(bufferSource, pose, packedLightCoords, thiz.mark, x1, y1);
+
+//        pose.translate(0,0,-150);
         renderAspectImage(bufferSource, pose, packedLightCoords,asp, x0, y0, x1, y1);
         return size;
     }

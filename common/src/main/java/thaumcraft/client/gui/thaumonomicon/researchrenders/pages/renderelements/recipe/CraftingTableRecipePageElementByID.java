@@ -3,6 +3,7 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.ImmutableSetValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsCh
 @NoArgsConstructor
 public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRecipePageElement {
     @SerializedName("recipes")
+    @ImmutableSetValue
     private Set<ResourceLocation> recipeResourceLocations = Set.of();
 
     public CraftingTableRecipePageElementByID(
@@ -32,12 +34,6 @@ public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRec
     }
     private final List<DisplayRecipe> recipesToShow = new ArrayList<>();
 
-
-    private static final Component DESC = Component.translatable("recipe.type.workbench");
-    @Override
-    protected Component getDescriptionComponent() {
-        return DESC;
-    }
 
     @NoJsonSerialization
     private boolean triedRefreshFromEmpty = false;

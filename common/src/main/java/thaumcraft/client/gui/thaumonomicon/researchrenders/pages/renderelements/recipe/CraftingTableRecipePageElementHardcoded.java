@@ -20,12 +20,6 @@ public class CraftingTableRecipePageElementHardcoded extends AbstractCraftingTab
         return recipes;
     }
 
-    private static final Component DESC = Component.translatable("recipe.type.workbench");
-    @Override
-    protected Component getDescriptionComponent() {
-        return DESC;
-    }
-
     public static final ResourceLocation
             TYPE = new ResourceLocation(OpenTC4.MOD_ID, "crafting_recipe_hardcoded");
     @Override

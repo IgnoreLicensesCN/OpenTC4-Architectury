@@ -110,35 +110,35 @@ public abstract class AbstractArcaneRecipe
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"glass_mirror"),
                 null,
                 MIRRORED_GLASS().getDefaultInstance(),
-                UnmodifiableCentiVisList.of(Aspects.FIRE, 10, Aspects.EARTH, 10),
+                UnmodifiableCentiVisList.of(Aspects.FIRE, 1000, Aspects.EARTH, 1000),
                 new RecipeItemMatcher[] {ItemMatcher.of(QUICKSILVER()),ItemMatcher.of(Items.GLASS_PANE)}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_valve"),
                 ThaumcraftResearches.TUBES,
                 ESSENTIA_TUBE_VALVE().getDefaultInstance(),
-                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 5),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 500, Aspects.ORDER, 500),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ItemMatcher.of(Items.LEVER)}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_filter"),
                 ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_FILTER().getDefaultInstance(),
-                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 16),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 500, Aspects.ORDER, 1600),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),ESSENTIA_FILTER_MATCHER}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_restrict"),
                 ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_RESTRICT().getDefaultInstance(),
-                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.EARTH, 16),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 500, Aspects.EARTH, 1600),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()),STONE_MATCHER}
         );
         new ShapelessArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"tube_oneway"),
                 ThaumcraftResearches.TUBE_FILTER,
                 ESSENTIA_TUBE_ONEWAY().getDefaultInstance(),
-                UnmodifiableCentiVisList.of(Aspects.WATER, 5, Aspects.ORDER, 8, Aspects.ENTROPY, 8),
+                UnmodifiableCentiVisList.of(Aspects.WATER, 500, Aspects.ORDER, 800, Aspects.ENTROPY, 800),
                 new RecipeItemMatcher[] {ItemMatcher.of(ESSENTIA_TUBE()), TagItemMatcher.of(getDyeTags("blue"))}
         );
     }

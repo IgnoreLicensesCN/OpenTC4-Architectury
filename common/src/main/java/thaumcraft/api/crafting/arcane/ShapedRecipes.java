@@ -7,7 +7,7 @@ import com.linearity.opentc4.recipeclean.itemmatch.TagItemMatcher;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import thaumcraft.api.aspects.Aspects;
-import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableCentiVisList;
+import thaumcraft.api.aspects.aspectlists.unmodifiable.UnmodifiableAspectList;
 import thaumcraft.api.research.ThaumcraftResearches;
 import thaumcraft.common.items.ThaumcraftItemInstances;
 import thaumcraft.common.lib.crafting.ArcaneSceptreRecipe;
@@ -33,7 +33,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_entropy"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(ENTROPY_ARROW(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ENTROPY, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, ENTROPY_SHARD_MATCHER, ARROW_MATCHER},
@@ -45,7 +45,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_primal"),
                 ThaumcraftResearches.FOCUS_PRIMAL, new ItemStack(ThaumcraftItemInstances.PRIMAL_FOCUS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 25,
                         Aspects.ENTROPY, 25,
                         Aspects.ORDER, 25,
@@ -63,7 +63,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tube"),
                 ThaumcraftResearches.TUBES, new ItemStack(ESSENTIA_TUBE(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -76,7 +76,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "silver_inert_wand_cap"),
                 ThaumcraftResearches.SILVER_WAND_CAP, new ItemStack(SILVER_INERT_WAND_CAP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 4,
                         Aspects.FIRE, 4,
                         Aspects.AIR, 4
@@ -90,7 +90,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_pouch"),
                 ThaumcraftResearches.FOCUS_POUCH, new ItemStack(ThaumcraftItemInstances.FOCUS_POUCH()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 10,
                         Aspects.ORDER, 10,
                         Aspects.ENTROPY, 10
@@ -104,7 +104,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "reed_staff_rod"),
                 ThaumcraftResearches.REED_STAFF_ROD, new ItemStack(REED_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(REED_WAND_ROD()), EMPTY_MATCHER},
@@ -115,7 +115,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_lamp"),
                 ThaumcraftResearches.ARCANE_LAMP, new ItemStack(ARCANE_LAMP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 8,
                         Aspects.AIR, 8,
                         Aspects.WATER, 4,
@@ -130,7 +130,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_air"),
                 ThaumcraftResearches.AIR_GOLEM_UPGRADE, new ItemStack(AIR_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, AIR_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -141,7 +141,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "gold_wand_cap"),
                 ThaumcraftResearches.GOLD_WAND_CAP, new ItemStack(GOLD_WAND_CAP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 3,
                         Aspects.FIRE, 3,
                         Aspects.AIR, 3
@@ -154,7 +154,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_earth"),
                 ThaumcraftResearches.EARTH_GOLEM_UPGRADE, new ItemStack(EARTH_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, EARTH_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -165,7 +165,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_order"),
                 ThaumcraftResearches.ORDER_GOLEM_UPGRADE, new ItemStack(ORDER_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, ORDER_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -177,7 +177,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "deconstructor"),
                 ThaumcraftResearches.DECONSTRUCTOR, new ItemStack(DECONSTRUCTION_TABLE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ENTROPY, 20), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, ItemMatcher.of(ThaumcraftItemInstances.THAUMOMETER()), EMPTY_MATCHER},
                 {ItemMatcher.of(Items.GOLDEN_AXE), TABLE_MATCHER, ItemMatcher.of(Items.GOLDEN_PICKAXE)}
@@ -187,7 +187,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "warded_glass"),
                 ThaumcraftResearches.WARDED_ARCANA, new ItemStack(WARDED_GLASS(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 10,
                         Aspects.EARTH, 5,
@@ -203,7 +203,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "greatwood_wand_rod"),
                 ThaumcraftResearches.GREATWOOD_WAND_ROD, new ItemStack(GREATWOOD_WAND_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ENTROPY, 3), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, GREATWOOD_LOG_MATCHER},
                 {GREATWOOD_LOG_MATCHER, EMPTY_MATCHER}
@@ -213,7 +213,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "goggles"),
                 ThaumcraftResearches.GOGGLES, new ItemStack(GOGGLES_OF_REVEALING()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 5,
                         Aspects.FIRE, 5,
                         Aspects.WATER, 5,
@@ -230,7 +230,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "golem_bell"),
                 ThaumcraftResearches.GOLEM_BELL, new ItemStack(GOLEM_BELL()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 5), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, QUARTZ_MATCHER, QUARTZ_MATCHER},
                 {EMPTY_MATCHER, QUARTZ_MATCHER, QUARTZ_MATCHER},
@@ -241,7 +241,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_earth"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(EARTH_ARROW(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, EARTH_SHARD_MATCHER, ARROW_MATCHER},
@@ -252,7 +252,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "thaumium_inert_wand_cap"),
                 ThaumcraftResearches.THAUMIUM_WAND_CAP, new ItemStack(THAUMIUM_INERT_WAND_CAP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 6,
                         Aspects.FIRE, 6,
                         Aspects.AIR, 6
@@ -266,7 +266,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "warded_jar"),
                 ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ESSENTIA_JAR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 1), new RecipeItemMatcher[][]{
                 {ItemMatcher.of(Items.GLASS_PANE), WOODEN_SLAB, ItemMatcher.of(Items.GLASS_PANE)},
                 {ItemMatcher.of(Items.GLASS_PANE), EMPTY_MATCHER, ItemMatcher.of(Items.GLASS_PANE)},
@@ -277,7 +277,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_bore_base"),
                 ThaumcraftResearches.ARCANE_BORE, new ItemStack(ARCANE_BORE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10,
                         Aspects.ORDER, 10
                 ), new RecipeItemMatcher[][]{
@@ -290,7 +290,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "blaze_staff_rod"),
                 ThaumcraftResearches.BLAZE_STAFF_ROD, new ItemStack(BLAZE_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(BLAZE_WAND_ROD()), EMPTY_MATCHER},
@@ -302,7 +302,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "centrifuge"),
                 ThaumcraftResearches.ESSENTIA_CENTRIFUGE, new ItemStack(ESSENTIA_CENTRIFUGE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5,
                         Aspects.ENTROPY, 5
@@ -317,7 +317,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "robe_boots"),
                 ThaumcraftResearches.ENCHANTED_FABRIC, new ItemStack(ROBE_BOOTS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 3), new RecipeItemMatcher[][]{
                 {ENCHANTED_FABRIC_MATCHER, EMPTY_MATCHER, ENCHANTED_FABRIC_MATCHER},
                 {ENCHANTED_FABRIC_MATCHER, EMPTY_MATCHER, ENCHANTED_FABRIC_MATCHER}
@@ -327,7 +327,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_hammer"),
                 ThaumcraftResearches.TINY_HAMMER, new ItemStack(GOLEM_MACE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 4,
                         Aspects.FIRE, 4
                 ), new RecipeItemMatcher[][]{
@@ -341,7 +341,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "golem_fetter"),
                 ThaumcraftResearches.GOLEM_FETTER, new ItemStack(GOLEM_FETTER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -354,7 +354,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_fire"),
                 ThaumcraftResearches.FIRE_GOLEM_UPGRADE, new ItemStack(FIRE_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, FIRE_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -365,7 +365,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_hat"),
                 ThaumcraftResearches.TINY_HAT, new ItemStack(GOLEM_TOPHAT()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 8,
                         Aspects.FIRE, 8
                 ), new RecipeItemMatcher[][]{
@@ -379,7 +379,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_fez"),
                 ThaumcraftResearches.TINY_FEZ, new ItemStack(GOLEM_FEZ()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 4,
                         Aspects.EARTH, 4
                 ), new RecipeItemMatcher[][]{
@@ -392,7 +392,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_pedestal"),
                 ThaumcraftResearches.INFUSION, new ItemStack(ARCANE_PEDESTAL(), 2),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 5), new RecipeItemMatcher[][]{
                 {ARCANE_STONE_MATCHER, ARCANE_STONE_MATCHER, ARCANE_STONE_MATCHER},
                 {EMPTY_MATCHER, ARCANE_STONE_MATCHER, EMPTY_MATCHER},
@@ -403,7 +403,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "iron_key"),
                 ThaumcraftResearches.WARDED_ARCANA, new ItemStack(IRON_KEY(), 2),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -415,7 +415,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "adv_alchemy_construct"),
                 ThaumcraftResearches.ADVANCED_ALCHEMICAL_FURNACE, new ItemStack(ADVANCED_ALCHEMICAL_CONSTRUCT(), 4),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 10,
                         Aspects.ORDER, 30,
                         Aspects.EARTH, 10
@@ -430,7 +430,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_spa"),
                 ThaumcraftResearches.ARCANE_SPA, new ItemStack(ARCANE_SPA()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 16,
                         Aspects.ORDER, 8,
                         Aspects.EARTH, 4
@@ -441,7 +441,7 @@ public class ShapedRecipes {
         },
                 3, 3
         );
-                /*new SimpleShapedArcaneRecipe(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"focus_trade"),ThaumcraftResearches.TRADE_FOCUS,new ItemStack(ThaumcraftItemInstances.TRADE_FOCUS()),UnmodifiableCentiVisList.of( Aspects.ORDER,15,Aspects.ENTROPY,15,Aspects.EARTH,10 ),new RecipeItemMatcher[][]{
+                /*new SimpleShapedArcaneRecipe(AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID,"focus_trade"),ThaumcraftResearches.TRADE_FOCUS,new ItemStack(ThaumcraftItemInstances.TRADE_FOCUS()),UnmodifiableAspectList.of( Aspects.ORDER,15,Aspects.ENTROPY,15,Aspects.EARTH,10 ),new RecipeItemMatcher[][]{
 {ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD()), ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD())}, 
 {ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(QUICKSILVER()), ItemMatcher.of(Items.QUARTZ)}, 
 {ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD()), ItemMatcher.of(Items.QUARTZ), ItemMatcher.of(ThaumcraftItemInstances.BALANCE_SHARD())}
@@ -451,7 +451,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tube_buffer"),
                 ThaumcraftResearches.ESSENTIA_CENTRIFUGE, new ItemStack(ESSENTIA_BUFFER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -464,7 +464,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "jar_void"),
                 ThaumcraftResearches.VOID_JAR, new ItemStack(VOID_JAR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ENTROPY, 15
                 ), new RecipeItemMatcher[][]{
@@ -477,7 +477,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "pave_ward"),
                 ThaumcraftResearches.PAVING_STONE_OF_WARDING, new ItemStack(PAVING_STONE_WARDING(), 4),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 10,
                         Aspects.ORDER, 10
                 ), new RecipeItemMatcher[][]{
@@ -489,7 +489,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "silverwood_staff_rod"),
                 ThaumcraftResearches.SILVERWOOD_STAFF_ROD, new ItemStack(SILVERWOOD_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 24), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(SILVERWOOD_WAND_ROD()), EMPTY_MATCHER},
@@ -500,7 +500,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_air"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(AIR_ARROW(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, AIR_SHARD_MATCHER, ARROW_MATCHER},
@@ -511,7 +511,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_order"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(ORDER_ARROW(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, ORDER_SHARD_MATCHER, ARROW_MATCHER},
@@ -522,7 +522,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_frost"),
                 ThaumcraftResearches.FROST_FOCUS, new ItemStack(FROST_FOCUS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 10,
                         Aspects.ORDER, 10,
                         Aspects.ENTROPY, 10
@@ -537,7 +537,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "greatwood_staff_rod"),
                 ThaumcraftResearches.GREATWOOD_STAFF_ROD, new ItemStack(GREATWOOD_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 8), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, GREATWOOD_WAND_ROD, EMPTY_MATCHER},
@@ -548,7 +548,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "levitator"),
                 ThaumcraftResearches.ARCANE_LEVITATOR, new ItemStack(ARCANE_LEVITATOR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10,
                         Aspects.EARTH, 5
                 ), new RecipeItemMatcher[][]{
@@ -561,7 +561,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "void_inert_wand_cap"),
                 ThaumcraftResearches.VOID_WAND_CAP, new ItemStack(VOID_INERT_WAND_CAP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ENTROPY, 27,
                         Aspects.ORDER, 27,
                         Aspects.FIRE, 18,
@@ -576,7 +576,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "infusion_matrix"),
                 ThaumcraftResearches.INFUSION, new ItemStack(INFUSION_MATRIX()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 40), new RecipeItemMatcher[][]{
                 {ARCANE_STONE_MATCHER, ANY_SHARD_MATCHER, ARCANE_STONE_MATCHER},
                 {ANY_SHARD_MATCHER, ENDER_PEARL_MATCHER, ANY_SHARD_MATCHER},
@@ -587,7 +587,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "bone_bow"),
                 ThaumcraftResearches.BONE_BOW, new ItemStack(BONE_BOW()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 16,
                         Aspects.ENTROPY, 32
                 ), new RecipeItemMatcher[][]{
@@ -600,7 +600,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_shock"),
                 ThaumcraftResearches.SHOCK_FOCUS, new ItemStack(SHOCK_FOCUS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10,
                         Aspects.ORDER, 10,
                         Aspects.ENTROPY, 10
@@ -614,7 +614,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "robe_legs"),
                 ThaumcraftResearches.ENCHANTED_FABRIC, new ItemStack(ROBE_LEGGINGS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5), new RecipeItemMatcher[][]{
                 {ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER},
                 {ENCHANTED_FABRIC_MATCHER, EMPTY_MATCHER, ENCHANTED_FABRIC_MATCHER},
@@ -625,7 +625,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "flux_scrubber"),
                 ThaumcraftResearches.FLUX_SCRUBBER, new ItemStack(FLUX_SCRUBBER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 16,
                         Aspects.ORDER, 16,
                         Aspects.AIR, 8
@@ -639,7 +639,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "mnemonic_matrix"),
                 ThaumcraftResearches.THAUMATORIUM, new ItemStack(MNEMONIC_MATRIX()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 5,
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
@@ -653,7 +653,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "bone_staff_rod"),
                 ThaumcraftResearches.BONE_STAFF_ROD, new ItemStack(BONE_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(BONE_WAND_ROD()), EMPTY_MATCHER},
@@ -665,7 +665,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "hungry_chest"),
                 ThaumcraftResearches.HUNGRY_CHEST, new ItemStack(HUNGRY_CHEST()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 5,
                         Aspects.ORDER, 3,
                         Aspects.ENTROPY, 3
@@ -679,7 +679,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "bellows"),
                 ThaumcraftResearches.ARCANE_BELLOWS, new ItemStack(ARCANE_BELLOW()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -692,7 +692,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_fire"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(FIRE_ARROW(), 8),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, FIRE_SHARD_MATCHER, ARROW_MATCHER},
@@ -703,7 +703,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_pressure_plate"),
                 ThaumcraftResearches.WARDED_ARCANA, new ItemStack(ARCANE_PRESSURE_PLATE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 20,
                         Aspects.ORDER, 10,
                         Aspects.FIRE, 5,
@@ -718,7 +718,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "copper_wand_cap"),
                 ThaumcraftResearches.COPPER_WAND_CAP, new ItemStack(COPPER_WAND_CAP()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 2,
                         Aspects.FIRE, 2,
                         Aspects.AIR, 2
@@ -731,7 +731,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_arrow_water"),
                 ThaumcraftResearches.PRIMAL_ARROW, new ItemStack(WATER_ARROW()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 8), new RecipeItemMatcher[][]{
                 {ARROW_MATCHER, ARROW_MATCHER, ARROW_MATCHER},
                 {ARROW_MATCHER, WATER_SHARD_MATCHER, ARROW_MATCHER},
@@ -742,7 +742,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_glasses"),
                 ThaumcraftResearches.TINY_GLASSES, new ItemStack(GOLEM_GLASSES()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 4,
                         Aspects.WATER, 4
                 ), new RecipeItemMatcher[][]{
@@ -753,7 +753,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_water"),
                 ThaumcraftResearches.WATER_GOLEM_UPGRADE, new ItemStack(WATER_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, WATER_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -764,7 +764,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "alchemical_construct"),
                 ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ALCHEMICAL_CONSTRUCT()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -778,7 +778,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "essentia_crystalizer"),
                 ThaumcraftResearches.ESSENTIA_CRYSTAL, new ItemStack(ESSENTIA_CRYSTALLIZER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.EARTH, 15,
                         Aspects.ORDER, 5
@@ -792,7 +792,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "obsidian_staff_rod"),
                 ThaumcraftResearches.OBSIDIAN_STAFF_ROD, new ItemStack(OBSIDIAN_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(OBSIDIAN_WAND_ROD()), EMPTY_MATCHER},
@@ -803,7 +803,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "gold_key"),
                 ThaumcraftResearches.WARDED_ARCANA, new ItemStack(GOLD_KEY(), 2),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.ORDER, 5
                 ), new RecipeItemMatcher[][]{
@@ -815,7 +815,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "upgrade_entropy"),
                 ThaumcraftResearches.ENTROPY_GOLEM_UPGRADE, new ItemStack(ENTROPY_GOLEM_UPGRADE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ENTROPY, 10), new RecipeItemMatcher[][]{
                 {GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER, GOLD_NUGGET_MATCHER},
                 {GOLD_NUGGET_MATCHER, ENTROPY_SHARD_MATCHER, GOLD_NUGGET_MATCHER},
@@ -825,7 +825,7 @@ public class ShapedRecipes {
         );
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "primal_charm"), null, new ItemStack(ThaumcraftItemInstances.PRIMAL_CHARM()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 25,
                         Aspects.FIRE, 25,
                         Aspects.AIR, 25,
@@ -842,7 +842,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_door"),
                 ThaumcraftResearches.WARDED_ARCANA, new ItemStack(ARCANE_DOOR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 20,
                         Aspects.ORDER, 10,
                         Aspects.EARTH, 10,
@@ -858,7 +858,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "enchanted_fabric"),
                 ThaumcraftResearches.ENCHANTED_FABRIC, new ItemStack(ThaumcraftItemInstances.ENCHANTED_FABRIC()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 1,
                         Aspects.EARTH, 1,
                         Aspects.FIRE, 1,
@@ -875,7 +875,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "quartz_staff_rod"),
                 ThaumcraftResearches.QUARTZ_STAFF_ROD, new ItemStack(QUARTZ_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(QUARTZ_WAND_ROD()), EMPTY_MATCHER},
@@ -886,7 +886,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "resonator"),
                 ThaumcraftResearches.TUBES, new ItemStack(ESSENTIA_RESONATOR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 5,
                         Aspects.AIR, 5
                 ), new RecipeItemMatcher[][]{
@@ -899,7 +899,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_ear"),
                 ThaumcraftResearches.ARCANE_EAR, new ItemStack(ARCANE_EAR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 10,
                         Aspects.ORDER, 10
                 ), new RecipeItemMatcher[][]{
@@ -911,7 +911,7 @@ public class ShapedRecipes {
         );
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "arcane_stone1"), null, new ItemStack(ARCANE_STONE_BLOCK(), 9),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 1,
                         Aspects.FIRE, 1
                 ), new RecipeItemMatcher[][]{
@@ -925,7 +925,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "alchemy_furnace"),
                 ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ALCHEMICAL_FURNACE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 5,
                         Aspects.WATER, 5
                 ), new RecipeItemMatcher[][]{
@@ -938,7 +938,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_visor"),
                 ThaumcraftResearches.TINY_VISOR, new ItemStack(GOLEM_VISOR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 4,
                         Aspects.WATER, 4
                 ), new RecipeItemMatcher[][]{
@@ -949,7 +949,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "node_charge_relay"),
                 ThaumcraftResearches.VIS_CHARGE_RELAY, new ItemStack(VIS_CHARGE_RELAY()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 16,
                         Aspects.ORDER, 16,
                         Aspects.AIR, 16
@@ -964,7 +964,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focal_manipulator"),
                 ThaumcraftResearches.FOCAL_MANIPULATION, new ItemStack(FOCAL_MANIPULATOR()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 32,
                         Aspects.AIR, 32,
                         Aspects.ENTROPY, 32,
@@ -981,7 +981,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "robe_chest"),
                 ThaumcraftResearches.ENCHANTED_FABRIC, new ItemStack(ROBE_CHESTPLATE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 5), new RecipeItemMatcher[][]{
                 {ENCHANTED_FABRIC_MATCHER, EMPTY_MATCHER, ENCHANTED_FABRIC_MATCHER},
                 {ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER, ENCHANTED_FABRIC_MATCHER},
@@ -992,7 +992,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "core_blank"),
                 ThaumcraftResearches.GATHER_CORE, new ItemStack(EMPTY_GOLEM_CORE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 5,
                         Aspects.FIRE, 5
                 ), new RecipeItemMatcher[][]{
@@ -1005,7 +1005,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "alembic"),
                 ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ARCANE_ALEMBIC()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 5,
                         Aspects.WATER, 5
                 ), new RecipeItemMatcher[][]{
@@ -1018,7 +1018,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "node_stabilizer_block"),
                 ThaumcraftResearches.NODE_STABILIZER, new ItemStack(NODE_STABILIZER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.WATER, 32,
                         Aspects.EARTH, 32,
                         Aspects.ORDER, 32
@@ -1032,7 +1032,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "node_transducer"),
                 ThaumcraftResearches.VIS_POWER, new ItemStack(NODE_TRANSDUCER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 32,
                         Aspects.AIR, 32,
                         Aspects.ENTROPY, 32
@@ -1046,7 +1046,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_fire"),
                 ThaumcraftResearches.FIRE_FOCUS, new ItemStack(ThaumcraftItemInstances.FIRE_FOCUS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 20,
                         Aspects.ENTROPY, 10
                 ), new RecipeItemMatcher[][]{
@@ -1059,7 +1059,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_dart"),
                 ThaumcraftResearches.TINY_DART, new ItemStack(GOLEM_DART_LAUNCHER()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 4,
                         Aspects.FIRE, 4
                 ), new RecipeItemMatcher[][]{
@@ -1072,7 +1072,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "ice_staff_rod"),
                 ThaumcraftResearches.ICE_STAFF_ROD, new ItemStack(ICE_STAFF_ROD()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 14), new RecipeItemMatcher[][]{
                 {EMPTY_MATCHER, EMPTY_MATCHER, PRIMAL_CHARM_MATCHER},
                 {EMPTY_MATCHER, ItemMatcher.of(ICE_WAND_ROD()), EMPTY_MATCHER},
@@ -1083,7 +1083,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "focus_excavation"),
                 ThaumcraftResearches.EXCAVATION_FOCUS, new ItemStack(ThaumcraftItemInstances.EXCAVATION_FOCUS()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 20,
                         Aspects.ENTROPY, 5,
                         Aspects.ORDER, 5
@@ -1097,7 +1097,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "filter"),
                 ThaumcraftResearches.DISTILL_ESSENTIA, new ItemStack(ThaumcraftItemInstances.ESSENTIA_FILTER(), 2),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.ORDER, 5,
                         Aspects.WATER, 5
                 ), new RecipeItemMatcher[][]{
@@ -1108,7 +1108,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "pave_travel"),
                 ThaumcraftResearches.PAVING_STONE_OF_TRAVEL, new ItemStack(PAVING_STONE_TRAVEL()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 10,
                         Aspects.AIR, 10
                 ), new RecipeItemMatcher[][]{
@@ -1120,7 +1120,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_bowtie"),
                 ThaumcraftResearches.TINY_BOWTIE, new ItemStack(GOLEM_BOWTIE()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.AIR, 4,
                         Aspects.ORDER, 4
                 ), new RecipeItemMatcher[][]{
@@ -1132,7 +1132,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "node_relay"),
                 ThaumcraftResearches.VIS_POWER, new ItemStack(VIS_RELAY()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.FIRE, 8,
                         Aspects.ORDER, 8
                 ), new RecipeItemMatcher[][]{
@@ -1145,7 +1145,7 @@ public class ShapedRecipes {
         new SimpleShapedArcaneRecipe(
                 AbstractArcaneRecipeResourceLocation.of(OpenTC4.MOD_ID, "tiny_armor"),
                 ThaumcraftResearches.TINY_ARMOR, new ItemStack(GOLEM_IRON_PLATING()),
-                UnmodifiableCentiVisList.of(
+                UnmodifiableAspectList.of(
                         Aspects.EARTH, 8), new RecipeItemMatcher[][]{
                 {IRON_INGOT_MATCHER, EMPTY_MATCHER, IRON_INGOT_MATCHER},
                 {IRON_INGOT_MATCHER, ItemMatcher.of(Items.IRON_CHESTPLATE), IRON_INGOT_MATCHER}

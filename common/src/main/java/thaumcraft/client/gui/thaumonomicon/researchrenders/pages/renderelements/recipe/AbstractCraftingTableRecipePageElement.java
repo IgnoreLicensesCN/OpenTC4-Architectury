@@ -18,7 +18,9 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsCh
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.IParentProvidedContext;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IThaumonomiconRenderableCategoryDefaultImpl.blitWithCenteredCoords;
 
@@ -26,7 +28,28 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @AllArgsConstructor
 @NoArgsConstructor
 public abstract class AbstractCraftingTableRecipePageElement implements ResearchPageRenderableElement {
-    public record DisplayRecipe(Ingredient[] in,ItemStack out){}
+    public record DisplayRecipe(Supplier<ItemStack>[] in, Supplier<ItemStack> out) {
+        @SuppressWarnings("unchecked")
+        static final Supplier<ItemStack>[] SUPPLIER_EMPTY_ARR = (Supplier<ItemStack>[]) new Supplier[0];
+        public static final Supplier<ItemStack> EMPTY_SUPPLIER = () -> ItemStack.EMPTY;
+
+        public DisplayRecipe(Ingredient[] in, ItemStack out) {
+            this(
+                    Arrays.stream(in).map(ingredient -> {
+                        var arr = ingredient.getItems();
+                        if (arr.length == 0) {
+                            return EMPTY_SUPPLIER;
+                        }
+                        return (Supplier<ItemStack>) () -> {
+                            int currentSecond =
+                                    Math.toIntExact(((System.currentTimeMillis() / 1000) % Integer.MAX_VALUE));
+                            return arr[currentSecond % arr.length];
+                        };
+                    }).toList().toArray(SUPPLIER_EMPTY_ARR), () -> out
+            );
+        }
+    }
+
     @SerializedName("geometry_info")
     private AbstractCraftingTableRecipePageInfo info = AbstractCraftingTableRecipePageInfo.DEFAULT;
 
@@ -34,20 +57,31 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
     @AllArgsConstructor
     @NoArgsConstructor
     public static class AbstractCraftingTableRecipePageInfo {
-        public static final ResourceLocation DEFAULT_CRAFTING_BACKGROUND_IMAGE = new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/thaumonomicon/crafing_table_grid.png");
-        public static final ResourceLocation DEFAULT_OUTPUT_BACKGROUND_IMAGE = new ResourceLocation(OpenTC4.MOD_ID, "textures/gui/thaumonomicon/crafting_result_background.png");
+        public static final ResourceLocation DEFAULT_ARCANE_CRAFTING_BACKGROUND_IMAGE =
+                new ResourceLocation(
+                        OpenTC4.MOD_ID,
+                        "textures/gui/thaumonomicon/arcane_crafting_recipe_background.png"
+                );
+        public static final ResourceLocation DEFAULT_CRAFTING_BACKGROUND_IMAGE =
+                new ResourceLocation(
+                        OpenTC4.MOD_ID,
+                        "textures/gui/thaumonomicon/crafing_table_grid.png"
+                );
+        public static final ResourceLocation DEFAULT_OUTPUT_BACKGROUND_IMAGE = new ResourceLocation(
+                OpenTC4.MOD_ID,
+                "textures/gui/thaumonomicon/crafting_result_background.png"
+        );
         public static final int DEFAULT_INGREDIENT_OFFSET_X = 35;
         public static final int DEFAULT_INGREDIENT_OFFSET_Y = 35;
         public static final int DEFAULT_RESULT_X = 0;
-        public static final int DEFAULT_RESULT_Y = 24;
+        public static final int DEFAULT_RESULT_Y = 16;
         public static final int DEFAULT_OUTPUT_BACKGROUND_WIDTH = 32;
         public static final int DEFAULT_OUTPUT_BACKGROUND_HEIGHT = 32;
         public static final int DEFAULT_BACKGROUND_IMAGE_WIDTH = 104;
         public static final int DEFAULT_BACKGROUND_IMAGE_HEIGHT = 104;
         public static final int DEFAULT_BACKGROUND_IMAGE_X = DEFAULT_RESULT_X;
-        public static final int DEFAULT_BACKGROUND_IMAGE_Y = (DEFAULT_BACKGROUND_IMAGE_HEIGHT/2) + DEFAULT_RESULT_Y + 16;
-        public static final int DEFAULT_CENTER_INGREDIENT_X = DEFAULT_BACKGROUND_IMAGE_X;
-        public static final int DEFAULT_CENTER_INGREDIENT_Y = DEFAULT_BACKGROUND_IMAGE_Y;
+        public static final int DEFAULT_BACKGROUND_IMAGE_Y =
+                (DEFAULT_BACKGROUND_IMAGE_HEIGHT / 2) + DEFAULT_RESULT_Y;
         public static final float DEFAULT_SCALE = 1F;
 
         @NonNullParsedValue
@@ -67,84 +101,74 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
         @PositiveValue
         private int ingredientOffsetY = DEFAULT_INGREDIENT_OFFSET_Y;
         @PositiveValue
-        private int centerIngredientX = DEFAULT_CENTER_INGREDIENT_X;
-        @PositiveValue
-        private int centerIngredientY = DEFAULT_CENTER_INGREDIENT_Y;
-        @PositiveValue
-        private int resultX = DEFAULT_RESULT_X;
-        @PositiveValue
-        private int resultY = DEFAULT_RESULT_Y;
-        @PositiveValue
         private int outputBackgroundWidth = DEFAULT_OUTPUT_BACKGROUND_WIDTH;
         @PositiveValue
         private int outputBackgroundHeight = DEFAULT_OUTPUT_BACKGROUND_HEIGHT;
         @PositiveValue
         private float scale = DEFAULT_SCALE;
-        public static final AbstractCraftingTableRecipePageInfo DEFAULT = new AbstractCraftingTableRecipePageInfo();
+        public static final AbstractCraftingTableRecipePageInfo DEFAULT =
+                new AbstractCraftingTableRecipePageInfo();
+        public static final AbstractCraftingTableRecipePageInfo DEFAULT_ARCANE =
+                new AbstractCraftingTableRecipePageInfo();
+
+        static {
+            DEFAULT_ARCANE.backgroundImage = DEFAULT_ARCANE_CRAFTING_BACKGROUND_IMAGE;
+        }
     }
 
     public ResourceLocation getBackgroundImage() {
-        return info.backgroundImage;
+        return getInfo().getBackgroundImage();
     }
 
     public ResourceLocation getOutputBackgroundImage() {
-        return info.outputBackgroundImage;
+        return getInfo().getOutputBackgroundImage();
     }
 
     public int getBackgroundImageX() {
-        return info.backgroundImageX;
+        return getInfo().getBackgroundImageX();
     }
 
     public int getBackgroundImageY() {
-        return info.backgroundImageY;
+        return getInfo().getBackgroundImageY();
     }
 
     public int getBackgroundImageWidth() {
-        return info.backgroundImageWidth;
+        return getInfo().getBackgroundImageWidth();
     }
 
     public int getBackgroundImageHeight() {
-        return info.backgroundImageHeight;
+        return getInfo().getBackgroundImageHeight();
     }
 
     public int getIngredientOffsetX() {
-        return info.ingredientOffsetX;
+        return getInfo().getIngredientOffsetX();
     }
 
     public int getIngredientOffsetY() {
-        return info.ingredientOffsetY;
-    }
-
-    public int getCenterIngredientX() {
-        return info.centerIngredientX;
-    }
-
-    public int getCenterIngredientY() {
-        return info.centerIngredientY;
-    }
-
-    public int getResultX() {
-        return info.resultX;
-    }
-
-    public int getResultY() {
-        return info.resultY;
+        return getInfo().getIngredientOffsetY();
     }
 
     public int getOutputBackgroundWidth() {
-        return info.outputBackgroundWidth;
+        return getInfo().getOutputBackgroundWidth();
     }
 
     public int getOutputBackgroundHeight() {
-        return info.outputBackgroundHeight;
+        return getInfo().getOutputBackgroundHeight();
     }
 
     public float getScale() {
-        return info.scale;
+        return getInfo().getScale();
     }
+
     protected abstract List<DisplayRecipe> getRecipesToShow();
-    protected abstract Component getDescriptionComponent();
-//    protected abstract ResourceLocation getBackgroundImage();
+
+
+    private static final Component DESC = Component.translatable("recipe.type.workbench");
+
+    protected Component getDescriptionComponent() {
+        return DESC;
+    }
+    //    protected abstract ResourceLocation getBackgroundImage();
 //    protected abstract ResourceLocation getOutputBackgroundImage();
 //    protected abstract int getCenterIngredientX();
 //    protected abstract int getCenterIngredientY();
@@ -158,19 +182,25 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
 //    protected abstract int getBackgroundImageHeight();
 //    protected abstract int getOutputBackgroundWidth();
 //    protected abstract int getOutputBackgroundHeight();
-    protected int getRecipeDescriptionLineHeight(){
+    protected int getRecipeDescriptionLineHeight() {
         return Minecraft.getInstance().font.lineHeight;
     }
 
-    protected double getOccupiedWidth(){
-        return getBackgroundImageWidth()*getScale();
+    protected double getOccupiedWidth() {
+        return getBackgroundImageWidth() * getScale();
     }
-    protected double getOccupiedHeight(){
-        return (getBackgroundImageHeight() + Math.abs(getResultY() - getCenterIngredientY()) + 8)*getScale()/*result stack*/;
+
+    protected double getOccupiedHeight() {
+        return (getRecipeDescriptionLineHeight()
+                + getBackgroundImageY()
+                + (getBackgroundImageHeight()/2F)
+        ) * getScale()/*result stack*/;
     }
-    protected int tooltipDetectionRange(){
+
+    protected int tooltipDetectionRange() {
         return 8;
     }
+
     @Override
     public void renderCurrentElement(
             GuiGraphics guiGraphics,
@@ -180,10 +210,16 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
             IParentProvidedContext ctx
     ) {
         var poseStack = guiGraphics.pose();
+        float scale = getScale();
         {
             poseStack.pushPose();
             var desc = getDescriptionComponent();
-            poseStack.translate(ctx.getCurrentCenterX()-Minecraft.getInstance().font.width(desc)*getScale()/2F,ctx.getCurrentStartY(),1);
+            poseStack.translate(
+                    ctx.getProvidedCenterXForChild() - Minecraft.getInstance().font.width(desc) * scale / 2F,
+                    ctx.getCurrentStartY(),
+                    1
+            );
+            poseStack.scale(scale,scale,1);
             guiGraphics.drawString(
                     Minecraft.getInstance().font,
                     desc,
@@ -193,28 +229,14 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
                     false
             );
             poseStack.popPose();
+            ctx.addChildOccupiedHeight(getRecipeDescriptionLineHeight()*getScale());
         }
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);
 
-        {
-            poseStack.pushPose();
-            poseStack.translate(
-                    getBackgroundImageAbsoluteX(ctx),
-                    getBackgroundImageAbsoluteY(ctx),
-                    1
-            );
-            blitWithCenteredCoords(
-                    guiGraphics, getBackgroundImage(),
-                    0, 0,
-                    getBackgroundImageWidth(), getBackgroundImageHeight()
-            );
-            poseStack.popPose();
-        }
-
-        var resultAbsX = getResultAbsoluteCenterX(ctx);
-        var resultAbsY = getResultAbsoluteCenterY(ctx);
+        var resultAbsX = ctx.getProvidedCenterXForChild();
+        var resultAbsY = ctx.getCurrentStartY() + getOutputBackgroundHeight()*scale/2F;
 
         {
             poseStack.pushPose();
@@ -223,7 +245,7 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
                     resultAbsY,
                     1
             );
-            poseStack.scale(getScale(),getScale(),1);
+            poseStack.scale(scale, scale, 1);
             blitWithCenteredCoords(
                     guiGraphics, getOutputBackgroundImage(),
                     0, 0,
@@ -231,57 +253,74 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
             );
             poseStack.popPose();
         }
+        ctx.addChildOccupiedHeight(getOutputBackgroundHeight()*scale/2F);
+
+        {
+            poseStack.pushPose();
+            poseStack.translate(
+                    ctx.getProvidedCenterXForChild(),
+                    ctx.getCurrentStartY() + getBackgroundImageY()*getScale(),
+                    1
+            );
+            poseStack.scale(scale,scale,1);
+            blitWithCenteredCoords(
+                    guiGraphics, getBackgroundImage(),
+                    0, 0,
+                    getBackgroundImageWidth(), getBackgroundImageHeight()
+            );
+            poseStack.popPose();
+            ctx.addChildOccupiedHeight(getBackgroundImageY()*getScale()/* + getBackgroundImageHeight()*scale/2F*/);
+        }
+
+
         var recipes = getRecipesToShow();
         if (recipes.isEmpty()) {
             return;
         }
-        int currentSecond = Math.toIntExact(((System.currentTimeMillis() / 1000) % Integer.MAX_VALUE));
-        var recipe = recipes.get((currentSecond%recipes.size()));
-        var ingredientCenterX = getIngredientAbsoluteCenterX(ctx);
-        var ingredientCenterY = getIngredientAbsoluteCenterY(ctx);
-        var ingredientOffsetX = getIngredientOffsetX()*getScale();
-        var ingredientOffsetY = getIngredientOffsetY()*getScale();
-        for (int xOffset = -1; xOffset <= 1; xOffset++){
-            for (int yOffset = -1; yOffset <= 1; yOffset++){
+        int currentSecond =
+                Math.toIntExact(((System.currentTimeMillis() / 1000) % Integer.MAX_VALUE));
+        var recipe = recipes.get((currentSecond % recipes.size()));
+        var ingredientCenterX = ctx.getProvidedCenterXForChild();
+        var ingredientCenterY = ctx.getCurrentStartY();
+        var ingredientOffsetX = getIngredientOffsetX() * scale;
+        var ingredientOffsetY = getIngredientOffsetY() * scale;
+        for (int xOffset = -1; xOffset <= 1; xOffset++) {
+            for (int yOffset = -1; yOffset <= 1; yOffset++) {
 
-                var ingredientAtX = ingredientCenterX + ingredientOffsetX*xOffset;
-                var ingredientAtY = ingredientCenterY + ingredientOffsetY*yOffset;
-                var inRecipeIndex = (xOffset+1) + 3*(yOffset+1);
-                ItemStack[] itemsArr = recipe.in()[inRecipeIndex].getItems();
-                if (itemsArr.length == 0){
-                    continue;
-                }
+                var ingredientAtX = ingredientCenterX + ingredientOffsetX * xOffset;
+                var ingredientAtY = ingredientCenterY + ingredientOffsetY * yOffset;
+                var inRecipeIndex = (xOffset + 1) + 3 * (yOffset + 1);
+//                ItemStack[] itemsArr = recipe.in()[inRecipeIndex].get().getItems();
+//                if (itemsArr.length == 0){
+//                    continue;
+//                }
                 IRenderableAsChildResearchPage.renderItemStack(
                         guiGraphics,
-                        itemsArr[currentSecond % itemsArr.length],
+                        recipe.in()[inRecipeIndex].get(),
                         ingredientAtX,
                         ingredientAtY,
-                        getScale()
+                        scale
                 );
             }
         }
         IRenderableAsChildResearchPage.renderItemStackWithTooltip(
                 guiGraphics,
-                recipe.out(),
+                recipe.out().get(),
                 mouseX,
                 mouseY,
                 tooltipDetectionRange(),
                 resultAbsX,
                 resultAbsY,
-                getScale()
+                scale
         );
-        for (int xOffset = -1; xOffset <= 1; xOffset++){
-            for (int yOffset = -1; yOffset <= 1; yOffset++){
-                var ingredientAtX = ingredientCenterX + ingredientOffsetX*xOffset;
-                var ingredientAtY = ingredientCenterY + ingredientOffsetY*yOffset;
-                var inRecipeIndex = (xOffset+1) + 3*(yOffset+1);
-                ItemStack[] itemsArr = recipe.in()[inRecipeIndex].getItems();
-                if (itemsArr.length == 0){
-                    continue;
-                }
+        for (int xOffset = -1; xOffset <= 1; xOffset++) {
+            for (int yOffset = -1; yOffset <= 1; yOffset++) {
+                var ingredientAtX = ingredientCenterX + ingredientOffsetX * xOffset;
+                var ingredientAtY = ingredientCenterY + ingredientOffsetY * yOffset;
+                var inRecipeIndex = (xOffset + 1) + 3 * (yOffset + 1);
                 IRenderableAsChildResearchPage.renderItemStackTooltip(
                         guiGraphics,
-                        itemsArr[currentSecond % itemsArr.length],
+                        recipe.in()[inRecipeIndex].get(),
                         mouseX,
                         mouseY,
                         tooltipDetectionRange(),
@@ -290,38 +329,21 @@ public abstract class AbstractCraftingTableRecipePageElement implements Research
                 );
             }
         }
-        ctx.addChildOccupiedHeight(getOccupiedHeight()*getScale());
-        ctx.addChildOccupiedWidth(getOccupiedWidth()*getScale());
+        ctx.addChildOccupiedHeight(getBackgroundImageHeight()*scale/2F);
+        ctx.addChildOccupiedWidth(getOccupiedWidth() * scale);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(false);
     }
-    protected double getBackgroundImageAbsoluteX(IParentProvidedContext ctx){
-        return ctx.getCurrentCenterX() + getBackgroundImageX()*getScale();
-    }
-    protected double getBackgroundImageAbsoluteY(IParentProvidedContext ctx){
-        return ctx.getCurrentStartY() + (getRecipeDescriptionLineHeight() + getBackgroundImageY())*getScale();
-    }
-    protected double getIngredientAbsoluteCenterX(IParentProvidedContext ctx) {
-        return ctx.getCurrentCenterX() + getCenterIngredientX()*getScale();
-    }
-    protected double getIngredientAbsoluteCenterY(IParentProvidedContext ctx) {
-        return getBackgroundImageAbsoluteY(ctx);
-    }
-    protected double getResultAbsoluteCenterX(IParentProvidedContext ctx) {
-        return ctx.getCurrentCenterX() + getResultX()*getScale();
-    }
-    protected double getResultAbsoluteCenterY(IParentProvidedContext ctx) {
-        return ctx.getCurrentStartY() + (getResultY() + getRecipeDescriptionLineHeight())*getScale();
-    }
 
     @Override
     public double willOccupyHeight() {
-        return getOccupiedHeight()*getScale();
+        return getOccupiedHeight();
     }
+
     @Override
     public double willOccupyWidth() {
-        return getOccupiedWidth()*getScale();
+        return getOccupiedWidth();
     }
 }

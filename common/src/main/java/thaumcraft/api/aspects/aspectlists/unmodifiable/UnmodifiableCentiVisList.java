@@ -1,9 +1,13 @@
 package thaumcraft.api.aspects.aspectlists.unmodifiable;
 
+import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
 import org.jetbrains.annotations.UnmodifiableView;
 import oshi.annotation.concurrent.NotThreadSafe;
 import thaumcraft.api.aspects.Aspect;
@@ -11,6 +15,7 @@ import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.CompoundAspect;
 import thaumcraft.api.aspects.PrimalAspect;
 import thaumcraft.api.aspects.aspectlists.AspectList;
+import thaumcraft.api.aspects.aspectlists.AspectListUnmodifiableDefault;
 import thaumcraft.api.aspects.aspectlists.CentiVisList;
 import thaumcraft.api.aspects.aspectlists.baseimpl.centivis.LinkedHashCentiVisList;
 
@@ -20,6 +25,22 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @UnmodifiableView
 public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAspectList<Asp> implements CentiVisList<Asp> {
+    Codec<UnmodifiableCentiVisList<Aspect>> CODEC =
+            Codec.unboundedMap(Aspects.CODEC, Codec.INT).xmap(
+                    aspectIntegerMap -> {
+                        LinkedHashCentiVisList<Aspect> list = new LinkedHashCentiVisList<>();
+                        aspectIntegerMap.forEach(list::addAll);
+
+                        return of(list);
+                    },
+                    list -> {
+                        Object2IntMap<Aspect> map = new Object2IntLinkedOpenHashMap<>();
+                        for (var pair : list) {
+                            map.put(pair.left(), pair.rightInt());
+                        }
+                        return map;
+                    }
+            );
     public static final UnmodifiableCentiVisList<Aspect> EMPTY =
             new UnmodifiableCentiVisList<>(new Object2IntLinkedOpenHashMap<>()) {
                 @Override
@@ -117,6 +138,20 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         return new UnmodifiableCentiVisList<>(aspects);
     }
 
+    public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> ofShouldMultiplied(@NotNull AspectList<Asp> aspects){
+
+        if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList) {
+            return UnmodifiableCentiVisList;
+        }
+        if (aspects.isEmpty()) {
+            return of();
+        }
+        var map = new Object2IntLinkedOpenHashMap<Asp>();
+        for (var asp : aspects) {
+            map.put(asp.left(),asp.rightInt()*100);
+        }
+        return new UnmodifiableCentiVisList<>(map);
+    }
     public static <Asp extends Aspect> UnmodifiableCentiVisList<Asp> ofDirectly(@NotNull AspectList<Asp> aspects) {
         if (aspects instanceof UnmodifiableCentiVisList<Asp> UnmodifiableCentiVisList) {
             return UnmodifiableCentiVisList;
@@ -260,7 +295,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
             return UnmodifiableCentiVisList.empty();
         }
         Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        for (var pair:this){
+        for (var pair : this) {
             var aspect = pair.left();
             var amount = pair.rightInt();
             resultMap.put(aspect, amount * multiplier);
@@ -274,7 +309,7 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
             throw new IllegalArgumentException("divided by zero!");
         }
         Object2IntLinkedOpenHashMap<Asp> resultMap = new Object2IntLinkedOpenHashMap<>(this.size());
-        for (var pair:this){
+        for (var pair : this) {
             var aspect = pair.left();
             var amount = pair.rightInt();
             resultMap.put(aspect, (amount + divisor - 1) / divisor);
@@ -331,4 +366,13 @@ public class UnmodifiableCentiVisList<Asp extends Aspect> extends UnmodifiableAs
         return new UnmodifiableCentiVisList<>(map);
     }
 
+    private Component aspectCacheToDisplay = null;
+
+    @Override
+    public Component getAspectsToDisplay() {
+        if (aspectCacheToDisplay == null) {
+            aspectCacheToDisplay = CentiVisList.super.getAspectsToDisplay();
+        }
+        return aspectCacheToDisplay;
+    }
 }

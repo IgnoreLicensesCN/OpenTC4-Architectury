@@ -3,6 +3,8 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.client.gui.GuiGraphics;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.ArcaneCraftingTableRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.ArcaneCraftingTableRecipePageElementHardcoded;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementByID;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementHardcoded;
 
@@ -38,6 +40,14 @@ public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLo
         DISPATCHER.register(
                 CraftingTableRecipePageElementHardcoded.TYPE,
                 CraftingTableRecipePageElementHardcoded.class
+        );
+        DISPATCHER.register(
+                ArcaneCraftingTableRecipePageElementByID.TYPE,
+                ArcaneCraftingTableRecipePageElementByID.class
+        );
+        DISPATCHER.register(
+                ArcaneCraftingTableRecipePageElementHardcoded.TYPE,
+                ArcaneCraftingTableRecipePageElementHardcoded.class
         );
     }
 
