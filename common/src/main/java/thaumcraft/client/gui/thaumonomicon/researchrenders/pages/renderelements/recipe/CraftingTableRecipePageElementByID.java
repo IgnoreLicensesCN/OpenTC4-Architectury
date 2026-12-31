@@ -3,6 +3,7 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.jsonparse.annotations.NoJsonSerialization;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
@@ -16,6 +17,7 @@ import java.util.*;
 
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.IParentProvidedContext;
 @Getter
+@AllArgsConstructor
 @NoArgsConstructor
 public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRecipePageElement {
     @SerializedName("recipes")
@@ -76,8 +78,8 @@ public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRec
 
                                 for (int y = 0; y < height; y++) {
                                     for (int x = 0; x < width; x++) {
-                                        int compactIndex = y * width + x;   // 在紧凑列表中的索引
-                                        int gridIndex = y * 3 + x;          // 在 3x3 网格中的索引 (0~8)
+                                        int compactIndex = y * width + x;
+                                        int gridIndex = y * 3 + x;
 
                                         if (compactIndex < ingredients.size()) {
                                             grid[gridIndex] = ingredients.get(compactIndex);
@@ -85,7 +87,6 @@ public class CraftingTableRecipePageElementByID extends AbstractCraftingTableRec
                                     }
                                 }
                             } else {
-                                // ShapelessRecipe 或其他常规配方，直接顺序填充
                                 for (int i = 0; i < Math.min(ingredients.size(), 9); i++) {
                                     grid[i] = ingredients.get(i);
                                 }

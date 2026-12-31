@@ -75,7 +75,7 @@ public class GsonDispatcher<T extends GsonDispatcher.ResourceLocationTypeOwner>
 
                 var obj = element.getAsJsonObject();
                 if (!obj.has(typeKey)) {
-                    throw new JsonParseException("[" + path + "] requires dispatch key : \"" + typeKey + "\"");
+                    throw new JsonParseException("[" + path + "] requires dispatch key : \"" + typeKey + "\" " + baseClass);
                 }
 
                 String rawId = obj.get(typeKey).getAsString();
@@ -84,21 +84,21 @@ public class GsonDispatcher<T extends GsonDispatcher.ResourceLocationTypeOwner>
                     id = new ResourceLocation(rawId);
                 } catch (Exception e) {
                     throw new JsonParseException(
-                            "failed to parse resourceLocation for [" + path + "." + typeKey + "] : \"" + rawId + "\"",
+                            "failed to parse resourceLocation for [" + path + "." + typeKey + "] : \"" + rawId + "\" " + baseClass,
                             e
                     );
                 }
 
                 Class<? extends T> targetClass = subTypes.get(id);
                 if (targetClass == null) {
-                    throw new JsonParseException("failed to parse unregistered type for [" + path + "." + typeKey + "] : \"" + id + "\"");
+                    throw new JsonParseException("failed to parse unregistered type for [" + path + "." + typeKey + "] : \"" + id + "\" " + baseClass);
                 }
 
                 try {
                     return gson.fromJson(obj, targetClass);
                 } catch (JsonParseException e) {
                     throw new JsonParseException(
-                            "failed to parse [" + path + "] (" + id + ") -> " + e.getMessage(),
+                            baseClass+"failed to parse [" + path + "] (" + id + ") -> " + e.getMessage(),
                             e
                     );
                 }

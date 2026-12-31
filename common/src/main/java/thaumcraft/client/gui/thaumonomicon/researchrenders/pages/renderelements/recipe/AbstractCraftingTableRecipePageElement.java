@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage.IParentProvidedContext;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.InnerRenderableElement;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public abstract class AbstractCraftingTableRecipePageElement implements InnerRenderableElement {
+public abstract class AbstractCraftingTableRecipePageElement implements ResearchPageRenderableElement {
     public record DisplayRecipe(Ingredient[] in,ItemStack out){}
     @SerializedName("geometry_info")
     private AbstractCraftingTableRecipePageInfo info = AbstractCraftingTableRecipePageInfo.DEFAULT;

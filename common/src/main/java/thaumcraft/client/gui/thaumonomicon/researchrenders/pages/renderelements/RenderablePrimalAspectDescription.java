@@ -18,7 +18,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderel
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class RenderablePrimalAspectDescription implements InnerRenderableElement{
+public class RenderablePrimalAspectDescription implements ResearchPageRenderableElement {
     public RenderablePrimalAspectDescription(PrimalAspect primalAspect,float scale) {
         this.aspect = primalAspect;
         this.scale = scale;

@@ -27,6 +27,9 @@ public @interface ImmutableListValue {
             if (value instanceof List<?> set){
                 return List.copyOf(set);
             }
+            if (value == null){
+                return List.of();
+            }
 
             return value;
         }

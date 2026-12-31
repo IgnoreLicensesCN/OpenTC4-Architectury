@@ -23,7 +23,6 @@ import thaumcraft.common.ThaumcraftSounds;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 import static thaumcraft.client.gui.thaumonomicon.ResearchTipRenderUtil.renderComponentTooltip;
@@ -202,8 +201,6 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         return TYPE;
     }
 
-    private static final Pattern PATH_SPLITTER = Pattern.compile("[:/]");
-
     //consider as lazy-load
     public @NotNull List<IRenderableResearchPage> getPagesRemapped() {
         if (pageBuildersRemapped == null) {
@@ -222,20 +219,20 @@ public class ThaumcraftRenderableResearchItem implements IRenderableResearchItem
         }
         final List<IResearchPagesBuilder> pageBuildersConstructed = new ArrayList<>();
         for (var str : pageBuildersToShow) {
-            try {
-                IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
-                        LOADED_RESEARCH_PAGES_BUILDER_READABLE,
-                        PATH_SPLITTER.split(str),
-                        pageBuildersConstructed::add
-                );
-            } catch (PatternSyntaxException e) {
-                OpenTC4.RESOURCE_MANAGER_LOGGER.error(
-                        "error while handling string pattern {}",
-                        str,
-                        e
-                );
-            }
+            IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
+                    LOADED_RESEARCH_PAGES_BUILDER_READABLE,
+                    str,
+                    pageBuildersConstructed::add
+            );
         }
+        if (pageBuildersConstructed.isEmpty()) {
+            OpenTC4.RESOURCE_MANAGER_LOGGER.error(
+                    "found empty page builders for {}",
+                    pageBuildersToShow,
+                    new Exception()
+            );
+        }
+
         return pageBuildersConstructed;
     }
     //todo:[maybe wont finished] faster add(combine list insteadof addAll,we need only readable)

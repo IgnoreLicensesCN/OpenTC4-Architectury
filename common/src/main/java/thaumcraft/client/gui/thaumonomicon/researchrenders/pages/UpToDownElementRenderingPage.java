@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.InnerRenderableElement;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.LeftRigh
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpToDownElementRenderingPage implements IElementContainingPage {
-    public List<InnerRenderableElement> elements = new ArrayList<>();
+    public List<ResearchPageRenderableElement> elements = new ArrayList<>();
     public static final ResourceLocation TYPE = new ResourceLocation(OpenTC4.MOD_ID, "up_to_down_element_rendering");
     private int canHoldHeight = DEFAULT_GIVEN_INNER_HEIGHT;
 
@@ -27,12 +27,12 @@ public class UpToDownElementRenderingPage implements IElementContainingPage {
     }
 
     @Override
-    public void addElement(InnerRenderableElement element) {
+    public void addElement(ResearchPageRenderableElement element) {
         elements.add(element);
     }
 
     @Override
-    public void removeElement(InnerRenderableElement element) {
+    public void removeElement(ResearchPageRenderableElement element) {
         elements.remove(element);
     }
 
@@ -42,7 +42,7 @@ public class UpToDownElementRenderingPage implements IElementContainingPage {
     }
 
     @Override
-    public boolean willFullIfElementAdded(InnerRenderableElement element) {
+    public boolean willFullIfElementAdded(ResearchPageRenderableElement element) {
         return getCurrentOccupiedHeight() + element.willOccupyHeight() > getCanHoldHeight() ;
     }
 
@@ -51,7 +51,7 @@ public class UpToDownElementRenderingPage implements IElementContainingPage {
         return TYPE;
     }
     public static void init() {
-        InnerRenderableElement.init();
+        ResearchPageRenderableElement.init();
     }
 
     @Override

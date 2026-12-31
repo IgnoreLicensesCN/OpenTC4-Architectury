@@ -34,7 +34,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.colla
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class AspectRenderableElement implements InnerRenderableElement {
+public class AspectRenderableElement implements ResearchPageRenderableElement {
     public @Nullable Aspect aspect;
 
     public AspectRenderableElement(@NotNull Aspect aspect) {
@@ -64,7 +64,7 @@ public class AspectRenderableElement implements InnerRenderableElement {
     private int itemsPerLine = 6;
 
 
-    public static final Map<Class<? extends Aspect>, BiFunction<Aspect, AspectRenderableElement, InnerRenderableElement>>
+    public static final Map<Class<? extends Aspect>, BiFunction<Aspect, AspectRenderableElement, ResearchPageRenderableElement>>
             SHOW_ASPECT_RULE = new ConcurrentHashMap<>();
 
     static {
@@ -301,11 +301,11 @@ public class AspectRenderableElement implements InnerRenderableElement {
     }
 
     @NoJsonSerialization
-    private @Nullable InnerRenderableElement rightElement = null;
+    private @Nullable ResearchPageRenderableElement rightElement = null;
     @NoJsonSerialization
     private boolean initedRight = false;
 
-    protected @Nullable InnerRenderableElement getRightElement() {
+    protected @Nullable ResearchPageRenderableElement getRightElement() {
         if (aspect == null) {
             return null;
         }

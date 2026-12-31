@@ -1,11 +1,11 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.pages;
 
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.InnerRenderableElement;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
 public interface IElementContainingPage extends IRenderableAsChildResearchPage {
-    void addElement(InnerRenderableElement element);
-    void removeElement(InnerRenderableElement element);
-    boolean willFullIfElementAdded(InnerRenderableElement element);
+    void addElement(ResearchPageRenderableElement element);
+    void removeElement(ResearchPageRenderableElement element);
+    boolean willFullIfElementAdded(ResearchPageRenderableElement element);
     boolean isElementFullForView();
     boolean isEmpty();
 }

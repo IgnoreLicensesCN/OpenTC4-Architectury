@@ -1,26 +1,29 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements;
 
 import com.linearity.opentc4.OpenTC4;
+import com.linearity.opentc4.utils.jsonparse.annotations.impl.NonNullParsedValue;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
+import thaumcraft.api.aspects.Aspect;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
 
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IThaumonomiconRenderableCategoryDefaultImpl.blitWithCenteredCoords;
 
 @Getter
 @AllArgsConstructor
-public class ImageRenderableUpToDownElement implements InnerRenderableElement {
-    public final ResourceLocation image;
-    public final int width;
-    public final int height;
-    public final Alignment align;
+@NoArgsConstructor
+public class ImageRenderableUpToDownElement implements ResearchPageRenderableElement {
+    @NonNullParsedValue
+    public ResourceLocation image = Aspect.UNKNOWN.getTextureLoc();
+    public int width = 20;
+    public int height = 20;
+    public Alignment align = Alignment.CENTER;
 
     public enum Alignment implements StringRepresentable {
         START("start"),
@@ -42,22 +45,6 @@ public class ImageRenderableUpToDownElement implements InnerRenderableElement {
 
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "image_up_to_down");
-    public static final Codec<ImageRenderableUpToDownElement> CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    ResourceLocation.CODEC
-                            .fieldOf("image")
-                            .forGetter(ImageRenderableUpToDownElement::getImage),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("width")
-                            .forGetter(ImageRenderableUpToDownElement::getWidth),
-                    ExtraCodecs.POSITIVE_INT
-                            .fieldOf("height")
-                            .forGetter(ImageRenderableUpToDownElement::getHeight),
-                    Alignment.CODEC
-                            .optionalFieldOf("alignment",Alignment.CENTER)
-                            .forGetter(ImageRenderableUpToDownElement::getAlign)
-            ).apply(i, ImageRenderableUpToDownElement::new)
-    );
 
     @Override
     public ResourceLocation opentc4$type() {

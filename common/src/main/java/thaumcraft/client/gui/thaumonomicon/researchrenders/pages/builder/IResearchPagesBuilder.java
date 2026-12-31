@@ -7,6 +7,7 @@ import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableResearchPage;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.elementfiller.IResearchPageElementsFiller;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.resourcepackload.DispatchCodecBasedReloadListener;
 
 import java.util.List;
@@ -19,8 +20,8 @@ public interface IResearchPagesBuilder extends GsonDispatcher.ResourceLocationTy
 
     GsonDispatcher<IResearchPagesBuilder> DISPATCHER = new GsonDispatcher<>(IResearchPagesBuilder.class);
     static void init(){
+        IResearchPageElementsFiller.init();
         DISPATCHER.register(LeftRightPageBuilder.TYPE,LeftRightPageBuilder.class);
-        DISPATCHER.register(LeftRightEndWithAspectsPageBuilder.TYPE,LeftRightEndWithAspectsPageBuilder.class);
 
         ReloadListenerRegistry.register(
                 PackType.CLIENT_RESOURCES,

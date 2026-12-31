@@ -209,6 +209,7 @@ subprojects {
         implementation 'org.apache.commons:commons-rng-sampling:1.5'
         implementation 'org.apache.commons:commons-rng-simple:1.5'
 
+        compileOnly "com.google.errorprone:error_prone_annotations:2.36.0"
         compileOnly 'org.projectlombok:lombok:1.18.30'
         annotationProcessor 'org.projectlombok:lombok:1.18.30'
     }

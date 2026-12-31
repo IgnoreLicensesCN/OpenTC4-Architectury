@@ -1,10 +1,12 @@
 package thaumcraft.client.gui.thaumonomicon.researchrenders.category;
 
+import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
 import com.linearity.opentc4.utils.collectionlike.fakefilesys.IReadableSingleTypedFakeFileSystem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -24,33 +26,11 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.researchicon.I
 
 @Getter
 public class CommonResearchCategory extends CommonResearchCategoryDataOwner implements IThaumonomiconRenderableCategoryDefaultImpl {
-    public final ResourceLocation sideIcon;
-    public final List<String> renderableResearchItemStrings;
-    public final IResearchDisplayPredication canDisplayCategory;
+    public ResourceLocation sideIcon = THAUMONOMICON_CATEGORY_BASICS_ICON;
+    @SerializedName("renderable_research_items")
+    public List<String> renderableResearchItemStrings = List.of();
+    public IResearchDisplayPredication canDisplayCategory = AlwaysSamePredication.TRUE;
 
-    public static final Codec<CommonResearchCategory> CODEC = RecordCodecBuilder.create(
-            i -> i.group(
-                    ResourceLocation.CODEC
-                            .fieldOf("side_icon")
-                            .orElse(THAUMONOMICON_CATEGORY_BASICS_ICON)
-                            .forGetter(CommonResearchCategory::getSideIcon),
-                    Codec.STRING.listOf()
-                            .fieldOf("renderable_research_items")
-                            .forGetter(CommonResearchCategory::getRenderableResearchItemStrings),
-                    IResearchDisplayPredication.DISPATCHER.asDispatchCodec
-                            .fieldOf("can_display")
-                            .orElse(AlwaysSamePredication.TRUE)
-                            .forGetter(CommonResearchCategory::getCanDisplayCategory),
-                    CategoryGeometryData.CODEC
-                            .fieldOf("category_geometry_data")
-                            .orElse(CategoryGeometryData.DEFAULT)
-                            .forGetter(CommonResearchCategory::getGeometryData),
-                    CategoryResources.CODEC
-                            .fieldOf("category_resources")
-                            .orElse(CategoryResources.DEFAULT)
-                            .forGetter(CommonResearchCategory::getCategoryResources)
-            ).apply(i, CommonResearchCategory::new)
-    );
     public static final ResourceLocation TYPE =
             new ResourceLocation(OpenTC4.MOD_ID, "common_category");
 
@@ -59,6 +39,9 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
         return TYPE;
     }
 
+    public CommonResearchCategory() {
+        super(CategoryGeometryData.DEFAULT,CategoryResources.DEFAULT);
+    }
     public CommonResearchCategory(
             ResourceLocation sideIcon,
             List<String> renderableResearchItemStrings,
@@ -93,21 +76,20 @@ public class CommonResearchCategory extends CommonResearchCategoryDataOwner impl
 
     private @Nullable List<IRenderableResearchItem> renderableResearchItemsParsed = null;
 
-    private static final Pattern PATH_SPLITTER = Pattern.compile("[:/]");
     @Override
     public List<IRenderableResearchItem> getResearchesToRender() {
         if (renderableResearchItemsParsed == null) {
             final List<IRenderableResearchItem> remapped = new ArrayList<>();
             for (var str:renderableResearchItemStrings) {
-                try {
-                    IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
-                            LOADED_RESEARCH_ITEMS_READABLE,
-                            PATH_SPLITTER.split(str),
-                            remapped::add
-                    );
-                }catch (PatternSyntaxException e) {
-                    OpenTC4.RESOURCE_MANAGER_LOGGER.error("error while handling string pattern {}",str,e);
-                }
+
+                IReadableSingleTypedFakeFileSystem.handleItemsWithWildcardInPath(
+                        LOADED_RESEARCH_ITEMS_READABLE,
+                        str,
+                        remapped::add
+                );
+            }
+            if (remapped.isEmpty()) {
+                OpenTC4.LOGGER.warn("No research items were found in the research category.",new Exception());
             }
             renderableResearchItemsParsed = remapped;
         }

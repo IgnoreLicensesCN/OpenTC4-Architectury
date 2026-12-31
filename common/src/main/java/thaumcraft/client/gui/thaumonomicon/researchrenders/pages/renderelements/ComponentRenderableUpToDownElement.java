@@ -18,7 +18,7 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ComponentRenderableUpToDownElement implements InnerRenderableElement {
+public class ComponentRenderableUpToDownElement implements ResearchPageRenderableElement {
     private Component component = Component.empty();
     private int wantedWidth = LeftRightPairedPage.DEFAULT_GIVEN_INNER_WIDTH;
     @NoJsonSerialization

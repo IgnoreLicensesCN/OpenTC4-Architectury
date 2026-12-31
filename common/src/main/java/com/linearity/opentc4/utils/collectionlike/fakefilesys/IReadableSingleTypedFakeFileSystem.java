@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 
 public interface IReadableSingleTypedFakeFileSystem<StoredItem, ReadableType extends IReadableSingleTypedFakeFileSystem<StoredItem, ReadableType>> {
     @Nullable StoredItem getFile(String fileName);
@@ -17,6 +18,13 @@ public interface IReadableSingleTypedFakeFileSystem<StoredItem, ReadableType ext
 
     Collection<ReadableType> getFoldersReadable();
 
+    Pattern PATH_SPLITTER = Pattern.compile("[:/]");
+    static <S> void handleItemsWithWildcardInPath(
+            IReadableSingleTypedFakeFileSystem<S,? extends IReadableSingleTypedFakeFileSystem<S,?>> rootFolder,
+            String path,
+            Consumer<S> handleWith){
+        handleItemsWithWildcardInPath(rootFolder,PATH_SPLITTER.split(path),handleWith);
+    }
     static <S> void handleItemsWithWildcardInPath(
             IReadableSingleTypedFakeFileSystem<S,? extends IReadableSingleTypedFakeFileSystem<S,?>> rootFolder,
             String[] path, Consumer<S> handleWith){

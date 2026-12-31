@@ -6,9 +6,9 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsCh
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementByID;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.CraftingTableRecipePageElementHardcoded;
 
-public interface InnerRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
-    GsonDispatcher<InnerRenderableElement> DISPATCHER =
-            new GsonDispatcher<>(InnerRenderableElement.class);
+public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
+    GsonDispatcher<ResearchPageRenderableElement> DISPATCHER =
+            new GsonDispatcher<>(ResearchPageRenderableElement.class);
 
     static void init() {
         DISPATCHER.register(

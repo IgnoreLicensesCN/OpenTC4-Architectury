@@ -17,7 +17,7 @@ import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderel
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class RenderableCompoundAspectDescription implements InnerRenderableElement{
+public class RenderableCompoundAspectDescription implements ResearchPageRenderableElement {
     public RenderableCompoundAspectDescription(CompoundAspect compoundAspect,float scale) {
         this.aspect = compoundAspect;
         this.scale = scale;
