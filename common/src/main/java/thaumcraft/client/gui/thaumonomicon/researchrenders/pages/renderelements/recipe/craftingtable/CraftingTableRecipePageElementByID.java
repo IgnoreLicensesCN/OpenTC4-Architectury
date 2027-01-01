@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;
@@ -8,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;

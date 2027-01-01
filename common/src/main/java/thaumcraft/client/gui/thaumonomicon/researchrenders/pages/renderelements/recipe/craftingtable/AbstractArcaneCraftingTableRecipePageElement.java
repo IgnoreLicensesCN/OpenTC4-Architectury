@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import lombok.Getter;
@@ -11,6 +11,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.ResearchPageRenderableElement;
 
 import java.util.List;
+import java.util.Objects;
 
 @Getter
 public abstract class AbstractArcaneCraftingTableRecipePageElement extends AbstractCraftingTableRecipePageElement {
@@ -19,6 +20,45 @@ public abstract class AbstractArcaneCraftingTableRecipePageElement extends Abstr
     ) {
         super(info);
         this.fontScale = fontScale;
+    }
+
+    public static class DisplayArcaneRecipe {
+        private final DisplayRecipe recipe;
+        private final CentiVisList<?> cost;
+
+        public DisplayArcaneRecipe(DisplayRecipe recipe, CentiVisList<?> cost) {
+            this.recipe = recipe;
+            this.cost = cost;
+        }
+
+        public DisplayRecipe recipe() {
+            return recipe;
+        }
+
+        public CentiVisList<?> cost() {
+            return cost;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj == this) return true;
+            if (obj == null || obj.getClass() != this.getClass()) return false;
+            var that = (DisplayArcaneRecipe) obj;
+            return Objects.equals(this.recipe, that.recipe) &&
+                    Objects.equals(this.cost, that.cost);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(recipe, cost);
+        }
+
+        @Override
+        public String toString() {
+            return "DisplayArcaneRecipe[" +
+                    "recipe=" + recipe + ", " +
+                    "cost=" + cost + ']';
+        }
     }
 
     public AbstractArcaneCraftingTableRecipePageElement(float fontScale) {

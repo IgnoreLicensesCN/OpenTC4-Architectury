@@ -32,7 +32,7 @@ public class CopperWandCapItem extends ThaumcraftWandCapItem implements ICraftin
         return specialCostModifierAspects;
     }
 
-    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(2);
+    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(200);
     @Override
     public CentiVisList<Aspect> getCraftingCostCentiVis() {
         return cost;

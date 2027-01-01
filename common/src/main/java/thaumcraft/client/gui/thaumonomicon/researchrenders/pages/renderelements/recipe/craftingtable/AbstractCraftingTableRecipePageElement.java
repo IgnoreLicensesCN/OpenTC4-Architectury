@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable;
 
 import com.google.gson.annotations.SerializedName;
 import com.linearity.opentc4.OpenTC4;

@@ -18,7 +18,7 @@ public class GoldWandCapItem extends ThaumcraftWandCapItem implements ICraftingC
         return 0;
     }
 
-    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(3);
+    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(300);
     @Override
     public CentiVisList<Aspect> getCraftingCostCentiVis() {
         return cost;

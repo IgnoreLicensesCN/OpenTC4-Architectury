@@ -3,7 +3,12 @@ package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements
 import com.linearity.opentc4.utils.jsonparse.GsonDispatcher;
 import net.minecraft.client.gui.GuiGraphics;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.IRenderableAsChildResearchPage;
-import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.*;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.ArcaneCraftingTableRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.ArcaneCraftingTableRecipePageElementHardcoded;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.CraftingTableRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.CraftingTableRecipePageElementHardcoded;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.crucible.CrucibleRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.crucible.CrucibleRecipePageHardcoded;
 
 public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLocationTypeOwner {
     GsonDispatcher<ResearchPageRenderableElement> DISPATCHER =

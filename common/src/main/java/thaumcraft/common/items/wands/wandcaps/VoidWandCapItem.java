@@ -19,7 +19,7 @@ public class VoidWandCapItem extends ThaumcraftWandCapItem implements ICraftingC
         return -0.2F;
     }
 
-    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(9);
+    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(900);
     @Override
     public CentiVisList<Aspect> getCraftingCostCentiVis() {
         return cost;

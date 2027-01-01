@@ -1,4 +1,4 @@
-package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe;
+package thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.crucible;
 
 import com.linearity.opentc4.OpenTC4;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -19,7 +19,7 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.
 import java.util.function.Supplier;
 
 import static com.linearity.opentc4.utils.IndexPicker.pickByTime;
-import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.AbstractCraftingTableRecipePageElement.AbstractCraftingTableRecipePageInfo.DEFAULT_OUTPUT_BACKGROUND_IMAGE;
+import static thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.AbstractCraftingTableRecipePageElement.AbstractCraftingTableRecipePageInfo.DEFAULT_OUTPUT_BACKGROUND_IMAGE;
 
 @Getter
 @AllArgsConstructor
@@ -134,8 +134,6 @@ public abstract class CrucibleRecipePageElement implements ResearchPageRenderabl
 
         getAspectsBackgroundRenderer().renderCurrentElement(guiGraphics, mouseX, mouseY, partialTicks, ctx);
         ctx.setChildOccupiedWidth(widthStored);
-
-//        inStackRenderer
     }
 
     @Override

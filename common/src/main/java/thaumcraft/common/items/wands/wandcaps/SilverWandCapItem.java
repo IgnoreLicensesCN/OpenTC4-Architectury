@@ -34,7 +34,7 @@ public class SilverWandCapItem extends ThaumcraftWandCapItem implements ICraftin
         return specialCostModifierAspects;
     }
 
-    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(4);
+    private final CentiVisList<Aspect> cost = getPrimalAspectCentiVisListWithValueCastedUnmodifiable(400);
     @Override
     public CentiVisList<Aspect> getCraftingCostCentiVis() {
         return cost;
