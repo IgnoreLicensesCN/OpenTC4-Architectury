@@ -31,6 +31,30 @@ public class ItemStackElement implements ResearchPageRenderableElement{
     @NonNullParsedValue
     private ItemStack itemStack = ItemStack.EMPTY;
     private boolean enableTooltip = false;
+    private int offsetX = 8;
+    private int offsetY = 8;
+
+    public ItemStackElement(
+            float scale,
+            Alignment alignmentX,
+            Alignment alignmentY,
+            double hoverRange,
+            ItemStack itemStack,
+            boolean enableTooltip
+    ) {
+        this.scale = scale;
+        this.alignmentX = alignmentX;
+        this.alignmentY = alignmentY;
+        this.hoverRange = hoverRange;
+        this.itemStack = itemStack;
+        this.enableTooltip = enableTooltip;
+    }
+
+    public ItemStackElement(boolean enableTooltip, int offsetX,int offsetY) {
+        this.enableTooltip = enableTooltip;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
+    }
     @Override
     public void renderCurrentElement(
             GuiGraphics guiGraphics,
@@ -45,8 +69,8 @@ public class ItemStackElement implements ResearchPageRenderableElement{
         }
         var width = willOccupyWidth();
         var height = willOccupyHeight();
-        var renderAtX = ctx.getXForAlignment(width, getAlignmentX()) + 8;
-        var renderAtY = ctx.getYForAlignment(height, getAlignmentY()) + 8;
+        var renderAtX = ctx.getXForAlignment(width, getAlignmentX()) + getOffsetX()*getScale();
+        var renderAtY = ctx.getYForAlignment(height, getAlignmentY()) + getOffsetY()*getScale();
         renderItemStack(guiGraphics, stack,renderAtX,renderAtY,getScale());
         if (isEnableTooltip()){
             renderItemStackTooltip(

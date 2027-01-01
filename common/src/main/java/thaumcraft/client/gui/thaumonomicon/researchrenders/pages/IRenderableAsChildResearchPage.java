@@ -10,6 +10,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.Alignment;
 
+import static com.ibm.icu.text.PluralRules.Operand.i;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
 public interface IRenderableAsChildResearchPage extends IRenderableResearchPage {
@@ -358,6 +359,15 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
         poseStack.translate(renderAtX, renderAtY, 0);
         poseStack.scale(scale, scale, 1);
         guiGraphics.renderItem(itemStack, 0, 0);
+        if (itemStack.getCount() != 1) {
+            RenderSystem.depthMask(true);
+            String string2 = String.valueOf(itemStack.getCount());
+            poseStack.translate(0.0F, 0.0F, 200.0F);
+            var font = Minecraft.getInstance().font;
+            guiGraphics.drawString(font,
+                    string2, 0 + 19 - 2 - font.width(string2), 0 + 6 + 3, 0xFFFFFF, true);
+            RenderSystem.depthMask(false);
+        }
         poseStack.popPose();
     }
 

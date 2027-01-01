@@ -20,7 +20,7 @@
           "type": "thaumcraft:text_up_to_down",
           "component": [
             {
-              "text": "某些物体和魔导透镜的样子变得不同寻常,炽心镐变得更加...高效.或许这个世界是不稳定的?"
+              "text": "某些物体和魔导透镜的样子变得不同寻常,炽心镐变得更加...高效.但或许这个世界是不稳定的?"
             },
             {
               "text": "也许我们不该拜托这名邪术使来帮忙",
@@ -94,6 +94,15 @@
           "type": "thaumcraft:arcane_crafting_recipe_by_id",
           "recipes": [
             "thaumcraft:arcane_staff"
+          ]
+        },
+        {
+          "type": "thaumcraft:smelting_recipe_by_id",
+          "recipes": [
+            "thaumcraft:cinnabar_cluster_smelting",
+            "thaumcraft:gold_cluster_smelting",
+            "thaumcraft:iron_cluster_smelting",
+            "thaumcraft:copper_cluster_smelting"
           ]
         }
       ]
