@@ -82,7 +82,13 @@ public class CrucibleRecipePageElementByID extends CrucibleRecipePageElement {
     protected @Nullable CrucibleDisplayRecipe currentDisplayRecipe() {
         if (displayRecipes == null) {
             displayRecipes = recipes.stream()
-                            .map(CrucibleRecipe.CRUCIBLE_RECIPES_VIEW::get)
+                            .map(r -> {
+                                var result = CrucibleRecipe.CRUCIBLE_RECIPES_VIEW.get(r);
+                                if (result == null) {
+                                    OpenTC4.RESOURCE_MANAGER_LOGGER.warn("recipe not found for {}",r,new Exception());
+                                }
+                                return result;
+                            })
                             .filter(Objects::nonNull)
                             .map(this::fromRecipe)
                             .filter(Objects::nonNull)

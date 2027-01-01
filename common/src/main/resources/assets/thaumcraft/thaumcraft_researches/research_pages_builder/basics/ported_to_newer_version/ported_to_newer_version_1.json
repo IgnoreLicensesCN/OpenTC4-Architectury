@@ -104,6 +104,31 @@
             "thaumcraft:iron_cluster_smelting",
             "thaumcraft:copper_cluster_smelting"
           ]
+        },
+        {
+          "type": "thaumcraft:infusion_recipe_by_id",
+          "recipes": [
+            "thaumcraft:runic_augmentation"
+          ]
+        }
+      ,
+        {
+          "type": "thaumcraft:infusion_recipe_by_id",
+          "recipes": [
+            "thaumcraft:elemental_pick",
+            "thaumcraft:elemental_sword",
+            "thaumcraft:elemental_shovel",
+            "thaumcraft:elemental_hoe",
+            "thaumcraft:elemental_axe"
+          ]
+        },
+        {
+          "type": "thaumcraft:infusion_recipe_by_id",
+          "recipes": [
+            "thaumcraft:infusion_enchantment_fire_protection",
+            "thaumcraft:infusion_enchantment_projectile_protection",
+            "thaumcraft:infusion_enchantment_infinity"
+          ]
         }
       ]
     }

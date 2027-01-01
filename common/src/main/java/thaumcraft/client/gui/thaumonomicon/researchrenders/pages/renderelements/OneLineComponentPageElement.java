@@ -23,6 +23,10 @@ public class OneLineComponentPageElement implements ResearchPageRenderableElemen
         this(1,Alignment.CENTER,Alignment.NONE,component,0xFF000000,false);
     }
 
+    public OneLineComponentPageElement(float scale) {
+        this.scale = scale;
+    }
+
     @PositiveValue
     private float scale = 1;
     @NonNullParsedValue

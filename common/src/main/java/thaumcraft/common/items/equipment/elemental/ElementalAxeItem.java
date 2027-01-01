@@ -30,6 +30,11 @@ public class ElementalAxeItem extends AxeItem implements IDropFollowingUserTool,
         super(tier, f, g, properties);
     }
 
+    @Override
+    public UseAnim getUseAnimation(ItemStack itemStack) {
+        return UseAnim.BOW;
+    }
+
     public ElementalAxeItem() {
         this(ThaumcraftToolAndArmorMaterial.TOOL_THAUMIUM_ELEMENTAL,
                 5.0F,

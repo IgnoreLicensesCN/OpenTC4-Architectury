@@ -412,6 +412,8 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
             poseStack.translate(mouseX, mouseY, 300);
             guiGraphics.renderTooltip(Minecraft.getInstance().font, itemStack, 0, 0);
             poseStack.popPose();
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
             RenderSystem.depthMask(false);
         }
     }

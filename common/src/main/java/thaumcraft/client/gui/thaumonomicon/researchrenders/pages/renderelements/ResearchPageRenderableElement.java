@@ -9,6 +9,8 @@ import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.craftingtable.CraftingTableRecipePageElementHardcoded;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.crucible.CrucibleRecipePageElementByID;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.crucible.CrucibleRecipePageHardcoded;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.infusion.InfusionRecipePageElementByID;
+import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.infusion.InfusionRecipePageElementHardcoded;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.smelting.SmeltingRecipePageElementByID;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.recipe.smelting.SmeltingRecipePageElementHardcoded;
 
@@ -73,6 +75,14 @@ public interface ResearchPageRenderableElement extends GsonDispatcher.ResourceLo
             DISPATCHER.register(
                     SmeltingRecipePageElementHardcoded.TYPE,
                     SmeltingRecipePageElementHardcoded.class
+            );
+            DISPATCHER.register(
+                    InfusionRecipePageElementByID.TYPE,
+                    InfusionRecipePageElementByID.class
+            );
+            DISPATCHER.register(
+                    InfusionRecipePageElementHardcoded.TYPE,
+                    InfusionRecipePageElementHardcoded.class
             );
         }
     }

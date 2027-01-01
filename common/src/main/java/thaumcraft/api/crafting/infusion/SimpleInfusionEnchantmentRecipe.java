@@ -330,7 +330,8 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
     }
 
     public int calcXP(ItemStack recipeInput) {
-        return recipeXP * (1 + EnchantmentHelper.getEnchantments(recipeInput).get(enchantment));
+        var got = EnchantmentHelper.getEnchantments(recipeInput).get(enchantment);;
+        return recipeXP * (1 + (got == null ? 0 : got));
     }
 
     protected final Int2ObjectMap<AspectList<Aspect>> cachedResultMap =
@@ -340,7 +341,8 @@ public class SimpleInfusionEnchantmentRecipe extends InfusionRecipe {
             ItemStack recipeInput,
             AspectList<Aspect> basicCostAspects
     ) {
-        float mod = EnchantmentHelper.getEnchantments(recipeInput).get(enchantment);
+        var got = EnchantmentHelper.getEnchantments(recipeInput).get(enchantment);;
+        float mod = got == null ? 1 : got;
         Map<Enchantment, Integer> map1 = EnchantmentHelper.getEnchantments(recipeInput);
         for (Map.Entry<Enchantment, Integer> entry : map1.entrySet()) {
             Enchantment ench = entry.getKey();

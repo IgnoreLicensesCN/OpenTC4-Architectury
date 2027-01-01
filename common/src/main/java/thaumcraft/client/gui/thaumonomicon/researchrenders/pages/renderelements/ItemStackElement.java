@@ -31,8 +31,10 @@ public class ItemStackElement implements ResearchPageRenderableElement{
     @NonNullParsedValue
     private ItemStack itemStack = ItemStack.EMPTY;
     private boolean enableTooltip = false;
-    private int offsetX = 8;
-    private int offsetY = 8;
+    @Setter
+    private double offsetX = 8;
+    @Setter
+    private double offsetY = 8;
 
     public ItemStackElement(
             float scale,
@@ -50,11 +52,42 @@ public class ItemStackElement implements ResearchPageRenderableElement{
         this.enableTooltip = enableTooltip;
     }
 
-    public ItemStackElement(boolean enableTooltip, int offsetX,int offsetY) {
+    public ItemStackElement(Alignment alignmentX, Alignment alignmentY) {
+        this.alignmentX = alignmentX;
+        this.alignmentY = alignmentY;
+    }
+
+
+    public ItemStackElement(boolean enableTooltip) {
+        this.enableTooltip = enableTooltip;
+    }
+
+    public ItemStackElement(boolean enableTooltip,Alignment alignmentX, Alignment alignmentY) {
+        this.alignmentX = alignmentX;
+        this.alignmentY = alignmentY;
+        this.enableTooltip = enableTooltip;
+    }
+
+    public ItemStackElement(boolean enableTooltip, int offsetX, int offsetY) {
         this.enableTooltip = enableTooltip;
         this.offsetX = offsetX;
         this.offsetY = offsetY;
     }
+
+    public ItemStackElement(
+            boolean enableTooltip,
+            Alignment alignmentX,
+            Alignment alignmentY,
+            int offsetX,
+            int offsetY
+    ) {
+        this.enableTooltip = enableTooltip;
+        this.alignmentX = alignmentX;
+        this.alignmentY = alignmentY;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
+    }
+
     @Override
     public void renderCurrentElement(
             GuiGraphics guiGraphics,

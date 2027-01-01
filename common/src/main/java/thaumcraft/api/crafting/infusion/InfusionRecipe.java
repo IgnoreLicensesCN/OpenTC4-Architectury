@@ -121,8 +121,8 @@ public abstract class InfusionRecipe extends AbstractResourceLocationIdentifiedR
     }
     
     public abstract ResearchItem getResearch();
-    
-	public abstract List<ItemStack> getExampleRecipeInput();
+
+	public abstract List<ItemStack> /*only central*/getExampleRecipeInput();
 
 	public abstract ItemStack getRecipeOutput(ItemStack input);
     public abstract AspectList<Aspect> getAspects(ItemStack input);
