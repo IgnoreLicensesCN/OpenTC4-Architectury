@@ -1,6 +1,6 @@
 package thaumcraft.common.multiparts.placers;
 
-import com.linearity.opentc4.ComplexHorizontalDirection;
+import com.linearity.opentc4.utils.directions.ComplexHorizontalDirection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,21 +15,15 @@ import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.Adv
 import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceBaseCornerBlock;
 import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceNozzleBlock;
 import thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace.AdvancedAlchemicalFurnaceUpperFenceBlock;
-import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.AbstractInfernalFurnaceComponent;
 import thaumcraft.common.lib.network.fx.PacketFXBlockSparkleS2C;
 import thaumcraft.common.tiles.crafted.jars.NodeJarBlockEntity;
 import thaumcraft.common.tiles.node.NodeBlockEntity;
 
-import static com.linearity.opentc4.ComplexHorizontalDirection.*;
 import static com.linearity.opentc4.utils.LevelBlockEntityAccessing.getExistingBlockEntity;
+import static com.linearity.opentc4.utils.directions.ComplexHorizontalDirection.*;
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.*;
 import static thaumcraft.common.blocks.crafted.infusion.InfusionMatrixBlock.LIT;
 import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceCornerBlock.*;
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceCornerBlock.UPDATE_CLIENTS;
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceEdgeXAxisBlock.*;
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceEdgeYAxisBlock.*;
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceEdgeZAxisBlock.*;
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceSideBlock.*;
 import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.InfusionAltarPlacerImpls.*;
 import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.NodeJarPlacerImpls.AIR_PLACER;
 import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.NodeJarPlacerImpls.NODE_TO_JAR_PLACER;
@@ -37,64 +31,57 @@ import static thaumcraft.common.multiparts.placers.MultipartPlacerImpls.NodeJarP
 public class MultipartPlacerImpls {
     public static class InfernalFurnaceBlockPlacerImpls {
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getCornerPlacerWithStateDown(ComplexHorizontalDirection dir) {
+        public static @NotNull IBlockPlacer getCornerPlacerWithStateDown() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_CORNER().defaultBlockState()
-                        .setValue(CORNER_UP, false)
-                        .setValue(
-                                AT_CORNER, dir);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_CORNER().defaultBlockState()
+                                .setValue(CORNER_UP, false);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getCornerPlacerWithStateUp(ComplexHorizontalDirection dir) {
+        public static @NotNull IBlockPlacer getCornerPlacerWithStateUp() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_CORNER().defaultBlockState()
-                        .setValue(CORNER_UP, true)
-                        .setValue(AT_CORNER, dir);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_CORNER().defaultBlockState()
+                                .setValue(CORNER_UP, true);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getXAxisPlacerWithState(int stateValue) {
+        public static @NotNull IBlockPlacer getXAxisPlacerWithState() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_X_AXIS().defaultBlockState().setValue(
-                        EDGE_TYPE_X_AXIS, stateValue);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_X_AXIS().defaultBlockState();
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getYAxisPlacerWithState(int stateValue) {
+        public static @NotNull IBlockPlacer getYAxisPlacerWithState() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_Y_AXIS().defaultBlockState().setValue(
-                        EDGE_TYPE_Y_AXIS, stateValue);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_Y_AXIS().defaultBlockState();
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getZAxisPlacerWithState(int stateValue) {
+        public static @NotNull IBlockPlacer getZAxisPlacerWithState() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_Z_AXIS().defaultBlockState().setValue(
-                        EDGE_TYPE_Z_AXIS, stateValue);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_Z_AXIS().defaultBlockState();
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         @Contract(pure = true)
-        public static @NotNull IBlockPlacer getSidePlacerWithState(int stateValue) {
+        public static @NotNull IBlockPlacer getSidePlacerWithState() {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().defaultBlockState().setValue(
-                        SIDE_TYPE, stateValue);
-                state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().defaultBlockState();
                 setBlockAndSparkle(level, pos, state);
             });
         }
@@ -105,8 +92,8 @@ public class MultipartPlacerImpls {
 //            level.setBlock(pos, state,UPDATE_CLIENTS);
 //        });
         public static final IBlockPlacer LAVA_PLACER = ((level, pos, multipartMatchInfo) -> {
-            BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_LAVA().defaultBlockState();
-            state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+            BlockState state =
+                    ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_LAVA().defaultBlockState();
             if (level instanceof ServerLevel serverLevel) {
                 new PacketFXBlockSparkleS2C(pos, -9999).sendToAllAround(serverLevel, pos, 32 * 32);
             }
@@ -115,25 +102,28 @@ public class MultipartPlacerImpls {
         public static final IBlockPlacer BAR_PLACER =
                 ((level, pos, multipartMatchInfo) -> {
                     BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_BAR().defaultBlockState();
-                    state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
                     setBlockAndSparkle(level, pos, state);
                 });
 
         public static final IBlockPlacer[][][] PLACER = new IBlockPlacer[][][]{
                 {
-                        {getCornerPlacerWithStateDown(NORTH_WEST), getZAxisPlacerWithState(EDGE_TYPE_0_0_1), getCornerPlacerWithStateDown(NORTH_EAST)},
-                        {getXAxisPlacerWithState(EDGE_TYPE_1_0_0), getSidePlacerWithState(SIDE_TYPE_1_0_1), getXAxisPlacerWithState(EDGE_TYPE_1_0_2),},
-                        {getCornerPlacerWithStateDown(SOUTH_WEST), getZAxisPlacerWithState(EDGE_TYPE_2_0_1), getCornerPlacerWithStateDown(SOUTH_EAST)},
+                        {getCornerPlacerWithStateDown(), getZAxisPlacerWithState(), getCornerPlacerWithStateDown(
+                        )},
+                        {getXAxisPlacerWithState(), getSidePlacerWithState(), getXAxisPlacerWithState(),},
+                        {getCornerPlacerWithStateDown(), getZAxisPlacerWithState(), getCornerPlacerWithStateDown(
+                        )},
                 },
                 {
-                        {getYAxisPlacerWithState(EDGE_TYPE_0_1_0), getSidePlacerWithState(SIDE_TYPE_0_1_1), getYAxisPlacerWithState(EDGE_TYPE_0_1_2),},
-                        {getSidePlacerWithState(SIDE_TYPE_1_1_0), LAVA_PLACER, getSidePlacerWithState(SIDE_TYPE_1_1_2),},
-                        {getYAxisPlacerWithState(EDGE_TYPE_2_1_0), BAR_PLACER, getYAxisPlacerWithState(EDGE_TYPE_2_1_2)},
+                        {getYAxisPlacerWithState(), getSidePlacerWithState(), getYAxisPlacerWithState(),},
+                        {getSidePlacerWithState(), LAVA_PLACER, getSidePlacerWithState(),},
+                        {getYAxisPlacerWithState(), BAR_PLACER, getYAxisPlacerWithState()},
                 },
                 {
-                        {getCornerPlacerWithStateUp(NORTH_WEST), getZAxisPlacerWithState(EDGE_TYPE_0_2_1), getCornerPlacerWithStateUp(NORTH_EAST)},
-                        {getXAxisPlacerWithState(EDGE_TYPE_1_2_0), null, getXAxisPlacerWithState(EDGE_TYPE_1_2_2),},
-                        {getCornerPlacerWithStateUp(SOUTH_WEST), getZAxisPlacerWithState(EDGE_TYPE_2_2_1), getCornerPlacerWithStateUp(SOUTH_EAST)},
+                        {getCornerPlacerWithStateUp(), getZAxisPlacerWithState(), getCornerPlacerWithStateUp(
+                        )},
+                        {getXAxisPlacerWithState(), null, getXAxisPlacerWithState(),},
+                        {getCornerPlacerWithStateUp(), getZAxisPlacerWithState(), getCornerPlacerWithStateUp(
+                        )},
                 },
         };
     }
@@ -141,39 +131,43 @@ public class MultipartPlacerImpls {
     public static class AdvancedAlchemicalPlacerImpls {
         public static IBlockPlacer getCornerPlacer(ComplexHorizontalDirection cornerType) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_BASE_CORNER().defaultBlockState().setValue(
-                        AdvancedAlchemicalFurnaceBaseCornerBlock.AT_CORNER, cornerType);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_BASE_CORNER().defaultBlockState().setValue(
+                                AdvancedAlchemicalFurnaceBaseCornerBlock.AT_CORNER, cornerType);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         public static IBlockPlacer getAlembicPlacer(ComplexHorizontalDirection cornerType) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC().defaultBlockState().setValue(
-                        AdvancedAlchemicalFurnaceAlembicBlock.AT_CORNER, cornerType);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC().defaultBlockState().setValue(
+                                AdvancedAlchemicalFurnaceAlembicBlock.AT_CORNER, cornerType);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         public static IBlockPlacer getFencePlacer(Direction direction) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_UPPER_FENCE().defaultBlockState().setValue(
-                        AdvancedAlchemicalFurnaceUpperFenceBlock.FACING, direction);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_UPPER_FENCE().defaultBlockState().setValue(
+                                AdvancedAlchemicalFurnaceUpperFenceBlock.FACING, direction);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         public static IBlockPlacer getNozzlePlacer(Direction direction) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE().defaultBlockState().setValue(
-                        AdvancedAlchemicalFurnaceNozzleBlock.FACING, direction);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE().defaultBlockState().setValue(
+                                AdvancedAlchemicalFurnaceNozzleBlock.FACING, direction);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         public static final IBlockPlacer BASE_PLACER = (level, pos, multipartMatchInfo) -> {
-            BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_BASE().defaultBlockState();
-            state = AbstractInfernalFurnaceComponent.setRotation(state, multipartMatchInfo.usingRotation());
+            BlockState state =
+                    ThaumcraftBlocks.ThaumcraftBlockInstances.ADVANCED_ALCHEMICAL_FURNACE_BASE().defaultBlockState();
             setBlockAndSparkle(level, pos, state);
         };
         //↑x-(W)
@@ -181,14 +175,18 @@ public class MultipartPlacerImpls {
         //↓x+E
         public static final IBlockPlacer[][][] PLACER = new IBlockPlacer[][][]{
                 {
-                        {getCornerPlacer(NORTH_WEST), getNozzlePlacer(Direction.WEST), getCornerPlacer(SOUTH_WEST)},
+                        {getCornerPlacer(NORTH_WEST), getNozzlePlacer(Direction.WEST), getCornerPlacer(
+                                SOUTH_WEST)},
                         {getNozzlePlacer(Direction.NORTH), BASE_PLACER, getNozzlePlacer(Direction.SOUTH)},
-                        {getCornerPlacer(NORTH_EAST), getNozzlePlacer(Direction.EAST), getCornerPlacer(SOUTH_EAST)},
+                        {getCornerPlacer(NORTH_EAST), getNozzlePlacer(Direction.EAST), getCornerPlacer(
+                                SOUTH_EAST)},
                 },
                 {
-                        {getAlembicPlacer(NORTH_WEST), getFencePlacer(Direction.WEST), getAlembicPlacer(SOUTH_WEST)},
+                        {getAlembicPlacer(NORTH_WEST), getFencePlacer(Direction.WEST), getAlembicPlacer(
+                                SOUTH_WEST)},
                         {getFencePlacer(Direction.NORTH), null, getNozzlePlacer(Direction.SOUTH)},
-                        {getAlembicPlacer(NORTH_EAST), getNozzlePlacer(Direction.EAST), getFencePlacer(Direction.SOUTH), getAlembicPlacer(SOUTH_EAST)},
+                        {getAlembicPlacer(NORTH_EAST), getNozzlePlacer(Direction.EAST), getFencePlacer(
+                                Direction.SOUTH), getAlembicPlacer(SOUTH_EAST)},
                 }
         };
     }
@@ -196,40 +194,62 @@ public class MultipartPlacerImpls {
     public static class InfusionAltarPlacerImpls {
         public static IBlockPlacer getLitMatrixPlacer() {
             return ((level, pos, multipartMatchInfo)
-                    -> setBlockAndSparkle(level, pos, INFUSION_MATRIX().defaultBlockState().setValue(LIT, true))
+                    -> setBlockAndSparkle(
+                    level,
+                    pos,
+                    INFUSION_MATRIX().defaultBlockState().setValue(LIT, true)
+            )
             );
         }
 
         public static IBlockPlacer getPillarPlacerDown(ComplexHorizontalDirection cornerType) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR().defaultBlockState()
-                        .setValue(InfusionPillarBlock.ABOVE, false)
-                        .setValue(InfusionPillarBlock.FACING, cornerType);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR().defaultBlockState()
+                                .setValue(InfusionPillarBlock.ABOVE, false)
+                                .setValue(InfusionPillarBlock.FACING, cornerType);
                 setBlockAndSparkle(level, pos, state);
             });
         }
 
         public static IBlockPlacer getPillarPlacerUp(ComplexHorizontalDirection cornerType) {
             return ((level, pos, multipartMatchInfo) -> {
-                BlockState state = ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR().defaultBlockState()
-                        .setValue(InfusionPillarBlock.ABOVE, true)
-                        .setValue(InfusionPillarBlock.FACING, cornerType);
+                BlockState state =
+                        ThaumcraftBlocks.ThaumcraftBlockInstances.INFUSION_PILLAR().defaultBlockState()
+                                .setValue(InfusionPillarBlock.ABOVE, true)
+                                .setValue(InfusionPillarBlock.FACING, cornerType);
                 setBlockAndSparkle(level, pos, state);
             });
         }
     }
 
     public static class NodeJarPlacerImpls {
-        public static final IBlockPlacer AIR_PLACER = (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> placeAtLevel.setBlock(placeAtWorldPos, Blocks.AIR.defaultBlockState(), UPDATE_CLIENTS);
-        public static final IBlockPlacer NODE_TO_JAR_PLACER = (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> {
-            if (getExistingBlockEntity(placeAtLevel, placeAtWorldPos) instanceof NodeBlockEntity nodeBlockEntity) {
-                var nodeInfo = nodeBlockEntity.getNodeInfo();
-                setBlockAndSparkle(placeAtLevel, placeAtWorldPos, NODE_JAR().defaultBlockState());
-                if (getExistingBlockEntity(placeAtLevel, placeAtWorldPos) instanceof NodeJarBlockEntity nodeJarBlockEntity) {
-                    nodeJarBlockEntity.nodeInfo = nodeInfo;
-                }
-            }
-        };
+        public static final IBlockPlacer AIR_PLACER =
+                (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> placeAtLevel.setBlock(
+                        placeAtWorldPos,
+                        Blocks.AIR.defaultBlockState(),
+                        UPDATE_CLIENTS
+                );
+        public static final IBlockPlacer NODE_TO_JAR_PLACER =
+                (placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> {
+                    if (getExistingBlockEntity(
+                            placeAtLevel,
+                            placeAtWorldPos
+                    ) instanceof NodeBlockEntity nodeBlockEntity) {
+                        var nodeInfo = nodeBlockEntity.getNodeInfo();
+                        setBlockAndSparkle(
+                                placeAtLevel,
+                                placeAtWorldPos,
+                                NODE_JAR().defaultBlockState()
+                        );
+                        if (getExistingBlockEntity(
+                                placeAtLevel,
+                                placeAtWorldPos
+                        ) instanceof NodeJarBlockEntity nodeJarBlockEntity) {
+                            nodeJarBlockEntity.nodeInfo = nodeInfo;
+                        }
+                    }
+                };
     }
 
     public static void setBlockAndSparkle(Level level, BlockPos pos, BlockState state) {
@@ -243,16 +263,27 @@ public class MultipartPlacerImpls {
             InfernalFurnaceBlockPlacerImpls.PLACER
             , new BlockPos(2, 1, 1)
     );
-    public static final IMultipartPlacer ADVANCED_ALCHEMICAL_FURNACE_PLACER = new SimpleMultipartPlacer(
-            AdvancedAlchemicalPlacerImpls.PLACER,
-            new BlockPos(1, 0, 1)
-    );
+    public static final IMultipartPlacer ADVANCED_ALCHEMICAL_FURNACE_PLACER =
+            new SimpleMultipartPlacer(
+                    AdvancedAlchemicalPlacerImpls.PLACER,
+                    new BlockPos(1, 0, 1)
+            );
     public static final IMultipartPlacer THAUMATORIUM_PLACER = new SimpleMultipartPlacer(
             new IBlockPlacer[][][]{
-                    {{(placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> setBlockAndSparkle(placeAtLevel, placeAtWorldPos, THAUMATORIUM_BOTTOM().defaultBlockState())}},
-                    {{(placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> setBlockAndSparkle(placeAtLevel, placeAtWorldPos, THAUMATORIUM_TOP().defaultBlockState())}},
+                    {{(_ig, _no, _red) -> {
+                    }}},
+                    {{(placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> setBlockAndSparkle(
+                            placeAtLevel,
+                            placeAtWorldPos,
+                            THAUMATORIUM_BOTTOM().defaultBlockState()
+                    )}},
+                    {{(placeAtLevel, placeAtWorldPos, multipartMatchInfo) -> setBlockAndSparkle(
+                            placeAtLevel,
+                            placeAtWorldPos,
+                            THAUMATORIUM_TOP().defaultBlockState()
+                    )}},
             },
-            BlockPos.ZERO
+            BlockPos.ZERO.above(2)
     );
     public static final IMultipartPlacer INFUSION_ALTAR_PLACER = new SimpleMultipartPlacer(
             new IBlockPlacer[][][]{

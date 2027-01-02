@@ -20,6 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mixin(LevelChunk.class)
 public class LevelChunkMixin implements CoordLookupOwnerLevel{
 
+    //TODO:[maybe wont finished]find out why this passes to blockEntity
     @Shadow
     @Final
     Level level;

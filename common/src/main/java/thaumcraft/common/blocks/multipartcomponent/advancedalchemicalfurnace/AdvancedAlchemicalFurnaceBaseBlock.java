@@ -2,6 +2,7 @@ package thaumcraft.common.blocks.multipartcomponent.advancedalchemicalfurnace;
 
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -26,10 +27,25 @@ import thaumcraft.common.tiles.crafted.essentiabe.advancedalchemicalfurnace.Adva
 public class AdvancedAlchemicalFurnaceBaseBlock extends AbstractAdvancedAlchemicalFurnaceComponent
         implements EntityBlock {
     private static final VoxelShape SHAPE_FULL =
-            Shapes.block(); // 等价 0~16 全立方体
+            Shapes.block();
 
     private static final VoxelShape SHAPE_LOW =
             Block.box(0, 0, 0, 16, 11.2, 16); // 0.7 * 16 = 11.2
+
+    @Override
+    public @NotNull VoxelShape getShape(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos,
+            CollisionContext collisionContext
+    ) {
+        if (collisionContext instanceof EntityCollisionContext entityCollisionContext) {
+            if (entityCollisionContext.getEntity() instanceof ItemEntity) {
+                return SHAPE_LOW;
+            }
+        }
+        return SHAPE_FULL;
+    }
 
     @Override
     public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
@@ -41,18 +57,18 @@ public class AdvancedAlchemicalFurnaceBaseBlock extends AbstractAdvancedAlchemic
         return SHAPE_FULL;
     }
 
-    public static final BlockPos SELF_POS_1_0_1 = new BlockPos(1, 0, 1);
-
     @Override
-    public @NotNull BlockPos findSelfPosRelatedInMultipart(Level level, BlockState state, BlockPos pos) {
-        return SELF_POS_1_0_1;
+    public void checkMultipart(Level level, BlockState selfState, BlockPos selfBlockPos) {
+        for (var dir: Direction.Plane.HORIZONTAL) {
+            if (!(level.getBlockState(selfBlockPos.relative(dir)).getBlock() instanceof AdvancedAlchemicalFurnaceNozzleBlock)){
+                onMultipartDestroyed(level, selfState, selfBlockPos);
+                return;
+            }
+        }
     }
 
-    @Override
     public void onMultipartDestroyed(Level level, BlockState state, BlockPos pos) {
-        if (level instanceof ServerLevel serverLevel) {
-            serverLevel.setBlock(pos, ThaumcraftBlocks.ThaumcraftBlockInstances.ALCHEMICAL_FURNACE().defaultBlockState(), 3);
-        }
+        level.setBlock(pos, ThaumcraftBlocks.ThaumcraftBlockInstances.ALCHEMICAL_FURNACE().defaultBlockState(), 3);
     }
 
     @Override

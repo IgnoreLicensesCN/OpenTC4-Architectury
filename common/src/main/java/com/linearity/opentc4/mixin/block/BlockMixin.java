@@ -1,5 +1,6 @@
 package com.linearity.opentc4.mixin.block;
 
+import com.linearity.opentc4.recipeclean.blockmatch.SimpleBlockMatcher;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(Block.class)
-public class BlockMixin {
+public class BlockMixin implements SimpleBlockMatcher {
     @WrapOperation(
             method = "dropResources(" +
                     "Lnet/minecraft/world/level/block/state/BlockState;" +
@@ -49,21 +50,43 @@ public class BlockMixin {
             ItemStack usingToolStack,
             Operation<List<ItemStack>> original
     ) {
-        var originalResult = original.call(droppingState, serverLevel, dropAtPos, breakingBE, entityUsingTool, usingToolStack);
-        if (entityUsingTool == null){
+        var originalResult = original.call(
+                droppingState,
+                serverLevel,
+                dropAtPos,
+                breakingBE,
+                entityUsingTool,
+                usingToolStack
+        );
+        if (entityUsingTool == null) {
             return originalResult;
         }
-        if (!(usingToolStack.getItem() instanceof IDropFollowingUserTool dropFollowingUserTool)){
+        if (!(usingToolStack.getItem() instanceof IDropFollowingUserTool dropFollowingUserTool)) {
             return originalResult;
         }
         var remaining = new ArrayList<ItemStack>(originalResult.size());
-        for (var stackToDrop : originalResult){
-            if (!dropFollowingUserTool.canMakeDropFollowPlayer(usingToolStack,droppingState,serverLevel,dropAtPos, entityUsingTool, stackToDrop)){
+        for (var stackToDrop : originalResult) {
+            if (!dropFollowingUserTool.canMakeDropFollowPlayer(
+                    usingToolStack,
+                    droppingState,
+                    serverLevel,
+                    dropAtPos,
+                    entityUsingTool,
+                    stackToDrop
+            )) {
                 remaining.add(stackToDrop);
                 continue;
             }
-            dropFollowingUserTool.makeDropItemEntityAtPos(usingToolStack,droppingState,serverLevel,dropAtPos, entityUsingTool, stackToDrop);
+            dropFollowingUserTool.makeDropItemEntityAtPos(
+                    usingToolStack,
+                    droppingState,
+                    serverLevel,
+                    dropAtPos,
+                    entityUsingTool,
+                    stackToDrop
+            );
         }
         return remaining;
     }
+
 }

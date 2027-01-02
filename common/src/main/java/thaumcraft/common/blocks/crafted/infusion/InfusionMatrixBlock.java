@@ -1,6 +1,6 @@
 package thaumcraft.common.blocks.crafted.infusion;
 
-import com.linearity.opentc4.ComplexHorizontalDirection;
+import com.linearity.opentc4.utils.directions.ComplexHorizontalDirection;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

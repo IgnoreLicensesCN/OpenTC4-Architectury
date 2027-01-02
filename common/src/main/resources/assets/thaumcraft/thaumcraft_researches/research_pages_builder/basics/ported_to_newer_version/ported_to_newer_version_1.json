@@ -129,6 +129,26 @@
             "thaumcraft:infusion_enchantment_projectile_protection",
             "thaumcraft:infusion_enchantment_infinity"
           ]
+        },
+        {
+          "type": "thaumcraft:multiblock_by_id",
+          "id": "thaumcraft:infernal_furnace"
+        },
+        {
+          "type": "thaumcraft:multiblock_by_id",
+          "id": "thaumcraft:infusion_altar"
+        },
+        {
+          "type": "thaumcraft:multiblock_by_id",
+          "id": "thaumcraft:advanced_alchemical_furnace"
+        },
+        {
+          "type": "thaumcraft:multiblock_by_id",
+          "id": "thaumcraft:node_jar"
+        },
+        {
+          "type": "thaumcraft:multiblock_by_id",
+          "id": "thaumcraft:thaumatorium"
         }
       ]
     }

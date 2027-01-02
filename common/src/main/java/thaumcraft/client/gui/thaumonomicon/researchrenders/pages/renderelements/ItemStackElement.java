@@ -62,7 +62,23 @@ public class ItemStackElement implements ResearchPageRenderableElement{
         this.enableTooltip = enableTooltip;
     }
 
-    public ItemStackElement(boolean enableTooltip,Alignment alignmentX, Alignment alignmentY) {
+    public ItemStackElement(ItemStack itemStack) {
+        this.itemStack = itemStack;
+    }
+
+    public ItemStackElement(
+            ItemStack itemStack,
+            Alignment alignmentY,
+            Alignment alignmentX,
+            boolean enableTooltip
+    ) {
+        this.itemStack = itemStack;
+        this.alignmentY = alignmentY;
+        this.alignmentX = alignmentX;
+        this.enableTooltip = enableTooltip;
+    }
+
+    public ItemStackElement(boolean enableTooltip, Alignment alignmentX, Alignment alignmentY) {
         this.alignmentX = alignmentX;
         this.alignmentY = alignmentY;
         this.enableTooltip = enableTooltip;

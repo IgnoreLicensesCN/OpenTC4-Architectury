@@ -11,49 +11,55 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
 import thaumcraft.api.aspects.essentiabe.IEssentiaTransportInBlockEntity;
 import thaumcraft.api.aspects.essentiabe.IEssentiaTransportOutBlockEntity;
-import thaumcraft.common.blocks.ThaumcraftBlocks;
+import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceSideBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 import thaumcraft.common.tiles.TileThaumcraft;
-
-import static thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock.SELF_POS_1_1_1;
 
 public class InfernalFurnaceNozzleBlockEntity
         extends
         TileThaumcraft
         implements
         IEssentiaTransportInBlockEntity
-        /*but do not really accept others' input,only draw by it self(should i change this old design?)*/
-{
-    public InfernalFurnaceNozzleBlockEntity(BlockEntityType<? extends InfernalFurnaceNozzleBlockEntity> blockEntityType, BlockPos blockPos, BlockState blockState) {
+        /*but do not really accept others' input,only draw by it self(should i change this old design?)*/ {
+    public InfernalFurnaceNozzleBlockEntity(
+            BlockEntityType<? extends InfernalFurnaceNozzleBlockEntity> blockEntityType,
+            BlockPos blockPos,
+            BlockState blockState
+    ) {
         super(blockEntityType, blockPos, blockState);
     }
+
     public InfernalFurnaceNozzleBlockEntity(BlockPos blockPos, BlockState blockState) {
-        this(ThaumcraftBlockEntities.BlockEntityTypeInstances.INFERNAL_FURNACE_NOZZLE(), blockPos, blockState);
+        this(
+                ThaumcraftBlockEntities.BlockEntityTypeInstances.INFERNAL_FURNACE_NOZZLE(),
+                blockPos,
+                blockState
+        );
     }
 
     int drawDelay = 0;
 
-    public void serverTick(){
+    public void serverTick() {
         if (this.level == null) return;
         drawDelay += 1;
-        if ((drawDelay & 3) == 0){
+        if ((drawDelay & 3) == 0) {
             var core = getCore();
-            if (core != null){
-                if (core.speedyTime < 60){
+            if (core != null) {
+                if (core.speedyTime < 60) {
                     var selfPos = getBlockPos();
-                    var facing = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().getFacingFromState(this.level,getBlockState(),selfPos);
+                    var facing = getFacing();
                     var facingBE = level.getBlockState(selfPos.relative(facing));
-                    if (facingBE instanceof IEssentiaTransportOutBlockEntity outBE){
-                        if (outBE.canOutputTo(facing.getOpposite())){
+                    if (facingBE instanceof IEssentiaTransportOutBlockEntity outBE) {
+                        if (outBE.canOutputTo(facing.getOpposite())) {
                             boolean inBECondition = true;
                             int selfSuction = this.getSuctionAmount(facing);
-                            if (outBE instanceof IEssentiaTransportInBlockEntity inBE){
-                                if (inBE.getSuctionAmount(facing.getOpposite()) >= selfSuction){
+                            if (outBE instanceof IEssentiaTransportInBlockEntity inBE) {
+                                if (inBE.getSuctionAmount(facing.getOpposite()) >= selfSuction) {
                                     inBECondition = false;
                                 }
                             }
-                            if (inBECondition && outBE.getMinimumSuctionToDrainOut() <= selfSuction){
-                                if (outBE.takeEssentia(Aspects.FIRE, 1, facing.getOpposite()) > 0){
+                            if (inBECondition && outBE.getMinimumSuctionToDrainOut() <= selfSuction) {
+                                if (outBE.takeEssentia(Aspects.FIRE, 1, facing.getOpposite()) > 0) {
                                     core.speedyTime += 600;
                                 }
                             }
@@ -64,8 +70,8 @@ public class InfernalFurnaceNozzleBlockEntity
         }
     }
 
-    protected Direction getFacing(){
-        return ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().getFacingFromState(this.level,getBlockState(),getBlockPos());
+    protected Direction getFacing() {
+        return getBlockState().getValue(InfernalFurnaceSideBlock.FACING);
     }
 
     @Override
@@ -82,18 +88,20 @@ public class InfernalFurnaceNozzleBlockEntity
     public int getSuctionAmount(@NotNull Direction face) {
         var furnaceCore = getCore();
         if (furnaceCore != null) {
-            return furnaceCore.speedyTime < 40?128:0;
+            return furnaceCore.speedyTime < 40 ? 128 : 0;
         }
         return 0;
     }
 
-    protected @Nullable InfernalFurnaceBlockEntity getCore(){
+    protected @Nullable InfernalFurnaceBlockEntity getCore() {
         if (this.level == null) return null;
         var pos = this.getBlockPos();
         var state = this.getBlockState();
-        var selfPosRelated = ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().findSelfPosRelatedInMultipart(this.level,state,pos);
-        var furnaceCorePos = pos.offset(selfPosRelated.multiply(-1)).offset(SELF_POS_1_1_1);
-        if (LevelBlockEntityAccessing.getExistingBlockEntity(level, furnaceCorePos) instanceof InfernalFurnaceBlockEntity furnaceCore) {
+        var furnaceCorePos = pos.relative(getFacing().getOpposite());
+        if (LevelBlockEntityAccessing.getExistingBlockEntity(
+                level,
+                furnaceCorePos
+        ) instanceof InfernalFurnaceBlockEntity furnaceCore) {
             return furnaceCore;
         }
         return null;
@@ -127,6 +135,6 @@ public class InfernalFurnaceNozzleBlockEntity
     @Override
     public boolean isConnectable(@NotNull Direction face) {
         if (this.level == null) return false;
-        return face == ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_SIDE().getFacingFromState(this.level,getBlockState(),getBlockPos());
+        return face == getFacing();
     }
 }

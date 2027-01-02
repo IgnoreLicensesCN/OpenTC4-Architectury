@@ -52,7 +52,7 @@ def preprocess_infused_stone_animation(
         tinted_inner = Image.new("RGBA", frame_size)
         tinted_inner.putdata(tinted_px)
 
-        combined_frame = Image.alpha_composite(tinted_inner, outer)
+        combined_frame = Image.alpha_composite(outer, tinted_inner)
         composited_frames.append(combined_frame)
 
     w, h = frame_size
@@ -128,8 +128,8 @@ if __name__ == "__main__":
     textures_out_dir = out_dir / "assets" / namespace / "textures" / "block" / "infused_stones"
 
     for p in primals:
-        block_id = f"{p[0].lower()}_infused_stone"
-        filename = f"{block_id}.png"
+        block_id = f"deepslate_{p[0].lower()}_infused_stone"
+        filename = f"deepslate_{block_id}.png"
 
         raw_color = p[2]
         if isinstance(raw_color, int):
@@ -139,7 +139,7 @@ if __name__ == "__main__":
 
         preprocess_infused_stone_animation(
             inner_path="textures/infused_stone_inner.png",
-            outer_path="textures/infused_stone_outer.png",
+            outer_path="textures/deepslate.png",
             out_dir=str(textures_out_dir),
             rgb=rgb_tuple,
             filename=filename,

@@ -11,22 +11,40 @@ import thaumcraft.common.multiparts.MultipartMatchInfo;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 //I didn't consider about dynamic-sized multipart like mekanism,maybe you need to override match methods and send "null" matchers into constructor args
-public record SimpleMultipartConstructMatcher(
+public class SimpleMultipartConstructMatcher implements IMultipartConstructMatcher {
+    private final IBlockMatcher[][][] matchers;
+    private final BlockPos defaultCheckBasePosRelated;
+    private final List<VecTransformations.Rotation3D> allowedRotations;
+    private final List<VecTransformations.Mirror3D> allowedMirrors;
 
-        //[y][x][z] it seems to be left-handed sorry.
-        IBlockMatcher[][][] matchers,
-        BlockPos defaultCheckBasePosRelated,
-        List<VecTransformations.Rotation3D> allowedRotations,
-        List<VecTransformations.Mirror3D> allowedMirrors
-) implements IMultipartConstructMatcher {
+    public SimpleMultipartConstructMatcher(
+
+            //[y][x][z] it seems to be left-handed sorry.
+            IBlockMatcher[][][] matchers,
+            BlockPos defaultCheckBasePosRelated,
+            List<VecTransformations.Rotation3D> allowedRotations,
+            List<VecTransformations.Mirror3D> allowedMirrors
+    ) {
+        this.matchers = matchers;
+        this.defaultCheckBasePosRelated = defaultCheckBasePosRelated;
+        this.allowedRotations = allowedRotations;
+        this.allowedMirrors = allowedMirrors;
+    }
 
 
     public static SimpleMultipartConstructMatcher of(
-            IBlockMatcher[][][] matchers, BlockPos defaultCheckBasePosRelated,
-            boolean canRotateAroundXAxis, boolean canRotateAroundYAxis, boolean canRotateAroundZAxis,
-            boolean canMirrorXZ, boolean canMirrorYZ, boolean canMirrorXY) {
+            IBlockMatcher[][][] matchers,
+            BlockPos defaultCheckBasePosRelated,
+            boolean canRotateAroundXAxis,
+            boolean canRotateAroundYAxis,
+            boolean canRotateAroundZAxis,
+            boolean canMirrorXZ,
+            boolean canMirrorYZ,
+            boolean canMirrorXY
+    ) {
 
         List<VecTransformations.Rotation3D> rotationsList = new ArrayList<>();
         rotationsList.add(VecTransformations.Rotation3D.NONE);
@@ -62,21 +80,37 @@ public record SimpleMultipartConstructMatcher(
         }
         var allowedMirrors = Collections.unmodifiableList(mirrorsList);
 
-        return new SimpleMultipartConstructMatcher(matchers,defaultCheckBasePosRelated,allowedRotations,allowedMirrors);
+        return new SimpleMultipartConstructMatcher(
+                matchers,
+                defaultCheckBasePosRelated,
+                allowedRotations,
+                allowedMirrors
+        );
     }
 
-    public @Nullable MultipartMatchInfo match(@NotNull Level level, BlockPos transformBasePosInWorld) {
+    public @Nullable MultipartMatchInfo match(
+            @NotNull Level level,
+            BlockPos transformBasePosInWorld
+    ) {
         return match(level, transformBasePosInWorld, defaultCheckBasePosRelated);
     }
-    public @Nullable MultipartMatchInfo match(@NotNull Level level,
-                                              BlockPos transformBasePosInWorld,
-                                              BlockPos transformBasePosInMultipart
+
+    public @Nullable MultipartMatchInfo match(
+            @NotNull Level level,
+            BlockPos transformBasePosInWorld,
+            BlockPos transformBasePosInMultipart
     ) {
 
         for (VecTransformations.Rotation3D rotation : allowedRotations) {
             for (VecTransformations.Mirror3D mirror : allowedMirrors) {
 
-                if (matchWithTransform(level, transformBasePosInWorld, transformBasePosInMultipart, rotation, mirror)) {
+                if (matchWithTransform(
+                        level,
+                        transformBasePosInWorld,
+                        transformBasePosInMultipart,
+                        rotation,
+                        mirror
+                )) {
                     return MultipartMatchInfo.of(rotation, mirror);
                 }
 
@@ -103,28 +137,69 @@ public record SimpleMultipartConstructMatcher(
                 for (int z = 0; z < atXY.length; z++) {
                     IBlockMatcher matcher = atXY[z];
                     if (matcher == null) continue;
-                    BlockPos posRelated = new BlockPos(x,y,z);
+                    BlockPos posRelated = new BlockPos(x, y, z);
 
                     BlockPos transformedRelatedPos =
                             VecTransformations.transformRelatedPos(
-                            posRelated,
-                            transformBasePosInMultipart,
-                            rotation,
-                            mirror
-                    );
+                                    posRelated,
+                                    transformBasePosInMultipart,
+                                    rotation,
+                                    mirror
+                            );
                     BlockPos worldPos =
                             transformBasePosInWorld
-                            .offset(transformBasePosInMultipart.multiply(-1))
+                                    .offset(transformBasePosInMultipart.multiply(-1))
                                     .offset(transformedRelatedPos);
 
 
-                    if (!matcher.match(level,level.getBlockState(worldPos), worldPos)) {
+                    if (!matcher.opentc4$match(level, level.getBlockState(worldPos), worldPos)) {
                         return false;
                     }
                 }
             }
         }
         return true;
+    }
+
+    public IBlockMatcher[][][] matchers() {
+        return matchers;
+    }
+
+    public BlockPos defaultCheckBasePosRelated() {
+        return defaultCheckBasePosRelated;
+    }
+
+    public List<VecTransformations.Rotation3D> allowedRotations() {
+        return allowedRotations;
+    }
+
+    public List<VecTransformations.Mirror3D> allowedMirrors() {
+        return allowedMirrors;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (obj == null || obj.getClass() != this.getClass()) return false;
+        var that = (SimpleMultipartConstructMatcher) obj;
+        return Objects.equals(this.matchers, that.matchers) &&
+                Objects.equals(this.defaultCheckBasePosRelated, that.defaultCheckBasePosRelated) &&
+                Objects.equals(this.allowedRotations, that.allowedRotations) &&
+                Objects.equals(this.allowedMirrors, that.allowedMirrors);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(matchers, defaultCheckBasePosRelated, allowedRotations, allowedMirrors);
+    }
+
+    @Override
+    public String toString() {
+        return "SimpleMultipartConstructMatcher[" +
+                "matchers=" + matchers + ", " +
+                "defaultCheckBasePosRelated=" + defaultCheckBasePosRelated + ", " +
+                "allowedRotations=" + allowedRotations + ", " +
+                "allowedMirrors=" + allowedMirrors + ']';
     }
 
 

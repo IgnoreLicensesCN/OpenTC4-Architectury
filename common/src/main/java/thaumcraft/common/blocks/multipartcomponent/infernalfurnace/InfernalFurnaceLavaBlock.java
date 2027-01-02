@@ -5,12 +5,14 @@ import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.item.Item;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
@@ -65,9 +68,6 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
         );
     }
 
-
-    public static final BlockPos SELF_POS_1_1_1 = new BlockPos(1, 1, 1);
-
     @InterfaceShouldAttachTo({Item.class})
     public interface IInfernalFurnaceBonusOwnerItem {
         @NotNull("but could be empty") ItemStack getInfernalFurnaceBonus(ItemStack stack);
@@ -75,13 +75,18 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
 
     //TODO:[maybe wont finished]listener api
     public static class InfernalFurnaceSmeltingBonusManager {
-        private static final List<SimplePair<RecipeItemMatcher, Supplier<ItemStack>>> INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS = new ArrayList<>();
-        private static final Map<Item, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS = new IdentityHashMap<>();
-        private static final Map<TagKey<Item>, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS = new HashMap<>();
+        private static final List<SimplePair<RecipeItemMatcher, Supplier<ItemStack>>>
+                INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS = new ArrayList<>();
+        private static final Map<Item, Supplier<ItemStack>>
+                INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS = new IdentityHashMap<>();
+        private static final Map<TagKey<Item>, Supplier<ItemStack>>
+                INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS = new HashMap<>();
 
-        private static final Map<Item, Supplier<ItemStack>> INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS_CACHED = new IdentityHashMap<>();
+        private static final Map<Item, Supplier<ItemStack>>
+                INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS_CACHED = new IdentityHashMap<>();
 
-        private static final List<Function<ItemStack, ItemStack>> SMELTING_BONUS_GETTERS = new ArrayList<>();
+        private static final List<Function<ItemStack, ItemStack>> SMELTING_BONUS_GETTERS =
+                new ArrayList<>();
 
         static {
             SMELTING_BONUS_GETTERS.add(s -> {
@@ -159,7 +164,10 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
             INFERNAL_FURNACE_SMELTING_BONUS_FOR_ITEMS.put(in, out);
         }
 
-        public static void addInfernalFurnaceSmeltingBonus(TagKey<Item> in, Supplier<ItemStack> out) {
+        public static void addInfernalFurnaceSmeltingBonus(
+                TagKey<Item> in,
+                Supplier<ItemStack> out
+        ) {
             INFERNAL_FURNACE_SMELTING_BONUS_FOR_TAGS.put(in, out);
         }
 
@@ -170,7 +178,10 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
          * @param out The bonus item that can be produced from the smelting operation e.g. new ItemStack(nuggetGold,0,0).
          *            Stacksize should be 0 unless you want to guarantee that at least 1 item is always produced.
          */
-        public static void addInfernalFurnaceSmeltingBonus(RecipeItemMatcher in, Supplier<ItemStack> out) {
+        public static void addInfernalFurnaceSmeltingBonus(
+                RecipeItemMatcher in,
+                Supplier<ItemStack> out
+        ) {
             INFERNAL_FURNACE_SMELTING_BONUS_MATCHERS.add(new SimplePair<>(in, out));
         }
 
@@ -197,45 +208,64 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
                     addInfernalFurnaceSmeltingBonus(tag, nuggetSupplier);
                 }
             }
-            addInfernalFurnaceSmeltingBonus(Items.CHICKEN, ThaumcraftItemInstances.CHICKEN_NUGGET()::getDefaultInstance);
-            addInfernalFurnaceSmeltingBonus(Items.BEEF, ThaumcraftItemInstances.BEEF_NUGGET()::getDefaultInstance);
-            addInfernalFurnaceSmeltingBonus(Items.PORKCHOP, ThaumcraftItemInstances.PORK_NUGGET()::getDefaultInstance);
-            addInfernalFurnaceSmeltingBonus(Items.COD, ThaumcraftItemInstances.COD_NUGGET()::getDefaultInstance);
+            addInfernalFurnaceSmeltingBonus(
+                    Items.CHICKEN,
+                    ThaumcraftItemInstances.CHICKEN_NUGGET()::getDefaultInstance
+            );
+            addInfernalFurnaceSmeltingBonus(
+                    Items.BEEF,
+                    ThaumcraftItemInstances.BEEF_NUGGET()::getDefaultInstance
+            );
+            addInfernalFurnaceSmeltingBonus(
+                    Items.PORKCHOP,
+                    ThaumcraftItemInstances.PORK_NUGGET()::getDefaultInstance
+            );
+            addInfernalFurnaceSmeltingBonus(
+                    Items.COD,
+                    ThaumcraftItemInstances.COD_NUGGET()::getDefaultInstance
+            );
         }
     }
 
     @Override
-    public @NotNull VoxelShape getCollisionShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getCollisionShape(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos,
+            CollisionContext collisionContext
+    ) {
+        if (collisionContext instanceof EntityCollisionContext) {
+            return Shapes.empty();
+        }
         return STABLE_SHAPE;
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+    public boolean isCollisionShapeFullBlock(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos
+    ) {
         return false;
     }
 
     @Override
-    public @NotNull BlockPos findSelfPosRelatedInMultipart(Level level, BlockState state, BlockPos pos) {
-        return SELF_POS_1_1_1;
+    public boolean propagatesSkylightDown(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos
+    ) {
+        return false;
     }
 
     @Override
-    public void onMultipartDestroyed(Level level, BlockState state, BlockPos pos) {
-        if (level instanceof ServerLevel serverLevel) {
-            serverLevel.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-            Blaze blaze = new Blaze(EntityType.BLAZE, serverLevel);
-            blaze.setYRot(0);
-            blaze.setXRot(0);
-            blaze.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
-            blaze.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 6000, 2));
-            blaze.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 12000, 0));
-            serverLevel.addFreshEntity(blaze);
-        }
-    }
-
-    @Override
-    public boolean consideredAsLava(BlockState state, Level level, BlockPos pos, @Nullable Entity entityCollideWith) {
-        return !considerEntityAsItem(entityCollideWith);
+    public boolean consideredAsLava(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            @Nullable Entity entityCollideWith
+    ) {
+        return !considerEntityAsItem(entityCollideWith) && !(entityCollideWith instanceof ExperienceOrb);
     }
 
     public static boolean considerEntityAsItem(@Nullable Entity entity) {
@@ -264,7 +294,11 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level0, BlockState blockState0, BlockEntityType<T> blockEntityType) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+            Level level0,
+            BlockState blockState0,
+            BlockEntityType<T> blockEntityType
+    ) {
         if (level0.isClientSide()) {
             return null;
         }
@@ -279,7 +313,7 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
         );
     }
 
-    public static final Vec3 IN_LAVA_SPEED_MULTIPLIER = new Vec3(0.5, 0.025F, 0.5);
+    public static final Vec3 IN_LAVA_SPEED_MULTIPLIER = new Vec3(0.5, 0.25F, 0.5);
 
     @Override
     public void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity) {
@@ -294,7 +328,9 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
                         entity.discard();
                         return;
                     }
+
                     putItemStackIntoEntity(entity, itemStack);
+
                 }
 
                 //maybe some of you can play some redstone tricks?
@@ -311,7 +347,12 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
 
     //===========from lava============
     @Override
-    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+    public boolean isPathfindable(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos,
+            PathComputationType pathComputationType
+    ) {
         return false;
     }
 
@@ -321,8 +362,44 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
     }
 
     @Override
-    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+    public @NotNull VoxelShape getShape(
+            BlockState blockState,
+            BlockGetter blockGetter,
+            BlockPos blockPos,
+            CollisionContext collisionContext
+    ) {
         return Shapes.empty();
     }
 
+    @Override
+    public void checkMultipart(Level level, BlockState selfState, BlockPos selfBlockPos) {
+        int barCount = 0;
+        int sideCount = 0;
+        for (var dir : Direction.values()) {
+            if (dir != Direction.UP) {
+                var state = level.getBlockState(selfBlockPos.relative(dir));
+                if (state.getBlock() instanceof InfernalFurnaceSideBlock side) {
+                    sideCount++;
+                } else if (state.getBlock() instanceof InfernalFurnaceBarBlock bar) {
+                    barCount++;
+                }
+            }
+        }
+        if (barCount != 1 || sideCount != 4) {
+            onMultipartDestroyed(level, selfState, selfBlockPos);
+        }
+    }
+
+    public void onMultipartDestroyed(Level level, BlockState state, BlockPos pos) {
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            Blaze blaze = new Blaze(EntityType.BLAZE, serverLevel);
+            blaze.setYRot(0);
+            blaze.setXRot(0);
+            blaze.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
+            blaze.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 6000, 2));
+            blaze.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 12000, 0));
+            serverLevel.addFreshEntity(blaze);
+        }
+    }
 }

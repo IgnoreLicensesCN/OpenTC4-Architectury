@@ -1,6 +1,6 @@
 package thaumcraft.common.blocks.crafted.infusion;
 
-import com.linearity.opentc4.ComplexHorizontalDirection;
+import com.linearity.opentc4.utils.directions.ComplexHorizontalDirection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.SuppressedWarningBlock;
-
-import java.util.Map;
 
 //projectile graph(to floor)
 // W N

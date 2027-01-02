@@ -22,7 +22,7 @@ public record SimpleMultipartPlacer(IBlockPlacer[][][]/*[y][x][z]*/ multipartPla
             @NotNull BlockPos transformBaseInWorld,
             @NotNull MultipartMatchInfo multipartMatchInfo
     ) {
-
+        //TODO:Fix transform error inside
         VecTransformations.Rotation3D rotation = multipartMatchInfo.usingRotation();
         VecTransformations.Mirror3D mirror = multipartMatchInfo.usingMirror();
 

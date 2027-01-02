@@ -15,6 +15,7 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.Aspects;
@@ -72,6 +73,7 @@ public class GsonUtil {
             .registerTypeAdapter(Aspect.class, codecAdapter(Aspects.CODEC))
             .registerTypeAdapter(ResourceLocation.class, codecAdapter(ResourceLocation.CODEC))
             .registerTypeAdapter(ItemStack.class, codecAdapter(ItemStack.CODEC))
+            .registerTypeAdapter(BlockState.class, codecAdapter(BlockState.CODEC))
             .registerTypeAdapter(Component.class, codecAdapter(ExtraCodecs.COMPONENT))
             .registerTypeAdapter(Ingredient.class, IngredientTypeAdapter.INSTANCE)
             .registerTypeAdapter(

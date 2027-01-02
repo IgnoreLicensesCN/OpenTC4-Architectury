@@ -8,7 +8,7 @@ import static com.linearity.opentc4.recipeclean.blockmatch.BlockMatcherPresents.
 import static thaumcraft.common.blocks.ThaumcraftBlocks.ThaumcraftBlockInstances.AURA_NODE;
 
 public class MultipartMatcherImpls {
-    public static final IMultipartConstructMatcher INFERNAL_FURNACE_CONSTRUCT_MATCHER =
+    public static final SimpleMultipartConstructMatcher INFERNAL_FURNACE_CONSTRUCT_MATCHER =
             SimpleMultipartConstructMatcher.of(
                     new IBlockMatcher[][][]//[y][x][z]
                             {
@@ -32,7 +32,7 @@ public class MultipartMatcherImpls {
                     false, true, false,
                     false, false, false
             );
-    public static final IMultipartConstructMatcher ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_MATCHER =
+    public static final SimpleMultipartConstructMatcher ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_MATCHER =
             SimpleMultipartConstructMatcher.of(
                     new IBlockMatcher[][][]{
                             {
@@ -53,12 +53,13 @@ public class MultipartMatcherImpls {
                     false,
                     false
             );
-    public static final IMultipartConstructMatcher THAUMATORIUM_CONSTRUCT_MATCHER =
+    public static final SimpleMultipartConstructMatcher THAUMATORIUM_CONSTRUCT_MATCHER =
             SimpleMultipartConstructMatcher.of(
                     new IBlockMatcher[][][]{
+                            {{CRUCIBLE_MATCHER}},
                             {{ALCHEMICAL_CONSTRUCT_MATCHER}},
                             {{ALCHEMICAL_CONSTRUCT_MATCHER}}
-                    }, BlockPos.ZERO,
+                    }, BlockPos.ZERO.above(2),
                     false,
                     false,
                     false,
@@ -66,7 +67,7 @@ public class MultipartMatcherImpls {
                     false,
                     false
             );
-    public static final IMultipartConstructMatcher INFUSION_ALTAR_CONSTRUCT_MATCHER =
+    public static final SimpleMultipartConstructMatcher INFUSION_ALTAR_CONSTRUCT_MATCHER =
             SimpleMultipartConstructMatcher.of(
                     new IBlockMatcher[][][]{
                             {
@@ -89,7 +90,7 @@ public class MultipartMatcherImpls {
                     false, false, false,
                     false, false, false
             );
-    public static final IMultipartConstructMatcher NODE_JAR_CONSTRUCT_MATCHER = SimpleMultipartConstructMatcher.of(
+    public static final SimpleMultipartConstructMatcher NODE_JAR_CONSTRUCT_MATCHER = SimpleMultipartConstructMatcher.of(
             new IBlockMatcher[][][]{
                     {
                             {GLASS_BLOCK_MATCHER, GLASS_BLOCK_MATCHER, GLASS_BLOCK_MATCHER,},

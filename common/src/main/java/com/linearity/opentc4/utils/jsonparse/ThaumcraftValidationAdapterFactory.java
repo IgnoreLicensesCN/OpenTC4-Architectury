@@ -112,12 +112,12 @@ public class ThaumcraftValidationAdapterFactory implements TypeAdapterFactory {
 
     private static final String[] AUTO_USE_CODEC_FIELD_NAME = {"CODEC"};
 
-    private static final Map<Class<?>,Codec<?>> FOUND_CODEC_CACHE = new ConcurrentHashMap<>();
+    public static final Map<Class<?>,Codec<?>> REGISTERED_CODEC_CACHE = new ConcurrentHashMap<>();
     private static final Codec<?> FAKE_CODEC = ResourceLocation.CODEC;
     @SuppressWarnings("unchecked")
     private <T> Codec<T> findCodec(Class<? super T> claz) {
 
-        var r = FOUND_CODEC_CACHE.computeIfAbsent(claz,clazz -> {
+        var r = REGISTERED_CODEC_CACHE.computeIfAbsent(claz, clazz -> {
             for (var fieldName : AUTO_USE_CODEC_FIELD_NAME) {
                 try {
                     var result = findFieldWithExpectedType(clazz, fieldName,Codec.class);

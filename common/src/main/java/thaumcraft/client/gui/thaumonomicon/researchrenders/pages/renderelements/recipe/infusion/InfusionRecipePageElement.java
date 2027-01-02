@@ -40,9 +40,9 @@ public abstract class InfusionRecipePageElement implements ResearchPageRenderabl
                     DEFAULT_OUTPUT_BACKGROUND_IMAGE
             );
     private ItemStackElement outputStackRenderer = new ItemStackElement(true);
-    private ItemStackElement centerStackRenderer = new ItemStackElement(true,8,0);
+    private ItemStackElement centerStackRenderer = new ItemStackElement(true, 8, 0);
     private ItemStackElement inputStackRenderer =
-            new ItemStackElement(true, Alignment.CENTER, Alignment.NONE,0,0);
+            new ItemStackElement(true, Alignment.CENTER, Alignment.NONE, 0, 0);
     public static final ResourceLocation DEFAULT_INFUSION_INPUT_BACKGROUND_IMAGE =
             new ResourceLocation(
                     OpenTC4.MOD_ID,
@@ -143,11 +143,11 @@ public abstract class InfusionRecipePageElement implements ResearchPageRenderabl
             ctx.setChildOccupiedHeight(heightStored);
 
             var inRenderer = getInputStackRenderer();
-            @RadianValue double radPerItem = Math.PI*2 / inStack.size();
+            @RadianValue double radPerItem = (Math.PI * 2 / inStack.size());
             for (int i = 0; i < inStack.size(); i += 1) {
-                var currentRad = radPerItem * i;
+                var currentRad = radPerItem * i - (Math.PI/2.);
                 inRenderer.setItemStack(inStack.get(i).get());
-                inRenderer.setOffsetX(backgroundOccupiedHeightHalf * Math.cos(currentRad)+8);
+                inRenderer.setOffsetX(backgroundOccupiedHeightHalf * Math.cos(currentRad) + 8);
                 inRenderer.setOffsetY(backgroundOccupiedHeightHalf * Math.sin(currentRad));
                 inRenderer.renderCurrentElement(guiGraphics, mouseX, mouseY, partialTicks, ctx);
                 ctx.setChildOccupiedWidth(0);

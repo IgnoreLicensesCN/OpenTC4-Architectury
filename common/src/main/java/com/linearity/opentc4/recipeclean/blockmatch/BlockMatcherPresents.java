@@ -12,10 +12,13 @@ public class BlockMatcherPresents {
     public static final SimpleBlockMatcher OBSIDIAN_MATCHER = SimpleBlockMatcher.of(Blocks.OBSIDIAN);
     public static final SimpleBlockMatcher NETHER_BRICKS_MATCHER = SimpleBlockMatcher.of(Blocks.NETHER_BRICKS);
     public static final SimpleBlockMatcher IRON_BARS_MATCHER = SimpleBlockMatcher.of(Blocks.IRON_BARS);
-    public static final IBlockMatcher WOOD_HALF_BRICK_MATCHER = (atLevel, state, pos)
-            -> state.is(BlockTags.WOODEN_SLABS)
-            && state.hasProperty(SlabBlock.TYPE)
-            && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+    public static final TagAndStatePredicationBlockMatcher WOOD_HALF_BRICK_MATCHER = new TagAndStatePredicationBlockMatcher(
+            TagBlockMatcher.of(BlockTags.WOODEN_SLABS),
+            state ->
+                 state.hasProperty(SlabBlock.TYPE)
+                        && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM
+
+    );
     public static final TagBlockMatcher GLASS_BLOCK_MATCHER = TagBlockMatcher.of(ThaumcraftBlocks.Tags.GLASS_BLOCKS);
     public static final SimpleFluidMatcher LAVA_SOURCE_MATCHER = new SimpleFluidMatcher(Fluids.LAVA, true);
 
@@ -24,6 +27,9 @@ public class BlockMatcherPresents {
     );
     public static final SimpleBlockMatcher ALCHEMICAL_CONSTRUCT_MATCHER = SimpleBlockMatcher.of(
             ThaumcraftBlocks.ThaumcraftBlockInstances.ALCHEMICAL_CONSTRUCT()
+    );
+    public static final SimpleBlockMatcher CRUCIBLE_MATCHER = SimpleBlockMatcher.of(
+            ThaumcraftBlocks.ThaumcraftBlockInstances.CRUCIBLE()
     );
     public static final SimpleBlockMatcher ALCHEMICAL_FURNACE_MATCHER = SimpleBlockMatcher.of(
             ThaumcraftBlocks.ThaumcraftBlockInstances.ALCHEMICAL_FURNACE()

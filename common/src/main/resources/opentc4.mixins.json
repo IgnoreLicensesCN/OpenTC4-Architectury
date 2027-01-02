@@ -54,6 +54,7 @@
     "client.effectinjection.block.CrustedTaintBlockMixin",
     "client.effectinjection.block.FocalManipulatorBlockMixin",
     "client.effectinjection.block.GlimmerOfLightBlockMixin",
+    "client.effectinjection.block.InfernalFurnaceBarBlockMixin",
     "client.effectinjection.block.InfernalFurnaceLavaBlockMixin",
     "client.effectinjection.block.InfusionPillarBlockMixin",
     "client.effectinjection.block.ManaShroomBlockMixin",

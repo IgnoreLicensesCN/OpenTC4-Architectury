@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumcraft:block/infernal_furnace/nozzle_side",
+    "down": "thaumcraft:block/infernal_furnace/nozzle_side",
+    "up": "thaumcraft:block/infernal_furnace/nozzle_side",
+    "north": "thaumcraft:block/infernal_furnace/nozzle_side",
+    "south": "thaumcraft:block/infernal_furnace/nozzle_side",
+    "west": "thaumcraft:block/infernal_furnace/nozzle_face",
+    "east": "thaumcraft:block/infernal_furnace/nozzle_side"
+  }
+}

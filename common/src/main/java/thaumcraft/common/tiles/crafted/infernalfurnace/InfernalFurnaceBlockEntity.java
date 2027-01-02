@@ -1,6 +1,7 @@
 package thaumcraft.common.tiles.crafted.infernalfurnace;
 
 import com.linearity.opentc4.VecTransformations;
+import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +24,7 @@ import thaumcraft.api.visnet.VisNetHandler;
 import thaumcraft.common.blocks.ThaumcraftBlocks;
 import thaumcraft.common.blocks.abstracts.AbstractMultipartComponentBlock;
 import thaumcraft.common.blocks.abstracts.IInfernalFurnaceTickDiscounter;
+import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceBarBlock;
 import thaumcraft.common.blocks.multipartcomponent.infernalfurnace.InfernalFurnaceLavaBlock;
 import thaumcraft.common.tiles.ThaumcraftBlockEntities;
 import thaumcraft.common.tiles.TileThaumcraft;
@@ -57,7 +59,7 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
             processedTick = 0;
             for (ItemStack itemStack : items) {
                 if (!itemStack.isEmpty()) {
-                    processingStack = itemStack;
+                    processingStack = ExtendedItemStack.splitAndShareTag(itemStack,1);
                 }
             }
         }
@@ -78,16 +80,7 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
                 processingStack.shrink(1);
                 outputResult(outputs);
                 level.blockEvent(
-                        this.getBlockPos().offset(VecTransformations.rotate(
-                                ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_BAR().
-                                        findTransformBasePosRelatedToSelf(
-                                                level,
-                                                this.getBlockState(),
-                                                this.getBlockPos()
-                                        )
-                                ,getRotation()
-                                )
-                        ),
+                        this.getBlockPos().relative(getBarDirection()),
                         ThaumcraftBlocks.ThaumcraftBlockInstances.INFERNAL_FURNACE_BAR(),
                         1,0
                 );
@@ -98,26 +91,22 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
         }
     }
 
-    public static final Vec3 outputPosRelatedInMultipart = new Vec3(1.6, 0, 0);
+    public static final double OUTPUT_OFFSET = 1.6;
+    public static final double OUTPUT_VELOCITY = 0.13;
     public static final Vec3 outputVelocityRelatedInMultipart = new Vec3(0.13, 0, 0);
 
-    public VecTransformations.Rotation3D getRotation(){
-        var blockState = this.getBlockState();
-        VecTransformations.Rotation3D rotation = null;
-        int yRotState = blockState.getValue(AbstractMultipartComponentBlock.ROTATION_Y_AXIS);
-        if (yRotState == AbstractMultipartComponentBlock.ROTATION_DEGREE_0) {
-            rotation = VecTransformations.Rotation3D.NONE;
-        } else if (yRotState == AbstractMultipartComponentBlock.ROTATION_DEGREE_90) {
-            rotation = VecTransformations.Rotation3D.Y_90;
-        } else if (yRotState == AbstractMultipartComponentBlock.ROTATION_DEGREE_180) {
-            rotation = VecTransformations.Rotation3D.Y_180;
-        } else if (yRotState == AbstractMultipartComponentBlock.ROTATION_DEGREE_270) {
-            rotation = VecTransformations.Rotation3D.Y_270;
+    private static final ThreadLocal<BlockPos.MutableBlockPos> BAR_DIR_HELPER_THREADLOCAL = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
+    public Direction getBarDirection() {
+        Direction d = Direction.NORTH;
+        if (level != null) {
+            for (var direction : Direction.Plane.HORIZONTAL) {
+                var relativeState = level.getBlockState(BAR_DIR_HELPER_THREADLOCAL.get().setWithOffset(getBlockPos(),direction));
+                if (relativeState.getBlock() instanceof InfernalFurnaceBarBlock){
+                    return relativeState.getValue(InfernalFurnaceBarBlock.FACING);
+                }
+            }
         }
-        if (rotation == null) {
-            throw new IllegalStateException("furnace rotation is null");
-        }
-        return rotation;
+        return d;
     }
 
     public void outputResult(InfernalFurnaceOutput outputs) {
@@ -125,34 +114,28 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
             return;
         }
         var pos = this.getBlockPos();
-        VecTransformations.Rotation3D rotation = getRotation();
-        var outputPosInWorld =
-                new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)
-                        .add(
-                                VecTransformations.rotate(outputPosRelatedInMultipart, rotation)
-                        );
-        var outputVelocity = VecTransformations.rotate(outputVelocityRelatedInMultipart, rotation);
-
+        var dir = getBarDirection();
         for (ItemStack toOutput : outputs.outputStacks) {
             if (toOutput == null||toOutput.isEmpty()) {continue;}
             ItemEntity itemEntity = new ItemEntity(
                     this.level,
-                    outputPosInWorld.x,
-                    outputPosInWorld.y,
-                    outputPosInWorld.z,
+                    pos.getX() + 0.5 + dir.getStepX()*OUTPUT_OFFSET,
+                    pos.getY() + 0.5 + dir.getStepY()*OUTPUT_OFFSET,
+                    pos.getZ() + 0.5 + dir.getStepZ()*OUTPUT_OFFSET,
                     toOutput,
-                    outputVelocity.x,
-                    outputVelocity.y,
-                    outputVelocity.z
+                    OUTPUT_VELOCITY * dir.getStepX(),
+                    OUTPUT_VELOCITY * dir.getStepY(),
+                    OUTPUT_VELOCITY * dir.getStepZ()
             );
             this.level.addFreshEntity(itemEntity);
         }
         if (outputs.outputExpCount > 0) {
             ExperienceOrb experienceOrb = new ExperienceOrb(
                     this.level,
-                    outputPosInWorld.x,
-                    outputPosInWorld.y,
-                    outputPosInWorld.z, outputs.getOutputExp(this.level.getRandom())
+                    pos.getX() + 0.5 + dir.getStepX()*OUTPUT_OFFSET,
+                    pos.getY() + 0.5 + dir.getStepY()*OUTPUT_OFFSET,
+                    pos.getZ() + 0.5 + dir.getStepZ()*OUTPUT_OFFSET,
+                    outputs.getOutputExp(this.level.getRandom())
             );
             this.level.addFreshEntity(experienceOrb);
         }
@@ -193,9 +176,7 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
                                 if (!vanillaResult.isEmpty()) {
                                     outputStacks.add(vanillaResult.copy());
                                 }
-                                if (thaumcraftSmeltingBonus != null) {
-                                    outputStacks.add(thaumcraftSmeltingBonus);
-                                }
+                                outputStacks.add(thaumcraftSmeltingBonus);
                                 return new InfernalFurnaceOutput(outputStacks.toArray(new ItemStack[0]), exp);
                             }
                             return new InfernalFurnaceOutput(new ItemStack[0], 0);
@@ -214,73 +195,26 @@ public class InfernalFurnaceBlockEntity extends TileThaumcraft {
             Direction.WEST,new BlockPos(-2,0,0),
             Direction.DOWN,new BlockPos(0,-2,0)
     );
-    public static final Map<VecTransformations.Rotation3D,Map<Direction,BlockPos>> EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE_FOR_ROTATIONS = Map.of(
-            VecTransformations.Rotation3D.NONE,EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE,
-            VecTransformations.Rotation3D.Y_90, Map.of(
-                    VecTransformations.rotate(Direction.SOUTH,VecTransformations.Rotation3D.Y_90),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.SOUTH),
-                            VecTransformations.Rotation3D.Y_90),
 
-                    VecTransformations.rotate(Direction.NORTH,VecTransformations.Rotation3D.Y_90),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.NORTH),
-                            VecTransformations.Rotation3D.Y_90),
-
-                    VecTransformations.rotate(Direction.WEST,VecTransformations.Rotation3D.Y_90),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.WEST),
-                            VecTransformations.Rotation3D.Y_90),
-                    Direction.DOWN,new BlockPos(0,-2,0)
-                    ),
-            VecTransformations.Rotation3D.Y_180, Map.of(
-                    VecTransformations.rotate(Direction.SOUTH,VecTransformations.Rotation3D.Y_180),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.SOUTH),
-                            VecTransformations.Rotation3D.Y_180),
-
-                    VecTransformations.rotate(Direction.NORTH,VecTransformations.Rotation3D.Y_180),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.NORTH),
-                            VecTransformations.Rotation3D.Y_180),
-
-                    VecTransformations.rotate(Direction.WEST,VecTransformations.Rotation3D.Y_180),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.WEST),
-                            VecTransformations.Rotation3D.Y_180),
-                    Direction.DOWN,new BlockPos(0,-2,0)
-            ),
-            VecTransformations.Rotation3D.Y_270, Map.of(
-                    VecTransformations.rotate(Direction.SOUTH,VecTransformations.Rotation3D.Y_270),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.SOUTH),
-                            VecTransformations.Rotation3D.Y_270),
-
-                    VecTransformations.rotate(Direction.NORTH,VecTransformations.Rotation3D.Y_270),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.NORTH),
-                            VecTransformations.Rotation3D.Y_270),
-
-                    VecTransformations.rotate(Direction.WEST,VecTransformations.Rotation3D.Y_270),
-                    VecTransformations.rotate(
-                            EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE.get(Direction.WEST),
-                            VecTransformations.Rotation3D.Y_270),
-                    Direction.DOWN,new BlockPos(0,-2,0)
-            )
-    );
-
+    private static final ThreadLocal<BlockPos.MutableBlockPos> PROCESSING_TICK_DISCOUNT_HELPER = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
     public int getProcessingTickDiscounts() {
         int discount = 0;
         if (level == null) {
             return discount;
         }
-        var rotation = getRotation();
-        for (var entry:EXPOSED_DIRECTIONS_AND_EXPECTED_DISCOUNTER_POSITION_RELATIVE_FOR_ROTATIONS.get(rotation).entrySet()) {
-            var exposedDirection = entry.getKey();
-            var expectedDiscounterPos = entry.getValue();
-            var probablyDiscounterState = level.getBlockState(expectedDiscounterPos);
+        for (var dir:Direction.values()) {
+            if (dir == Direction.UP){
+                continue;
+            }
+            var mutable = PROCESSING_TICK_DISCOUNT_HELPER.get();
+            var selfPos = getBlockPos();
+            var probablyDiscounterState = level.getBlockState(mutable.set(
+                    selfPos.getX() + dir.getStepX()*2,
+                    selfPos.getY() + dir.getStepY()*2,
+                    selfPos.getZ() + dir.getStepZ()*2
+            ));
             if (probablyDiscounterState.getBlock() instanceof IInfernalFurnaceTickDiscounter discounter){
-                discount += discounter.getInfernalFurnaceTickDiscount(level,probablyDiscounterState,expectedDiscounterPos,exposedDirection);
+                discount += discounter.getInfernalFurnaceTickDiscount(level,probablyDiscounterState,mutable,dir);
             }
         }
         return discount;

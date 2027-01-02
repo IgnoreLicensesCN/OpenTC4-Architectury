@@ -24,7 +24,7 @@ public class BlockMatcherWithPropertyStrict implements IBlockMatcher {
     private final PropertyMap<?> properties;
 
     @Override
-    public boolean match(@Nullable Level atLevel, @NotNull BlockState state, @NotNull BlockPos pos) {
+    public boolean opentc4$match(@Nullable Level atLevel, @NotNull BlockState state, @NotNull BlockPos pos) {
         if (state.getBlock() != block) {
             return false;
         }

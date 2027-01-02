@@ -1,17 +1,19 @@
 {
   "variants": {
-  
-            "rotation_y_axis=0": {
-                  "model": "thaumcraft:block/infernal_furnace/bar_rot_0"
-                },
-            "rotation_y_axis=1": {
-                  "model": "thaumcraft:block/infernal_furnace/bar_rot_1"
-                },
-            "rotation_y_axis=2": {
-                  "model": "thaumcraft:block/infernal_furnace/bar_rot_2"
-                },
-            "rotation_y_axis=3": {
-                  "model": "thaumcraft:block/infernal_furnace/bar_rot_3"
-                }
-        }}
-        
+    "facing=north": {
+      "model": "thaumcraft:block/infernal_furnace/infernal_furnace_bar"
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/infernal_furnace/infernal_furnace_bar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/infernal_furnace/infernal_furnace_bar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/infernal_furnace/infernal_furnace_bar",
+      "y": 270
+    }
+  }
+}

@@ -8,9 +8,15 @@ import lombok.Setter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
 import thaumcraft.client.gui.thaumonomicon.researchrenders.pages.renderelements.Alignment;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import static com.ibm.icu.text.PluralRules.Operand.i;
+import static com.linearity.opentc4.client.BlockAsItemRenderer.guiGraphicsRenderBlockState;
 import static thaumcraft.client.gui.thaumonomicon.researchrenders.category.collapsedefaultinterface.IClickableCategory.inRangeByCenterAndOffset;
 
 public interface IRenderableAsChildResearchPage extends IRenderableResearchPage {
@@ -346,6 +352,42 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
         }
     }
 
+    Map<BlockState,ItemStack> STATE_REDIRECT_MAP = new ConcurrentHashMap<>();
+    static ItemStack getItemStackRenderableFromCache(BlockState state) {
+        return STATE_REDIRECT_MAP.computeIfAbsent(
+                state,s -> {
+                    var i = s.getBlock().asItem();
+                    if (i == Items.AIR){
+                        return ItemStack.EMPTY;
+                    }
+                    if (s.getBlock().defaultBlockState() == s){
+                        return i.getDefaultInstance();
+                    }
+                    return ItemStack.EMPTY;
+                }
+        );
+    }
+    static void renderBlockState(
+            GuiGraphics guiGraphics,
+            BlockState blockState,
+            double renderAtX, double renderAtY,
+            float scale
+    ) {
+        var cached = getItemStackRenderableFromCache(blockState);
+        if (!cached.isEmpty()) {
+            renderItemStack(guiGraphics, cached, renderAtX, renderAtY, scale);
+        }
+
+        renderAtX -= 8;
+        renderAtY -= 8;
+        var poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(renderAtX, renderAtY, 0);
+        poseStack.scale(scale, scale, 1);
+        guiGraphicsRenderBlockState(guiGraphics,blockState,0,0);
+//        guiGraphics.renderItem(itemStack, 0, 0);
+        poseStack.popPose();
+    }
     static void renderItemStack(
             GuiGraphics guiGraphics,
             ItemStack itemStack,
@@ -409,7 +451,7 @@ public interface IRenderableAsChildResearchPage extends IRenderableResearchPage 
 
             RenderSystem.depthMask(true);
             poseStack.pushPose();
-            poseStack.translate(mouseX, mouseY, 300);
+            poseStack.translate(renderAtX, renderAtY, 300);
             guiGraphics.renderTooltip(Minecraft.getInstance().font, itemStack, 0, 0);
             poseStack.popPose();
             RenderSystem.enableBlend();
