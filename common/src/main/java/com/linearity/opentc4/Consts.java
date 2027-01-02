@@ -136,6 +136,7 @@ public class Consts {
         public static final IntTagAccessor PROCESSED_TICKS_ACCESSOR = new IntTagAccessor(PROCESSED_TICKS);
         private static final String PROCESSING_ITEM_STACK = "processing_item_stack";
         public static final ItemStackTagAccessor PROCESSING_ITEM_STACK_ACCESSOR = new ItemStackTagAccessor(PROCESSING_ITEM_STACK);
+
     }
 
     public static class DeconstructionTableBlockEntityTagAccessors {

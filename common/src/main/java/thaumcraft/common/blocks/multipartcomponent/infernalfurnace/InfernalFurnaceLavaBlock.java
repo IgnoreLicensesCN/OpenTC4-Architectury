@@ -1,6 +1,7 @@
 package thaumcraft.common.blocks.multipartcomponent.infernalfurnace;
 
 import com.linearity.annotations.InterfaceShouldAttachTo;
+import com.linearity.opentc4.mixinattachments.ExtendedItemStack;
 import com.linearity.opentc4.recipeclean.itemmatch.RecipeItemMatcher;
 import com.linearity.opentc4.utils.LevelBlockEntityAccessing;
 import com.linearity.opentc4.utils.collectionlike.SimplePair;
@@ -279,13 +280,6 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
         return null;
     }
 
-    public static void putItemStackIntoEntity(Entity entity, ItemStack stack) {
-        if (entity instanceof ItemEntity itemEntity) {
-            itemEntity.setItem(stack);
-            return;
-        }
-        throw new IllegalArgumentException("entity not supported to set itemStack");
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
@@ -320,24 +314,25 @@ public class InfernalFurnaceLavaBlock extends AbstractInfernalFurnaceComponent i
         var itemStack = entityAsItemStack(entity);
         if (itemStack != null) {
             if (entity.onGround() && !level.isClientSide) {
-
                 var bEntity = LevelBlockEntityAccessing.getExistingBlockEntity(level, blockPos);
                 if (bEntity instanceof InfernalFurnaceBlockEntity infernalFurnace) {
-                    itemStack = infernalFurnace.insertItemStack(itemStack);
+                    itemStack = infernalFurnace.insertItemStack(ExtendedItemStack.splitAll(itemStack));
                     if (itemStack.isEmpty()) {
                         entity.discard();
                         return;
                     }
 
-                    putItemStackIntoEntity(entity, itemStack);
+//                    putItemStackIntoEntity(entity, itemStack);
+                    entity = new ItemEntity(entity.level(),entity.getX(), entity.getY() + 1, entity.getZ(), itemStack);
+                    entity.addDeltaMovement(new Vec3(0, 0.45, 0));
+                    entity.level().addFreshEntity(entity);
+                    return;
 
                 }
 
                 //maybe some of you can play some redstone tricks?
                 //throw too high leads to it's so easy to push item to next furnace? idk
                 //but i must tell to others that THIS FURNACE HAS LIMITED CAPACITY.
-                entity.addDeltaMovement(new Vec3(0, 0.9, 0));
-                return;
             }
             entity.makeStuckInBlock(blockState, IN_LAVA_SPEED_MULTIPLIER);
         } else {
